@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- AL AMEEN EDU HELP v16 — AI Answer Check tries gemini-flash-latest, gemini-3.5-flash-lite, gemini-3.5-flash on 503/404/429 · No-cache meta so devices load the latest version · Answer Checker broad + short · Gemini · English only · Old data auto-recovery · Photo/PDF AI Answer Check · WBBSE Board Class V-X · Admin: alameen.admin@gmail.com / admin1234 -->
+<!-- AL AMEEN EDU HELP v17 — Answer Checker: camera photo, voice-answer recording (AI transcribes + checks), AI auto-reply visible in student profile · 3-model Gemini fallback · No-cache meta · English only · Old data auto-recovery · WBBSE Board Class V-X · Admin: alameen.admin@gmail.com / admin1234 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v16 (AI Check: 3-Model Fallback)</title>
+<title>AL AMEEN EDU HELP — v17 (Answer Checker: Camera + Voice)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -5339,16 +5339,17 @@ const AEH = {
     const qs = (this.db.broadQuestions||[]).filter(q=>!q.cls || q.cls===s.cls);
     const mine = (this.db.answerChecks||[]).filter(a=>a.studentId===s.id).slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
     el.innerHTML = '<h2>✍️ Answer Checker — Broad & Short Question Answers</h2>'+
-      '<div class="card"><p class="muted-s" style="margin-top:0">You do not need to type the question — just send photos of the answer pages (page after page) or a PDF, and the AI will check it for broad and short questions: what is correct, what is wrong and why, and what to write to score more — all explained in English.'+(this.db.settings.geminiKey?' <b style="color:var(--success)">🤖 AI check is ON.</b>':' <b>The institution needs to add a Gemini key for AI check — otherwise the teacher will mark it.</b>')+'</p>'+
+      '<div class="card"><p class="muted-s" style="margin-top:0">You do not need to type the question — take photos of the answer pages with your camera (page after page), record a voice answer, or send a PDF, and the AI will check it for broad and short questions: what is correct, what is wrong and why, and what to write to score more — all explained in English. The AI answer appears here in your profile automatically.'+(this.db.settings.geminiKey?' <b style="color:var(--success)">🤖 AI check is ON.</b>':' <b>The institution needs to add a Gemini key for AI check — otherwise the teacher will mark it.</b>')+'</p>'+
       '<form onsubmit="return AEH.submitAnswerCheck(event)"><div class="grid c2">'+
       '<div class="field"><label>Subject</label><input name="subject" required placeholder="e.g. English / Science"></div>'+
       '<div class="field"><label>Question (choose the teacher question if given)</label><select name="qid" onchange="var q=AEH.db.broadQuestions.find(x=>x.id===this.value);var t=this.form.querySelector(\'[name=question]\');if(q){t.value=q.question;t.readOnly=true;}else{t.value=\'\';t.readOnly=false;}"><option value="">— I will write my own question —</option>'+qs.map(q=>'<option value="'+this.esc(q.id)+'">'+this.esc(((q.type||'Broad')+' · '+(q.subject||'')+' · '+q.question.slice(0,60)+' ('+(q.fullMarks||10)+' marks)'))+'</option>').join('')+'</select></div></div>'+
       '<div class="field"><label>Question (optional — you can skip it)</label><textarea name="question" rows="2" placeholder="Type the question… (not needed if you send photos/PDF)"></textarea></div>'+
       '<div class="field"><label>Your answer (type it)</label><textarea name="answer" rows="5" placeholder="Type your answer here…"></textarea></div>'+
-      '<div class="field"><label>Photos of the answer pages — page after page (max 5 pages)</label><input type="file" name="photoFiles" accept="image/*" capture="environment" multiple></div>'+
+      '<div class="field"><label>Photos of the answer pages — page after page (max 5 pages)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="file" name="photoFiles" accept="image/*" capture="environment" multiple style="flex:1;min-width:200px"><button type="button" class="btn" onclick="AEH.takePhoto()">📷 Take photo</button></div><div class="muted-s">On your phone, tap Take photo to open the camera.</div></div>'+
+      '<div class="field"><label>Or record a voice answer (max 2 minutes)</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" id="voiceRecBtn" onclick="AEH.voiceToggle()">🎤 Record voice</button><span id="voiceRecState" class="muted-s">Tap Record and speak your answer.</span><audio id="voicePreview" controls style="display:none;max-width:100%"></audio></div><div style="margin-top:6px"><input type="file" name="audioFile" accept="audio/*"></div><div class="muted-s">Or choose a recorded audio file instead of recording here.</div></div>'+
       '<div class="field"><label>Or a PDF of the full answer (better for more pages)</label><input type="file" name="pdfFile" accept="application/pdf,.pdf"></div>'+
       '<button class="btn gold" type="submit">✅ Check my answer</button></form><div id="acResult" style="margin-top:12px"></div></div>'+
-      '<div class="card"><h4 style="margin-top:0">My submitted answers</h4>'+(mine.length?this.tbl(['Date','Question','Marks','Status'],mine.slice(0,15).map(a=>[this.esc(a.date||''),this.esc(String(a.question||'').slice(0,50)),a.score==null?'-':(a.score+' / '+(a.full||10)),this.esc(a.status||'')]),'—'):'<div class="empty">You have not submitted any answer yet.</div>')+'</div>';
+      '<div class="card"><h4 style="margin-top:0">My submitted answers</h4>'+(mine.length?this.tbl(['Date','Question','Marks','Status','AI answer'],mine.slice(0,15).map(a=>[this.esc(a.date||''),this.esc(String(a.question||'').slice(0,50)),a.score==null?'-':(a.score+' / '+(a.full||10)),this.esc(a.status||''),(a.aiFeedback||a.audio||a.remarks)?'<button class="btn sm" onclick="AEH.viewMyAnswer(\''+a.id+'\')">👁 View</button>':'—']),'—'):'<div class="empty">You have not submitted any answer yet.</div>')+'</div>';
   },
   autoCheckAnswer(q, answer){
     const full = q && q.fullMarks ? (Number(q.fullMarks)||10) : 10;
@@ -5367,6 +5368,30 @@ const AEH = {
     const score = kws.length ? Math.round(found.length/kws.length*full) : null;
     return {score, found, missing, feedback:fb, full};
   },
+  takePhoto(){ const i = document.querySelector('[name=photoFiles]'); if(i) i.click(); },
+  voiceToggle(){ if(this._voiceRec && this._voiceRec.mr && this._voiceRec.mr.state==='recording'){ this.voiceStop(); return; } this.voiceStart(); },
+  async voiceStart(){
+    const btn = document.getElementById('voiceRecBtn'), st = document.getElementById('voiceRecState'), pv = document.getElementById('voicePreview');
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ if(st) st.textContent = 'Voice recording is not supported in this browser — choose an audio file below instead.'; return; }
+    try{
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      const mime = (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '';
+      const mr = new MediaRecorder(stream, mime?{mimeType:mime}:undefined);
+      const chunks = [];
+      mr.ondataavailable = e=>{ if(e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = ()=>{ stream.getTracks().forEach(t=>t.stop()); const blob = new Blob(chunks, {type: mr.mimeType||'audio/webm'}); this._voiceBlob = blob; this._voiceMime = blob.type||'audio/webm'; const url = URL.createObjectURL(blob); if(pv){ pv.src = url; pv.style.display='block'; } if(st) st.textContent = 'Voice recorded — it will be sent with your answer. Tap Record again to re-record.'; if(btn) btn.textContent = '🎤 Record again'; };
+      this._voiceRec = {mr, chunks, secs:0, timer:null};
+      mr.start();
+      if(btn) btn.textContent = '⏹ Stop recording';
+      if(st) st.textContent = 'Recording… speak clearly (max 120s).';
+      this._voiceRec.timer = setInterval(()=>{ this._voiceRec.secs++; const s2 = document.getElementById('voiceRecState'); if(s2) s2.textContent = 'Recording… '+this._voiceRec.secs+'s (max 120s). Speak clearly.'; if(this._voiceRec.secs>=120) this.voiceStop(); }, 1000);
+    }catch(err){ if(st) st.textContent = 'Could not open the microphone — allow microphone access, or choose an audio file below instead.'; }
+  },
+  voiceStop(){
+    const r = this._voiceRec; if(!r) return;
+    if(r.timer) clearInterval(r.timer);
+    if(r.mr && r.mr.state!=='inactive'){ try{ r.mr.stop(); }catch(_){} }
+  },
   async submitAnswerCheck(e){
     e.preventDefault(); const f = e.target; const s = this.currentStudent(); if(!s) return false;
     const qid = f.elements.qid.value; const q = (this.db.broadQuestions||[]).find(x=>x.id===qid);
@@ -5378,14 +5403,19 @@ const AEH = {
     let pdfFileId = '', pdfName = '';
     const pdf = f.elements.pdfFile.files[0];
     if(pdf){ if(pdf.type!=='application/pdf' && !/\.pdf$/i.test(pdf.name)){ this.toast('Please give a PDF file','err'); return false; } if(pdf.size>8*1048576){ this.toast('PDF must be under 8 MB','err'); return false; } const r = await this.storeUpload(pdf, ['pdf']); if(!r){ this.toast('Could not save the PDF — try again','err'); return false; } pdfFileId = r.fileId; pdfName = pdf.name; }
-    if(!answer && !photos.length && !pdfFileId){ this.toast('Write the answer, add photos or a PDF','err'); return false; }
+    let audio = '', audioMime = '';
+    const af = f.elements.audioFile && f.elements.audioFile.files[0];
+    if(this._voiceBlob){ if(this._voiceBlob.size>4*1048576){ this.toast('Voice answer must be under 4 MB (about 2 minutes) — record a shorter one','err'); return false; } audio = await this.fileToDataURL(this._voiceBlob); audioMime = this._voiceMime||this._voiceBlob.type||'audio/webm'; }
+    else if(af){ if(!/^audio\//.test(af.type) && !/\.(mp3|m4a|wav|ogg|webm|aac)$/i.test(af.name)){ this.toast('Please give an audio file','err'); return false; } if(af.size>4*1048576){ this.toast('Audio file must be under 4 MB','err'); return false; } audio = await this.fileToDataURL(af); audioMime = af.type||'audio/webm'; }
+    if(!answer && !photos.length && !pdfFileId && !audio){ this.toast('Write the answer, add photos, a PDF or a voice answer','err'); return false; }
     const chk = this.autoCheckAnswer(q, answer);
-    const rec = {id:this.uid('AC'), studentId:s.id, name:s.name, cls:s.cls, subject, qid:qid||'', qtype:(q?(q.type||'Broad'):'Broad'), full:(chk.full||10), question, answer, photo:photos[0]||'', photos, pdfFileId, pdfName, score:chk.score, found:chk.found, missing:chk.missing, feedback:chk.feedback, aiFeedback:'', aiScore:null, aiError:'', status: chk.score==null ? 'Pending teacher' : 'Auto-checked', remarks:'', date:this.today(), time:this.nowTimeIST(), createdAt:new Date().toISOString()};
-    this.db.answerChecks.push(rec); const w = this.saveDB(); if(!w.ok){ this.db.answerChecks.pop(); this.toast('Could not submit — browser storage is full. Use fewer photos or a PDF and try again.','err'); return false; }
+    if(!answer && (audio || photos.length || pdfFileId)){ chk.score = null; chk.feedback = ['Answer sent as '+(audio?'a voice recording':'photos/PDF')+' — the AI will check it and answer you here.']; }
+    const rec = {id:this.uid('AC'), studentId:s.id, name:s.name, cls:s.cls, subject, qid:qid||'', qtype:(q?(q.type||'Broad'):'Broad'), full:(chk.full||10), question, answer, photo:photos[0]||'', photos, pdfFileId, pdfName, audio, audioMime, score:chk.score, found:chk.found, missing:chk.missing, feedback:chk.feedback, aiFeedback:'', aiScore:null, aiError:'', status: chk.score==null ? 'Pending teacher' : 'Auto-checked', remarks:'', date:this.today(), time:this.nowTimeIST(), createdAt:new Date().toISOString()};
+    this.db.answerChecks.push(rec); this._voiceBlob = null; this._voiceMime = ''; const w = this.saveDB(); if(!w.ok){ this.db.answerChecks.pop(); this.toast('Could not submit — browser storage is full. Use fewer photos or a PDF and try again.','err'); return false; }
     const key = (this.db.settings.geminiKey||'').trim();
     const box = document.getElementById('acResult');
-    if(key && (photos.length || pdfFileId || answer)){
-      if(box) box.innerHTML = '<div class="demo-note">🤖 AI is checking… reading the photos/PDF, please wait.</div>';
+    if(key && (photos.length || pdfFileId || answer || audio)){
+      if(box) box.innerHTML = '<div class="demo-note">🤖 AI is checking… reading the photos/PDF/voice, please wait.</div>';
       try{
         const ai = await this.aiCheckAnswer(rec, key);
         rec.aiFeedback = ai.text; rec.aiScore = ai.score; if(ai.score!=null) rec.score = ai.score; rec.status = 'AI-checked'; this.saveDB();
@@ -5409,9 +5439,11 @@ const AEH = {
       + (rec.answer ? 'Typed answer: ' + rec.answer + '\n' : '')
       + (q && (q.model||q.keywords) ? 'Model answer key points: ' + (q.model||q.keywords) + '\n' : '')
       + '\nGive it like this:\n1) Score: X / '+full+' (why this score, in one line)\n2) What is correct: every correct point in the answer\n3) What is wrong: every mistake, with the correct version next to it\n4) How to score more: which points to add to get full marks\n5) Model answer outline (briefly)\n6) One line of encouragement\nIf the handwriting is unclear, say so. Write only in English.';
+    if(rec.audio) prompt = 'The student answered by VOICE — an audio recording is attached. First write down (transcribe) exactly what the student said, then check that transcription as the answer. The transcription is item 0, then continue with the same 6 points below.\n' + prompt;
     const parts = [{text: prompt}];
     for(const p of (rec.photos||[])){ const m = String(p).match(/^data:(image\/[a-z+]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
     if(rec.pdfFileId){ try{ const r2 = await fileStore.get(rec.pdfFileId); if(r2 && r2.blob){ const du = await this.fileToDataURL(r2.blob); const m = String(du).match(/^data:(application\/pdf);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); } }catch(_){} }
+    if(rec.audio){ const m = String(rec.audio).match(/^data:(audio\/[a-z0-9.+-]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
     let res = null, lastErr = null;
     for(const m of ['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.5-flash']){
       try{
@@ -5461,7 +5493,7 @@ const AEH = {
     const list = (this.db.answerChecks||[]).slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
     const bqs = this.db.broadQuestions||[];
     el.innerHTML = this.head('Answer Checker','Broad + short answers auto-checked + teacher review','')+
-      '<div class="card" style="margin-bottom:12px"><b>🤖 AI Check Setup (Gemini)</b><div class="muted-s" style="margin:4px 0 8px">To turn on AI checking of photo/PDF answers, add a free Google Gemini API key. The key stays only on this device and is never sent anywhere else. Get a free key at <b>aistudio.google.com</b> → Get API key.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="aiKeyInput" type="password" placeholder="Paste your Gemini API key" value="'+this.esc(this.db.settings.geminiKey||'')+'" style="flex:1;min-width:240px"><button class="btn gold" onclick="AEH.saveAiKey()">Save key</button><button class="btn outline" onclick="AEH.testAiKey()">Test</button>'+(this.db.settings.geminiKey?'<button class="btn sm danger" onclick="AEH.saveAiKey(true)">Remove</button>':'')+'</div><div id="aiKeyNote" class="muted-s" style="margin-top:6px">'+(this.db.settings.geminiKey?'✅ AI check is ON.':'⚠️ Without a key, photo answers go to the teacher (keyword auto-check still works).')+'</div></div>'+
+      '<div class="card" style="margin-bottom:12px"><b>🤖 AI Check Setup (Gemini)</b><div class="muted-s" style="margin:4px 0 8px">To turn on AI checking of photo/PDF/voice answers, add a free Google Gemini API key. The key syncs through the app cloud to the institution devices, so students get AI check automatically. Get a free key at <b>aistudio.google.com</b> → Get API key.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="aiKeyInput" type="password" placeholder="Paste your Gemini API key" value="'+this.esc(this.db.settings.geminiKey||'')+'" style="flex:1;min-width:240px"><button class="btn gold" onclick="AEH.saveAiKey()">Save key</button><button class="btn outline" onclick="AEH.testAiKey()">Test</button>'+(this.db.settings.geminiKey?'<button class="btn sm danger" onclick="AEH.saveAiKey(true)">Remove</button>':'')+'</div><div id="aiKeyNote" class="muted-s" style="margin-top:6px">'+(this.db.settings.geminiKey?'✅ AI check is ON.':'⚠️ Without a key, photo answers go to the teacher (keyword auto-check still works).')+'</div></div>'+
       '<div class="grid c2"><div class="card"><h4 style="margin-top:0">+ Add a question — broad or short (keywords + model answer)</h4><form onsubmit="return AEH.saveBroadQuestion(event)"><div class="field"><label>Class</label>'+this.sel('bqCls',CLASSES,'','Any class')+'</div><div class="field"><label>Subject</label><input name="subject" required placeholder="English / Science…"></div><div class="field"><label>Type</label><select name="qtype" onchange="var fm=this.form.querySelector(\'[name=fullMarks]\');fm.value=this.value===\'Short\'?2:10"><option value="Broad">Broad question</option><option value="Short">Short question</option></select></div><div class="field"><label>Full marks</label><input name="fullMarks" type="number" min="1" max="100" value="10"></div><div class="field"><label>Question</label><textarea name="question" required rows="2"></textarea></div><div class="field"><label>Keywords (comma-separated — auto-check looks for these)</label><input name="keywords" placeholder="e.g. photosynthesis, chlorophyll, sunlight"></div><div class="field"><label>Model answer (optional)</label><textarea name="model" rows="3"></textarea></div><button class="btn gold" type="submit">Save question</button></form>'+
       '<h4>Questions added ('+bqs.length+')</h4>'+(bqs.length?bqs.slice(-8).reverse().map(q=>'<div style="padding:6px 0;border-bottom:1px solid #EDF0F5;font-size:13px"><b>'+this.esc((q.type||'Broad')+' · '+(q.subject||''))+'</b> · '+this.esc(q.question)+' <span class="muted-s">('+(q.fullMarks||10)+' marks)</span><br><span class="muted-s">Keywords: '+this.esc(q.keywords||'—')+'</span> <button class="btn sm danger" style="float:right" onclick="AEH.delBroadQuestion(\''+q.id+'\')">Delete</button></div>').join(''):'<div class="empty">No questions added yet.</div>')+'</div>'+
       '<div class="card"><h4 style="margin-top:0">Submitted answers ('+list.length+')</h4>'+(list.length?list.slice(0,30).map(a=>'<div style="padding:10px 0;border-bottom:1px solid #EDF0F5"><b>'+this.esc(a.name)+'</b> · Class '+this.esc(a.cls)+' · '+this.esc(a.date)+' '+this.esc(a.time||'')+'<br><span style="font-size:13px">'+this.esc(a.question)+'</span><br><span class="muted-s" style="font-size:12px">Marks: '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+' · '+this.esc(a.status||'')+(a.remarks?' · '+this.esc(a.remarks):'')+'</span><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="AEH.viewAnswerCheck(\''+a.id+'\')">View answer</button><button class="btn sm gold" onclick="AEH.reviewAnswerCheck(\''+a.id+'\')">Give marks</button></div></div>').join(''):'<div class="empty">No one has submitted an answer yet.</div>')+'</div></div>';
@@ -5477,7 +5509,12 @@ const AEH = {
   delBroadQuestion(id){ this.db.broadQuestions = (this.db.broadQuestions||[]).filter(q=>q.id!==id); this.saveDB(); this.renderAnsCheckAdmin(); },
   viewAnswerCheck(id){
     const a = (this.db.answerChecks||[]).find(x=>x.id===id); if(!a) return;
-    const body = '<div style="font-size:13px"><b>'+this.esc(a.name)+'</b> · Class '+this.esc(a.cls)+' · '+this.esc(a.date)+' '+this.esc(a.time||'')+'<br><b>Question:</b> '+this.esc(a.question||'(infer from the photos/PDF)')+'<br><b>Answer:</b><br>'+this.esc(a.answer||'(only photos/PDF given)')+'<br><b>Auto check:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+'<br>'+(a.feedback||[]).map(x=>this.esc(x)).join('<br>')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':'')+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):(a.photo?'<br><img src="'+a.photo+'" style="max-width:100%;border-radius:8px;margin-top:8px">':''))+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF — '+this.esc(a.name)+'\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
+    const body = '<div style="font-size:13px"><b>'+this.esc(a.name)+'</b> · Class '+this.esc(a.cls)+' · '+this.esc(a.date)+' '+this.esc(a.time||'')+'<br><b>Question:</b> '+this.esc(a.question||'(infer from the photos/PDF)')+'<br><b>Answer:</b><br>'+this.esc(a.answer||'(only photos/PDF given)')+'<br><b>Auto check:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+'<br>'+(a.feedback||[]).map(x=>this.esc(x)).join('<br>')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':'')+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):(a.photo?'<br><img src="'+a.photo+'" style="max-width:100%;border-radius:8px;margin-top:8px">':''))+(a.audio?'<br><b>🎤 Voice answer:</b><br><audio controls src="'+a.audio+'" style="max-width:100%;margin-top:4px"></audio>':'')+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF — '+this.esc(a.name)+'\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
+    this.showDoc(body, {paper:'A4'});
+  },
+  viewMyAnswer(id){
+    const s = this.currentStudent(); const a = (this.db.answerChecks||[]).find(x=>x.id===id && x.studentId===(s&&s.id)); if(!a) return;
+    const body = '<div style="font-size:13px"><b>Question:</b> '+this.esc(a.question||'(from the photos/PDF/voice)')+'<br><b>Your answer:</b><br>'+this.esc(a.answer||'(sent as photos/PDF/voice)')+'<br><b>Marks:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+' · '+this.esc(a.status||'')+(a.remarks?'<br><b>Teacher remarks:</b> '+this.esc(a.remarks):'')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':(a.aiError?'<br><span class="muted-s">AI could not check this one — the teacher will mark it.</span>':''))+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):'')+(a.audio?'<br><b>🎤 Your voice answer:</b><br><audio controls src="'+a.audio+'" style="max-width:100%;margin-top:4px"></audio>':'')+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
     this.showDoc(body, {paper:'A4'});
   },
   reviewAnswerCheck(id){
