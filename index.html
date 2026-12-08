@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<!-- AL AMEEN EDU HELP v15 — AI Answer Check tries gemini-flash-latest then falls back to gemini-3.5-flash-lite on 503/404/429 · Answer Checker broad + short · Gemini · English only · Old data auto-recovery · Photo/PDF AI Answer Check · WBBSE Board Class V-X · Admin: alameen.admin@gmail.com / admin1234 -->
+<!-- AL AMEEN EDU HELP v16 — AI Answer Check tries gemini-flash-latest, gemini-3.5-flash-lite, gemini-3.5-flash on 503/404/429 · No-cache meta so devices load the latest version · Answer Checker broad + short · Gemini · English only · Old data auto-recovery · Photo/PDF AI Answer Check · WBBSE Board Class V-X · Admin: alameen.admin@gmail.com / admin1234 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v15 (AI Check: Model Fallback)</title>
+<title>AL AMEEN EDU HELP — v16 (AI Check: 3-Model Fallback)</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2545"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{
@@ -5410,7 +5413,7 @@ const AEH = {
     for(const p of (rec.photos||[])){ const m = String(p).match(/^data:(image\/[a-z+]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
     if(rec.pdfFileId){ try{ const r2 = await fileStore.get(rec.pdfFileId); if(r2 && r2.blob){ const du = await this.fileToDataURL(r2.blob); const m = String(du).match(/^data:(application\/pdf);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); } }catch(_){} }
     let res = null, lastErr = null;
-    for(const m of ['gemini-flash-latest', 'gemini-3.5-flash-lite']){
+    for(const m of ['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.5-flash']){
       try{
         res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts}], generationConfig:{temperature:0.4, maxOutputTokens:2048}})});
         if(res.ok) break;
@@ -5441,7 +5444,7 @@ const AEH = {
     if(note) note.textContent = 'Testing…';
     try{
       let ok = false, lastStatus = '';
-      for(const m of ['gemini-flash-latest', 'gemini-3.5-flash-lite']){
+      for(const m of ['gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-3.5-flash']){
         try{
           const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:'Say: OK'}]}]})});
           if(res.ok){ ok = true; break; }
