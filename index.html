@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v26 (Final)</title>
+<title>AL AMEEN EDU HELP — v27 (Back + QR Attendance + Self Registration)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -595,6 +595,7 @@ table tr:hover td{background:#F7FAFD}
     <div class="hero-btns">
       <button class="btn gold" id="heroBtn1" onclick="AEH.scrollTo('apply')">Apply Now →</button>
       <button class="btn outline" id="heroBtn2" style="background:transparent;color:inherit;border-color:currentColor" onclick="AEH.scrollTo('programs')">Check Our Programs →</button>
+      <button class="btn" id="heroBtn3" style="background:rgba(255,255,255,.16);color:inherit;border:1px solid currentColor" onclick="AEH.scrollTo('register')">Register as a Student →</button>
     </div>
   </section>
 
@@ -691,6 +692,28 @@ table tr:hover td{background:#F7FAFD}
     </div>
   </div>
 
+  <div class="container" id="register">
+    <h2>Student Self-Registration — Register Yourself</h2>
+    <div class="card" style="margin-bottom:12px"><b>No need to visit the office first.</b><div style="font-size:13px;color:var(--muted);margin-top:4px">Fill this form yourself with your photo. The institution will approve it, and then you can log in with your admission number. Your monthly fee is set here — every student has their own fee.</div></div>
+    <div class="card">
+      <form id="regForm" onsubmit="return AEH.submitRegistration(event)">
+        <div class="grid c3">
+          <div class="field"><label>Student Photo</label><input type="file" id="regPhotoFile" name="photoFile" accept="image/*" capture="environment" onchange="var p=document.getElementById('regPhotoPrev');if(this.files[0]){p.src=URL.createObjectURL(this.files[0]);p.style.display='block'}"><div class="muted-s" style="margin-top:4px">Photo uploads to the cloud (max 10 MB). If the upload fails, a smaller copy is saved on this device.</div><img id="regPhotoPrev" style="display:none;max-width:84px;max-height:100px;border-radius:8px;margin-top:6px" alt=""></div>
+          <div class="field"><label>Student Name *</label><input required name="name" maxlength="80"></div>
+          <div class="field"><label>Date of Birth *</label><input type="date" required name="dob"></div>
+          <div class="field"><label>Gender</label><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field"><label>Class *</label><select required name="cls"></select></div>
+          <div class="field"><label>Guardian Name *</label><input required name="guardian" maxlength="80"></div>
+          <div class="field"><label>Guardian Mobile *</label><input required name="guardianMobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
+          <div class="field"><label>Monthly Fee (₹) *</label><input type="number" required name="monthlyFee" min="0" step="0.01" placeholder="Your monthly fee"></div>
+        </div>
+        <div class="field"><label>Address</label><input name="address" maxlength="200"></div>
+        <button class="btn gold" type="submit">Submit Registration</button>
+      </form>
+      <div id="regDone" style="display:none"></div>
+    </div>
+  </div>
+
   <div class="container" id="contact">
     <h2>Contact Us</h2>
     <div id="contactInfo"></div>
@@ -763,6 +786,7 @@ table tr:hover td{background:#F7FAFD}
         <a class="side-sublink" data-v="promotion" onclick="AEH.showAdminView('promotion')"><span class="ic g5">📊</span>Student Promotion</a>
         <a class="side-sublink" data-v="import" onclick="AEH.showAdminView('import')"><span class="ic g3">📥</span>Import Students</a>
         <a class="side-sublink" data-v="enquiries" onclick="AEH.showAdminView('enquiries')"><span class="ic g7">📮</span>Admission Enquiries<span class="cnt" id="cntEnquiries">0</span></a>
+        <a class="side-sublink" data-v="registrations" onclick="AEH.showAdminView('registrations')"><span class="ic g4">📝</span>Pending Registrations<span class="cnt" id="cntRegistrations">0</span></a>
         <a class="side-sublink" data-v="transfer" onclick="AEH.showAdminView('transfer')"><span class="ic g8">📜</span>Transfer Certificate</a>
         <a class="side-sublink" data-v="certificates" onclick="AEH.showAdminView('certificates')"><span class="ic g6">🎖️</span>Certificates</a>
       </div>
@@ -831,6 +855,7 @@ table tr:hover td{background:#F7FAFD}
       <div class="topbar">
         <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('adminSidebar').classList.toggle('open')">☰</button>
         <button class="collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar" onclick="AEH.toggleCollapse()">«</button>
+        <button class="btn outline sm" id="admBackBtn" style="display:none" onclick="AEH.goBack()">← Back</button>
         <input style="max-width:260px" placeholder="Global search: name, ID, admission no." oninput="AEH.globalSearch(this.value)">
         <div style="display:flex;align-items:center;gap:8px">
           <button class="theme-btn" onclick="AEH.toggleTheme()" aria-label="Switch theme">🌙</button>
@@ -885,6 +910,11 @@ table tr:hover td{background:#F7FAFD}
         <div class="subview" id="adm-enquiries">
           <h2>Admission Enquiries</h2>
           <div class="card tablewrap"><div id="enquiryTable"></div></div>
+        </div>
+
+        <div class="subview" id="adm-registrations">
+          <h2>Student Registrations</h2>
+          <div id="regQueue"></div>
         </div>
 
         <div class="subview" id="adm-promotion">
@@ -1105,7 +1135,7 @@ table tr:hover td{background:#F7FAFD}
       <a class="side-link" style="margin-top:14px;color:#F5A9A9" onclick="AEH.logout()"><span class="ic g7">⏻</span><span class="lbl">Logout</span></a>
     </aside>
     <div class="main">
-      <div class="topbar"><div style="display:flex;gap:8px;align-items:center"><button class="menu-btn" aria-label="Menu" onclick="document.getElementById('studSidebar').classList.toggle('open')">☰</button><button class="theme-btn" onclick="AEH.toggleTheme()" aria-label="Switch theme">🌙</button> <span style="font-size:12px"><span style="font-size:12px">EN</span></span></div><div style="display:flex;align-items:center;gap:10px"><div id="studAvatar" style="width:34px;height:34px;border-radius:9px;overflow:hidden;background:#E3ECFA;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800"></div><div id="studWelcome">Welcome</div></div></div>
+      <div class="topbar"><div style="display:flex;gap:8px;align-items:center"><button class="menu-btn" aria-label="Menu" onclick="document.getElementById('studSidebar').classList.toggle('open')">☰</button><button class="btn outline sm" id="stuBackBtn" style="display:none" onclick="AEH.goBack()">← Back</button><button class="theme-btn" onclick="AEH.toggleTheme()" aria-label="Switch theme">🌙</button> <span style="font-size:12px"><span style="font-size:12px">EN</span></span></div><div style="display:flex;align-items:center;gap:10px"><div id="studAvatar" style="width:34px;height:34px;border-radius:9px;overflow:hidden;background:#E3ECFA;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800"></div><div id="studWelcome">Welcome</div></div></div>
       <div class="content">
         <div class="subview active" id="stu-dash">
           <h2>My Dashboard</h2>
@@ -1233,7 +1263,7 @@ table tr:hover td{background:#F7FAFD}
         <div class="subview" id="stu-profile">
           <h2>My Profile</h2>
           <div class="card" id="studProfile"></div>
-          <div class="no-print" style="margin-top:10px"><button class="btn gold" onclick="AEH.printStudentForm()">🖨 Print / Download my Student Form (PDF)</button></div>
+          <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.editMyProfile()">✏️ Edit My Details</button><button class="btn gold" onclick="AEH.printStudentForm()">🖨 Print / Download my Student Form (PDF)</button></div>
         </div>
         <div class="subview" id="stu-idcard">
           <h2>My ID Card</h2>
@@ -2071,6 +2101,161 @@ const AEH = {
   },
   rsUNext(){ if(!this.rsUSave(true)) return; const ex = this.db.examinations.find(e=>e.id===this._rsUExam); const i = ex.subjects.findIndex(s=>s.name===this._rsUSub); if(i<ex.subjects.length-1){ this._rsUSub = ex.subjects[i+1].name; } else this.toast('That was the last subject','ok'); this.renderResults(); },
   /* ---------- QR attendance (camera works on every browser: native detector when present, built-in decoder otherwise) ---------- */
+  /* ---------- Back navigation (v27) ---------- */
+  pushNav(panel, view){ this._navHist = this._navHist||[]; this._navHist.push({panel, view}); if(this._navHist.length>20) this._navHist.shift(); },
+  updateBackBtn(){
+    const n = (this._navHist||[]).length;
+    const ab = document.getElementById('admBackBtn'); if(ab) ab.style.display = n ? 'inline-flex' : 'none';
+    const sb = document.getElementById('stuBackBtn'); if(sb) sb.style.display = n ? 'inline-flex' : 'none';
+  },
+  goBack(){
+    try{
+      const h = this._navHist||[];
+      const admin = document.getElementById('view-admin') && document.getElementById('view-admin').classList.contains('active');
+      if(!h.length){ this._navNoPush = true; if(admin) this.showAdminView('dashboard'); else this.showStudentView('dash'); this.updateBackBtn(); return; }
+      const last = h.pop(); this._navNoPush = true;
+      if(last.panel==='admin') this.showAdminView(last.view); else this.showStudentView(last.view);
+      this.updateBackBtn();
+    }catch(err){ try{ this._navNoPush = true; this.showAdminView('dashboard'); }catch(e){} }
+  },
+
+  /* ---------- Attendance day list (v27) ---------- */
+  attDayList(b){
+    const date = this._attDayDate||this.today();
+    const cls = this._attDayCls||'';
+    const rows = this.activeStudents(cls).slice().sort((a,b2)=>a.name.localeCompare(b2.name));
+    const rec = {}; this.db.attendance.filter(a=>a.date===date).forEach(a=>{ rec[a.studentId]=a; });
+    let onTime=0, late=0, absent=0, leave=0;
+    const body = rows.map(s=>{ const a = rec[s.id]; let st, time='', mode='';
+      if(!a){ st='Absent'; absent++; }
+      else if(a.status==='Late'){ st='Late'; late++; time=a.time||''; mode=a.source||''; }
+      else if(a.status==='Leave'){ st='Leave'; leave++; time=a.time||''; mode=a.source||''; }
+      else { st='On time'; onTime++; time=a.time||''; mode=a.source||''; }
+      const badge = st==='On time' ? '<span class="badge green">On time</span>' : (st==='Late' ? '<span class="badge gold">Late</span>' : (st==='Leave' ? '<span class="badge">Leave</span>' : '<span class="badge red">Absent</span>'));
+      return [this.esc(s.admissionNo),this.esc(s.name),this.esc(s.cls)+(s.section?' '+this.esc(s.section):''),badge,this.esc(time),mode==='QR'?'<span class="badge blue">QR Scan</span>':(mode?this.esc(mode):'-')]; });
+    b.innerHTML = '<div class="card no-print"><div class="grid c3"><div class="field"><label>Date</label><input type="date" id="attDayDate" value="'+date+'" max="'+this.today()+'" onchange="AEH._attDayDate=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"></div><div class="field"><label>Class</label>'+this.sel('attDayCls',CLASSES,cls,'All classes','onchange="AEH._attDayCls=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"')+'</div><div class="field"><label>&nbsp;</label><button class="btn" onclick="AEH._attDayDate=AEH.val(\'attDayDate\');AEH._attDayCls=AEH.val(\'attDayCls\');AEH.attDayList(document.getElementById(\'attBody\'))">Show</button></div></div></div>'+
+      '<div class="dash-cards">'+[['Present (on time)',onTime],['Late',late],['Absent',absent],['Total students',rows.length]].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+this.esc(x[0])+'</div></div>').join('')+'</div>'+
+      '<div class="card print-area"><h4 style="margin-top:0">Attendance &mdash; '+this.esc(this.fmtDate(date))+(cls?' &middot; Class '+this.esc(cls):'')+'</h4>'+this.tbl(['Adm. No','Name','Class','Status','Time in','Mode'],body,'No students found.')+'<div style="margin-top:10px" class="no-print"><button class="btn outline" onclick="AEH.printNow()">Print</button></div></div>';
+  },
+
+  /* ---------- Public self-registration (v27) ---------- */
+  async regPhotoUpload(file){
+    if(!file) return {url:'', local:''};
+    try{ const up = await CloudFiles.upload(file); if(up.url) return {url:up.url, local:''}; }catch(err){}
+    let local = ''; try{ local = await this.shrinkImage(file, 360, 28*1024); }catch(err){ local=''; }
+    return {url:'', local:local||''};
+  },
+  async submitRegistration(e){
+    e.preventDefault(); const f = e.target; const fd = new FormData(f); const g = k=>String(fd.get(k)==null?'':fd.get(k)).trim();
+    if(!g('name')){ this.toast('Please enter the student name','err'); return false; }
+    if(!this.validDate(g('dob'))){ this.toast('Please enter a valid date of birth','err'); return false; }
+    if(!g('cls')){ this.toast('Please choose a class','err'); return false; }
+    if(!g('guardian')){ this.toast('Please enter the guardian name','err'); return false; }
+    if(!/^[0-9]{10}$/.test(g('guardianMobile'))){ this.toast('Guardian mobile must be 10 digits','err'); return false; }
+    if(g('monthlyFee')==='' || !(Number(g('monthlyFee'))>=0)){ this.toast('Please enter the monthly fee (0 or more)','err'); return false; }
+    const now = Date.now(); if(this._lastReg && now-this._lastReg<8000){ this.toast('Please wait a few seconds before submitting again','err'); return false; }
+    if((this.db.registrations||[]).some(r=>r.status==='pending' && String(r.name).toLowerCase()===g('name').toLowerCase() && r.guardianMobile===g('guardianMobile') && r.cls===g('cls'))){ this.toast('This registration is already waiting for approval. We will contact you soon.','ok'); return false; }
+    this._lastReg = now;
+    const file = f.photoFile && f.photoFile.files ? f.photoFile.files[0] : null;
+    let photo = '', photoNote = '';
+    if(file){ if(!/^image\//.test(file.type)){ this.toast('Photo must be an image file','err'); return false; } const up = await this.regPhotoUpload(file); photo = up.url || up.local; if(!photo) photoNote = 'Your photo could not be saved — please add it later from your profile.'; }
+    const rec = {id:this.uid('REG'), name:g('name'), dob:g('dob'), gender:g('gender'), cls:g('cls'), guardian:g('guardian'), guardianMobile:g('guardianMobile'), address:g('address'), monthlyFee:String(Number(g('monthlyFee'))), photo, status:'pending', reason:'', date:new Date().toISOString()};
+    this.db.registrations = this.db.registrations||[]; this.db.registrations.push(rec);
+    const w = this.saveDB();
+    const done = document.getElementById('regDone'); const form = document.getElementById('regForm');
+    if(done){ done.style.display=''; done.innerHTML = '<div class="card" style="background:#E8F8EE"><b>Registration submitted — waiting for approval.</b><br>Student: '+this.esc(rec.name)+' &middot; Class '+this.esc(rec.cls)+' &middot; Guardian mobile: '+this.esc(rec.guardianMobile)+'<br>Please keep your name and mobile number as your reference. The institution will approve it and then you can log in.'+(photoNote?'<br>'+this.esc(photoNote):'')+'<br><br><button class="btn outline" onclick="document.getElementById(\'regDone\').style.display=\'none\';document.getElementById(\'regForm\').style.display=\'\';document.getElementById(\'regForm\').reset()">Register another student</button></div>'; }
+    if(form) form.style.display='none';
+    this.toast(w.ok ? 'Registration submitted — waiting for approval' : 'Could not save on this device. Please call the institution.', w.ok?'ok':'err');
+    return false;
+  },
+  renderRegistrations(){
+    const el = this.box('registrations'); if(!el) return;
+    const tab = this.tab('registrations','pending');
+    const all = this.db.registrations||[];
+    const rows = all.filter(r=>r.status===tab).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const pend = all.filter(r=>r.status==='pending').length;
+    const cR = document.getElementById('cntRegistrations'); if(cR) cR.textContent = pend;
+    el.innerHTML = this.head('Student Registrations','Students register themselves from the public page. Approve to admit them into the class with their own monthly fee, or reject with a reason.','')+
+      this.tabsHtml('registrations',[['pending','Pending ('+pend+')'],['approved','Approved'],['rejected','Rejected']])+
+      '<div id="regQueue"></div>';
+    const q = document.getElementById('regQueue');
+    if(q) q.innerHTML = rows.length ? rows.map(r=>this.regCardHTML(r)).join('') : '<div class="empty">No '+tab+' registrations.</div>';
+  },
+  regCardHTML(r){
+    const photo = this.safeSrc(r.photo) ? '<img src="'+this.safeSrc(r.photo)+'" style="width:84px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #E3E9F2">' : '<div style="width:84px;height:100px;border-radius:8px;background:#E3ECFA;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;color:var(--navy)">'+this.esc((r.name||'?')[0])+'</div>';
+    const det = [['Name',r.name],['Date of birth',r.dob?this.fmtDate(r.dob):'-'],['Gender',r.gender||'-'],['Class',r.cls],['Guardian',r.guardian],['Guardian mobile',r.guardianMobile],['Address',r.address||'-'],['Monthly fee',this.money(Number(r.monthlyFee)||0)],['Submitted',r.date?this.fmtDateTime(r.date):'-'],['Status',r.status]].map(x=>'<div class="id-row"><b>'+this.esc(x[0])+':</b> '+this.esc(String(x[1]))+'</div>').join('');
+    let btns = '<button class="btn outline" onclick="AEH.printRegistration('+this.jsq(r.id)+')">Print form</button>';
+    if(r.status==='pending') btns = '<button class="btn gold" onclick="AEH.approveRegistration('+this.jsq(r.id)+')">Approve</button> <button class="btn outline" onclick="AEH.editRegistration('+this.jsq(r.id)+')">Edit</button> <button class="btn danger" onclick="AEH.rejectRegistration('+this.jsq(r.id)+')">Reject</button> '+btns;
+    if(r.status==='rejected') btns += ' <button class="btn sm danger" onclick="AEH.deleteRegistration('+this.jsq(r.id)+')">Delete</button>';
+    if(r.status==='approved' && r.studentId) btns += ' <button class="btn outline" onclick="AEH.viewStudent('+this.jsq(r.studentId)+')">View student</button>';
+    return '<div class="card"><div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'+photo+'<div style="flex:1;min-width:220px">'+det+(r.reason?'<div class="id-row"><b>Reject reason:</b> '+this.esc(r.reason)+'</div>':'')+(r.studentId?'<div class="id-row"><b>Admission No:</b> '+this.esc((this.db.students.find(s=>s.id===r.studentId)||{}).admissionNo||'')+'</div>':'')+'</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" class="no-print">'+btns+'</div></div>';
+  },
+  approveRegistration(id){
+    const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r || r.status!=='pending') return;
+    if(this.db.students.some(s=>s.status!=='archived' && String(s.name||'').toLowerCase()===String(r.name).toLowerCase() && s.mobile===r.guardianMobile && s.cls===r.cls)){ this.toast('This student already exists in this class','err'); return; }
+    this.ask('Approve '+r.name+' into Class '+r.cls+' with a monthly fee of '+this.money(Number(r.monthlyFee)||0)+'? The student can then log in with the admission number.', ()=>{
+      const seq = String(this.db.settings.admSeq).padStart(4,'0'); const year = new Date().getFullYear(); const admissionNo = this.db.settings.admPrefix+'-'+year+'-'+seq; this.db.settings.admSeq++;
+      const s = {id:this.uid('STU'), admissionNo, photo:r.photo||'', name:r.name, dob:r.dob, gender:r.gender||'', cls:r.cls, board:'WBBSE', session:this.db.settings.session||'', admDate:this.today(), father:r.guardian, mother:'', parentMobile:r.guardianMobile, mobile:r.guardianMobile, village:r.address||'', parentAddress:r.address||'', monthlyFee:String(Number(r.monthlyFee)||0), admissionFee:'', status:'active'};
+      this.db.students.push(s); r.status='approved'; r.studentId=s.id; r.approvedAt=new Date().toISOString();
+      this.activity('student_admitted', s.id, s.name+' '+admissionNo+' (self-registration)');
+      this.persist('Approved — Admission No: '+admissionNo); this.renderRegistrations(); this.renderDashboard();
+    }, 'Approve');
+  },
+  rejectRegistration(id){
+    const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r || r.status!=='pending') return;
+    this.openForm({title:'Reject registration — '+r.name, submitLabel:'Reject', values:{reason:''}, fields:[{k:'reason', label:'Reason (optional)', type:'textarea', rows:2, max:200}], onSubmit:v=>{ r.status='rejected'; r.reason=String(v.reason||'').slice(0,200); this.persist('Registration rejected'); this.renderRegistrations(); this.renderDashboard(); }});
+  },
+  editRegistration(id){
+    const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r || r.status!=='pending') return;
+    this.openForm({title:'Edit registration — '+r.name, submitLabel:'Save changes', values:{name:r.name, dob:r.dob, cls:r.cls, guardian:r.guardian, guardianMobile:r.guardianMobile, address:r.address, monthlyFee:r.monthlyFee}, fields:[
+      {k:'name', label:'Student Name', req:true, max:80},
+      {k:'dob', label:'Date of Birth', type:'date', req:true},
+      {k:'cls', label:'Class', type:'select', req:true, opts:CLASSES},
+      {k:'guardian', label:'Guardian Name', req:true, max:80},
+      {k:'guardianMobile', label:'Guardian Mobile', type:'tel', req:true},
+      {k:'address', label:'Address', type:'textarea', rows:2, max:200},
+      {k:'monthlyFee', label:'Monthly Fee (Rs)', type:'number', req:true, min:0, step:0.01}
+    ], onSubmit:v=>{ Object.assign(r, {name:v.name, dob:v.dob, cls:v.cls, guardian:v.guardian, guardianMobile:String(v.guardianMobile), address:v.address, monthlyFee:String(Number(v.monthlyFee)||0)}); this.persist('Registration updated'); this.renderRegistrations(); }});
+  },
+  deleteRegistration(id){
+    this.ask('Delete this registration?', ()=>{ this.db.registrations = (this.db.registrations||[]).filter(x=>x.id!==id); this.persist('Deleted'); this.renderRegistrations(); this.renderDashboard(); }, 'Delete');
+  },
+  printRegistration(id){
+    const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r){ this.toast('Registration not found','err'); return; }
+    if(r.status==='approved' && r.studentId){ const s = this.db.students.find(x=>x.id===r.studentId); if(s){ this.showDoc(this.studentFormHTML(s), {paper:'A4'}); return; } }
+    this.showDoc(this.regFormHTML(r), {paper:'A4'});
+  },
+  regFormHTML(r){
+    const st = this.db.settings; const v = x=>(x==null||String(x).trim()==='')?'':String(x);
+    const row = (a,b)=>'<tr><td style="padding:6px 8px;border:1px solid #999;background:#F3F5F9;width:30%;font-size:12px">'+this.esc(a)+'</td><td style="padding:6px 8px;border:1px solid #999;font-size:13px"><b>'+this.esc(v(b)||'')+'</b>&nbsp;</td></tr>';
+    const sec = t2=>'<div style="margin:14px 0 4px;font-weight:800;color:#0B2545;border-bottom:2px solid #0B2545;font-size:13px;letter-spacing:.04em">'+t2+'</div>';
+    const photo = '<div style="width:34mm;height:42mm;border:1px solid #666;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px;color:#666;text-align:center">'+(this.safeSrc(r.photo)?'<img src="'+this.safeSrc(r.photo)+'" style="width:100%;height:100%;object-fit:cover">':'Passport size<br>photo')+'</div>';
+    return '<div class="cert-frame">'+this.certHeader('STUDENT REGISTRATION FORM','Session '+(st.session||''))+
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:6px"><table style="border-collapse:collapse;flex:1">'+row('Registration status',r.status)+row('Submitted on',r.date?this.fmtDateTime(r.date):'')+row('Class applied for',r.cls)+row('Monthly fee (Rs)',this.money(Number(r.monthlyFee)||0))+'</table>'+photo+'</div>'+
+      sec('STUDENT DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Name of student',r.name)+row('Date of birth',r.dob?this.fmtDate(r.dob):'')+row('Gender',r.gender)+'</table>'+
+      sec('PARENT / GUARDIAN')+'<table style="border-collapse:collapse;width:100%">'+row('Guardian name',r.guardian)+row('Guardian mobile',r.guardianMobile)+'</table>'+
+      sec('ADDRESS')+'<table style="border-collapse:collapse;width:100%">'+row('Address',r.address)+'</table>'+
+      '<div style="margin:12px 0 4px;font-weight:800;color:#0B2545;border-bottom:2px solid #0B2545;font-size:13px">Institution Rules &amp; Regulations</div>'+
+      '<ol style="margin:4px 0 0;padding-left:18px;font-size:11px;line-height:1.5">'+this.institutionRules().map(x=>'<li>'+this.esc(x)+'</li>').join('')+'</ol>'+
+      '<div style="margin-top:12px;font-size:12px;line-height:1.6">I declare that the information given above is true, and I have read the rules above and agree to follow them.</div>'+
+      '<div style="display:flex;justify-content:space-between;margin-top:44px;font-size:12px;text-align:center"><div style="border-top:1px solid #000;padding-top:4px;width:30%">Guardian\'s Signature</div><div style="border-top:1px solid #000;padding-top:4px;width:30%">Student\'s Signature</div><div style="border-top:1px solid #000;padding-top:4px;width:30%">Institution\'s Signature (with seal)</div></div>'+
+      '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><div>Date: __________________</div><div>Place: __________________</div></div></div>';
+  },
+  editMyProfile(){
+    const s = this.currentStudent(); if(!s){ this.toast('Please log in as a student first','err'); return; }
+    this.openForm({title:'Edit my details', submitLabel:'Save changes', values:{mobile:s.mobile, email:s.email||'', father:s.father||'', mother:s.mother||'', parentMobile:s.parentMobile||'', village:s.village||'', district:s.district||'', state:s.state||'', pin:s.pin||''}, fields:[
+      {k:'mobile', label:'My Mobile', type:'tel', req:true},
+      {k:'email', label:'My Email'},
+      {k:'father', label:"Father's Name", max:80},
+      {k:'mother', label:"Mother's Name", max:80},
+      {k:'parentMobile', label:'Parent Mobile', type:'tel'},
+      {k:'village', label:'Address (village / area)', max:120},
+      {k:'district', label:'District', max:60},
+      {k:'state', label:'State', max:60},
+      {k:'pin', label:'PIN', max:6}
+    ], onSubmit:v=>{ Object.assign(s, {mobile:String(v.mobile), email:v.email, father:v.father, mother:v.mother, parentMobile:String(v.parentMobile||''), village:v.village, district:v.district, state:v.state, pin:v.pin}); this.persist('Profile updated'); this.renderStudentPanel(s); }});
+  },
+
   renderQrAttendance(){
     const el = this.box('attqr'); const secure = window.isSecureContext !== false && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     el.innerHTML = this.head('QR Attendance','Scan a student ID-card QR code to mark attendance for today ('+this.fmtDate(this.today())+'). Scan time appears instantly in the student\'s My Attendance and in Staff Attendance.','')+
@@ -2084,7 +2269,8 @@ const AEH = {
   },
   qrRefreshList(){
     const box = document.getElementById('qrList'); if(!box) return; const rows = this.db.attendance.filter(a=>a.date===this.today() && a.source==='QR').sort((a,b)=>String(b.time).localeCompare(String(a.time)));
-    box.innerHTML = '<div class="muted-s" style="margin-bottom:6px">'+rows.length+' scanned</div>'+this.tbl(['Time','Student','Class','Status'],rows.slice(0,40).map(a=>[this.esc(a.time),this.esc(a.name),this.esc(a.cls),this.esc(a.status)]),'No scans yet today.');
+    const onTime = rows.filter(a=>a.status==='Present').length, late = rows.filter(a=>a.status==='Late').length;
+    box.innerHTML = '<div class="muted-s" style="margin-bottom:6px">'+rows.length+' scanned \u00b7 '+onTime+' on time \u00b7 '+late+' late</div>'+this.tbl(['Time','Student','Class','Status'],rows.slice(0,40).map(a=>[this.esc(a.time),this.esc(a.name),this.esc(a.cls),a.status==='Present'?'<span class="badge green">On time</span>':'<span class="badge gold">Late</span>']),'No scans yet today.');
   },
   qrScan(text){
     const out = document.getElementById('qrResult'); const raw = String(text||'').trim(); if(!raw) return false; const s = this.qrFind(raw);
@@ -3538,7 +3724,7 @@ const AEH = {
       sec('STUDENT DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Name of student',s.name)+row('Date of birth',s.dob?this.fmtDate(s.dob):'')+row('Gender',s.gender)+row('Blood group',s.blood)+row('Religion',s.religion)+row('Mobile',s.mobile)+row('Email',s.email)+'</table>'+
       sec('PARENT / GUARDIAN')+'<table style="border-collapse:collapse;width:100%">'+row("Father's name",s.father)+row("Mother's name",s.mother)+row('Parent mobile',s.parentMobile)+row('Alternative mobile',s.altMobile)+row('Parent email',s.parentEmail)+row('Parent address',s.parentAddress)+'</table>'+
       sec('ADDRESS')+'<table style="border-collapse:collapse;width:100%">'+row('Present address',addr)+'</table>'+
-      sec('OTHER DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Previous institution',s.prevSchool)+row('Previous class',s.prevClass)+row('Transport',route?route.name:'No')+row('Hostel',s.hostel||'No')+'</table>'+
+      sec('OTHER DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Previous institution',s.prevSchool)+row('Previous class',s.prevClass)+row('Transport',route?route.name:'No')+row('Hostel',s.hostel||'No')+row('Monthly fee',this.money(s.monthlyFee))+'</table>'+
       '<div style="margin:12px 0 4px;font-weight:800;color:#0B2545;border-bottom:2px solid #0B2545;font-size:13px">Institution Rules &amp; Regulations</div>'+
       '<ol style="margin:4px 0 0;padding-left:18px;font-size:11px;line-height:1.5">'+
       this.institutionRules().map(r=>'<li>'+this.esc(r)+'</li>').join('')+'</ol>'+
@@ -4934,7 +5120,7 @@ const AEH = {
   adminRenderers(){
     return {transfer:'renderTransferView', certificates:'renderCertificatesView', examsetup:'renderExams', exams:'renderExamListAdmin', examcentre:'renderExamCentre', courses:'renderCourseListAdmin', notes:'renderNotes', admit:'renderAdmit', results:'renderResults', director:'renderDirector', attendance:'renderAttendance', attqr:'renderQrAttendance', attstaff:'renderStaffAttendance', attbio:'renderBioAttendance', classes:'renderClasses', routine:'renderRoutine', homework:'renderHomework',
       timetable:'renderTimetable', payroll:'renderPayroll', fees:'renderFees', demand:'renderDemand', finance:'renderFinance', mgmt:'renderMgmt', inventory:'renderInventory', anscheck:'renderAnsCheckAdmin',
-      library:'renderLibrary', transport:'renderTransport', reports:'renderReports', comms:'renderComms', settings:'fillSettingsForm'};
+      library:'renderLibrary', transport:'renderTransport', reports:'renderReports', comms:'renderComms', settings:'fillSettingsForm', registrations:'renderRegistrations'};
   },
   rerender(view){ const fn = this.adminRenderers()[view]; if(fn && this[fn]) this[fn](); },
   tabsHtml(view, tabs){
@@ -5024,7 +5210,7 @@ const AEH = {
   /* ---- extend the schema ---- */
   migrateSchool(db){
     const st = db.settings;
-    ['routine','homework','homeworkDone','charges','payments','feeHeads','finance','staffAttendance','payroll','messages','bioImports','demandSlips','attendance','enquiries','notices','staff'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
+    ['routine','homework','homeworkDone','charges','payments','feeHeads','finance','staffAttendance','payroll','messages','bioImports','demandSlips','attendance','enquiries','registrations','notices','staff'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
     if(!db.classMeta || typeof db.classMeta!=='object') db.classMeta = {};
     if(!db.inventory || typeof db.inventory!=='object') db.inventory = {};
     if(!Array.isArray(db.inventory.items)) db.inventory.items=[]; if(!Array.isArray(db.inventory.moves)) db.inventory.moves=[];
@@ -5038,7 +5224,7 @@ const AEH = {
     st.feeDueDay = Number(st.feeDueDay)>=1 && Number(st.feeDueDay)<=28 ? Number(st.feeDueDay) : 10;
     st.receiptSeq = Number(st.receiptSeq)>0 ? Number(st.receiptSeq) : 1;
     st.weeklyOff = Array.isArray(st.weeklyOff) ? st.weeklyOff : [0];
-    st.lateAfter = st.lateAfter || '';
+    st.lateAfter = st.lateAfter || '10:00';
     st.libraryFinePerDay = st.libraryFinePerDay!=null ? Number(st.libraryFinePerDay)||0 : 1;
     st.docs = Object.assign({receiptNote:'This is a computer generated receipt.', footerNote:'', paper:'A4'}, st.docs);
     if(!Array.isArray(st.slider)) st.slider = [];
@@ -5359,7 +5545,7 @@ const AEH = {
      ATTENDANCE  (student · QR · staff · biometric import)
      student record: {id, date, studentId, name, cls, status, time?, source?}
      ===================================================================== */
-  nowTimeIST(){ return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', hour12:false}); },
+  nowTimeIST(){ return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}); },
   isLate(time){ const la = this.db.settings.lateAfter; return !!(la && /^\d{2}:\d{2}$/.test(la) && /^\d{2}:\d{2}/.test(time||'') && String(time).slice(0,5) > la); },
   setStudentAtt(stu, date, status, time, source){
     let a = this.db.attendance.find(x=>x.date===date && x.studentId===stu.id);
@@ -5368,8 +5554,8 @@ const AEH = {
   },
   renderAttendance(){
     const el = this.box('attendance'); const tab = this.tab('attendance','mark');
-    el.innerHTML = this.head('Student Attendance','Mark daily attendance and view monthly reports.','<button class="btn outline" onclick="AEH.showAdminView(\'attqr\')">QR Attendance</button>')+this.tabsHtml('attendance',[['mark','Mark attendance'],['report','Monthly report']])+'<div id="attBody"></div>';
-    const b = document.getElementById('attBody'); if(tab==='report') this.attReport(b); else this.attMark(b);
+    el.innerHTML = this.head('Student Attendance','Mark daily attendance and view monthly reports.','<button class="btn outline" onclick="AEH.showAdminView(\'attqr\')">QR Attendance</button>')+this.tabsHtml('attendance',[['mark','Mark attendance'],['day','Day list'],['report','Monthly report']])+'<div id="attBody"></div>';
+    const b = document.getElementById('attBody'); if(tab==='report') this.attReport(b); else if(tab==='day') this.attDayList(b); else this.attMark(b);
   },
   sectionsOf(cls){ const m = this.db.classMeta[cls]; return (m && m.sections) || []; },
   attMark(b){
@@ -6097,7 +6283,7 @@ const AEH = {
     const _fs = document.getElementById('feeSummaryCard'); if(_fs) _fs.innerHTML = this.feeSummaryHtml();
     const hr = Number(new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false})); const greet = hr<12?'Good morning':(hr<17?'Good afternoon':'Good evening');
     const g = document.getElementById('dashGreeting'); if(g) g.textContent = greet+', Admin 👋';
-    const cS=document.getElementById('cntStudents'); if(cS) cS.textContent = active.length; const cE=document.getElementById('cntEnquiries'); if(cE) cE.textContent = d.enquiries.length;
+    const cS=document.getElementById('cntStudents'); if(cS) cS.textContent = active.length; const cE=document.getElementById('cntEnquiries'); if(cE) cE.textContent = d.enquiries.length; const cR=document.getElementById('cntRegistrations'); if(cR) cR.textContent = (d.registrations||[]).filter(r=>r.status==='pending').length;
     const cN=document.getElementById('cntNotices'); if(cN) cN.textContent = d.notices.length; const cT=document.getElementById('cntStaff'); if(cT) cT.textContent = this.activeStaff().length;
     const months = []; for(let i=5;i>=0;i--){ const dt = new Date(today+'T00:00:00Z'); dt.setUTCMonth(dt.getUTCMonth()-i,1); const k = dt.toISOString().slice(0,7); months.push({label:this.monthLabel(k).slice(0,3), value:this.r2(this.monthPayments(k))}); }
     const fc = document.getElementById('dashFeeChart'); if(fc) fc.innerHTML = months.some(m=>m.value>0) ? this.bars(months,{fmt:v=>v?'₹'+Math.round(v):'0'}) : '<div class="empty">No fee collections yet. Generate dues and collect fees from Fees Management.</div>';
@@ -6271,7 +6457,7 @@ const AEH = {
   stuAttendance(s){
     const month = this._stuAttMonth||this.monthKey(); const rows = this.db.attendance.filter(a=>a.studentId===s.id && a.date.slice(0,7)===month).sort((a,b)=>b.date.localeCompare(a.date));
     const c = st=>rows.filter(a=>a.status===st).length; const present = c('Present')+c('Late');
-    return '<h2>My Attendance</h2><div class="card no-print"><label>Month</label><input type="month" value="'+month+'" style="max-width:200px" onchange="AEH._stuAttMonth=this.value;AEH.renderStudentPage(\'attendance\',AEH.currentStudent())"></div><div class="dash-cards">'+[['Present',c('Present')],['Late',c('Late')],['Absent',c('Absent')],['Attendance',rows.length?Math.round(present/rows.length*100)+'%':'-']].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+x[0]+'</div></div>').join('')+'</div><div class="card">'+this.tbl(['Date','Day','Status','Time','Mode'],rows.map(a=>[this.esc(this.fmtDate(a.date)),this.DAYS[new Date(a.date+'T00:00:00Z').getUTCDay()],'<span class="badge '+(a.status==='Absent'?'red':(a.status==='Present'?'green':'gold'))+'">'+this.esc(a.status)+'</span>',this.esc(a.time||''),a.source==='QR'?'<span class="badge blue">📷 QR Scan</span>':'<span class="badge">Manual</span>']),'No attendance recorded for this month.')+'</div>';
+    return '<h2>My Attendance</h2><div class="card no-print"><label>Month</label><input type="month" value="'+month+'" style="max-width:200px" onchange="AEH._stuAttMonth=this.value;AEH.renderStudentPage(\'attendance\',AEH.currentStudent())"></div><div class="dash-cards">'+[['Present',c('Present')],['Late',c('Late')],['Absent',c('Absent')],['Attendance',rows.length?Math.round(present/rows.length*100)+'%':'-']].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+x[0]+'</div></div>').join('')+'</div><div class="card">'+this.tbl(['Date','Day','Status','Time','Mode'],rows.map(a=>[this.esc(this.fmtDate(a.date)),this.DAYS[new Date(a.date+'T00:00:00Z').getUTCDay()],'<span class="badge '+(a.status==='Absent'?'red':(a.status==='Present'?'green':'gold'))+'">'+(a.status==='Present'?'On time':this.esc(a.status))+'</span>',this.esc(a.time||''),a.source==='QR'?'<span class="badge blue">📷 QR Scan</span>':'<span class="badge">Manual</span>']),'No attendance recorded for this month.')+'</div>';
   },
   stuHomework(s){
     const list = this.hwFor(s).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate))); const done = id=>this.db.homeworkDone.some(d=>d.homeworkId===id && d.studentId===s.id);
@@ -6582,7 +6768,7 @@ const AEH = {
          photo:'', status:'active'}
       ],
       staff:[], attendance:[], notices:[{id:'n1', title:'Welcome to the new academic session', audience:'Everyone', message:'Classes begin from the 1st of the session month. Please check your routine.', date:new Date().toISOString()}],
-      enquiries:[], gallery:{
+      enquiries:[], registrations:[], gallery:{
         teachers:[0,1,2,3,4,5].map(()=>({photo:'',name:'',role:''})),
         students:[0,1,2,3,4,5].map(()=>({photo:'',name:'',role:''}))
       },
@@ -6835,13 +7021,16 @@ const AEH = {
   showAdminView(v){
     if(!document.getElementById('adm-'+v)) return;
     if(this.db.session && this.db.session.role==='staff' && !this.staffViews().includes(v)){ this.toast('This section is available to the administrator only','err'); return; }
+    if(v==='dashboard'){ this._navHist = []; this._navNoPush = false; this._admView = v; }
+    else if(!this._navNoPush && this._admView && this._admView!==v){ this._navHist = this._navHist||[]; this._navHist.push({panel:'admin', view:this._admView}); if(this._navHist.length>20) this._navHist.shift(); }
+    this._navNoPush = false; this._admView = v;
     this.qrStop();
     document.querySelectorAll('#view-admin .side-link[data-v]').forEach(l=>l.classList.toggle('active', l.dataset.v===v));
     document.querySelectorAll('#view-admin .side-sublink[data-v]').forEach(l=>l.classList.toggle('active', l.dataset.v===v));
     document.querySelectorAll('#view-admin .subview').forEach(s=>s.classList.remove('active'));
     document.getElementById('adm-'+v).classList.add('active');
     document.getElementById('adminSidebar').classList.remove('open');
-    const groups = {Students:['students','promotion','import','enquiries','transfer','certificates'], Attendance:['attendance','attqr','attstaff','attbio'], Academics:['classes','routine','homework','timetable'], Staff:['staff','payroll'], Fees:['fees','demand','finance'], Exams:['examsetup','admit','results','anscheck'], Online:['exams','examcentre','courses','notes'], Institution:['mgmt','inventory','library','transport'], Comms:['notices','comms'], Web:['website','director','settings','backup']};
+    const groups = {Students:['students','promotion','import','enquiries','registrations','transfer','certificates'], Attendance:['attendance','attqr','attstaff','attbio'], Academics:['classes','routine','homework','timetable'], Staff:['staff','payroll'], Fees:['fees','demand','finance'], Exams:['examsetup','admit','results','anscheck'], Online:['exams','examcentre','courses','notes'], Institution:['mgmt','inventory','library','transport'], Comms:['notices','comms'], Web:['website','director','settings','backup']};
     Object.keys(groups).forEach(g=>{ if(groups[g].includes(v)) this.openSideGroup(g); });
     if(v==='students') this.renderStudentTable();
     if(v==='enquiries') this.renderEnquiryTable();
@@ -6853,6 +7042,7 @@ const AEH = {
     if(v==='import'){ document.getElementById('importPreviewWrap').style.display='none'; }
     if(v==='staff') this.renderStaffTable();
     this.rerender(v);
+    this.updateBackBtn();
   },
   toggleSideGroup(name){
     const g = document.getElementById('group'+name); const c = document.getElementById('chev'+name);
@@ -6865,11 +7055,15 @@ const AEH = {
   },
   showStudentView(v){
     if(v==='askai'){ this.showAskAi(); return; }
+    if(v==='dash'){ this._navHist = []; this._navNoPush = false; this._stuView = v; }
+    else if(!this._navNoPush && this._stuView && this._stuView!==v){ this._navHist = this._navHist||[]; this._navHist.push({panel:'student', view:this._stuView}); if(this._navHist.length>20) this._navHist.shift(); }
+    this._navNoPush = false; this._stuView = v;
     document.querySelectorAll('#view-student .side-link[data-sv]').forEach(l=>l.classList.toggle('active', l.dataset.sv===v));
     document.querySelectorAll('#view-student .subview').forEach(s=>s.classList.remove('active'));
     document.getElementById('stu-'+v).classList.add('active');
     if(v==='idcard') setTimeout(()=>this.fitIdc(),60);
     document.getElementById('studSidebar').classList.remove('open');
+    this.updateBackBtn();
     const stu = this.currentStudent();
     if(v==='account') this.renderAccountPane();
     if(this._takingActive && v!=='exams'){ this.toast('Finish or submit your exam first','err'); return; }
@@ -7172,6 +7366,7 @@ const AEH = {
     this.applySettingsToPublicSite(); this.renderBrandAll(); this.applySimpleMenu();
     this.renderPublicGallery();
     document.querySelectorAll('#applyForm select[name=cls]').forEach(el=>this.fillSelect(el, CLASSES, 'Select Class'));
+    document.querySelectorAll('#regForm select[name=cls]').forEach(el=>this.fillSelect(el, CLASSES, 'Select Class'));
     document.querySelectorAll('#applyForm select[name=board]').forEach(el=>this.fillSelect(el, BOARDS, 'Select Board'));
     this.applyI18n();
     this.checkSession();
