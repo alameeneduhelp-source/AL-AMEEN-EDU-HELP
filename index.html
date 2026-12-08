@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v29 (Professional)</title>
+<title>AL AMEEN EDU HELP — v30 (Admin Email + Login Privacy)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -814,8 +814,9 @@ body.printing .install-bar{display:none!important}
       <form id="loginForm" onsubmit="return AEH.doLogin(event)">
         <div id="loginFieldsAdmin">
           <div class="demo-note" id="adminPwNotice" style="display:none">Admin password is not set yet — the demo admin login is active. Set it in Institution Settings → Admin Password (DDMMYYYY).</div>
-          <div class="field"><label>Admin Email</label><input name="adminU" type="email" placeholder="alameen.admin@gmail.com" autocomplete="username"></div>
+          <div class="field"><label>Admin Email</label><input name="adminU" type="email" placeholder="Enter admin email" autocomplete="username"></div>
           <div class="field"><label>Password (DDMMYYYY)</label><input name="adminP" type="password" inputmode="numeric" maxlength="8" placeholder="e.g. 12022013" autocomplete="current-password"></div>
+          <label style="margin-top:10px;display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px"><input type="checkbox" name="adminRemember" id="adminRemember" style="width:auto"> Remember on this device</label>
         </div>
         <div id="loginFieldsAdminSetup" style="display:none">
           <div class="demo-note">FIRST-TIME SETUP — register the administrator with your email and a password. The password is a date of birth in DDMMYYYY format (8 digits). This is done only once.</div>
@@ -1126,7 +1127,7 @@ body.printing .install-bar{display:none!important}
                 <div class="field"><label>Phone</label><input name="phone" id="sPhone"></div>
                 <div class="field"><label>WhatsApp</label><input name="whatsapp" id="sWhatsapp"></div>
                 <div class="field"><label>Email</label><input name="email" id="sEmail"></div>
-                 <div class="field"><label>Admin Login Email</label><input name="adminEmail" id="sAdminEmail" type="email" placeholder="alameen.admin@gmail.com"></div>
+                 <div class="field"><label>Admin Login Email</label><input name="adminEmail" id="sAdminEmail" type="email" placeholder="alameeneduhelp@gmail.com"></div>
                  <div class="field"><label>Admin Password (DDMMYYYY)</label><input name="adminPassword" id="sAdminPassword" type="password" inputmode="numeric" maxlength="8" placeholder="e.g. 12022013 — leave blank to keep the current password"><div class="muted-s" id="adminPwStatus"></div></div>
                 <div class="field"><label>Academic Session</label><input name="session" id="sSession"></div>
                 <div class="field"><label>Classes Offered</label><input name="classesOffered" id="sClassesOffered"></div>
@@ -6643,12 +6644,14 @@ const AEH = {
     return r;
   },
   defaultSettings(){
-    return {adminEmail:'alameen.admin@gmail.com', adminPassword:'', regNo:'', website:'', classesOffered:'', approxStudents:'', studentIdFormat:'', receiptPrefix:'', principalName:'', primaryColor:'#0B2545', secondaryColor:'#C9A227', logo:'', signature:'', paymentQR:'', staffSeq:1, youtubePrivacyMode:true};
+    return {adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', regNo:'', website:'', classesOffered:'', approxStudents:'', studentIdFormat:'', receiptPrefix:'', principalName:'', primaryColor:'#0B2545', secondaryColor:'#C9A227', logo:'', signature:'', paymentQR:'', staffSeq:1, youtubePrivacyMode:true};
   },
   /* Bring any stored database up to the current schema. Never drops existing fields. */
   migrate(db){
     db.settings = Object.assign({}, this.defaultSettings(), db.settings);
     const st = db.settings;
+    // v30: admin email moved to alameeneduhelp@gmail.com — migrate the old stored value once; saveDB() pushes it to the cloud.
+    if(st.adminEmail === 'alameen.admin@gmail.com') st.adminEmail = 'alameeneduhelp@gmail.com';
     const slot6 = (arr)=>{ const out=[]; for(let i=0;i<6;i++){ const it=(arr&&arr[i])||{}; out.push({photo:it.photo||'', name:it.name||'', role:it.role||''}); } return out; };
     if(!db.gallery) db.gallery = {teachers:[], students:[]};
     db.gallery.teachers = slot6(db.gallery.teachers); db.gallery.students = slot6(db.gallery.students);
@@ -6822,7 +6825,7 @@ const AEH = {
   seedDemo(){
     return {
       settings:{instName:'AL AMEEN EDU HELP', shortName:'AEH', tagline:'For the education, the education for all',
-        phone:'9999999999', whatsapp:'9999999999', email:'info@alameenedu.help', adminEmail:'alameen.admin@gmail.com', adminPassword:'', address:'Kolkata, West Bengal',
+        phone:'9999999999', whatsapp:'9999999999', email:'info@alameenedu.help', adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', address:'Kolkata, West Bengal',
         session:'2026-27', admPrefix:'AEH', admSeq:1, staffSeq:1,
         regNo:'', website:'', classesOffered:'V, VI, VII, VIII, IX, X, XI, XII', approxStudents:'',
         studentIdFormat:'AEH/ID/2026/001-0001', receiptPrefix:'AEH/INV/2026/0001', principalName:'',
@@ -7035,7 +7038,9 @@ const AEH = {
     document.getElementById('loginFieldsStudent').style.display = role==='student'?'block':'none';
     const apN = document.getElementById('adminPwNotice');
     if(apN) apN.style.display = (role==='admin' && !needSetup && !(this.db && this.db.settings && this.db.settings.adminPassword)) ? 'block' : 'none';
-    if(role==='admin' && !needSetup){ const au = document.querySelector('#loginForm [name=adminU]'); if(au && !au.value && this.db && this.db.settings && this.db.settings.adminEmail) au.value = this.db.settings.adminEmail; }
+    // v30: admin login fields are blank by default — never prefilled from settings (students use this app).
+    // They prefill ONLY from this device's own "Remember on this device" key.
+    if(role==='admin' && !needSetup){ const au = document.querySelector('#loginForm [name=adminU]'); const ap = document.querySelector('#loginForm [name=adminP]'); const rm = document.querySelector('#loginForm [name=adminRemember]'); let saved = null; try{ saved = JSON.parse(localStorage.getItem('aeh_admin_remember') || 'null'); }catch(_){} if(saved && saved.email && au && !au.value) au.value = saved.email; if(saved && saved.password && ap && !ap.value) ap.value = saved.password; if(rm) rm.checked = !!(saved && saved.email); }
   },
   /* ---- student login: forgiving input (Bengali/Hindi/Arabic digits, upper/lower case, +91 mobile, DOB typed with / or full year) ---- */
   normDigits(v){
@@ -7096,7 +7101,9 @@ const AEH = {
       if(!em || em !== String(st.adminEmail||'').trim().toLowerCase() || !/^\d{8}$/.test(pw) || pw !== String(st.adminPassword||'')){
         return err('Email or password (DDMMYYYY) does not match our records.');
       }
-      this.db.session={role:'admin'}; try{ f.adminP.value=''; }catch(_){} try{ this.saveDB(); }catch(_){} try{ this.closeModal('modalLogin'); }catch(_){} this.enterAdmin(); return false;
+      // v30: "Remember on this device" — saved ONLY in this browser's localStorage, never in the synced db.
+      try{ const rmEl = f.elements ? f.elements.namedItem('adminRemember') : null; if(rmEl && rmEl.checked){ localStorage.setItem('aeh_admin_remember', JSON.stringify({email: em, password: pw})); } else { localStorage.removeItem('aeh_admin_remember'); } }catch(_){}
+      this.db.session={role:'admin'}; try{ f.adminP.value=''; }catch(_){} try{ f.adminU.value=''; }catch(_){} try{ this.saveDB(); }catch(_){} try{ this.closeModal('modalLogin'); }catch(_){} this.enterAdmin(); return false;
     }
     // ---- STAFF: unchanged ----
     if(this.loginRole==='staff'){
