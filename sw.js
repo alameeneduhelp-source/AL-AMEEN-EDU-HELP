@@ -1,0 +1,49 @@
+/* AL AMEEN EDU HELP — service worker (PWA). Caches the app shell so the
+   installed app opens fast and works offline for the shell; the app data
+   itself still syncs through Firebase when online. */
+const CACHE = 'aeh-v20';
+const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return; // Firebase, YouTube etc. pass through
+  const isPage = url.pathname.endsWith('index.html') || url.pathname.endsWith('/');
+  if (isPage) {
+    // Network first for the page itself, so new versions always arrive.
+    e.respondWith(
+      fetch(e.request)
+        .then((r) => {
+          const copy = r.clone();
+          caches.open(CACHE).then((cc) => cc.put(e.request, copy));
+          return r;
+        })
+        .catch(() => caches.match(e.request).then((r) => r || caches.match('index.html')))
+    );
+    return;
+  }
+  // Cache first for the shell assets (icons, manifest).
+  e.respondWith(
+    caches.match(e.request).then(
+      (hit) =>
+        hit ||
+        fetch(e.request).then((r) => {
+          const copy = r.clone();
+          caches.open(CACHE).then((cc) => cc.put(e.request, copy));
+          return r;
+        })
+    )
+  );
+});
