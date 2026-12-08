@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v25 (Final)</title>
+<title>AL AMEEN EDU HELP — v26 (Final)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -173,8 +173,8 @@ input[type=color]{height:38px;padding:2px 4px;cursor:pointer}
 .idc-h{background:var(--hc);color:var(--ht);padding:2mm 2.5mm;display:flex;gap:2mm;align-items:center;border-bottom:2px solid var(--ac);flex:none;min-height:9mm}
 .idc-logo{width:8mm;height:8mm;border-radius:2mm;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;overflow:hidden;flex:none}.idc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .idc-ht{min-width:0;flex:1}.idc-school{font-weight:800;line-height:1.1}.idc-sub{font-size:7px;opacity:.9;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:center;text-align:center;gap:1.5mm}
-.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;line-height:1.3}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word}
+.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
+.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word}
 .idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-photo{width:17mm;height:21mm;background:#E3ECFA;color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:1px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
 .idc.portrait .idc-photo{width:22mm;height:27mm}.idc-photo.ph-rounded{border-radius:2mm}.idc-photo.ph-circle{border-radius:50%;width:19mm;height:19mm}.idc-photo.ph-square{border-radius:0}
 .idc-qr{flex:none;overflow:hidden;background:#fff}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
@@ -4361,20 +4361,25 @@ const AEH = {
       return '<div class="idc d-'+design+' idc-back" style="'+sty+'">'+hdr+'<div class="idc-m" style="flex-direction:column;align-items:flex-start;justify-content:flex-start;font-size:'+c.detailSize+'px"><div style="font-weight:800;font-size:'+(c.detailSize+1)+'px;margin-bottom:3px">'+this.esc(c.backTitle)+'</div><ul class="idc-list">'+lines.map(l=>'<li>'+this.esc(l)+'</li>').join('')+'</ul>'+
         '<div style="margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:6px"><div style="font-size:'+Math.max(7,c.detailSize-1)+'px">'+(c.backShowAddress&&st.address?this.esc(st.address)+'<br>':'')+(c.backShowPhone&&st.phone?'Ph: '+this.esc(st.phone):'')+(s&&s.name&&(c.backShowAddress)?'':'')+'</div>'+(c.backShowQR?'<div class="idc-qr" id="'+this.esc(hid)+'b" style="width:'+c.qrSize+'px;height:'+c.qrSize+'px"></div>':'')+(c.backShowSign&&st.signature&&this.safeSrc(st.signature)?'<div style="text-align:center;font-size:7px"><img src="'+this.safeSrc(st.signature)+'" style="height:20px;display:block;margin:0 auto"><span>Principal</span></div>':'')+'</div></div><div class="idc-f">'+this.esc(st.website||st.email||st.instName)+'</div></div>';
     }
-    const lines = []; const row = (l,v)=>{ if(v!=null && String(v).trim()!=='') lines.push('<div class="idc-row"><span>'+l+'</span> '+this.esc(v)+'</div>'); };
-    if(c.fAdm) row('Adm No:', s.admissionNo); if(c.fClass) row('Class:', s.cls+(s.section?' '+s.section:'')); if(c.fRoll) row('Roll:', s.roll); if(c.fBatch) row('Batch:', s.batch); if(c.fFather) row('Father:', s.father);
-    if(c.fDob) row('DOB:', s.dob?this.fmtDate(s.dob):''); if(c.fBlood) row('Blood:', s.blood); if(c.fMobile) row('Phone:', s.parentMobile||s.mobile); if(c.fAddress) row('Address:', [s.village,s.district].filter(Boolean).join(', '));
-    c.custom.forEach(x=>{ if(!x.on) return; let v = x.src==='text' ? x.text : s[x.src]; if(v && (x.src==='dob'||x.src==='admDate')) v = this.fmtDate(v); row(x.label+':', v); });
+    const lines = []; const row = (l,v,nw)=>{ if(v!=null && String(v).trim()!=='') lines.push('<div class="idc-row"><span>'+l+'</span> '+(nw===false?'<span>':'<span class="idc-val">')+this.esc(v)+'</span></div>'); };
+    if(c.fAdm) row('Adm No:', s.admissionNo); if(c.fClass) row('Class:', s.cls+(s.section?' '+s.section:'')); if(c.fRoll) row('Roll:', s.roll); if(c.fBatch) row('Batch:', s.batch); if(c.fFather) row('Father:', s.father, false);
+    if(c.fDob) row('DOB:', s.dob?this.fmtDate(s.dob):''); if(c.fBlood) row('Blood:', s.blood); if(c.fMobile) row('Phone:', s.parentMobile||s.mobile); if(c.fAddress) row('Address:', [s.village,s.district].filter(Boolean).join(', '), false);
+    c.custom.forEach(x=>{ if(!x.on) return; let v = x.src==='text' ? x.text : s[x.src]; if(v && (x.src==='dob'||x.src==='admDate')) v = this.fmtDate(v); row(x.label+':', v, false); });
     const details = '<div class="idc-det" style="font-size:'+c.detailSize+'px">'+(c.fName?'<div class="idc-name" style="font-size:'+c.nameSize+'px">'+this.esc(s.name)+'</div>':'')+lines.join('')+'</div>';
     const photo = c.photo ? '<div class="idc-photo ph-'+c.photoShape+'">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div>' : '';
     const qr = c.qrShow ? '<div class="idc-qr" id="'+this.esc(hid)+'" style="width:'+c.qrSize+'px;height:'+c.qrSize+'px"></div>' : '';
+    // Front layout v26: photo + QR share one top row; the name and all
+    // detail rows span the FULL card width below, so the name can never
+    // be squeezed into a ~30px column and break mid-word.
     let mid;
-    if(c.photoPos==='top'){ mid = '<div class="idc-m col">'+photo+details+(c.qrShow&&c.qrPos!=='bottom'?'<div style="align-self:'+(c.qrPos==='left'?'flex-start':'flex-end')+'">'+qr+'</div>':(c.qrShow?'<div style="align-self:center">'+qr+'</div>':''))+'</div>'; }
-    else {
-      const left = [], right = []; (c.photoPos==='left'?left:right).push(photo); if(c.qrShow){ if(c.qrPos==='left') left.push(qr); else right.push(qr); }
-      const colS = arr=>arr.filter(Boolean).length ? '<div class="idc-side">'+arr.join('')+'</div>' : '';
-      mid = '<div class="idc-m row">'+colS(left)+details+colS(right)+'</div>';
-    }
+    const photoSide = c.photoPos==='right' ? 'right' : 'left';
+    let qrSide = c.qrPos==='left' ? 'left' : (c.qrPos==='right' ? 'right' : 'bottom');
+    if(photo && qr && qrSide===photoSide) qrSide = photoSide==='left' ? 'right' : 'left';
+    let top = '';
+    if(photo && qr && qrSide!=='bottom'){ top = '<div class="idc-top">'+(qrSide==='left'?qr+photo:photo+qr)+'</div>'; }
+    else if(photo || qr){ top = '<div class="idc-top" style="justify-content:'+(photoSide==='right'?'flex-end':(c.photoPos==='top'?'center':'flex-start'))+'">'+(photo||qr)+'</div>'; }
+    const qrBottom = (qr && qrSide==='bottom') ? '<div class="idc-top" style="justify-content:center">'+qr+'</div>' : '';
+    mid = '<div class="idc-m col">'+top+details+qrBottom+'</div>';
     const sign = c.showSign && st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '';
     return '<div class="idc d-'+design+(portrait?' portrait':'')+'" style="'+sty+'">'+hdr+mid+'<div class="idc-f">'+sign+'<span>'+this.esc(c.footerText||'')+'</span></div></div>';
   },
