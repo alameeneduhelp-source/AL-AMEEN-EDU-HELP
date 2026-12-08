@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- AL AMEEN EDU HELP v14 — Answer Checker: broad + short questions, AI feedback (correct / wrong / why / how to score more / marks) · Gemini gemini-flash-latest · English only · Old data auto-recovery · Photo/PDF AI Answer Check · WBBSE Board Class V-X · Admin: alameen.admin@gmail.com / admin1234 -->
+<!-- AL AMEEN EDU HELP v15 — AI Answer Check tries gemini-flash-latest then falls back to gemini-3.5-flash-lite on 503/404/429 · Answer Checker broad + short · Gemini · English only · Old data auto-recovery · Photo/PDF AI Answer Check · WBBSE Board Class V-X · Admin: alameen.admin@gmail.com / admin1234 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v14 (Answer Checker: Broad + Short)</title>
+<title>AL AMEEN EDU HELP — v15 (AI Check: Model Fallback)</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2545"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{
@@ -5409,8 +5409,19 @@ const AEH = {
     const parts = [{text: prompt}];
     for(const p of (rec.photos||[])){ const m = String(p).match(/^data:(image\/[a-z+]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
     if(rec.pdfFileId){ try{ const r2 = await fileStore.get(rec.pdfFileId); if(r2 && r2.blob){ const du = await this.fileToDataURL(r2.blob); const m = String(du).match(/^data:(application\/pdf);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); } }catch(_){} }
-    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key='+encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts}], generationConfig:{temperature:0.4, maxOutputTokens:2048}})});
-    if(!res.ok){ let msg=''; try{ const j=await res.json(); msg=(j.error&&j.error.message)||''; }catch(_){} throw new Error('AI error ' + res.status + (msg?': '+msg:'')); }
+    let res = null, lastErr = null;
+    for(const m of ['gemini-flash-latest', 'gemini-3.5-flash-lite']){
+      try{
+        res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts}], generationConfig:{temperature:0.4, maxOutputTokens:2048}})});
+        if(res.ok) break;
+        let msg=''; try{ const j=await res.json(); msg=(j.error&&j.error.message)||''; }catch(_){}
+        lastErr = new Error('AI error ' + res.status + (msg?': '+msg:''));
+        const retryable = (res.status===503 || res.status===404 || res.status===429);
+        res = null;
+        if(!retryable) break;
+      }catch(err){ lastErr = err; res = null; }
+    }
+    if(!res) throw lastErr || new Error('AI error');
     const j = await res.json();
     const text = (((j.candidates||[])[0]||{}).content||{}).parts ? ((j.candidates[0].content.parts||[]).map(p=>p.text||'').join('')) : '';
     if(!text) throw new Error('No answer received from AI');
@@ -5429,8 +5440,16 @@ const AEH = {
     if(!key){ this.toast('Add a key first','err'); return; }
     if(note) note.textContent = 'Testing…';
     try{
-      const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key='+encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:'Say: OK'}]}]})});
-      if(!res.ok) throw new Error('HTTP '+res.status);
+      let ok = false, lastStatus = '';
+      for(const m of ['gemini-flash-latest', 'gemini-3.5-flash-lite']){
+        try{
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({contents:[{parts:[{text:'Say: OK'}]}]})});
+          if(res.ok){ ok = true; break; }
+          lastStatus = 'HTTP '+res.status;
+          if(res.status!==503 && res.status!==404 && res.status!==429) break;
+        }catch(err){ lastStatus = String(err&&err.message||err); }
+      }
+      if(!ok) throw new Error(lastStatus||'AI error');
       if(note) note.innerHTML = '✅ Key works — AI check will run.';
     }catch(err){ if(note) note.innerHTML = '❌ Key is not working: '+this.esc(err.message)+' — check the key and try again.'; }
   },
