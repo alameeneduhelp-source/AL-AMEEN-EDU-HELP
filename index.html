@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v17 (Answer Checker: Camera + Voice)</title>
+<title>AL AMEEN EDU HELP — v18 (Answer Checker: Bengali AI Feedback)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -5339,7 +5339,7 @@ const AEH = {
     const qs = (this.db.broadQuestions||[]).filter(q=>!q.cls || q.cls===s.cls);
     const mine = (this.db.answerChecks||[]).filter(a=>a.studentId===s.id).slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
     el.innerHTML = '<h2>✍️ Answer Checker — Broad & Short Question Answers</h2>'+
-      '<div class="card"><p class="muted-s" style="margin-top:0">You do not need to type the question — take photos of the answer pages with your camera (page after page), record a voice answer, or send a PDF, and the AI will check it for broad and short questions: what is correct, what is wrong and why, and what to write to score more — all explained in English. The AI answer appears here in your profile automatically.'+(this.db.settings.geminiKey?' <b style="color:var(--success)">🤖 AI check is ON.</b>':' <b>The institution needs to add a Gemini key for AI check — otherwise the teacher will mark it.</b>')+'</p>'+
+      '<div class="card"><p class="muted-s" style="margin-top:0">You do not need to type the question — take photos of the answer pages with your camera (page after page), record a voice answer, or send a PDF, and the AI will check it for broad and short questions: what is correct, what is wrong and why, and what to write to score more — all explained in Bengali, like a professional teacher. The AI answer appears here in your profile automatically.'+(this.db.settings.geminiKey?' <b style="color:var(--success)">🤖 AI check is ON.</b>':' <b>The institution needs to add a Gemini key for AI check — otherwise the teacher will mark it.</b>')+'</p>'+
       '<form onsubmit="return AEH.submitAnswerCheck(event)"><div class="grid c2">'+
       '<div class="field"><label>Subject</label><input name="subject" required placeholder="e.g. English / Science"></div>'+
       '<div class="field"><label>Question (choose the teacher question if given)</label><select name="qid" onchange="var q=AEH.db.broadQuestions.find(x=>x.id===this.value);var t=this.form.querySelector(\'[name=question]\');if(q){t.value=q.question;t.readOnly=true;}else{t.value=\'\';t.readOnly=false;}"><option value="">— I will write my own question —</option>'+qs.map(q=>'<option value="'+this.esc(q.id)+'">'+this.esc(((q.type||'Broad')+' · '+(q.subject||'')+' · '+q.question.slice(0,60)+' ('+(q.fullMarks||10)+' marks)'))+'</option>').join('')+'</select></div></div>'+
@@ -5434,12 +5434,12 @@ const AEH = {
     const q = (this.db.broadQuestions||[]).find(x=>x.id===rec.qid);
     const full = rec.full || (q && q.fullMarks ? (Number(q.fullMarks)||10) : 10);
     const qtype = rec.qtype || (q && (q.type||'Broad')) || 'Broad';
-    let prompt = 'You are an experienced WBBSE school teacher. Read the student\'s '+qtype.toLowerCase()+'-question answer (handwritten photos / PDF / typed text) carefully and check it in detail in simple English.\n'
+    let prompt = 'You are a professional, expert WBBSE school teacher with many years of experience. Read the student\'s '+qtype.toLowerCase()+'-question answer (handwritten photos / PDF / typed text / spoken voice) carefully and check it in detail, explaining like a caring expert teacher would to a student.\n'
       + 'Subject: ' + (rec.subject||'') + ' | Class: ' + rec.cls + '\nQuestion: ' + (rec.question || '(The student did not type the question — infer the question/topic from the answer pages)') + '\n'
       + (rec.answer ? 'Typed answer: ' + rec.answer + '\n' : '')
       + (q && (q.model||q.keywords) ? 'Model answer key points: ' + (q.model||q.keywords) + '\n' : '')
-      + '\nGive it like this:\n1) Score: X / '+full+' (why this score, in one line)\n2) What is correct: every correct point in the answer\n3) What is wrong: every mistake, with the correct version next to it\n4) How to score more: which points to add to get full marks\n5) Model answer outline (briefly)\n6) One line of encouragement\nIf the handwriting is unclear, say so. Write only in English.';
-    if(rec.audio) prompt = 'The student answered by VOICE — an audio recording is attached. First write down (transcribe) exactly what the student said, then check that transcription as the answer. The transcription is item 0, then continue with the same 6 points below.\n' + prompt;
+      + '\nWrite the whole feedback in Bengali (Bangla script), like a professional expert teacher explaining to a student, in simple clear Bengali. The FIRST line must be exactly "Score: X / '+full+'" using English digits (0-9) — do not translate the word Score or the digits. Then give the feedback like this:\n1) Score: X / '+full+' (why this score, in one line)\n2) What is correct: every correct point in the answer\n3) What is wrong: every mistake, with the correct version next to it\n4) How to score more: which points to add to get full marks\n5) Model answer outline (briefly)\n6) One line of encouragement\nIf the handwriting is unclear, say so in Bengali.';
+    if(rec.audio) prompt = 'The student answered by VOICE — an audio recording is attached. First write down (transcribe) exactly what the student said, in the same language the student spoke (Bengali if they spoke Bengali), then check that transcription as the answer. The transcription is item 0, then continue with the same 6 points below.\n' + prompt;
     const parts = [{text: prompt}];
     for(const p of (rec.photos||[])){ const m = String(p).match(/^data:(image\/[a-z+]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
     if(rec.pdfFileId){ try{ const r2 = await fileStore.get(rec.pdfFileId); if(r2 && r2.blob){ const du = await this.fileToDataURL(r2.blob); const m = String(du).match(/^data:(application\/pdf);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); } }catch(_){} }
@@ -5460,7 +5460,8 @@ const AEH = {
     const j = await res.json();
     const text = (((j.candidates||[])[0]||{}).content||{}).parts ? ((j.candidates[0].content.parts||[]).map(p=>p.text||'').join('')) : '';
     if(!text) throw new Error('No answer received from AI');
-    const sm = text.match(/(?:Score|Marks)\s*:?\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
+    const normText = text.replace(/[\u09E6-\u09EF]/g, d=>String(d.charCodeAt(0)-0x09E6));
+    const sm = normText.match(/(?:Score|Marks|\u09A8\u09AE\u09CD\u09AC\u09B0|\u09B8\u09CD\u0995\u09CB\u09B0)\s*:?\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
     let score = null;
     if(sm){ const num = Number(sm[1]), den = Number(sm[2])||10; score = den===full ? num : Math.round(num/den*full); score = Math.max(0, Math.min(full, score)); }
     return {text, score};
