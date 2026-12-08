@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v20 (Installable App)</title>
+<title>AL AMEEN EDU HELP — v22 (Free Cloud Files)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1943,6 +1943,27 @@ function quickHash(str){
 }
 
 /* Large uploaded files (PDF / HTML / MP4) live in IndexedDB so the 5 MB localStorage limit does not apply. */
+const CloudFiles = {
+  cloudName: 'akrc5vre',
+  preset: 'aeh_unsigned',
+  maxBytes: 10*1048576,
+  ready(){ return !!(this.cloudName && this.cloudName!=='CLOUDINARY_CLOUD_NAME' && this.preset); },
+  async upload(file){
+    if(!this.ready()) return {url:'', reason:'notconfigured'};
+    const nm = String(file.name||'').toLowerCase();
+    if(nm.endsWith('.html') || nm.endsWith('.htm') || file.type==='text/html') return {url:'', reason:'localonly'};
+    if(file.size > this.maxBytes) return {url:'', reason:'toobig'};
+    try{
+      const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', this.preset);
+      const res = await fetch('https://api.cloudinary.com/v1_1/' + this.cloudName + '/auto/upload', {method:'POST', body:fd});
+      const data = await res.json().catch(()=>null);
+      if(res.ok && data && data.secure_url) return {url:data.secure_url, reason:'ok'};
+      console.error('Cloud upload failed', data && (data.error && data.error.message));
+      return {url:'', reason:'failed'};
+    }catch(err){ console.error('Cloud upload failed', err); return {url:'', reason:'failed'}; }
+  }
+};
+
 const fileStore = {
   _db:null,
   open(){
@@ -2131,10 +2152,37 @@ const AEH = {
     const fileId = this.uid('FIL');
     try{ await fileStore.put(fileId, file, {name:file.name.slice(0,120), type:kind==='pdf'?'application/pdf':(kind==='mp4'?'video/mp4':'text/html'), size:file.size, kind, at:Date.now()}); }
     catch(err){ this.toast('Could not save “'+file.name+'”: '+(/quota|full/i.test(String(err&&err.name||err))?'the browser has no space left for files':'file storage is unavailable in this browser (try Chrome, not a private window)'),'err'); return null; }
-    return {fileId, name:file.name.slice(0,120), size:file.size, kind};
+    const up = await CloudFiles.upload(file);
+    const url = up.url || '';
+    if(!url && up.reason==='toobig') this.toast('Saved on this device only — the free cloud takes up to 10 MB per file.','err');
+    else if(!url && up.reason==='localonly') this.toast('Saved on this device only — HTML files stay on this device.','err');
+    else if(!url && up.reason==='failed') this.toast('Saved on this device only — cloud upload did not work. Check internet and try again.','err');
+    return {fileId, name:file.name.slice(0,120), size:file.size, kind, url};
+  },
+  cloudUrlForFile(fileId){
+    for(const c of (this.db.courses||[])) for(const l of (c.lessons||[])){
+      if(l.fileId===fileId && l.fileUrl) return {url:l.fileUrl, kind:l.type};
+      for(const m of (l.materials||[])) if(m.fileId===fileId && m.fileUrl) return {url:m.fileUrl, kind:m.kind};
+    }
+    for(const n of (this.db.notes||[])) if(n.fileId===fileId && n.fileUrl) return {url:n.fileUrl, kind:n.kind};
+    for(const a of (this.db.answerChecks||[])) if(a.pdfFileId===fileId && a.pdfUrl) return {url:a.pdfUrl, kind:'pdf'};
+    return null;
+  },
+  openUrlViewer(url, title, kind, o){
+    o = o||{}; this.closeViewer(true); document.getElementById('viewerTitle').textContent = title||'File'; const body = document.getElementById('viewerBody'); body.innerHTML = ''; const act = document.getElementById('viewerActions'); act.innerHTML = '';
+    const style = 'width:100%;height:68vh;border:1px solid #D0D7E2;border-radius:8px;background:#fff';
+    if(kind==='mp4'){ const v = document.createElement('video'); v.controls = true; v.src = url; v.style.cssText = 'width:100%;max-height:68vh;background:#000;border-radius:8px'; if(o.allowDownload===false) v.setAttribute('controlslist','nodownload'); body.appendChild(v); }
+    else if(kind==='html' || kind==='simulation'){ const f = document.createElement('iframe'); f.setAttribute('sandbox', o.interactive ? 'allow-scripts allow-modals allow-forms' : ''); f.style.cssText = style; f.title = title||'Notes'; f.src = url; body.appendChild(f); }
+    else { const f = document.createElement('iframe'); f.src = url+(o.allowDownload===false?'#toolbar=0&navpanes=0':''); f.style.cssText = style; f.title = title||'PDF'; body.appendChild(f); }
+    const mk = (txt,fn,cls)=>{ const b = document.createElement('button'); b.className = 'btn sm '+(cls||'outline'); b.textContent = txt; b.onclick = fn; act.appendChild(b); };
+    mk('Open in new tab', ()=>window.open(url,'_blank','noopener'));
+    if(o.allowDownload!==false) mk('Download', ()=>{ const a = document.createElement('a'); a.href = url; a.download = (title||'file').replace(/[^\w.\- ]+/g,'_'); document.body.appendChild(a); a.click(); a.remove(); }, 'gold');
+    this.openModal('modalViewer');
   },
   async openFileViewer(fileId, title, o){
-    o = o||{}; let rec = null; try{ rec = await fileStore.get(fileId); }catch(err){}
+    o = o||{}; const cloud = this.cloudUrlForFile(fileId);
+    if(cloud){ this.openUrlViewer(cloud.url, title, cloud.kind, o); return; }
+    let rec = null; try{ rec = await fileStore.get(fileId); }catch(err){}
     if(!rec){ this.toast('This file is not available on this device. It may have been uploaded from a different browser.','err'); return; }
     this.closeViewer(true); document.getElementById('viewerTitle').textContent = title||rec.name; const body = document.getElementById('viewerBody'); body.innerHTML = ''; const act = document.getElementById('viewerActions'); act.innerHTML = '';
     const url = URL.createObjectURL(rec.blob); this._viewerUrl = url; const style = 'width:100%;height:68vh;border:1px solid #D0D7E2;border-radius:8px;background:#fff';
@@ -2264,12 +2312,13 @@ const AEH = {
     if(l.type==='gdrive'){ const gid = this.extractGDriveId(l.gdriveUrl); if(gid){ const ifr = mk('iframe','width:100%;height:420px;border:0;border-radius:8px'); ifr.src = 'https://drive.google.com/file/d/'+gid+'/preview'; ifr.title = 'Drive material'; slot.appendChild(ifr); } return; }
     // uploaded material: new lessons use IndexedDB (fileId); older lessons kept the data inside the database
     let blob = null, kind = l.type;
-    if(l.fileId){ slot.innerHTML = '<div class="muted-s">Loading…</div>'; try{ const rec = await fileStore.get(l.fileId); blob = rec && rec.blob; }catch(err){} if(token!==this._playTok) return; slot.innerHTML = ''; if(!blob){ slot.innerHTML = '<div class="empty">This file is not available on this device. It may have been uploaded from a different browser — ask your teacher to upload it again.</div>'; return; } }
+    const cloudUrl = l.fileUrl || '';
+    if(!cloudUrl && l.fileId){ slot.innerHTML = '<div class="muted-s">Loading…</div>'; try{ const rec = await fileStore.get(l.fileId); blob = rec && rec.blob; }catch(err){} if(token!==this._playTok) return; slot.innerHTML = ''; if(!blob){ slot.innerHTML = '<div class="empty">This file is not available on this device. It may have been uploaded from a different browser — ask your teacher to upload it again.</div>'; return; } }
     if(this._lessonUrl){ URL.revokeObjectURL(this._lessonUrl); this._lessonUrl = null; }
-    if(l.type==='pdf'){ const src = blob ? (this._lessonUrl = URL.createObjectURL(blob)) : (/^data:application\/pdf/.test(l.fileData||'') ? l.fileData : ''); if(!src){ slot.innerHTML = '<div class="empty">PDF unavailable.</div>'; return; } const ifr = mk('iframe','width:100%;height:480px;border:1px solid #D0D7E2;border-radius:8px;background:#fff'); ifr.src = src+(l.allowDownload?'':'#toolbar=0&navpanes=0'); ifr.title = l.title; slot.appendChild(ifr);
+    if(l.type==='pdf'){ const src = cloudUrl || (blob ? (this._lessonUrl = URL.createObjectURL(blob)) : (/^data:application\/pdf/.test(l.fileData||'') ? l.fileData : '')); if(!src){ slot.innerHTML = '<div class="empty">PDF unavailable.</div>'; return; } const ifr = mk('iframe','width:100%;height:480px;border:1px solid #D0D7E2;border-radius:8px;background:#fff'); ifr.src = src+(l.allowDownload?'':'#toolbar=0&navpanes=0'); ifr.title = l.title; slot.appendChild(ifr);
       const row = document.createElement('div'); row.style.cssText = 'margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center'; const a1 = document.createElement('a'); a1.className = 'btn sm outline'; a1.textContent = 'Open in new tab'; a1.href = src; a1.target = '_blank'; a1.rel = 'noopener'; row.appendChild(a1); if(l.allowDownload){ const a2 = document.createElement('a'); a2.className = 'btn sm gold'; a2.textContent = 'Download PDF'; a2.href = src; a2.download = l.title.replace(/[^\w.\- ]+/g,'_')+'.pdf'; row.appendChild(a2); } else { const m = document.createElement('span'); m.className = 'muted-s'; m.textContent = 'Download is turned off by your teacher.'; row.appendChild(m); } slot.appendChild(row); }
-    else if(l.type==='html' || l.type==='simulation'){ const html = blob ? await blob.text() : (l.htmlContent||''); if(token!==this._playTok) return; const ifr = mk('iframe','width:100%;height:480px;border:1px solid #D0D7E2;border-radius:8px;background:#fff'); ifr.setAttribute('sandbox', l.type==='simulation' ? 'allow-scripts' : ''); ifr.title = l.title; slot.appendChild(ifr); ifr.srcdoc = html; }
-    else if(l.type==='mp4'){ const src = blob ? (this._lessonUrl = URL.createObjectURL(blob)) : (/^data:video\/mp4/.test(l.fileData||'') ? l.fileData : ''); if(!src){ slot.innerHTML = '<div class="empty">Video unavailable.</div>'; return; } const v = mk('video','width:100%;border-radius:8px;background:#000'); v.controls = true; v.src = src; v.setAttribute('controlslist','nodownload'); slot.appendChild(v); }
+    else if(l.type==='html' || l.type==='simulation'){ const html = cloudUrl ? '' : (blob ? await blob.text() : (l.htmlContent||'')); if(token!==this._playTok) return; const ifr = mk('iframe','width:100%;height:480px;border:1px solid #D0D7E2;border-radius:8px;background:#fff'); ifr.setAttribute('sandbox', l.type==='simulation' ? 'allow-scripts' : ''); ifr.title = l.title; slot.appendChild(ifr); if(cloudUrl) ifr.src = cloudUrl; else ifr.srcdoc = html; }
+    else if(l.type==='mp4'){ const src = cloudUrl || (blob ? (this._lessonUrl = URL.createObjectURL(blob)) : (/^data:video\/mp4/.test(l.fileData||'') ? l.fileData : '')); if(!src){ slot.innerHTML = '<div class="empty">Video unavailable.</div>'; return; } const v = mk('video','width:100%;border-radius:8px;background:#000'); v.controls = true; v.src = src; v.setAttribute('controlslist','nodownload'); slot.appendChild(v); }
   },
   openLessonFile(index){ const c = this.db.courses.find(x=>x.id===this._stuCourseId); const l = c && c.lessons[index]; if(!l||!l.fileId) return; this.openFileViewer(l.fileId, l.title, {allowDownload:!!l.allowDownload, interactive:l.type==='simulation'}); },
 
@@ -2291,7 +2340,7 @@ const AEH = {
     const meta = {cls:this.val('nCls'), board:this.val('nBoard'), subject:this.val('nSub').trim().slice(0,60), chapter:this.val('nChap').trim().slice(0,60), status:this.val('nStatus')||'Published', allowDownload:document.getElementById('nDl').checked, interactive:document.getElementById('nInter').checked}; const title = this.val('nTitle').trim().slice(0,100);
     this._noteBusy = true; const btn = document.getElementById('nBtn'); btn.disabled = true; let ok = 0;
     try{ for(let i=0;i<files.length;i++){ const f = files[i]; document.getElementById('nProg').textContent = 'Uploading '+(i+1)+' of '+files.length+': '+f.name; const r = await this.storeUpload(f, ['pdf','html']); if(!r) continue;
-        const note = Object.assign({id:this.uid('NOTE'), title:(files.length===1 && title) ? title : (title ? title+' ('+(i+1)+')' : f.name.replace(/\.[^.]+$/,'')).slice(0,100), kind:r.kind, fileId:r.fileId, fileName:r.name, size:r.size, createdAt:new Date().toISOString()}, meta); this.db.notes.push(note);
+        const note = Object.assign({id:this.uid('NOTE'), title:(files.length===1 && title) ? title : (title ? title+' ('+(i+1)+')' : f.name.replace(/\.[^.]+$/,'')).slice(0,100), kind:r.kind, fileId:r.fileId, fileName:r.name, size:r.size, fileUrl:r.url||'', createdAt:new Date().toISOString()}, meta); this.db.notes.push(note);
         const w = this.saveDB(); if(!w.ok){ this.db.notes.pop(); await this.deleteStoredFile(r.fileId); this.toast('Could not save — browser storage is full','err'); break; } ok++; }
     } finally { this._noteBusy = false; }
     if(ok){ this.activity('notes_uploaded','',ok+' file(s)'); this.toast(ok+' note(s) uploaded','ok'); } this.renderNotes();
@@ -3419,13 +3468,13 @@ const AEH = {
         lesson = {id:this.uid('LSN'), title:title.slice(0,100), chapter:f.chapter.value.trim().slice(0,60), description:f.description.value.trim().slice(0,300), type, materials:[]};
         if(type==='youtube'){ const vid = this.extractYouTubeId(f.youtubeUrl.value); if(!vid){ this.toast('Could not read a YouTube video ID from that link','err'); return false; } lesson.youtubeId = vid; lesson.youtubeUrl = f.youtubeUrl.value.trim(); }
         else if(type==='gdrive'){ const u = f.gdriveUrl.value.trim(); if(!this.extractGDriveId(u)){ this.toast('Paste a Google Drive share link (https://drive.google.com/file/d/…)','err'); return false; } lesson.gdriveUrl = u; }
-        else if(type==='mp4'){ const file = f.mp4File.files[0]; if(!file){ this.toast('Choose an MP4 file','err'); return false; } const r = await this.storeUpload(file,['mp4']); if(!r) return false; stored.push(r.fileId); Object.assign(lesson,{fileId:r.fileId, fileName:r.name, fileSize:r.size}); }
+        else if(type==='mp4'){ const file = f.mp4File.files[0]; if(!file){ this.toast('Choose an MP4 file','err'); return false; } const r = await this.storeUpload(file,['mp4']); if(!r) return false; stored.push(r.fileId); Object.assign(lesson,{fileId:r.fileId, fileName:r.name, fileSize:r.size, fileUrl:r.url||''}); }
       }
       if(!Array.isArray(lesson.materials)) lesson.materials = []; const added = [];
       for(const m of this._matDraft){
         const mat = {id:this.uid('MAT'), title:m.title, kind:m.kind==='simcode'?'simulation':m.kind, allowDownload:!!m.dl};
         if(m.kind==='link') mat.url = m.url; else if(m.kind==='text') mat.text = m.text.slice(0,30000);
-        else { const file = m.file || new File([m.text], (m.title||'material').replace(/[^\w\- ]+/g,'_')+'.html', {type:'text/html'}); const r = await this.storeUpload(file,[m.kind==='pdf'?'pdf':'html']); if(!r) return false; stored.push(r.fileId); Object.assign(mat,{fileId:r.fileId, fileName:r.name, fileSize:r.size}); }
+        else { const file = m.file || new File([m.text], (m.title||'material').replace(/[^\w\- ]+/g,'_')+'.html', {type:'text/html'}); const r = await this.storeUpload(file,[m.kind==='pdf'?'pdf':'html']); if(!r) return false; stored.push(r.fileId); Object.assign(mat,{fileId:r.fileId, fileName:r.name, fileSize:r.size, fileUrl:r.url||''}); }
         added.push(mat);
       }
       lesson.materials.push(...added); if(isNew) c.lessons.push(lesson);
@@ -5402,9 +5451,9 @@ const AEH = {
     const photos = [];
     const pfs = [...(f.elements.photoFiles.files||[])].slice(0,5);
     for(const pf of pfs){ if(!/^image\//.test(pf.type)) continue; const d = await this.shrinkImage(pf, 800, 140*1024); if(d) photos.push(d); }
-    let pdfFileId = '', pdfName = '';
+    let pdfFileId = '', pdfName = '', pdfUrl = '';
     const pdf = f.elements.pdfFile.files[0];
-    if(pdf){ if(pdf.type!=='application/pdf' && !/\.pdf$/i.test(pdf.name)){ this.toast('Please give a PDF file','err'); return false; } if(pdf.size>8*1048576){ this.toast('PDF must be under 8 MB','err'); return false; } const r = await this.storeUpload(pdf, ['pdf']); if(!r){ this.toast('Could not save the PDF — try again','err'); return false; } pdfFileId = r.fileId; pdfName = pdf.name; }
+    if(pdf){ if(pdf.type!=='application/pdf' && !/\.pdf$/i.test(pdf.name)){ this.toast('Please give a PDF file','err'); return false; } if(pdf.size>8*1048576){ this.toast('PDF must be under 8 MB','err'); return false; } const r = await this.storeUpload(pdf, ['pdf']); if(!r){ this.toast('Could not save the PDF — try again','err'); return false; } pdfFileId = r.fileId; pdfName = pdf.name; pdfUrl = r.url||''; }
     let audio = '', audioMime = '';
     const af = f.elements.audioFile && f.elements.audioFile.files[0];
     if(this._voiceBlob){ if(this._voiceBlob.size>4*1048576){ this.toast('Voice answer must be under 4 MB (about 2 minutes) — record a shorter one','err'); return false; } audio = await this.fileToDataURL(this._voiceBlob); audioMime = this._voiceMime||this._voiceBlob.type||'audio/webm'; }
@@ -5412,7 +5461,7 @@ const AEH = {
     if(!answer && !photos.length && !pdfFileId && !audio){ this.toast('Write the answer, add photos, a PDF or a voice answer','err'); return false; }
     const chk = this.autoCheckAnswer(q, answer);
     if(!answer && (audio || photos.length || pdfFileId)){ chk.score = null; chk.feedback = ['Answer sent as '+(audio?'a voice recording':'photos/PDF')+' — the AI will check it and answer you here.']; }
-    const rec = {id:this.uid('AC'), studentId:s.id, name:s.name, cls:s.cls, subject, qid:qid||'', qtype:(q?(q.type||'Broad'):'Broad'), full:(chk.full||10), question, answer, photo:photos[0]||'', photos, pdfFileId, pdfName, audio, audioMime, score:chk.score, found:chk.found, missing:chk.missing, feedback:chk.feedback, aiFeedback:'', aiScore:null, aiError:'', status: chk.score==null ? 'Pending teacher' : 'Auto-checked', remarks:'', date:this.today(), time:this.nowTimeIST(), createdAt:new Date().toISOString()};
+    const rec = {id:this.uid('AC'), studentId:s.id, name:s.name, cls:s.cls, subject, qid:qid||'', qtype:(q?(q.type||'Broad'):'Broad'), full:(chk.full||10), question, answer, photo:photos[0]||'', photos, pdfFileId, pdfName, pdfUrl, audio, audioMime, score:chk.score, found:chk.found, missing:chk.missing, feedback:chk.feedback, aiFeedback:'', aiScore:null, aiError:'', status: chk.score==null ? 'Pending teacher' : 'Auto-checked', remarks:'', date:this.today(), time:this.nowTimeIST(), createdAt:new Date().toISOString()};
     this.db.answerChecks.push(rec); this._voiceBlob = null; this._voiceMime = ''; const w = this.saveDB(); if(!w.ok){ this.db.answerChecks.pop(); this.toast('Could not submit — browser storage is full. Use fewer photos or a PDF and try again.','err'); return false; }
     const key = (this.db.settings.geminiKey||'').trim();
     const box = document.getElementById('acResult');
