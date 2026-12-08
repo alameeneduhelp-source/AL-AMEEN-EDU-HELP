@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v28 (Mobile App + Bengali Rules + Login)</title>
+<title>AL AMEEN EDU HELP — v29 (Professional)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -582,11 +582,35 @@ table tr:hover td{background:#F7FAFD}
   .content{padding:12px 12px 96px!important}
   .topbar{padding:10px 12px}
   .modal{padding:20px 14px}
-  #installBtn{bottom:76px!important}
   #appBottomNav.show,#pubBottomNav.show{display:flex}
   #appBottomNav,#pubBottomNav{position:fixed;left:0;right:0;bottom:0;z-index:900;background:#0B2545;color:#fff;border-top:2px solid #C9A227;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
   #appBottomNav button,#pubBottomNav button{background:none;border:0;color:#fff;font-size:19px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:4px 2px;cursor:pointer}
   #appBottomNav button span,#pubBottomNav button span{font-size:10px;font-weight:600}
+}
+/* ---- v29: professional polish + fixes ---- */
+/* install bar: in-flow strip at the bottom of the page (never overlaps content) */
+.install-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#081C30;color:#fff;border-top:3px solid #C9A227;padding:18px 20px;text-align:center;font-size:14px}
+.install-bar .btn{flex:none}
+body.printing .install-bar{display:none!important}
+/* admissions CTA band on the public site */
+.cta-band{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,#0A2540,#14365F);color:#fff;border:1px solid rgba(201,162,39,.5);border-radius:18px;padding:28px 30px;box-shadow:0 14px 30px rgba(10,31,68,.12)}
+.cta-band h2{margin:0 0 6px;color:#fff;font-size:24px}
+.cta-band p{margin:0;color:#C7D6E8;font-size:14px;max-width:560px}
+.cta-btns{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+@media(max-width:640px){
+  .cta-band{flex-direction:column;align-items:flex-start;padding:22px 18px}
+  .cta-band h2{font-size:20px}
+  .cta-btns{width:100%}
+  .cta-btns .btn{flex:1;justify-content:center}
+  /* the fixed bottom nav is ~60px tall: keep the bar's button clear of it */
+  .install-bar{padding-bottom:96px}
+  /* v29: day-list table becomes stacked cards - TIME IN always visible, no sideways scroll */
+  .att-day table,.att-day tbody,.att-day tr,.att-day td{display:block;width:100%;box-sizing:border-box}
+  .att-day thead{display:none}
+  .att-day table{border:0}
+  .att-day tr{border:1px solid var(--border);border-radius:12px;margin-bottom:10px;padding:8px 12px;background:#fff}
+  .att-day td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0;text-align:right}
+  .att-day td::before{content:attr(data-label);font-weight:700;color:var(--navy);text-align:left;flex:none}
 }
 </style>
 </head>
@@ -634,7 +658,7 @@ table tr:hover td{background:#F7FAFD}
     <h1 id="heroHeading">WBBSE Class V–X · Learn in 3D</h1>
     <p id="heroDesc">Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography. Admissions, attendance, fees and records — all in one place.</p>
     <div class="hero-btns">
-      <button class="btn gold" id="heroBtn1" onclick="AEH.scrollTo('apply')">Apply Now →</button>
+      <button class="btn gold" id="heroBtn1" onclick="AEH.scrollTo('apply')">Apply for Admission →</button>
       <button class="btn outline" id="heroBtn2" style="background:transparent;color:inherit;border-color:currentColor" onclick="AEH.scrollTo('programs')">Check Our Programs →</button>
       <button class="btn" id="heroBtn3" style="background:rgba(255,255,255,.16);color:inherit;border:1px solid currentColor" onclick="AEH.scrollTo('register')">Register as a Student →</button>
     </div>
@@ -642,6 +666,12 @@ table tr:hover td{background:#F7FAFD}
 
   <div id="announceBand"></div>
   <div class="stat-bar" id="statBar"></div>
+  <div class="container" id="admissionCta" style="padding-top:28px">
+    <div class="cta-band">
+      <div><h2>Admissions Open &mdash; Apply for Admission</h2><p>Join AL AMEEN EDU HELP for WBBSE Classes V&ndash;XII. Apply online in a minute, or register yourself &mdash; the office approves it and then you can log in.</p></div>
+      <div class="cta-btns"><button class="btn gold" onclick="AEH.scrollTo('apply')">Apply for Admission &rarr;</button><button class="btn outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)" onclick="AEH.scrollTo('register')">Register as a Student &rarr;</button></div>
+    </div>
+  </div>
 
   <div class="container" id="about">
     <h2>Director's Message</h2>
@@ -2162,6 +2192,11 @@ const AEH = {
   },
 
   /* ---------- Attendance day list (v27) ---------- */
+  /* v29: day-list table with data-label cells - on phones it becomes stacked cards so TIME IN is always visible without sideways scrolling */
+  attDayTable(head, rows){
+    if(!rows.length) return '<div class="empty">No students found.</div>';
+    return '<div class="att-day"><table><thead><tr>'+head.map(h=>'<th>'+this.esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+this.esc(head[i]||'')+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  },
   attDayList(b){
     const date = this._attDayDate||this.today();
     const cls = this._attDayCls||'';
@@ -2177,7 +2212,7 @@ const AEH = {
       return [this.esc(s.admissionNo),this.esc(s.name),this.esc(s.cls)+(s.section?' '+this.esc(s.section):''),badge,this.esc(time),mode==='QR'?'<span class="badge blue">QR Scan</span>':(mode?this.esc(mode):'-')]; });
     b.innerHTML = '<div class="card no-print"><div class="grid c3"><div class="field"><label>Date</label><input type="date" id="attDayDate" value="'+date+'" max="'+this.today()+'" onchange="AEH._attDayDate=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"></div><div class="field"><label>Class</label>'+this.sel('attDayCls',CLASSES,cls,'All classes','onchange="AEH._attDayCls=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"')+'</div><div class="field"><label>&nbsp;</label><button class="btn" onclick="AEH._attDayDate=AEH.val(\'attDayDate\');AEH._attDayCls=AEH.val(\'attDayCls\');AEH.attDayList(document.getElementById(\'attBody\'))">Show</button></div></div></div>'+
       '<div class="dash-cards">'+[['Present (on time)',onTime],['Late',late],['Absent',absent],['Total students',rows.length]].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+this.esc(x[0])+'</div></div>').join('')+'</div>'+
-      '<div class="card print-area"><h4 style="margin-top:0">Attendance &mdash; '+this.esc(this.fmtDate(date))+(cls?' &middot; Class '+this.esc(cls):'')+'</h4>'+this.tbl(['Adm. No','Name','Class','Status','Time in','Mode'],body,'No students found.')+'<div style="margin-top:10px" class="no-print"><button class="btn outline" onclick="AEH.printNow()">Print</button></div></div>';
+      '<div class="card print-area"><h4 style="margin-top:0">Attendance &mdash; '+this.esc(this.fmtDate(date))+(cls?' &middot; Class '+this.esc(cls):'')+'</h4>'+this.attDayTable(['Adm. No','Name','Class','Status','Time in','Mode'],body)+'<div style="margin-top:10px" class="no-print"><button class="btn outline" onclick="AEH.printNow()">Print</button></div></div>';
   },
 
   /* ---------- Public self-registration (v27) ---------- */
@@ -4718,7 +4753,7 @@ const AEH = {
   /* =====================================================================
      WEBSITE: institution banner (editable) · admission band · director · campus gallery
      ===================================================================== */
-  bannerDefaults(){ return {images:[], heading:'WBBSE Class V–X — Learn in 3D', sub:'Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography.', badge:'', showBadge:true, b1Text:'Apply Now →', b1Link:'apply', b2Text:'Check Our Programs →', b2Link:'programs', overlay:55, height:'normal', align:'center', textColor:'light', speed:6}; },
+  bannerDefaults(){ return {images:[], heading:'WBBSE Class V–X — Learn in 3D', sub:'Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography.', badge:'', showBadge:true, b1Text:'Apply for Admission →', b1Link:'apply', b2Text:'Check Our Programs →', b2Link:'programs', overlay:55, height:'normal', align:'center', textColor:'light', speed:6}; },
   bannerMigrate(st){
     const old = st.banner||{}; const d = this.bannerDefaults(); const b = Object.assign({}, d, old);
     if(!old.heading && st.heroHeading) b.heading = st.heroHeading; if(!old.sub && st.heroDesc) b.sub = st.heroDesc;
@@ -4734,7 +4769,7 @@ const AEH = {
     o.overlay = num(b.overlay,0,85,55); o.height = ['compact','normal','tall'].includes(b.height)?b.height:'normal'; o.align = ['center','left'].includes(b.align)?b.align:'center'; o.textColor = ['light','dark'].includes(b.textColor)?b.textColor:'light'; o.speed = num(b.speed,3,20,6);
     return o;
   },
-  announceDefaults(){ return {on:true, text:'Admissions Open for Academic Session {session}', sub:'Limited seats available — apply today.', btn:'Apply Now →'}; },
+  announceDefaults(){ return {on:true, text:'Admissions Open for Academic Session {session}', sub:'Limited seats available — apply today.', btn:'Apply for Admission →'}; },
   applyHero(){
     const hero = document.getElementById('home'); if(!hero) return; const st = this.db.settings; const b = st.banner = this.bannerClean(st.banner||this.bannerDefaults()); clearInterval(this._heroT);
     hero.className = 'hero h-'+b.height+' a-'+b.align+(b.textColor==='dark'?' t-dark':'');
@@ -7527,10 +7562,11 @@ const AEH = {
 /* ---------- Installable app (PWA) ---------- */
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});
 (function(){ let ev=null; const b=document.createElement('button'); b.id='installBtn'; b.textContent='⬇ Download App'; b.className='btn gold';
-  b.style.cssText='display:block;position:fixed;right:14px;bottom:14px;z-index:9998;box-shadow:0 2px 10px rgba(0,0,0,.3)'; 
-  window.addEventListener('DOMContentLoaded',()=>document.body.appendChild(b));
+  b.style.cssText='flex:none';
+  function installBarEl(){ let el=document.getElementById('installBar'); if(!el){ el=document.createElement('div'); el.id='installBar'; el.className='install-bar no-print'; el.innerHTML='<span>📱 Get AL AMEEN EDU HELP on your phone — install the app for one-tap access to fees, attendance and ID card.</span>'; document.body.appendChild(el); } return el; } 
+  window.addEventListener('DOMContentLoaded',()=>{ installBarEl().appendChild(b); });
   window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; });
-  window.addEventListener('appinstalled',()=>{ b.style.display='none'; });
+  window.addEventListener('appinstalled',()=>{ const be=document.getElementById('installBar'); if(be) be.style.display='none'; else b.style.display='none'; });
   function installHelp(){
     const ua = navigator.userAgent||'';
     const inApp = /FBAN|FBIO|Instagram|WhatsApp/i.test(ua);
@@ -7541,7 +7577,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigato
     h += '<span class="muted-s">After installing, the app opens from your home screen with the AL AMEEN logo.</span></div>';
     if(typeof AEH!=='undefined' && AEH.showDoc) AEH.showDoc(h); else alert('Android Chrome: menu > Install app. iPhone Safari: Share > Add to Home Screen.');
   }
-  b.onclick = async()=>{ if(ev){ try{ ev.prompt(); await ev.userChoice; }catch(_){} ev=null; b.style.display='none'; return; } installHelp(); };
+  b.onclick = async()=>{ if(ev){ try{ ev.prompt(); await ev.userChoice; }catch(_){} ev=null; const be=document.getElementById('installBar'); if(be) be.style.display='none'; else b.style.display='none'; return; } installHelp(); };
 })();
 document.addEventListener('DOMContentLoaded', ()=>AEH.init());
 </script>

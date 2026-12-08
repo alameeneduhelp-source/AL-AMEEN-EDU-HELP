@@ -1,7 +1,7 @@
 /* AL AMEEN EDU HELP — service worker (PWA). Caches the app shell so the
    installed app opens fast and works offline for the shell; the app data
    itself still syncs through Firebase when online. */
-const CACHE = 'aeh-v28';
+const CACHE = 'aeh-v29';
 const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
