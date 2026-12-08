@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v23 (Student Ready)</title>
+<title>AL AMEEN EDU HELP — v24 (Voice + Download Fixed)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -5417,7 +5417,7 @@ const AEH = {
   voiceToggle(){ if(this._voiceRec && this._voiceRec.mr && this._voiceRec.mr.state==='recording'){ this.voiceStop(); return; } this.voiceStart(); },
   async voiceStart(){
     const btn = document.getElementById('voiceRecBtn'), st = document.getElementById('voiceRecState'), pv = document.getElementById('voicePreview');
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ if(st) st.textContent = 'Voice recording is not supported in this browser — choose an audio file below instead.'; return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ const msg = this.micHelpText('unsupported'); if(st) st.textContent = msg; this.toast(msg,'err'); return; }
     try{
       const stream = await navigator.mediaDevices.getUserMedia({audio:true});
       const mime = (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '';
@@ -5430,7 +5430,7 @@ const AEH = {
       if(btn) btn.textContent = '⏹ Stop recording';
       if(st) st.textContent = 'Recording… speak clearly (max 120s).';
       this._voiceRec.timer = setInterval(()=>{ this._voiceRec.secs++; const s2 = document.getElementById('voiceRecState'); if(s2) s2.textContent = 'Recording… '+this._voiceRec.secs+'s (max 120s). Speak clearly.'; if(this._voiceRec.secs>=120) this.voiceStop(); }, 1000);
-    }catch(err){ if(st) st.textContent = 'Could not open the microphone — allow microphone access, or choose an audio file below instead.'; }
+    }catch(err){ const msg = this.micHelpText(err && err.name); if(st) st.textContent = msg; this.toast(msg,'err'); }
   },
   voiceStop(){
     const r = this._voiceRec; if(!r) return;
@@ -5570,10 +5570,60 @@ const AEH = {
     const body = '<div style="font-size:13px"><b>Question:</b> '+this.esc(a.question||'(from the photos/PDF/voice)')+'<br><b>Your answer:</b><br>'+this.esc(a.answer||'(sent as photos/PDF/voice)')+'<br><b>Marks:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+' · '+this.esc(a.status||'')+(a.remarks?'<br><b>Teacher remarks:</b> '+this.esc(a.remarks):'')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':(a.aiError?'<br><span class="muted-s">AI could not check this one — the teacher will mark it.</span>':''))+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):'')+(a.audio?'<br><b>🎤 Your voice answer:</b><br><audio controls src="'+a.audio+'" style="max-width:100%;margin-top:4px"></audio>':'')+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
     this.showDoc(body, {paper:'A4'});
   },
-  askVoiceToggle(){ if(this._askRec && this._askRec.mr && this._askRec.mr.state==='recording'){ this.askVoiceStop(); return; } this.askVoiceStart(); },
+  micHelpText(errName){
+    if(errName==='no-speech') return 'Did not hear anything — speak louder and closer to the phone, then tap Ask by voice again.';
+    if(errName==='network') return 'Voice search needs the internet — check your connection and try again, or type the question / choose an audio file below.';
+    if(errName==='audio-capture' || errName==='NotFoundError') return 'No microphone was found on this device — type the question, or choose a recorded audio file below.';
+    if(errName==='not-allowed' || errName==='service-not-allowed' || errName==='NotAllowedError' || errName==='SecurityError') return 'Microphone is blocked — allow Microphone for this site in your browser settings, or open this site in Chrome (not inside WhatsApp / Facebook / Instagram), then try again. You can also type the question or choose an audio file below.';
+    return 'Could not open the microphone — allow Microphone for this site, or open this site in Chrome (not inside WhatsApp / Facebook / Instagram). You can also type the question or choose an audio file below.';
+  },
+  askVoiceToggle(){ const r = this._askRec; if(r && ((r.mr && r.mr.state==='recording') || r.sr)){ this.askVoiceStop(); return; } this.askVoiceStart(); },
   async askVoiceStart(){
     const btn = document.getElementById('askVoiceBtn'), st = document.getElementById('askVoiceState'), pv = document.getElementById('askVoicePreview');
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ if(st) st.textContent = 'Voice recording is not supported in this browser — choose an audio file below instead.'; return; }
+    const SR = (window.SpeechRecognition || window.webkitSpeechRecognition);
+    if(SR){
+      let rec = null;
+      try{ rec = new SR(); }catch(_){ rec = null; }
+      if(rec){
+        const ta0 = document.getElementById('askQ'); const base = ta0 ? ta0.value.trim() : '';
+        let finalText = '';
+        const self = this;
+        this._askRec = {sr:rec, secs:0, timer:null, base:base};
+        try{ rec.lang = 'bn-IN'; }catch(_){}
+        try{ rec.interimResults = true; }catch(_){}
+        try{ rec.continuous = true; }catch(_){}
+        try{ rec.maxAlternatives = 1; }catch(_){}
+        rec.onresult = function(e){
+          let interim = '';
+          for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) finalText += r[0].transcript; else interim += r[0].transcript; }
+          const t = document.getElementById('askQ'); if(t) t.value = [base, finalText, interim].map(s=>String(s).trim()).filter(Boolean).join(' ').replace(/\s+/g,' ');
+        };
+        rec.onerror = function(e){
+          const msg = self.micHelpText(e && e.error);
+          const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = msg;
+          self.toast(msg, 'err');
+          if(btn) btn.textContent = '🎤 Ask by voice';
+          if(self._askRec && self._askRec.timer) clearInterval(self._askRec.timer);
+          self._askRec = null;
+        };
+        rec.onend = function(){
+          if(!self._askRec || self._askRec.sr!==rec) return;
+          if(self._askRec.timer) clearInterval(self._askRec.timer);
+          self._askRec = null;
+          const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Tap Ask to send your question.';
+          if(btn) btn.textContent = '🎤 Ask by voice';
+        };
+        try{
+          rec.start();
+          if(!this._askRec || this._askRec.sr!==rec) return;
+          if(btn) btn.textContent = '⏹ Stop';
+          if(st) st.textContent = 'Listening… speak now. Tap Stop when done.';
+          this._askRec.timer = setInterval(()=>{ const r2 = this._askRec; if(!r2 || r2.sr!==rec) return; r2.secs++; const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Listening… '+r2.secs+'s — tap Stop when done.'; if(r2.secs>=120) this.askVoiceStop(); }, 1000);
+          return;
+        }catch(err){ if(this._askRec && this._askRec.timer) clearInterval(this._askRec.timer); this._askRec = null; }
+      }
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){ const msg = this.micHelpText('unsupported'); if(st) st.textContent = msg; this.toast(msg,'err'); return; }
     try{
       const stream = await navigator.mediaDevices.getUserMedia({audio:true});
       const mime = (window.MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('audio/webm')) ? 'audio/webm' : '';
@@ -5586,12 +5636,14 @@ const AEH = {
       if(btn) btn.textContent = '⏹ Stop recording';
       if(st) st.textContent = 'Recording… speak your question clearly (max 120s).';
       this._askRec.timer = setInterval(()=>{ this._askRec.secs++; const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Recording… '+this._askRec.secs+'s (max 120s). Speak clearly.'; if(this._askRec.secs>=120) this.askVoiceStop(); }, 1000);
-    }catch(err){ if(st) st.textContent = 'Could not open the microphone — allow microphone access, or choose an audio file below instead.'; }
+    }catch(err){ const msg = this.micHelpText(err && err.name); if(st) st.textContent = msg; this.toast(msg,'err'); }
   },
   askVoiceStop(){
     const r = this._askRec; if(!r) return;
     if(r.timer) clearInterval(r.timer);
+    if(r.sr){ try{ r.sr.stop(); }catch(_){} const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Tap Ask to send your question.'; const b2 = document.getElementById('askVoiceBtn'); if(b2) b2.textContent = '🎤 Ask by voice'; }
     if(r.mr && r.mr.state!=='inactive'){ try{ r.mr.stop(); }catch(_){} }
+    this._askRec = null;
   },
   async askAiTeacher(){
     const s = this.currentStudent(); if(!s) return;
@@ -7103,14 +7155,22 @@ const AEH = {
 };
 /* ---------- Installable app (PWA) ---------- */
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{});
-(function(){ let ev=null; const b=document.createElement('button'); b.textContent='⬇ Install App'; b.className='btn gold';
-  b.style.cssText='display:none;position:fixed;right:14px;bottom:14px;z-index:9998;box-shadow:0 2px 10px rgba(0,0,0,.3)'; 
+(function(){ let ev=null; const b=document.createElement('button'); b.id='installBtn'; b.textContent='⬇ Download App'; b.className='btn gold';
+  b.style.cssText='display:block;position:fixed;right:14px;bottom:14px;z-index:9998;box-shadow:0 2px 10px rgba(0,0,0,.3)'; 
   window.addEventListener('DOMContentLoaded',()=>document.body.appendChild(b));
-  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; b.style.display='block'; });
+  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; });
   window.addEventListener('appinstalled',()=>{ b.style.display='none'; });
-  b.onclick=async()=>{ if(!ev) return; ev.prompt(); await ev.userChoice; ev=null; b.style.display='none'; };
-  const ios=/iphone|ipad/i.test(navigator.userAgent) && !navigator.standalone;
-  if(ios){ window.addEventListener('DOMContentLoaded',()=>{ b.style.display='block'; b.onclick=()=>alert('To install: tap the Share button, then "Add to Home Screen".'); }); }
+  function installHelp(){
+    const ua = navigator.userAgent||'';
+    const inApp = /FBAN|FBIO|Instagram|WhatsApp/i.test(ua);
+    let h = '<div style="font-size:14px;line-height:1.6"><b>⬇ Download the app</b><br>';
+    if(inApp) h += '<div style="background:#FFF3CD;border:1px solid #F0C36D;border-radius:8px;padding:10px;margin:10px 0"><b>You opened the app inside WhatsApp / Facebook / Instagram.</b><br>Install will not work from here. Open this site in Chrome first: tap the menu in the app you are in and choose “Open in Chrome” (or copy the link and paste it in Chrome), then tap Download App again.</div>';
+    h += '<b>Android — Chrome:</b><br>1. Open this site in Chrome.<br>2. Tap the ⋮ menu (top right).<br>3. Tap “Install app” (or “Add to Home screen”).<br><br>';
+    h += '<b>iPhone — Safari:</b><br>1. Open this site in Safari.<br>2. Tap the Share button.<br>3. Tap “Add to Home Screen”.<br><br>';
+    h += '<span class="muted-s">After installing, the app opens from your home screen with the AL AMEEN logo.</span></div>';
+    if(typeof AEH!=='undefined' && AEH.showDoc) AEH.showDoc(h); else alert('Android Chrome: menu > Install app. iPhone Safari: Share > Add to Home Screen.');
+  }
+  b.onclick = async()=>{ if(ev){ try{ ev.prompt(); await ev.userChoice; }catch(_){} ev=null; b.style.display='none'; return; } installHelp(); };
 })();
 document.addEventListener('DOMContentLoaded', ()=>AEH.init());
 </script>
