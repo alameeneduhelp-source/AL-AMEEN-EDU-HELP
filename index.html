@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v34 (ID Card Front Only + Drag Layout)</title>
+<title>AL AMEEN EDU HELP — v35 (ID Card Director Footer)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -204,7 +204,7 @@ input[type=color]{height:38px;padding:2px 4px;cursor:pointer}
 .idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-photo{width:17mm;height:21mm;background:#E3ECFA;color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:1px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
 .idc.portrait .idc-photo{width:22mm;height:27mm}.idc-photo.ph-rounded{border-radius:2mm}.idc-photo.ph-circle{border-radius:50%;width:19mm;height:19mm}.idc-photo.ph-square{border-radius:0}
 .idc-qr{flex:none;overflow:hidden;background:#fff}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
-.idc-f{background:var(--fc);color:var(--ft);font-size:8px;text-align:center;padding:1mm 2mm;flex:none;display:flex;align-items:center;justify-content:center;gap:2mm;min-height:5mm}.idc-sign{height:6mm;background:#fff;border-radius:1mm;padding:0 1mm}
+.idc-f{background:var(--fc);color:var(--ft);font-size:8px;text-align:center;padding:1.5mm 2mm 1mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7mm;min-height:5mm}.idc-sign{height:6mm;background:#fff;border-radius:1mm;padding:0 1mm}.idc-ftext{font-size:7px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.idc-dir{display:flex;align-items:center;justify-content:center;gap:2mm;max-width:100%}.idc-dirmeta{text-align:left;line-height:1.15;min-width:0}.idc-dirname{font-weight:800;font-size:8.5px;white-space:nowrap;text-transform:none}.idc-dirrole{font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.idc-signline{display:inline-block;width:14mm;height:6mm;border-bottom:1px solid currentColor;flex:none}
 .idc-list{margin:0;padding-left:4mm;line-height:1.3}.idc-pair{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.id-sheet{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm}
 .idc.d-modern{border-radius:3mm;border-left:2.5mm solid var(--ac)}.idc.d-modern .idc-h{border-bottom:0;background:var(--mc);color:var(--hc)}.idc.d-modern .idc-sub{opacity:.75}.idc.d-modern .idc-logo{background:var(--hc)}.idc.d-modern .idc-h{border-bottom:1px solid #E1E7F1}
 .idc.d-minimal{border-radius:1mm;border:1px solid #888}.idc.d-minimal .idc-h{background:var(--mc);color:var(--hc);border-bottom:1px solid #999}.idc.d-minimal .idc-f{background:var(--mc);color:var(--hc);border-top:1px solid #999}.idc.d-minimal .idc-logo{background:var(--hc)}
@@ -4619,8 +4619,8 @@ const AEH = {
       schoolSize:11, nameSize:13, detailSize:9, hLogo:true, hName:true, hType:true, hAddress:true, hUdise:false, hPhone:false, showSession:true,
       photo:true, photoShape:'rounded', qrShow:true, qrSize:60,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:false, fDob:false, fBlood:false, fMobile:false, fAddress:false,
-      footerText:'Scan QR for attendance', showSign:true, custom:[],
-      layout:{photo:{x:5,y:5}, qr:{x:66,y:5}, details:{x:5,y:52}}};
+      footerText:'Scan QR for attendance', custom:[],
+      layout:{photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}}, align:{name:'center', details:'left'}};
   },
   idPresets(){ return {cr80l:['Standard card — landscape (85.6 × 54 mm)',85.6,54], cr80p:['Standard ID — portrait (55 × 85 mm)',55,85], lgl:['Large — landscape (100 × 65 mm)',100,65], lgp:['Large — portrait (65 × 100 mm)',65,100], custom:['Custom size',0,0]}; },
   idMigrate(st){
@@ -4638,24 +4638,38 @@ const AEH = {
     Object.keys(d).forEach(k=>{ const dv = d[k], v = c[k];
       if(k==='custom') out[k] = Array.isArray(v) ? v.slice(0,12).map(x=>({label:String(x&&x.label||'').slice(0,24), src:String(x&&x.src||'text').slice(0,20), text:String(x&&x.text||'').slice(0,60), on:!(x&&x.on===false)})) : [];
       else if(k==='layout') out[k] = (v && typeof v==='object' && !Array.isArray(v)) ? v : dv;
+      else if(k==='align') out[k] = (v && typeof v==='object' && !Array.isArray(v)) ? v : dv;
       else if(typeof dv==='boolean') out[k] = v==null ? dv : !!v;
       else if(typeof dv==='number') out[k] = v==null ? dv : Number(v);
       else out[k] = v==null ? dv : String(v); });
     ['headColor','midColor','footColor','headText','midText','footText','accent'].forEach(k=>{ out[k] = this.safeColor(out[k], d[k]); });
     if(!this.idPresets()[out.preset]) out.preset = 'cr80l'; if(!['classic','modern','minimal','bold','royal','emerald','crimson','sky','violet','teal'].includes(out.design)) out.design = 'classic';
     if(!['square','rounded','circle'].includes(out.photoShape)) out.photoShape = 'rounded';
-    const dl = {photo:{x:5,y:5}, qr:{x:66,y:5}, details:{x:5,y:52}}; const L = (out.layout && typeof out.layout==='object') ? out.layout : {}; out.layout = {};
-    ['photo','qr','details'].forEach(k=>{ const p = (L[k] && typeof L[k]==='object') ? L[k] : {}; const nx = Number(p.x), ny = Number(p.y); out.layout[k] = {x:isNaN(nx)?dl[k].x:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?dl[k].y:Math.min(92,Math.max(0,ny))}; });
+    const dl = {photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}}; const L = (out.layout && typeof out.layout==='object') ? out.layout : {}; out.layout = {};
+    ['photo','qr','name','details'].forEach(k=>{ const p = (L[k] && typeof L[k]==='object') ? L[k] : {}; const nx = Number(p.x), ny = Number(p.y); out.layout[k] = {x:isNaN(nx)?dl[k].x:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?dl[k].y:Math.min(92,Math.max(0,ny))}; });
+    // v34 -> v35 migration: the old combined Details position becomes the Name
+    // position, and the detail lines go 14% below it.
+    if(!(L.name && typeof L.name==='object') && L.details && typeof L.details==='object'){ out.layout.name = {x:out.layout.details.x, y:out.layout.details.y}; out.layout.details = {x:out.layout.details.x, y:Math.min(92, out.layout.details.y+14)}; }
+    const da = {name:'center', details:'left'}; const A = (out.align && typeof out.align==='object') ? out.align : {}; out.align = {name:['left','center','right'].includes(A.name)?A.name:da.name, details:['left','center','right'].includes(A.details)?A.details:da.details};
     out.w = num(out.w,40,130,85.6); out.h = num(out.h,40,130,54); out.schoolSize = num(out.schoolSize,8,18,11); out.nameSize = num(out.nameSize,9,20,13); out.detailSize = num(out.detailSize,7,13,9); out.qrSize = num(out.qrSize,40,90,60);
     out.footerText = out.footerText.slice(0,60);
     return out;
   },
   idLayout(c){
-    const d = {photo:{x:5,y:5}, qr:{x:66,y:5}, details:{x:5,y:52}};
+    const d = {photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}};
     const L = (c && c.layout && typeof c.layout==='object') ? c.layout : {};
     const out = {};
-    ['photo','qr','details'].forEach(k=>{ const p = (L[k] && typeof L[k]==='object') ? L[k] : {}; const nx = Number(p.x), ny = Number(p.y); out[k] = {x:isNaN(nx)?d[k].x:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?d[k].y:Math.min(92,Math.max(0,ny))}; });
+    ['photo','qr','name','details'].forEach(k=>{ const p = (L[k] && typeof L[k]==='object') ? L[k] : {}; const nx = Number(p.x), ny = Number(p.y); out[k] = {x:isNaN(nx)?d[k].x:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?d[k].y:Math.min(92,Math.max(0,ny))}; });
+    // v34 -> v35 migration: the old combined Details position becomes the Name
+    // position, and the detail lines go 14% below it.
+    if(!(L.name && typeof L.name==='object') && L.details && typeof L.details==='object'){ out.name = {x:out.details.x, y:out.details.y}; out.details = {x:out.details.x, y:Math.min(92, out.details.y+14)}; }
     return out;
+  },
+  idAlign(c){
+    const d = {name:'center', details:'left'};
+    const A = (c && c.align && typeof c.align==='object') ? c.align : {};
+    const ok = v=>['left','center','right'].includes(v) ? v : null;
+    return {name: ok(A.name)||d.name, details: ok(A.details)||d.details};
   },
   idCardHTML(s, holderId){
     const st = this.db.settings; const c = st.idCard = this.idClean(st.idCard||{}); const hid = holderId||'qrHolder';
@@ -4679,10 +4693,22 @@ const AEH = {
     const dw = Math.max(20, 95 - dx);
     const photo = c.photo ? '<div class="idc-photo ph-'+c.photoShape+' idc-blk" data-blk="photo" style="left:'+px+'%;top:'+py+'%">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div>' : '';
     const qr = c.qrShow ? '<div class="idc-qr idc-blk" data-blk="qr" id="'+this.esc(hid)+'" style="left:'+qx+'%;top:'+qy+'%;width:'+c.qrSize+'px;height:'+c.qrSize+'px"></div>' : '';
-    const details = '<div class="idc-det idc-blk" data-blk="details" style="left:'+dx+'%;top:'+dy+'%;width:'+dw+'%;font-size:'+c.detailSize+'px">'+(c.fName?'<div class="idc-name" style="font-size:'+c.nameSize+'px">'+this.esc(s.name)+'</div>':'')+lines.join('')+'</div>';
-    const mid = '<div class="idc-m idc-free">'+photo+qr+details+'</div>';
-    const sign = c.showSign && st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '';
-    return '<div class="idc d-'+design+(portrait?' portrait':'')+'" style="'+sty+'">'+hdr+mid+'<div class="idc-f">'+sign+'<span>'+this.esc(c.footerText||'')+'</span></div></div>';
+    const al = this.idAlign(c);
+    const nx = Math.min(75, Math.max(0, lay.name.x)), ny = Math.min(92, Math.max(0, lay.name.y));
+    const nw = Math.max(20, 95 - nx);
+    const nameBlk = c.fName ? '<div class="idc-det idc-blk" data-blk="name" style="left:'+nx+'%;top:'+ny+'%;width:'+nw+'%;text-align:'+al.name+'"><div class="idc-name" style="font-size:'+c.nameSize+'px">'+this.esc(s.name)+'</div></div>' : '';
+    const details = '<div class="idc-det idc-blk" data-blk="details" style="left:'+dx+'%;top:'+dy+'%;width:'+dw+'%;font-size:'+c.detailSize+'px;text-align:'+al.details+'">'+lines.join('')+'</div>';
+    const mid = '<div class="idc-m idc-free">'+photo+qr+nameBlk+details+'</div>';
+    // v35: director name + signature sit at the very bottom of the front,
+    // always — never gated on a toggle. Name comes from settings.dirName
+    // (Director Message section, editable in the designer below); the
+    // signature image is the Principal Signature upload. With no image
+    // uploaded, a signature line is shown instead so the footer is never empty.
+    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Asif';
+    const signImg = st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '<span class="idc-signline" aria-hidden="true"></span>';
+    const fText = (c.footerText||'').trim() ? '<span class="idc-ftext">'+this.esc(c.footerText)+'</span>' : '';
+    const foot = '<div class="idc-f">'+fText+'<div class="idc-dir">'+signImg+'<div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director</div></div></div></div>';
+    return '<div class="idc d-'+design+(portrait?' portrait':'')+'" style="'+sty+'">'+hdr+mid+foot+'</div>';
   },
   fitIdc(){
     try{
@@ -4720,15 +4746,17 @@ const AEH = {
     const c = this.db.settings.idCard; const pr = this.idPresets(); const I = (k,l,type,extra)=>'<div class="field"><label>'+l+'</label><input type="'+type+'" value="'+this.esc(c[k])+'" '+(extra||'')+' onchange="AEH.idcSet(\''+k+'\',this.value)"></div>';
     const S = (k,l,opts)=>'<div class="field"><label>'+l+'</label><select onchange="AEH.idcSet(\''+k+'\',this.value)">'+opts.map(o=>'<option value="'+this.esc(o[0])+'"'+(String(c[k])===String(o[0])?' selected':'')+'>'+this.esc(o[1])+'</option>').join('')+'</select></div>';
     const K = (k,l)=>'<label class="chk"><input type="checkbox" '+(c[k]?'checked':'')+' onchange="AEH.idcSet(\''+k+'\',this.checked)">'+l+'</label>';
+    const al = this.idAlign(c);
+    const alSel = (k,l)=>'<div class="field"><label>'+l+'</label><select onchange="AEH.idcAlign(\''+k+'\',this.value)">'+['left','center','right'].map(a=>'<option value="'+a+'"'+(al[k]===a?' selected':'')+'>'+a.charAt(0).toUpperCase()+a.slice(1)+'</option>').join('')+'</select></div>';
     return this.idDesignGalleryHtml()+'<h4 style="margin-top:0">1 · Size &amp; design</h4><div class="grid c2">'+S('preset','Card size',Object.keys(pr).map(k=>[k,pr[k][0]]))+S('design','Design style',[['classic','1 · Classic — Navy + Gold'],['modern','2 · Modern — Navy, side accent'],['minimal','3 · Minimal — Clean white'],['bold','4 · Bold — Full navy'],['royal','5 · Royal — Navy + Purple'],['emerald','6 · Emerald — Green'],['crimson','7 · Crimson — Maroon + Gold'],['sky','8 · Sky — Bright blue'],['violet','9 · Violet — Purple'],['teal','10 · Teal — Green-blue']])+
       (c.preset==='custom'?I('w','Width (mm, 40–130)','number','min="40" max="130" step="0.5"')+I('h','Height (mm, 40–130)','number','min="40" max="130" step="0.5"'):'')+'</div>'+
       '<h4>2 · Colours</h4><div class="grid c3">'+I('headColor','Header colour','color')+I('midColor','Middle (body) colour','color')+I('footColor','Footer colour','color')+I('headText','Header text','color')+I('midText','Middle text','color')+I('footText','Footer text','color')+I('accent','Accent colour','color')+'</div>'+
       '<h4>3 · Text sizes (px)</h4><div class="grid c3">'+I('schoolSize','Institution name','number','min="8" max="18"')+I('nameSize','Student name','number','min="9" max="20"')+I('detailSize','Details','number','min="7" max="13"')+'</div>'+
       '<h4>4 · Header information</h4><div class="chk-grid">'+K('hLogo','Institution logo')+K('hName','Institution name')+K('hType','Tagline / type')+K('hAddress','Address')+K('hUdise','UDISE / reg. no.')+K('hPhone','Phone')+K('showSession','Session')+'</div>'+
       '<h4>5 · Student details</h4><div class="chk-grid">'+K('fName','Name')+K('fAdm','Admission no.')+K('fClass','Class &amp; section'.replace('&amp;','&'))+K('fRoll','Roll no.')+K('fBatch','Batch')+K('fFather','Father’s name')+K('fDob','Date of birth')+K('fBlood','Blood group')+K('fMobile','Phone')+K('fAddress','Village / district')+'</div>'+
-      '<h4>6 · Photo &amp; QR</h4><div class="grid c3">'+'<div class="field"><label>Photo</label>'+K('photo','Show photo')+'</div>'+S('photoShape','Photo shape',[['square','Square'],['rounded','Rounded'],['circle','Circle']])+'<div class="field"><label>QR code</label>'+K('qrShow','Show QR (attendance)')+'</div>'+I('qrSize','QR size (px, 40–90)','number','min="40" max="90"')+'</div><div class="muted-s">Photo, QR and details positions are set by dragging the blocks in section 8 below.</div>'+
-      '<h4>7 · Footer</h4><div class="grid c2">'+I('footerText','Footer text','text','maxlength="60"')+'<div class="field"><label>Principal signature</label>'+K('showSign','Show signature on front')+'<div class="muted-s">Upload it in Institution profile → Principal Signature.</div></div></div>'+
-      '<h4>8 · Card layout — drag the blocks</h4><div class="muted-s" style="margin-bottom:8px">Drag the Photo, QR code and Student details blocks to any position on the card below. The positions save automatically and are used on the preview, the student ID card, single print and bulk print. The card stays exactly 55 × 85 mm.</div><div id="idcLayoutStage" class="idc-layout-stage"></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn outline" onclick="AEH.idcLayoutReset()">↺ Reset layout</button><span class="muted-s" id="idcLayoutPos"></span></div>'+      this.idcCustomHtml()+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.idcClassPrint()">🖨 Print / download class-wise</button><button class="btn outline" onclick="AEH.idcReset()">Reset to default design</button></div>';
+      '<h4>6 · Photo &amp; QR</h4><div class="grid c3">'+'<div class="field"><label>Photo</label>'+K('photo','Show photo')+'</div>'+S('photoShape','Photo shape',[['square','Square'],['rounded','Rounded'],['circle','Circle']])+'<div class="field"><label>QR code</label>'+K('qrShow','Show QR (attendance)')+'</div>'+I('qrSize','QR size (px, 40–90)','number','min="40" max="90"')+'</div><div class="muted-s">Photo, QR, Name and Details positions are set by dragging the blocks in section 8 below.</div>'+
+      '<h4>7 · Footer — director name &amp; signature</h4><div class="grid c2">'+I('footerText','Footer text','text','maxlength="60"')+'<div class="field"><label>Director name (shown at the very bottom)</label><input type="text" value="'+this.esc((this.db.settings.dirName||'').trim()||'Mahamudul Hasan Asif')+'" maxlength="60" onchange="AEH.idcDirName(this.value)"><div class="muted-s">Also editable in Director Message. Signature: upload it in Institution profile → Principal Signature; without one, a signature line is shown.</div></div></div>'+
+      '<h4>8 · Card layout — drag the blocks</h4><div class="muted-s" style="margin-bottom:8px">Drag the Photo, QR code, Name and Details blocks to any position on the card below. The positions save automatically and are used on the preview, the student ID card, single print and bulk print. The card stays exactly 55 × 85 mm.</div><div id="idcLayoutStage" class="idc-layout-stage"></div><div class="grid c2" style="margin-top:8px">'+alSel('name','Name alignment')+alSel('details','Details alignment')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn outline" onclick="AEH.idcLayoutReset()">↺ Reset layout</button><span class="muted-s" id="idcLayoutPos"></span></div>'+      this.idcCustomHtml()+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.idcClassPrint()">🖨 Print / download class-wise</button><button class="btn outline" onclick="AEH.idcReset()">Reset to default design</button></div>';
   },
   renderIdDesigner(box){
     this.idMigrate(this.db.settings);
@@ -4752,6 +4780,22 @@ const AEH = {
     this.saveDB(); const box = document.getElementById('adminTools'); if(['preset'].includes(k)) this.renderIdDesigner(box); else { const ctl = box.querySelector('.idc-controls'); this.idPreview(); }
     if(['preset','design','qrShow'].includes(k)) this.renderIdDesigner(box); else this.renderIdcLayoutStage();
   },
+  idcDirName(v){
+    const n = String(v||'').trim();
+    this.db.settings.dirName = n || 'Mahamudul Hasan Asif';
+    this.saveDB(); const box = document.getElementById('adminTools');
+    if(box){ this.idPreview(); this.renderIdcLayoutStage(); }
+    this.toast('Director name saved');
+  },
+  idcAlign(k, v){
+    if(k!=='name' && k!=='details') return;
+    if(!['left','center','right'].includes(v)) return;
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    c.align = c.align || {name:'center', details:'left'}; c.align[k] = v;
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    const box = document.getElementById('adminTools');
+    if(box){ this.idPreview(); this.renderIdcLayoutStage(); }
+  },
   idcLayoutZoom(){ return 1.5; },
   renderIdcLayoutStage(){
     const stage = document.getElementById('idcLayoutStage'); if(!stage) return;
@@ -4766,7 +4810,7 @@ const AEH = {
   idcLayoutPos(){
     const el = document.getElementById('idcLayoutPos'); if(!el) return;
     const L = this.idLayout(this.db.settings.idCard||{});
-    el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Details '+Math.round(L.details.x)+'%, '+Math.round(L.details.y)+'%';
+    el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Name '+Math.round(L.name.x)+'%, '+Math.round(L.name.y)+'%  ·  Details '+Math.round(L.details.x)+'%, '+Math.round(L.details.y)+'%';
   },
   idcDragStart(ev, blk){
     if(ev.button!=null && ev.button!==0) return;
@@ -4783,7 +4827,7 @@ const AEH = {
       const nx = Math.min(d.maxX, Math.max(0, d.ox + (e.clientX-d.sx)/d.mr.width*100));
       const ny = Math.min(d.maxY, Math.max(0, d.oy + (e.clientY-d.sy)/d.mr.height*100));
       d.el.style.left = nx+'%'; d.el.style.top = ny+'%';
-      if(blk==='details'){ d.el.style.width = Math.max(20, 95-nx)+'%'; }
+      if(blk==='details'||blk==='name'){ d.el.style.width = Math.max(20, 95-nx)+'%'; }
       d.nx = nx; d.ny = ny; this.idcLayoutPosLive(nx, ny, blk);
     };
     const up = ()=>{
@@ -4801,11 +4845,12 @@ const AEH = {
   idcLayoutPosLive(nx, ny, blk){
     const el = document.getElementById('idcLayoutPos'); if(!el) return;
     const L = this.idLayout(this.db.settings.idCard||{}); L[blk] = {x:nx, y:ny};
-    el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Details '+Math.round(L.details.x)+'%, '+Math.round(L.details.y)+'%';
+    el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Name '+Math.round(L.name.x)+'%, '+Math.round(L.name.y)+'%  ·  Details '+Math.round(L.details.x)+'%, '+Math.round(L.details.y)+'%';
   },
   idcLayoutReset(){
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
-    c.layout = {photo:{x:5,y:5}, qr:{x:66,y:5}, details:{x:5,y:52}};
+    c.layout = {photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}};
+    c.align = {name:'center', details:'left'};
     this.db.settings.idCard = this.idClean(c); this.saveDB(); this.renderIdcLayoutStage(); this.idPreview();
     this.toast('Card layout reset to the default positions','ok');
   },
