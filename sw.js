@@ -1,8 +1,9 @@
 /* AL AMEEN EDU HELP — service worker (PWA). Caches the app shell so the
    installed app opens fast and works offline for the shell; the app data
-   itself still syncs through Firebase when online. */
-const CACHE = 'aeh-v30';
-const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+   itself still syncs through Firebase when online.
+   v31: home-screen icons changed to the institution logo (AL's photo logo). */
+const CACHE = 'aeh-v31';
+const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
