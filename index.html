@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v30 (Admin Email + Login Privacy)</title>
+<title>AL AMEEN EDU HELP — v31 (Mobile Login + Zoom)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -612,6 +612,17 @@ body.printing .install-bar{display:none!important}
   .att-day td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0;text-align:right}
   .att-day td::before{content:attr(data-label);font-weight:700;color:var(--navy);text-align:left;flex:none}
 }
+/* ---- v31: Login button at the very top on phones (installed PWA included) ---- */
+/* The site header is sticky, so this button stays at the top while scrolling.
+   Desktop keeps the LOGIN link in the nav; the bottom nav is untouched. */
+.header-login-btn{display:none}
+@media(max-width:640px){
+  .header-login-btn{display:inline-flex;align-items:center;gap:6px;flex:none;padding:9px 14px;font-size:14px;border-radius:999px}
+  /* keep brand + Login on one row at 360px */
+  header.site-header .brand-name{font-size:16px}
+  header.site-header .brand .logo{width:36px;height:36px;font-size:13px}
+  header.site-header .brand-tag{display:none}
+}
 </style>
 </head>
 <body>
@@ -648,6 +659,7 @@ body.printing .install-bar{display:none!important}
       <a href="#" onclick="AEH.scrollTo('contact')">Contact</a>
       <a href="#" onclick="AEH.openLoginModal()" style="font-weight:700;color:#F5D061">Login</a>
     </nav>
+    <button type="button" class="btn gold header-login-btn" id="headerLoginBtn" onclick="AEH.headerLoginAction()">🔑 Login</button>
   </header>
 
   <div id="marqueeBand"></div>
@@ -7004,6 +7016,28 @@ const AEH = {
     const logged = !!(admin || stu);
     app.classList.toggle('show', logged);
     pub.classList.toggle('show', !logged);
+    this.updateHeaderLoginBtn();
+  },
+  /* v31: header Login button on phones — "Login" when logged out, the
+     user's first name (taps to their Dashboard) when logged in.
+     Logout stays in the app sidebar/menu, as before. */
+  headerLoginAction(){
+    const s = this.db && this.db.session;
+    if(!s) return this.openLoginModal();
+    if(s.role==='admin') return this.enterAdmin();
+    if(s.role==='staff') return this.enterAdmin(true);
+    if(s.role==='student'){ const st=this.db.students||[]; const stu=st.find(x=>x.id===s.id); if(stu) return this.enterStudent(stu); }
+    return this.openLoginModal();
+  },
+  updateHeaderLoginBtn(){
+    const b = document.getElementById('headerLoginBtn'); if(!b) return;
+    const s = this.db && this.db.session;
+    if(!s){ b.textContent = '🔑 Login'; return; }
+    let name = 'Dashboard';
+    if(s.role==='student'){ const st=this.db.students||[]; const stu=st.find(x=>x.id===s.id); name = stu ? String(stu.name||'').split(' ')[0] : 'Student'; }
+    else if(s.role==='staff'){ name = String(s.username||'Staff').split(' ')[0]; }
+    else { name = 'Admin'; }
+    b.textContent = '👤 ' + name;
   },
   bottomNav(key){
     const admin = document.getElementById('view-admin') && document.getElementById('view-admin').classList.contains('active');
