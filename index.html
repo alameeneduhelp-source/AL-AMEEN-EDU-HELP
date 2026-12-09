@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v37 (ID Card 3D Corporate)</title>
+<title>AL AMEEN EDU HELP — v40 (Futuristic Mobile Redesign)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -37,6 +37,39 @@ label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px;font-wei
 .grid.c3{grid-template-columns:1fr 1fr 1fr}
 .grid.c4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:800px){.grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr}}
+/* ---- v40: futuristic look — premium 3D depth, glass/gloss accents ---- */
+body{background:linear-gradient(180deg,#EDF1F7,#F4F6F9 240px)}
+.card:not(.ask-hero){background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.88));border:1px solid rgba(255,255,255,.75);border-radius:14px;box-shadow:0 10px 26px rgba(11,37,69,.10),0 1px 3px rgba(11,37,69,.06)}
+.btn{transition:transform .12s ease,box-shadow .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(180deg,#EACB6E,#C9A227);box-shadow:0 4px 14px rgba(201,162,39,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:not(.outline):not(.gold):not(.danger):not(.sm){background:linear-gradient(180deg,#143C6E,#0B2545);box-shadow:0 4px 14px rgba(11,37,69,.28)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.28)}
+.dash-card,.tile,.course-card{transition:transform .18s ease,box-shadow .18s ease}
+.dash-card:hover,.tile:hover,.course-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,37,69,.14)}
+.exam-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.exam-actions .btn{flex:1;min-height:48px;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.card.ask-hero{background:linear-gradient(135deg,#0B2545,#143C6E 55%,#1B4E8A);color:#fff;border:1px solid rgba(201,162,39,.55);box-shadow:0 14px 30px rgba(11,37,69,.28)}
+.card.ask-hero h3{color:#fff}
+.card.ask-hero .muted-s{color:#C7D6E8}
+.card.ask-hero label.btn{color:var(--navy)}
+.card.ask-hero textarea{font-size:16px;border-radius:10px}
+.card.ask-hero .btn.gold{min-height:52px;font-size:16px;padding:12px 22px}
+.card.ask-hero .btn{min-height:52px}
+.card.ask-hero #dashAskResult{color:var(--text)}
+.ask-recent{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:6px;cursor:pointer}
+@media(max-width:640px){
+  #studQuickTiles{grid-template-columns:repeat(2,1fr)!important}
+  #studQuickTiles .btn{min-height:76px;font-size:16px!important;padding:18px 8px!important}
+  .btn{min-height:48px}
+  input,select,textarea{font-size:16px}
+  .card:not(.ask-hero){padding:14px}
+  #appBottomNav,#pubBottomNav{background:rgba(11,37,69,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #appBottomNav button,#pubBottomNav button{min-width:60px;min-height:52px}
+  .exam-take-actions .btn{flex:1 1 44%;min-height:52px;font-size:15px}
+  #examInstructionsPane .btn.gold{width:100%;min-height:54px;font-size:16px}
+  #examResultPane .no-print .btn{flex:1;min-height:48px}
+}
 .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 1px 4px rgba(11,37,69,.08);margin-bottom:16px}
 .badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
 .badge.blue{background:#E3ECFA;color:var(--navy)}
@@ -197,20 +230,20 @@ input[type=color]{height:38px;padding:2px 4px;cursor:pointer}
 /* ---- ID card (physical size in mm) ---- */
 .idc{--hc:#0B2545;--mc:#fff;--fc:#0B2545;--ht:#fff;--mt:#1B2A41;--ft:#fff;--ac:#C9A227;box-sizing:border-box;display:flex;flex:none;flex-direction:column;overflow:hidden;background:var(--mc);color:var(--mt);border:1.5px solid var(--hc);border-radius:3mm;font-family:Arial,Helvetica,sans-serif;vertical-align:top;margin:6px;page-break-inside:avoid;break-inside:avoid;position:relative}
 .idc-h{background:var(--hc);color:var(--ht);padding:.5mm 2mm .4mm;display:flex;flex-direction:column;gap:.3mm;align-items:stretch;border-bottom:2px solid var(--ac);flex:none;min-height:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.14)}
-.idc-hbox{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%),rgba(201,162,39,.16);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid var(--ac);border-radius:1.5mm;padding:.4mm 1.5mm;display:flex;gap:1.5mm;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.idc-hbox{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 45%),radial-gradient(130% 100% at 15% 0%,rgba(255,255,255,.30),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(201,162,39,.30),rgba(201,162,39,.14));background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 45%),radial-gradient(130% 100% at 15% 0%,rgba(255,255,255,.30),rgba(255,255,255,0) 55%),linear-gradient(180deg,color-mix(in srgb,var(--ac) 32%,#FFFFFF),color-mix(in srgb,var(--ac) 16%,transparent));border:1px solid var(--ac);border-radius:1.5mm;padding:.4mm 1.5mm;display:flex;gap:1.5mm;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.10)}
 .idc-logo{width:5.5mm;height:5.5mm;border-radius:2mm;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;overflow:hidden;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}.idc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .idc-ht{min-width:0;flex:1}.idc-school{font-weight:900;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.25)}.idc-sub{font-size:7px;opacity:.9;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .idc-hmeta{display:flex;flex-wrap:wrap;gap:0 1.2mm;align-items:baseline;justify-content:center;font-size:6.5px;opacity:.92;line-height:1.25;margin-top:.2mm}
 .idc-hmeta-i{white-space:nowrap}.idc-hsep{opacity:.6}
 .idc-hphone{font-weight:800;font-size:8px;letter-spacing:.02em;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:1px}
-.idc-tagbox{border:1px solid var(--ac);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0)),rgba(201,162,39,.08);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0)),color-mix(in srgb,var(--ac) 8%,transparent);border-radius:1mm;padding:.15mm 1.5mm;font-size:6.5px;font-style:italic;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.idc-tagbox{border:1px solid var(--ac);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0)),rgba(201,162,39,.14);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0)),color-mix(in srgb,var(--ac) 14%,transparent);border-radius:1mm;padding:.15mm 1.5mm;font-size:6.5px;font-style:italic;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45)}
 .idc-coach{font-size:6px;font-weight:800;letter-spacing:.03em;text-align:center;line-height:1.2}
 .idc-addr{font-size:6.5px;line-height:1.15;text-align:center;opacity:.94;overflow-wrap:break-word}
-.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);background:linear-gradient(165deg,color-mix(in srgb,var(--hc) 7%,var(--mc)),var(--mc) 45%,color-mix(in srgb,var(--ac) 9%,var(--mc)));color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
-.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word;text-shadow:0 1px 2px rgba(0,0,0,.14)}
+.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 42%),linear-gradient(165deg,color-mix(in srgb,var(--hc) 7%,var(--mc)),var(--mc) 45%,color-mix(in srgb,var(--ac) 9%,var(--mc)));color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
+.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 60%)}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word;text-shadow:0 1px 2px rgba(0,0,0,.14)}
 .idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-photo{width:17mm;height:21mm;background:linear-gradient(160deg,#F4F8FF,#DCE8FA);color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:2px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
 .idc.portrait .idc-photo{width:22mm;height:27mm}.idc-photo.ph-rounded{border-radius:2mm}.idc-photo.ph-circle{border-radius:50%;width:19mm;height:19mm}.idc-photo.ph-square{border-radius:0}
-.idc-qr{flex:none;overflow:hidden;background:#fff;border:1px solid var(--ac);border-radius:1mm;box-shadow:0 2px 6px rgba(10,37,64,.28)}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
+.idc-qr{flex:none;overflow:hidden;background:#fff;border:1px solid var(--ac);border-radius:1mm;box-shadow:0 3px 9px rgba(10,37,64,.34)}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
 .idc-f{background:var(--fc);background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 72%,#FFFFFF),var(--fc) 55%);color:var(--ft);font-size:8px;text-align:center;padding:1.5mm 2mm 1mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7mm;min-height:5mm;border-top:1px solid var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.idc-sign{height:6mm;background:#fff;border-radius:1mm;padding:0 1mm}.idc-ftext{font-size:7px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.idc-dir{display:flex;align-items:center;justify-content:center;gap:2mm;max-width:100%}.idc-dirmeta{text-align:left;line-height:1.15;min-width:0}.idc-dirname{font-weight:800;font-size:8.5px;white-space:nowrap;text-transform:none}.idc-dirrole{font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.idc-signline{display:inline-block;width:14mm;height:6mm;border-bottom:1px solid currentColor;flex:none}
 .idc-list{margin:0;padding-left:4mm;line-height:1.3}.idc-pair{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.id-sheet{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm}
 .idc.d-modern{border-radius:3mm;border-left:2.5mm solid var(--ac)}.idc.d-modern .idc-h{border-bottom:0;background:var(--mc);color:var(--hc)}.idc.d-modern .idc-sub{opacity:.75}.idc.d-modern .idc-logo{background:var(--hc)}.idc.d-modern .idc-h{border-bottom:1px solid #E1E7F1}
@@ -337,6 +370,12 @@ html.dark .btn.outline{background:transparent;color:#E4EAF5;border-color:#40557D
 @media(max-width:640px){.btn.sm{min-height:40px}.tab{min-height:42px}.routine-grid{grid-template-columns:repeat(6,150px)}}
 @media print{.slip{page-break-inside:avoid}.tabs{display:none}}
 .yt-shield{position:absolute;left:0;top:0;width:100%;height:56px;z-index:2}
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:#C0392B;color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:20px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:livepulse 1.2s infinite}
+@keyframes livepulse{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+.live-player{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.live-player iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 #modalLessons .modal{max-width:820px!important}
 
 /* ---- v2 additions ---- */
@@ -463,7 +502,7 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-h{padding:.5mm 2mm .4mm;letter-spacing:.02em}
 .idc-school{letter-spacing:.03em}
 .idc-m{padding:2.2mm 2.6mm}
-.idc-photo{box-shadow:0 3px 8px rgba(10,37,64,.30),inset 0 0 0 1px rgba(255,255,255,.55)}
+.idc-photo{box-shadow:0 4px 12px rgba(10,37,64,.38),inset 0 0 0 1px rgba(255,255,255,.65)}
 .idc-f{letter-spacing:.06em;text-transform:uppercase;font-size:7.5px}
 .id-design-btn{border-radius:12px}
 .id-design-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -709,6 +748,9 @@ body.printing .install-bar{display:none!important}
     </div>
   </div>
 
+  <div class="container" id="liveClassBand"></div>
+  <div class="container" id="videoLibraryBand"></div>
+
   <div class="container" id="register">
     <h2>Student Self-Registration — Register Yourself</h2>
     <div class="card" style="margin-bottom:12px"><b>No need to visit the office first.</b><div style="font-size:13px;color:var(--muted);margin-top:4px">Fill this form yourself with your photo. The institution will approve it, and then you can log in with your admission number. Your monthly fee is set here — every student has their own fee.</div></div>
@@ -920,11 +962,13 @@ body.printing .install-bar{display:none!important}
         <a class="side-sublink" data-v="results" onclick="AEH.showAdminView('results')"><span class="ic g3">🏅</span>Results &amp; Marksheets</a>
         <a class="side-sublink" data-v="anscheck" onclick="AEH.showAdminView('anscheck')"><span class="ic g7">✍️</span>Answer Checker</a>
       </div>
-      <a class="side-link" data-grp="Online" id="grpBtnOnline" onclick="AEH.toggleSideGroup('Online')"><span class="ic g9">🤖</span><span class="lbl">Online Exam &amp; Courses</span><span class="grp-cnt" title="4 options">4</span><span class="chev" id="chevOnline">⌄</span></a>
+      <a class="side-link" data-grp="Online" id="grpBtnOnline" onclick="AEH.toggleSideGroup('Online')"><span class="ic g9">🤖</span><span class="lbl">Online Exam &amp; Courses</span><span class="grp-cnt" title="6 options">6</span><span class="chev" id="chevOnline">⌄</span></a>
       <div class="side-group" id="groupOnline">
         <a class="side-sublink" data-v="exams" onclick="AEH.showAdminView('exams')"><span class="ic g7">📝</span>Online Exams<span class="cnt" id="cntExams">0</span></a>
         <a class="side-sublink" data-v="examcentre" onclick="AEH.showAdminView('examcentre')"><span class="ic g6">🏆</span>Exam Centre</a>
         <a class="side-sublink" data-v="courses" onclick="AEH.showAdminView('courses')"><span class="ic g2">🎥</span>Courses<span class="cnt" id="cntCourses">0</span></a>
+        <a class="side-sublink" data-v="liveclass" onclick="AEH.showAdminView('liveclass')"><span class="ic g9">📺</span>Live Class</a>
+        <a class="side-sublink" data-v="videolib" onclick="AEH.showAdminView('videolib')"><span class="ic g9">🎬</span>Video Library</a>
         <a class="side-sublink" data-v="notes" onclick="AEH.showAdminView('notes')"><span class="ic g5">📄</span>Study Notes (PDF/HTML)</a>
       </div>
       <a class="side-link" data-grp="Staff" id="grpBtnStaff" onclick="AEH.toggleSideGroup('Staff')"><span class="ic g6">🧑‍🏫</span><span class="lbl">Staff</span><span class="cnt" id="cntStaff">0</span><span class="grp-cnt" title="2 options">2</span><span class="chev" id="chevStaff">⌄</span></a>
@@ -938,10 +982,9 @@ body.printing .install-bar{display:none!important}
         <a class="side-sublink" data-v="demand" onclick="AEH.showAdminView('demand')"><span class="ic g7">📄</span>Demand Slips</a>
         <a class="side-sublink" data-v="finance" onclick="AEH.showAdminView('finance')"><span class="ic g3">📈</span>Finance Suite</a>
       </div>
-      <a class="side-link" data-grp="School" id="grpBtnSchool" onclick="AEH.toggleSideGroup('School')"><span class="ic g2">🏢</span><span class="lbl">Institution Management</span><span class="grp-cnt" title="3 options">3</span><span class="chev" id="chevSchool">⌄</span></a>
+      <a class="side-link" data-grp="School" id="grpBtnSchool" onclick="AEH.toggleSideGroup('School')"><span class="ic g2">🏢</span><span class="lbl">Institution Management</span><span class="grp-cnt" title="2 options">2</span><span class="chev" id="chevSchool">⌄</span></a>
       <div class="side-group" id="groupSchool">
         <a class="side-sublink" data-v="mgmt" onclick="AEH.showAdminView('mgmt')"><span class="ic g2">🧭</span>Management Suite</a>
-        <a class="side-sublink" data-v="inventory" onclick="AEH.showAdminView('inventory')"><span class="ic g7">📦</span>Inventory</a>
         <a class="side-sublink" data-v="library" onclick="AEH.showAdminView('library')"><span class="ic g5">📚</span>Library</a>
       </div>
       <a class="side-link" data-v="reports" onclick="AEH.showAdminView('reports')"><span class="ic g1">📊</span><span class="lbl">Reports &amp; Insights</span></a>
@@ -1077,6 +1120,8 @@ body.printing .install-bar{display:none!important}
           <div id="ecTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
           <div id="ecBody"></div>
         </div>
+        <div class="subview" id="adm-liveclass"></div>
+        <div class="subview" id="adm-videolib"></div>
         <div class="subview" id="adm-notes"></div>
         <div class="subview" id="adm-attqr"></div>
         <div class="subview" id="adm-examsetup"></div>
@@ -1095,7 +1140,6 @@ body.printing .install-bar{display:none!important}
         <div class="subview" id="adm-demand"></div>
         <div class="subview" id="adm-finance"></div>
         <div class="subview" id="adm-mgmt"></div>
-        <div class="subview" id="adm-inventory"></div>
         <div class="subview" id="adm-library"></div>
         <div class="subview" id="adm-reports"></div>
         <div class="subview" id="adm-comms"></div>
@@ -1161,6 +1205,7 @@ body.printing .install-bar{display:none!important}
                 <div class="field"><label>Address</label><input name="address" id="sAddress"></div>
                 <div class="field"><label>Phone</label><input name="phone" id="sPhone"></div>
                 <div class="field"><label>WhatsApp</label><input name="whatsapp" id="sWhatsapp"></div>
+                <div class="field"><label>YouTube Channel (for Live Class)</label><input name="youtubeChannel" id="sYoutubeChannel" placeholder="Channel link, @handle or UC channel ID"></div>
                 <div class="field"><label>Email</label><input name="email" id="sEmail"></div>
                  <div class="field"><label>Admin Login Email</label><input name="adminEmail" id="sAdminEmail" type="email" placeholder="alameeneduhelp@gmail.com"></div>
                  <div class="field"><label>Admin Password (DDMMYYYY)</label><input name="adminPassword" id="sAdminPassword" type="password" inputmode="numeric" maxlength="8" placeholder="e.g. 12022013 — leave blank to keep the current password"><div class="muted-s" id="adminPwStatus"></div></div>
@@ -1224,6 +1269,8 @@ body.printing .install-bar{display:none!important}
       <a class="side-link" data-sv="profile" onclick="AEH.showStudentView('profile')"><span class="ic g2">👤</span><span class="lbl">My Profile</span></a>
       <a class="side-link" data-sv="idcard" onclick="AEH.showStudentView('idcard')"><span class="ic g9">🪪</span><span class="lbl">My ID Card</span></a>
       <a class="side-link" data-sv="courses" onclick="AEH.showStudentView('courses')"><span class="ic g9">🎥</span><span class="lbl">My Courses</span></a>
+      <a class="side-link" data-sv="liveclass" onclick="AEH.showStudentView('liveclass')"><span class="ic g9">📺</span><span class="lbl">Live Class</span></a>
+      <a class="side-link" data-sv="videolib" onclick="AEH.showStudentView('videolib')"><span class="ic g9">🎬</span><span class="lbl">Video Library</span></a>
       <a class="side-link" data-sv="studynotes" onclick="AEH.showStudentView('studynotes')"><span class="ic g5">📄</span><span class="lbl">Study Notes</span></a>
       <a class="side-link" data-sv="exams" onclick="AEH.showStudentView('exams')"><span class="ic g7">📝</span><span class="lbl">Online Exams</span></a>
       <a class="side-link" data-sv="answercheck" onclick="AEH.showStudentView('answercheck')"><span class="ic g7">✍️</span><span class="lbl">Answer Checker</span></a>
@@ -1247,6 +1294,7 @@ body.printing .install-bar{display:none!important}
           <h2>My Dashboard</h2>
           <div class="dash-cards" id="studDashCards"></div>
           <div id="studQuickTiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
+          <div class="card ask-hero" id="studAskHero" style="margin-bottom:16px"></div>
           <div class="dash-cards" id="studExamCards"></div>
           <div class="card" id="studRecentActivity"></div>
           <button class="btn gold" onclick="AEH.openWhatsApp()" data-i18n="needHelp">Need Help?</button>
@@ -1282,12 +1330,12 @@ body.printing .install-bar{display:none!important}
                 <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px"><span id="qProgressLbl"></span><span id="qMarksLbl"></span></div>
                 <div id="qText" class="qbox" style="font-weight:600;margin-bottom:14px;font-size:16px;line-height:1.7"></div>
                 <div id="qOptions" class="qbox"></div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-                  <button class="btn sm outline" onclick="AEH.examPrev()">← Previous</button>
+                <div class="exam-take-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+                  <button class="btn outline" onclick="AEH.examPrev()">← Previous</button>
                   <button class="btn sm outline" onclick="AEH.examClear()">Clear Response</button>
                   <button class="btn sm outline" id="btnMark" onclick="AEH.examMark()">Mark for Review</button>
-                  <button class="btn sm" onclick="AEH.examNext()">Save &amp; Next →</button>
-                  <button class="btn sm gold" style="margin-left:auto" onclick="AEH.confirmSubmit()">Submit Exam</button>
+                  <button class="btn" onclick="AEH.examNext()">Save &amp; Next →</button>
+                  <button class="btn gold" style="margin-left:auto" onclick="AEH.confirmSubmit()">✓ Submit Exam</button>
                 </div>
               </div>
               <div class="card">
@@ -1347,6 +1395,8 @@ body.printing .install-bar{display:none!important}
             <div id="cdPaneProgress" style="display:none"><div class="card" id="cdProgressContent"></div></div>
           </div>
         </div>
+        <div class="subview" id="stu-liveclass"></div>
+        <div class="subview" id="stu-videolib"></div>
         <div class="subview" id="stu-leaderboard"><h2 data-i18n="leaderboard">Leaderboard</h2><div id="studLeaderboardBox"></div></div>
         <div class="subview" id="stu-examhist"><h2 data-i18n="myResults">My Results</h2><div class="card" id="studResultsList"></div></div>
         <div class="subview" id="stu-answercheck"></div>
@@ -1760,7 +1810,7 @@ const CloudSync = {
     if(document.querySelector('.modal-bg.active') || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return;
     this._pend=false;
     try{ const a=document.querySelector('#view-admin.active .subview.active'), s=document.querySelector('#view-student.active .subview.active');
-      if(a && a.id.indexOf('adm-')===0) AEH.showAdminView(a.id.slice(4)); else if(s && s.id.indexOf('stu-')===0) AEH.showStudentView(s.id.slice(4)); }catch(err){}
+      if(a && a.id.indexOf('adm-')===0) AEH.showAdminView(a.id.slice(4)); else if(s && s.id.indexOf('stu-')===0) AEH.showStudentView(s.id.slice(4)); else if(document.querySelector('#view-site.active')) AEH.renderPublicExtras(); }catch(err){}
   },
   push(){ if(!this.enabled) return; clearTimeout(this._t); this._t=setTimeout(()=>this._push(),800); },
   pushNow(){ if(!this.enabled) return; clearTimeout(this._t); this._push(); },
@@ -2384,7 +2434,7 @@ const AEH = {
       '<div class="muted-s" style="margin:6px 0">USB / Bluetooth QR scanners work like a keyboard — click the box and scan. '+(this.db.settings.lateAfter?'Students scanning after '+this.esc(this.db.settings.lateAfter)+' are marked Late.':'Set a “late after” time in Settings → Academic to mark late arrivals.')+'</div>'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="qrCamBtn" onclick="AEH.qrCamera()">📷 Start camera scan</button><label class="btn outline" style="margin:0;cursor:pointer">🖼 Scan from photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="AEH.qrScanPhoto(this)"></label></div>'+
       (secure?'':'<div class="demo-note" style="margin-top:8px">Live camera needs a secure page (https:// or this file opened directly from your device). “Scan from photo” works everywhere.</div>')+
-      '<div id="qrCamBox" style="display:none;margin-top:8px;position:relative;max-width:360px"><video id="qrVideo" playsinline muted autoplay style="width:100%;border-radius:10px;background:#000"></video><div style="position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.18)"></div><div class="muted-s" id="qrCamStatus" style="margin-top:4px">Point the camera at the QR code on the ID card.</div></div><div id="qrResult" style="margin-top:10px" role="status" aria-live="polite"></div></div>'+
+      '<div style="display:flex;gap:8px;margin:8px 0"><button class="btn sm" id="qrCamSwitch" onclick="AEH.qrSwitchCamera()">🔄 Switch to front camera</button></div><div id="qrCamBox" style="display:none;margin-top:8px;position:relative;max-width:360px"><video id="qrVideo" playsinline muted autoplay style="width:100%;border-radius:10px;background:#000"></video><div style="position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.18)"></div><div class="muted-s" id="qrCamStatus" style="margin-top:4px">Point the camera at the QR code on the ID card.</div></div><div id="qrResult" style="margin-top:10px" role="status" aria-live="polite"></div></div>'+
       '<div class="card"><h4 style="margin-top:0">Scanned today</h4><div id="qrList"></div></div></div>';
     this.qrRefreshList(); setTimeout(()=>{ const i = document.getElementById('qrInput'); if(i) i.focus(); },50);
   },
@@ -2416,9 +2466,9 @@ const AEH = {
     if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ fail(window.isSecureContext===false ? 'The camera is blocked because this page is not secure. Open the site with https://, or use “Scan from photo”.' : 'This browser cannot open the camera. Use “Scan from photo” or a QR scanner device.'); return; }
     btn.disabled = true; btn.textContent = 'Opening camera…';
     try{
-      let stream; try{ stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false}); }catch(e1){ if(e1 && (e1.name==='OverconstrainedError'||e1.name==='NotFoundError'||e1.name==='TypeError')) stream = await navigator.mediaDevices.getUserMedia({video:true, audio:false}); else throw e1; }
+      let stream; try{ stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:this._qrFacing||'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false}); }catch(e1){ if(e1 && (e1.name==='OverconstrainedError'||e1.name==='NotFoundError'||e1.name==='TypeError')) stream = await navigator.mediaDevices.getUserMedia({video:true, audio:false}); else throw e1; }
       this._qrStream = stream; const v = document.getElementById('qrVideo'); if(!v){ stream.getTracks().forEach(t=>t.stop()); this._qrStream = null; return; }
-      v.srcObject = stream; v.muted = true; box.style.display = 'block'; await v.play(); btn.disabled = false; btn.textContent = '⏹ Stop camera';
+      v.srcObject = stream; v.muted = true; box.style.display = 'block'; await v.play(); btn.disabled = false; btn.textContent = '⏹ Stop camera'; const sw = document.getElementById('qrCamSwitch'); if(sw) sw.textContent = '🔄 Switch to '+(this._qrFacing==='environment'?'front':'back')+' camera';
       let native = null; if('BarcodeDetector' in window){ try{ native = new BarcodeDetector({formats:['qr_code']}); }catch(e2){ native = null; } }
       const cv = document.createElement('canvas'); const cx = cv.getContext('2d', {willReadFrequently:true}); let last = '', lastAt = 0, busy = false, frames = 0;
       if(st) st.textContent = 'Point the camera at the QR code on the ID card.';
@@ -2434,6 +2484,16 @@ const AEH = {
     }catch(err){ this.qrStop(); const n = err && err.name; fail(n==='NotAllowedError'||n==='PermissionDeniedError' ? 'Camera permission was denied. Allow the camera for this site in the browser settings, then try again — or use “Scan from photo”.' : (n==='NotFoundError' ? 'No camera was found on this device.' : (n==='NotReadableError' ? 'The camera is being used by another app. Close it and try again.' : 'Could not open the camera ('+(n||'error')+'). Use “Scan from photo” instead.'))); }
   },
   qrStop(){ clearInterval(this._qrTimer); this._qrTimer = null; if(this._qrStream){ this._qrStream.getTracks().forEach(t=>t.stop()); this._qrStream = null; } const v = document.getElementById('qrVideo'); if(v) v.srcObject = null; const b = document.getElementById('qrCamBox'); if(b) b.style.display = 'none'; const btn = document.getElementById('qrCamBtn'); if(btn){ btn.disabled = false; btn.textContent = '📷 Start camera scan'; } },
+  qrSwitchCamera(){
+    const next = (this._qrFacing||'environment')==='environment' ? 'user' : 'environment';
+    this._qrFacing = next;
+    const sw = document.getElementById('qrCamSwitch'); if(sw) sw.textContent = '🔄 Switch to '+(next==='environment'?'front':'back')+' camera';
+    if(!this._qrStream){ this.toast('Camera set to '+(next==='environment'?'back':'front')+' — tap Start camera scan','ok'); return; }
+    if(this._qrTimer){ clearInterval(this._qrTimer); this._qrTimer = null; }
+    this._qrStream.getTracks().forEach(t=>t.stop()); this._qrStream = null;
+    const v = document.getElementById('qrVideo'); if(v) v.srcObject = null;
+    this.qrCamera();
+  },
   /* =====================================================================
      FILES (IndexedDB) · COURSES (rewritten, safer) · STUDY NOTES (PDF / HTML)
      Large files live in IndexedDB — the 5 MB localStorage limit does not apply to them.
@@ -3729,6 +3789,64 @@ const AEH = {
   /* ===== v2: lessons = video + materials · subject-wise courses · ID card extra fields ===== */
   _matDraft:[],
   extractYouTubeId(url){ url = String(url||'').trim(); if(/^[A-Za-z0-9_-]{11}$/.test(url)) return url; const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/); return m ? m[1] : null; },
+  /* ---------- Live Class (YouTube) ---------- */
+  parseYouTubeChannel(input){
+    const v = String(input||'').trim(); if(!v) return null;
+    let m = v.match(/^UC[A-Za-z0-9_-]{22}$/); if(m) return {id:m[0], handle:'', url:'https://www.youtube.com/channel/'+m[0]};
+    m = v.match(/(?:youtube\.com|youtu\.be)\/channel\/(UC[A-Za-z0-9_-]{22})/); if(m) return {id:m[1], handle:'', url:'https://www.youtube.com/channel/'+m[1]};
+    m = v.match(/(?:youtube\.com\/@|@)([A-Za-z0-9_.-]+)/); if(m){ const h=m[1].replace(/\.+$/,''); return {id:'', handle:'@'+h, url:'https://www.youtube.com/@'+h}; }
+    m = v.match(/youtube\.com\/c\/([A-Za-z0-9_.-]+)/); if(m) return {id:'', handle:m[1], url:'https://www.youtube.com/c/'+m[1]};
+    m = v.match(/youtube\.com\/user\/([A-Za-z0-9_.-]+)/); if(m) return {id:'', handle:m[1], url:'https://www.youtube.com/user/'+m[1]};
+    return null;
+  },
+  liveChannelUrl(){ const st=this.db.settings; if(st.youtubeChannelId) return 'https://www.youtube.com/channel/'+st.youtubeChannelId; if(st.youtubeHandle) return 'https://www.youtube.com/'+(String(st.youtubeHandle).charAt(0)==='@' ? st.youtubeHandle : 'c/'+st.youtubeHandle); return ''; },
+  liveWatchUrl(){ const u=this.liveChannelUrl(); return u ? u+'/live' : ''; },
+  liveEmbedUrl(){ const st=this.db.settings; if(!st.youtubeChannelId) return ''; const d = st.youtubePrivacyMode!==false ? 'https://www.youtube-nocookie.com/embed/' : 'https://www.youtube.com/embed/'; return d+'live_stream?channel='+st.youtubeChannelId; },
+  liveScheduleMs(it){ if(!it || !/^\d{4}-\d{2}-\d{2}$/.test(it.date||'') || !/^\d{2}:\d{2}$/.test(it.time||'')) return null; const ms = Date.parse(it.date+'T'+it.time+':00+05:30'); return isNaN(ms)?null:ms; },
+  liveClassState(nowMs, cls){
+    const st=this.db.settings; const now = nowMs||Date.now();
+    const list = (Array.isArray(st.liveSchedule)?st.liveSchedule:[]).map(x=>Object.assign({},x,{_ms:this.liveScheduleMs(x)})).filter(x=>x._ms!=null).sort((a,b)=>a._ms-b._ms);
+    const hasChannel = !!(st.youtubeChannelId || st.youtubeHandle);
+    const pick = (arr)=>{ if(!arr.length) return null; if(cls){ const m=arr.find(x=>x.cls===cls); if(m) return m; } return arr[0]; };
+    const cur = pick(list.filter(x=>now>=x._ms && now<x._ms+2*60*60*1000));
+    const next = pick(list.filter(x=>x._ms>=now));
+    const live = !!(st.liveNow || cur);
+    let embed = '';
+    if(live){
+      if(cur && cur.videoUrl){ const vid=this.extractYouTubeId(cur.videoUrl); if(vid){ const d = st.youtubePrivacyMode!==false ? 'https://www.youtube-nocookie.com/embed/' : 'https://www.youtube.com/embed/'; embed = d+vid+'?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1'; } }
+      if(!embed) embed = this.liveEmbedUrl();
+    }
+    return {hasChannel:hasChannel, channelId:st.youtubeChannelId||'', handle:st.youtubeHandle||'', watchUrl:this.liveWatchUrl(), live:live, liveClass:cur||null, next:next, embedUrl:embed, liveNow:!!st.liveNow};
+  },
+  liveClassPanel(nowMs, cls, pub){
+    const s=this.liveClassState(nowMs, cls);
+    const watchBtn = s.watchUrl ? '<a class="btn gold" target="_blank" rel="noopener" href="'+this.esc(s.watchUrl)+'">Watch on YouTube</a>' : '';
+    const head = '<h2>Live Class</h2>';
+    if(!s.hasChannel) return head+'<div class="card"><div class="empty">Live classes are not set up yet.<br>Add your YouTube channel link in Institution Settings to start live classes.</div></div>';
+    if(s.live){
+      const what = s.liveClass ? ('Class '+this.esc(s.liveClass.cls)+' — '+this.esc(s.liveClass.subject)) : 'Live now';
+      const player = s.embedUrl ? '<div class="live-player"><iframe src="'+this.esc(s.embedUrl)+'" title="Live class" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' : '<div class="card"><div class="empty">This channel is live now — watch it on YouTube.</div></div>';
+      return head+'<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="live-badge"><span class="live-dot"></span>LIVE</span><b>'+this.esc(what)+'</b></div><div style="margin-top:10px">'+player+'</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+watchBtn+'</div></div>';
+    }
+    const nx = s.next ? '<div class="card" style="margin-top:10px"><b>Next live class</b><div class="muted-s" style="margin-top:4px">Class '+this.esc(s.next.cls)+' — '+this.esc(s.next.subject)+'<br>'+this.esc(this.fmtDate(s.next.date))+' at '+this.esc(s.next.time)+'</div></div>' : '<div class="card" style="margin-top:10px"><div class="muted-s">No live class scheduled yet.</div></div>';
+    return head+'<div class="card"><span class="badge">Not live right now</span><div class="muted-s" style="margin-top:8px">No live class is running at the moment. Join the next one below, or watch the channel on YouTube.</div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+watchBtn+'</div></div>'+nx;
+  },
+  stuLiveClass(s){ return this.liveClassPanel(Date.now(), s ? s.cls : null, false); },
+  videoLibraryGroups(list){
+    const order = (typeof CLASSES!=='undefined'?CLASSES:['V','VI','VII','VIII','IX','X','XI','XII']);
+    const byCls = {};
+    (Array.isArray(list)?list:[]).forEach(v=>{ const c=v.cls||''; (byCls[c]=byCls[c]||[]).push(v); });
+    const classes = Object.keys(byCls).sort((a,b)=>{ const ia=order.indexOf(a), ib=order.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib) || String(a).localeCompare(String(b)); });
+    return classes.map(c=>{
+      const bySub={}; byCls[c].forEach(v=>{ const s2=v.subject||'General'; (bySub[s2]=bySub[s2]||[]).push(v); });
+      return {cls:c, subjects:Object.keys(bySub).sort().map(s2=>({subject:s2, items:bySub[s2]}))};
+    });
+  },
+  videoEmbedUrl(v){ const id=this.extractYouTubeId((v&&(v.youtubeUrl||v.youtubeId))||''); if(!id) return ''; const d=this.db.settings.youtubePrivacyMode!==false?'https://www.youtube-nocookie.com/embed/':'https://www.youtube.com/embed/'; return d+id+'?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1'; },
+  videoCard(v){ const em=this.videoEmbedUrl(v); return '<div class="card"><b>'+this.esc(v.title)+'</b><div class="muted-s" style="margin:4px 0 8px">Class '+this.esc(v.cls)+' — '+this.esc(v.subject)+'</div>'+(em?'<div class="live-player"><iframe src="'+this.esc(em)+'" title="'+this.esc(v.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>':'<div class="empty">Video link not playable</div>')+(v.description?'<div class="muted-s" style="margin-top:8px">'+this.esc(v.description)+'</div>':'')+'</div>'; },
+  videoGroupHTML(g){ return '<h3 style="margin:18px 0 8px">Class '+this.esc(g.cls)+'</h3>'+g.subjects.map(s2=>'<h4 style="margin:12px 0 8px">'+this.esc(s2.subject)+'</h4><div class="vid-grid">'+s2.items.map(v=>this.videoCard(v)).join('')+'</div>').join(''); },
+  videoLibraryPanel(){ const groups=this.videoLibraryGroups(this.db.videos); if(!groups.length) return '<h2>Video Library</h2><div class="card"><div class="empty">No videos in the library yet.<br>Recorded classes will appear here once the admin adds them.</div></div>'; return '<h2>Video Library</h2>'+groups.map(g=>this.videoGroupHTML(g)).join(''); },
+  stuVideoLibrary(s){ const groups=this.videoLibraryGroups(this.db.videos); if(!groups.length) return this.videoLibraryPanel(); const mine=s&&s.cls?groups.find(g=>g.cls===s.cls):null; const ordered=mine?[mine].concat(groups.filter(g=>g!==mine)):groups; return '<h2>Video Library</h2>'+ordered.map(g=>this.videoGroupHTML(g)).join(''); },
   extractGDriveId(url){ url = String(url||'').trim(); if(/^[a-zA-Z0-9_-]{15,}$/.test(url)) return url; if(!/^https:\/\/(drive|docs)\.google\.com\//i.test(url)) return null; const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/); return m ? m[1] : null; },
   lessonIcon(type){ return {youtube:'🎥',pdf:'📄',html:'🌐',simulation:'🧪',mp4:'▶',gdrive:'🔗',none:'📚'}[type]||'🎥'; },
   matIcon(k){ return {simulation:'🧪',simcode:'🧪',html:'🌐',pdf:'📄',text:'📝',link:'🔗'}[k]||'📎'; },
@@ -3815,9 +3933,11 @@ const AEH = {
     document.getElementById('stuCourseListView').style.display = 'block'; document.getElementById('stuCourseDetailView').style.display = 'none';
     const list = this.db.courses.filter(c=>this.courseVisibleTo(stu,c)).filter(c=>!q || (c.title||'').toLowerCase().includes(q) || (c.subject||'').toLowerCase().includes(q) || c.lessons.some(l=>(l.title||'').toLowerCase().includes(q)));
     const el = document.getElementById('studentCourseList'); el.className = ''; if(!list.length){ el.innerHTML = '<div class="empty">No courses are available for your class yet.</div>'; return; }
-    const groups = {}; list.forEach(c=>{ const k = (c.subject||'').trim() || 'General'; (groups[k] = groups[k]||[]).push(c); });
-    el.innerHTML = Object.keys(groups).sort().map(sub=>'<h3 style="margin:18px 0 8px">📘 '+this.esc(sub)+' <span class="badge blue">'+groups[sub].length+'</span></h3><div class="grid c3">'+groups[sub].map(c=>{ const done = this.db.videoProgress.filter(p=>p.studentId===stu.id && p.courseId===c.id && p.completed).length; const pct = c.lessons.length ? Math.round(done/c.lessons.length*100) : 0;
-      return '<div class="course-card" tabindex="0" role="button" onclick="AEH.openCourseDetail('+this.jsq(c.id)+')" onkeydown="if(event.key===\'Enter\')AEH.openCourseDetail('+this.jsq(c.id)+')"><h4>'+this.esc(c.title)+'</h4><div class="tags"><span class="badge blue">'+this.esc(c.cls?'Class '+c.cls:'General')+'</span><span class="badge gold">'+c.lessons.length+' lesson(s)</span></div><p style="font-size:12px;color:var(--muted)">'+this.esc(c.description||'')+'</p><div class="progress-bar"><div class="fill" style="width:'+pct+'%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:4px">'+done+' / '+c.lessons.length+' completed</div></div>'; }).join('')+'</div>').join('');
+    const card = c=>{ const done = this.db.videoProgress.filter(p=>p.studentId===stu.id && p.courseId===c.id && p.completed).length; const pct = c.lessons.length ? Math.round(done/c.lessons.length*100) : 0;
+      return '<div class="course-card" tabindex="0" role="button" onclick="AEH.openCourseDetail('+this.jsq(c.id)+')" onkeydown="if(event.key===\'Enter\')AEH.openCourseDetail('+this.jsq(c.id)+')"><h4>'+this.esc(c.title)+'</h4><div class="tags"><span class="badge blue">'+this.esc(c.cls?'Class '+c.cls:'General')+'</span><span class="badge gold">'+c.lessons.length+' lesson(s)</span></div><p style="font-size:12px;color:var(--muted)">'+this.esc(c.description||'')+'</p><div class="progress-bar"><div class="fill" style="width:'+pct+'%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:4px">'+done+' / '+c.lessons.length+' completed</div></div>'; };
+    const byCls = {}; list.forEach(c=>{ const k = (c.cls||'').trim() || 'General'; (byCls[k] = byCls[k]||[]).push(c); });
+    const clsOrder = Object.keys(byCls).sort((a,b)=>{ if(a===stu.cls) return -1; if(b===stu.cls) return 1; const ia=CLASSES.indexOf(a), ib=CLASSES.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib) || String(a).localeCompare(String(b)); });
+    el.innerHTML = clsOrder.map(cls=>{ const bySub = {}; byCls[cls].forEach(c=>{ const k=(c.subject||'').trim()||'General'; (bySub[k]=bySub[k]||[]).push(c); }); return '<h3 style="margin:18px 0 8px">🎓 Class '+this.esc(cls)+(cls===stu.cls?' — your class':'')+' <span class="badge blue">'+byCls[cls].length+'</span></h3>'+Object.keys(bySub).sort().map(sub=>'<h4 style="margin:12px 0 8px">📘 '+this.esc(sub)+' <span class="badge blue">'+bySub[sub].length+'</span></h4><div class="grid c3">'+bySub[sub].map(card).join('')+'</div>').join(''); }).join('');
   },
   /* ----- ID card: extra fields + class-wise printing ----- */
   idcSources(){ return [['text','Fixed text (type below)'],['name','Student name'],['admissionNo','Admission no.'],['cls','Class'],['section','Section'],['roll','Roll no.'],['batch','Batch'],['father','Father'],['mother','Mother'],['dob','Date of birth'],['gender','Gender'],['blood','Blood group'],['mobile','Mobile'],['parentMobile','Parent mobile'],['email','Email'],['village','Village'],['district','District'],['session','Session'],['admDate','Admission date'],['religion','Religion']]; },
@@ -3933,12 +4053,12 @@ const AEH = {
   },
   examActionHtml(ex, stu){
     const s = this.examState(stu, ex), id = ex.id; let h = '';
-    if(s.inprog && s.window!=='upcoming') h += '<button class="btn sm gold" onclick="AEH.showStudentView(\'exams\');AEH.resumeExam(\''+id+'\')">Resume Exam</button> ';
+    if(s.inprog && s.window!=='upcoming') h += '<button class="btn gold" onclick="AEH.showStudentView(\'exams\');AEH.resumeExam(\''+id+'\')">▶ Resume Exam</button> ';
     else if(s.window==='upcoming') h += '<button class="btn sm" disabled>Opens '+this.fmtDateTime(s.opens)+'</button> ';
-    else if(s.canAttempt && s.window==='open') h += '<button class="btn sm gold" onclick="AEH.showStudentView(\'exams\');AEH.openExamInstructions(\''+id+'\')">'+(s.done.length?'Reattempt':'Start Exam')+'</button> ';
+    else if(s.canAttempt && s.window==='open') h += '<button class="btn gold" onclick="AEH.showStudentView(\'exams\');AEH.openExamInstructions(\''+id+'\')">▶ '+(s.done.length?'Reattempt':'Start Exam')+'</button> ';
     else if(s.window==='closed' && !s.done.length) h += '<button class="btn sm" disabled>Exam Closed</button> ';
-    if(s.done.length) h += '<button class="btn sm outline" onclick="AEH.showStudentView(\'exams\');AEH.viewLastResult(\''+id+'\')">View Result</button>';
-    return h;
+    if(s.done.length) h += '<button class="btn outline" onclick="AEH.showStudentView(\'exams\');AEH.viewLastResult(\''+id+'\')">📊 View Result</button>';
+    return '<div class="exam-actions">'+h+'</div>';
   },
   openQuestionManager(examId){
     this._currentExamId = examId;
@@ -4930,6 +5050,7 @@ const AEH = {
     const card = stage.querySelector('.idc');
     const z = this.idcLayoutZoom();
     const sc = stage.querySelector('.idc-stage-scaler'); if(sc) sc.style.transform = 'scale('+z+')';
+    if(sc && card) sc.style.width = card.offsetWidth+'px';
     // v36: the stage is border-box, so its height must cover the scaled card
     // PLUS the stage padding (10+10) and border (2) — otherwise the card's
     // footer is clipped by the stage's overflow:hidden.
@@ -5233,7 +5354,7 @@ const AEH = {
   /* =====================================================================
      STAFF PERMISSIONS (what each staff login may open)
      ===================================================================== */
-  permMap(){ return {classTeacher:['Class teacher / attendance',['attendance','attqr','classes','routine','homework','timetable']], admission:['Admissions & students',['students','enquiries','promotion','import','transfer','certificates']], fees:['Fees & accounts',['fees','demand','finance']], exams:['Examinations & results',['examsetup','admit','results']], online:['Online exams & leaderboard',['exams','examcentre']], courses:['Courses & study notes',['courses','notes']], library:['Library',['library']], inventory:['Inventory',['inventory']], notices:['Notices & messages',['notices','comms']], reports:['Reports',['reports']], website:['Website & banner',['website','director']], payroll:['Staff attendance & payroll',['attstaff','attbio','staff','payroll']]}; },
+  permMap(){ return {classTeacher:['Class teacher / attendance',['attendance','attqr','classes','routine','homework','timetable']], admission:['Admissions & students',['students','enquiries','promotion','import','transfer','certificates']], fees:['Fees & accounts',['fees','demand','finance']], exams:['Examinations & results',['examsetup','admit','results']], online:['Online exams & leaderboard',['exams','examcentre']], courses:['Courses & study notes',['courses','notes']], library:['Library',['library']], notices:['Notices & messages',['notices','comms']], reports:['Reports',['reports']], website:['Website & banner',['website','director']], payroll:['Staff attendance & payroll',['attstaff','attbio','staff','payroll']]}; },
   staffViews(){
     const base = ['dashboard']; const sess = this.db.session; if(!sess || sess.role!=='staff') return base.concat(Object.values(this.permMap()).flatMap(x=>x[1]));
     const u = this.db.users.staff.find(x=>x.username===sess.username)||{}; const st = this.db.staff.find(x=>x.username===sess.username)||{}; const perms = Array.isArray(st.perms)&&st.perms.length ? st.perms : ['classTeacher','library','notices'];
@@ -5408,7 +5529,7 @@ const AEH = {
   },
   fillSettingsForm(){
     const st = this.db.settings; this.renderAdminTools(); this.renderLogoPreview();
-    ['instName','shortName','tagline','phone','whatsapp','email','adminEmail','address','session','admPrefix','regNo','website','classesOffered','approxStudents','studentIdFormat','receiptPrefix','primaryColor','secondaryColor','principalName','udise','schoolType','village','district','state','pin','estYear','affiliation'].forEach(k=>{
+    ['instName','shortName','tagline','phone','whatsapp','youtubeChannel','email','adminEmail','address','session','admPrefix','regNo','website','classesOffered','approxStudents','studentIdFormat','receiptPrefix','primaryColor','secondaryColor','principalName','udise','schoolType','village','district','state','pin','estYear','affiliation'].forEach(k=>{
       const el = document.getElementById('s'+k[0].toUpperCase()+k.slice(1)); if(el) el.value = st[k]||(k==='primaryColor'?'#0B2545':(k==='secondaryColor'?'#C9A227':''));
     });     const apEl = document.getElementById('sAdminPassword'); if(apEl) apEl.value = '';     const apSt = document.getElementById('adminPwStatus'); if(apSt) apSt.textContent = st.adminPassword ? 'Admin password is set. Leave blank to keep it.' : 'Admin password is NOT set yet \u2014 the demo admin login is active. Set a DDMMYYYY password here.';
     const ytChk = document.getElementById('settingsForm').querySelector('[name=youtubePrivacyMode]'); if(ytChk) ytChk.checked = st.youtubePrivacyMode!==false;
@@ -5419,9 +5540,11 @@ const AEH = {
     if(f.phone.value && !/^[0-9+\-\s]{7,15}$/.test(f.phone.value)){ this.toast('Enter a valid phone number','err'); return false; }
     if(f.email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)){ this.toast('Enter a valid email address','err'); return false; }     if(f.adminEmail && f.adminEmail.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.adminEmail.value)){ this.toast('Enter a valid admin email address','err'); return false; }     if(f.adminPassword && f.adminPassword.value && !/^\d{8}$/.test(this.normDigits(f.adminPassword.value))){ this.toast('Admin password must be a date of birth as DDMMYYYY (8 digits)','err'); return false; }
     if(f.estYear.value && !(Number(f.estYear.value)>=1800 && Number(f.estYear.value)<=new Date().getFullYear())){ this.toast('Enter a valid established year','err'); return false; }
+    const chParsed = this.parseYouTubeChannel(f.youtubeChannel ? f.youtubeChannel.value : '');
+    if(f.youtubeChannel && f.youtubeChannel.value.trim() && !chParsed){ this.toast('Enter a valid YouTube channel link, @handle or channel ID','err'); return false; }
     Object.assign(st, {instName:f.instName.value.trim(), shortName:f.shortName.value, tagline:f.tagline.value, phone:this.normalizeInstPhone(f.phone.value), whatsapp:f.whatsapp.value.replace(/[^0-9]/g,''), email:f.email.value, address:f.address.value,
       session:f.session.value.trim(), admPrefix:f.admPrefix.value.trim()||'AEH', regNo:f.regNo.value, website:f.website.value, classesOffered:f.classesOffered.value, approxStudents:f.approxStudents.value, studentIdFormat:f.studentIdFormat.value,
-      receiptPrefix:f.receiptPrefix.value, primaryColor:this.safeColor(f.primaryColor.value,'#0B2545'), secondaryColor:this.safeColor(f.secondaryColor.value,'#C9A227'), principalName:f.principalName.value, youtubePrivacyMode:f.youtubePrivacyMode.checked,
+      receiptPrefix:f.receiptPrefix.value, primaryColor:this.safeColor(f.primaryColor.value,'#0B2545'), secondaryColor:this.safeColor(f.secondaryColor.value,'#C9A227'), principalName:f.principalName.value, youtubeChannel:f.youtubeChannel?f.youtubeChannel.value.trim():'', youtubeChannelId:chParsed?chParsed.id:'', youtubeHandle:chParsed?chParsed.handle:'', youtubePrivacyMode:f.youtubePrivacyMode.checked,
       udise:f.udise.value, schoolType:f.schoolType.value, village:f.village.value, district:f.district.value, state:f.state.value, pin:f.pin.value, estYear:f.estYear.value, affiliation:f.affiliation.value});     if(f.adminEmail && f.adminEmail.value.trim()) st.adminEmail = f.adminEmail.value.trim().toLowerCase();     if(f.adminPassword && f.adminPassword.value) st.adminPassword = this.normDigits(f.adminPassword.value);
     for(const [field,key,max] of [['logoFile','logo',120],['signatureFile','signature',60],['qrFile','paymentQR',120]]){ const file = f[field].files[0]; if(file){ if(!/^image\//.test(file.type)){ this.toast('Upload an image file','err'); return false; } const d = await this.shrinkImage(file, key==='logo'?360:520, (key==='logo'?50:(key==='signature'?30:60))*1024); if(!d){ this.toast('Could not process the '+key+' image','err'); return false; } st[key] = d; } }
     if(st.session && !(st.sessions||[]).includes(st.session)) st.sessions = (st.sessions||[]).concat([st.session]);
@@ -5434,13 +5557,20 @@ const AEH = {
     const f = this.studentFee(s.id); const month = this.monthKey(); const rows = this.db.attendance.filter(a=>a.studentId===s.id && a.date.slice(0,7)===month); const present = rows.filter(a=>a.status==='Present'||a.status==='Late').length;
     const hw = this.hwFor(s).filter(h=>h.dueDate>=this.today() && !this.db.homeworkDone.some(d=>d.homeworkId===h.id && d.studentId===s.id)).length;
     document.getElementById('studDashCards').innerHTML = [['Class',s.cls],['Admission No',s.admissionNo],['Fees due',this.money(f.due)],['Attendance (this month)',rows.length?Math.round(present/rows.length*100)+'%':'-'],['Homework pending',hw],['Results published',this.db.examinations.filter(e=>e.cls===s.cls&&e.published).length]].map(c=>'<div class="dash-card"><div class="num" style="font-size:18px">'+this.esc(c[1])+'</div><div class="lbl">'+this.esc(c[0])+'</div></div>').join('');
-    const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['💰','My Fees','fees'],['✅','My Attendance','attendance'],['📝','Online Exams','exams'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','My Courses','courses'],['🪪','My ID Card','idcard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:16px 8px;font-size:15px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
+    const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['💰','My Fees','fees'],['✅','My Attendance','attendance'],['📝','Online Exams','exams'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','My Courses','courses'],['📺','Live Class','liveclass'],['🎬','Video Library','videolib'],['🪪','My ID Card','idcard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:18px 8px;font-size:16px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
+    this.renderDashAsk(s);
     const photoBlock = '<div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><div style="width:84px;height:100px;border-radius:8px;overflow:hidden;background:#E3ECFA;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800;font-size:30px">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h3 style="margin:0">'+this.esc(s.name)+'</h3><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div>';
     document.getElementById('studProfile').innerHTML = photoBlock + ['Name: '+s.name,'Admission No: '+s.admissionNo,'Class: '+s.cls,'Board: '+(s.board||'-'),"Father's Name: "+(s.father||'-'),"Mother's Name: "+(s.mother||'-'),"Guardian's Name: "+(s.guardian||s.father||'-'),'Guardian Mobile: '+(s.parentMobile||s.mobile||'-'),'Student Mobile: '+(s.mobile||'-'),'Email: '+(s.email||'-'),'Blood Group: '+(s.blood||'-'),'Religion: '+(s.religion||'-'),'Address: '+([s.village,s.district,s.state].filter(Boolean).join(', ')||'-'),'Date of Birth: '+s.dob].map(l=>'<div class="id-row" style="margin-bottom:8px">'+this.esc(l)+'</div>').join('');
     document.getElementById('studIdCardWrap').innerHTML = '<div class="idc-pair">'+this.idCardHTML(s,'qrHolder')+'</div>'; setTimeout(()=>{ this.safeRenderQR('qrHolder', s.admissionNo+'|'+s.id); this.fitIdc(); },50);
     const rel = this.db.notices.filter(n=>n.audience==='Everyone'||n.audience==='Students');
     document.getElementById('studNoticeList').innerHTML = rel.length ? rel.map(n=>'<div style="padding:10px 0;border-bottom:1px solid #EDF0F5"><b>'+this.esc(n.title)+'</b><p style="color:var(--muted);font-size:13px;margin:4px 0">'+this.esc(n.message)+'</p></div>').join('') : '<div class="empty">No notices.</div>';
-  },  /* ---------- Student list (with selection & bulk actions) ---------- */
+  },
+  renderDashAsk(s){
+    const el = document.getElementById('studAskHero'); if(!el || !s) return;
+    const asked = (this.db.aiQuestions||[]).filter(x=>x.studentId===s.id).slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+    el.innerHTML = '<h3 style="margin-top:0">🤖 Ask the AI Teacher</h3><p class="muted-s" style="margin-top:0">Type or speak any question — the AI teacher explains it in Bengali, step by step.</p><div class="field"><textarea id="dashAskQ" rows="3" placeholder="Type your question here... e.g. What is photosynthesis?"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn gold" onclick="AEH.askAiTeacher(\'dash\')">💬 Ask</button><button type="button" class="btn" id="dashAskVoiceBtn" onclick="AEH.askVoiceToggle(\'dash\')">🎤 Ask by voice</button><span id="dashAskVoiceState" class="muted-s">Tap Ask by voice and speak.</span><audio id="dashAskVoicePreview" controls style="display:none;max-width:100%"></audio></div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onclick="AEH.askTakePhoto(\'dash\')">📷 Take a photo</button><label class="btn outline" style="margin:0;cursor:pointer">🖼 Upload a photo<input type="file" id="dashAskPhotoUp" accept="image/*" style="display:none"></label><input type="file" id="dashAskPhotoCam" accept="image/*" capture="environment" style="display:none"></div><div style="margin-top:6px"><input type="file" id="dashAskAudioFile" accept="audio/*"></div><div id="dashAskResult" style="margin-top:12px"></div>'+(asked.length?'<h4 style="color:#fff;margin:14px 0 6px">My recent questions</h4>'+asked.slice(0,5).map(x=>'<button type="button" class="ask-recent" onclick="AEH.viewMyQuestion(\''+x.id+'\')"><span>'+this.esc(String(x.question||'').slice(0,70))+'</span><span>👁 View</span></button>').join(''):'');
+  },
+  /* ---------- Student list (with selection & bulk actions) ---------- */
   selectedStudentIds(){ return [...document.querySelectorAll('.stu-chk:checked')].map(x=>x.value); },
   toggleAllStudents(on){ document.querySelectorAll('.stu-chk').forEach(x=>{ x.checked = on; }); },
   bulkAction(){
@@ -5468,7 +5598,7 @@ const AEH = {
   },
   renderStudentPage(v, s){
     const el = document.getElementById('stu-'+v); if(!el) return;
-    if(v==='fees') el.innerHTML = this.stuFees(s); else if(v==='attendance') el.innerHTML = this.stuAttendance(s); else if(v==='homework') el.innerHTML = this.stuHomework(s); else if(v==='routine') el.innerHTML = this.stuRoutine(s); else if(v==='library') el.innerHTML = this.stuLibrary(s); else if(v==='results') el.innerHTML = this.stuResults(s); else if(v==='studynotes') el.innerHTML = this.stuNotes(s);
+    if(v==='fees') el.innerHTML = this.stuFees(s); else if(v==='attendance') el.innerHTML = this.stuAttendance(s); else if(v==='homework') el.innerHTML = this.stuHomework(s); else if(v==='routine') el.innerHTML = this.stuRoutine(s); else if(v==='library') el.innerHTML = this.stuLibrary(s); else if(v==='results') el.innerHTML = this.stuResults(s); else if(v==='studynotes') el.innerHTML = this.stuNotes(s); else if(v==='liveclass') el.innerHTML = this.stuLiveClass(s); else if(v==='videolib') el.innerHTML = this.stuVideoLibrary(s);
   },
   /* =====================================================================
      SCHOOL MODULES — shared helpers
@@ -5493,8 +5623,8 @@ const AEH = {
   /* A small controller so views can re-render themselves after an action. */
   adminRenderers(){
     return {transfer:'renderTransferView', certificates:'renderCertificatesView', examsetup:'renderExams', exams:'renderExamListAdmin', examcentre:'renderExamCentre', courses:'renderCourseListAdmin', notes:'renderNotes', admit:'renderAdmit', results:'renderResults', director:'renderDirector', attendance:'renderAttendance', attqr:'renderQrAttendance', attstaff:'renderStaffAttendance', attbio:'renderBioAttendance', classes:'renderClasses', routine:'renderRoutine', homework:'renderHomework',
-      timetable:'renderTimetable', payroll:'renderPayroll', fees:'renderFees', demand:'renderDemand', finance:'renderFinance', mgmt:'renderMgmt', inventory:'renderInventory', anscheck:'renderAnsCheckAdmin',
-      library:'renderLibrary', reports:'renderReports', comms:'renderComms', settings:'fillSettingsForm', registrations:'renderRegistrations'};
+      timetable:'renderTimetable', payroll:'renderPayroll', fees:'renderFees', demand:'renderDemand', finance:'renderFinance', mgmt:'renderMgmt', anscheck:'renderAnsCheckAdmin',
+      library:'renderLibrary', reports:'renderReports', comms:'renderComms', settings:'fillSettingsForm', registrations:'renderRegistrations', liveclass:'renderLiveClassAdmin', videolib:'renderVideoLibraryAdmin'};
   },
   rerender(view){ const fn = this.adminRenderers()[view]; if(fn && this[fn]) this[fn](); },
   tabsHtml(view, tabs){
@@ -5989,13 +6119,14 @@ const AEH = {
       '<div class="field"><label>Question (choose the teacher question if given)</label><select name="qid" onchange="var q=AEH.db.broadQuestions.find(x=>x.id===this.value);var t=this.form.querySelector(\'[name=question]\');if(q){t.value=q.question;t.readOnly=true;}else{t.value=\'\';t.readOnly=false;}"><option value="">— I will write my own question —</option>'+qs.map(q=>'<option value="'+this.esc(q.id)+'">'+this.esc(((q.type||'Broad')+' · '+(q.subject||'')+' · '+q.question.slice(0,60)+' ('+(q.fullMarks||10)+' marks)'))+'</option>').join('')+'</select></div></div>'+
       '<div class="field"><label>Question (optional — you can skip it)</label><textarea name="question" rows="2" placeholder="Type the question… (not needed if you send photos/PDF)"></textarea></div>'+
       '<div class="field"><label>Your answer (type it)</label><textarea name="answer" rows="5" placeholder="Type your answer here…"></textarea></div>'+
-      '<div class="field"><label>Photos of the answer pages — page after page (max 5 pages)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="file" name="photoFiles" accept="image/*" capture="environment" multiple style="flex:1;min-width:200px"><button type="button" class="btn" onclick="AEH.takePhoto()">📷 Take photo</button></div><div class="muted-s">On your phone, tap Take photo to open the camera.</div></div>'+
+      '<div class="field"><label>Photos of the answer pages — page after page (max 5 pages)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" onclick="AEH.takePhoto()">📷 Take a photo</button><label class="btn outline" style="margin:0;cursor:pointer">🖼 Choose photos to upload<input type="file" name="photoFiles" accept="image/*" multiple style="display:none"></label><input type="file" name="cameraFiles" accept="image/*" capture="environment" multiple style="display:none"></div><div class="muted-s">Take a photo with your camera, or choose photos already on your phone.</div></div>'+
       '<div class="field"><label>Or record a voice answer (max 2 minutes)</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" id="voiceRecBtn" onclick="AEH.voiceToggle()">🎤 Record voice</button><span id="voiceRecState" class="muted-s">Tap Record and speak your answer.</span><audio id="voicePreview" controls style="display:none;max-width:100%"></audio></div><div style="margin-top:6px"><input type="file" name="audioFile" accept="audio/*"></div><div class="muted-s">Or choose a recorded audio file instead of recording here.</div></div>'+
       '<div class="field"><label>Or a PDF of the full answer (better for more pages)</label><input type="file" name="pdfFile" accept="application/pdf,.pdf"></div>'+
       '<button class="btn gold" type="submit">✅ Check my answer</button></form><div id="acResult" style="margin-top:12px"></div></div>'+
-      '<div class="card" id="askAiCard"><h4 style="margin-top:0">🤖 Ask the AI Teacher</h4><p class="muted-s" style="margin-top:0">Ask any question — type it, or speak it — and the AI teacher will explain it in Bengali, step by step with examples, like ChatGPT.</p><div class="field"><label>Your question</label><textarea id="askQ" rows="2" placeholder="Type your question here... e.g. What is photosynthesis?"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn gold" onclick="AEH.askAiTeacher()">💬 Ask</button><button type="button" class="btn" id="askVoiceBtn" onclick="AEH.askVoiceToggle()">🎤 Ask by voice</button><span id="askVoiceState" class="muted-s">Tap Ask by voice and speak your question.</span><audio id="askVoicePreview" controls style="display:none;max-width:100%"></audio></div><div style="margin-top:6px"><input type="file" id="askAudioFile" accept="audio/*"></div><div class="muted-s">Or choose a recorded audio file instead of recording here.</div><div id="askResult" style="margin-top:12px"></div>'+(asked.length?'<h4 style="margin-top:12px">My questions to the AI teacher</h4>'+this.tbl(['Date','Question','AI answer'],asked.slice(0,15).map(x=>[this.esc(x.date||''),this.esc(String(x.question||'').slice(0,50)),'<button class="btn sm" onclick="AEH.viewMyQuestion(\''+x.id+'\')">👁 View</button>']),'—'):'')+'</div>'+
+      '<div class="card" id="askAiCard"><h4 style="margin-top:0">🤖 Ask the AI Teacher</h4><p class="muted-s" style="margin-top:0">Ask any question — type it, or speak it — and the AI teacher will explain it in Bengali, step by step with examples, like ChatGPT.</p><div class="field"><label>Your question</label><textarea id="askQ" rows="3" style="font-size:16px" placeholder="Type your question here... e.g. What is photosynthesis?"></textarea></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" class="btn gold" style="min-height:52px;font-size:16px;padding:12px 24px" onclick="AEH.askAiTeacher()">💬 Ask</button><button type="button" class="btn" id="askVoiceBtn" style="min-height:52px" onclick="AEH.askVoiceToggle()">🎤 Ask by voice</button><span id="askVoiceState" class="muted-s">Tap Ask by voice and speak your question.</span><audio id="askVoicePreview" controls style="display:none;max-width:100%"></audio></div><div style="margin-top:6px"><input type="file" id="askAudioFile" accept="audio/*"></div><div class="muted-s">Or choose a recorded audio file instead of recording here.</div><div style="margin-top:8px"><div class="muted-s" style="margin-bottom:6px">📷 Attach a photo of the question (optional)</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" onclick="AEH.askTakePhoto()">📷 Take a photo</button><label class="btn outline" style="margin:0;cursor:pointer">🖼 Upload a photo<input type="file" id="askPhotoUp" accept="image/*" style="display:none"></label><input type="file" id="askPhotoCam" accept="image/*" capture="environment" style="display:none"></div><div class="muted-s">Take a photo with your camera, or choose a photo already on your phone.</div></div><div id="askResult" style="margin-top:12px"></div>'+(asked.length?'<h4 style="margin-top:12px">My questions to the AI teacher</h4>'+this.tbl(['Date','Question','AI answer'],asked.slice(0,15).map(x=>[this.esc(x.date||''),this.esc(String(x.question||'').slice(0,50)),'<button class="btn sm" onclick="AEH.viewMyQuestion(\''+x.id+'\')">👁 View</button>']),'—'):'')+'</div>'+
       '<div class="card"><h4 style="margin-top:0">My submitted answers</h4>'+(mine.length?this.tbl(['Date','Question','Marks','Status','AI answer'],mine.slice(0,15).map(a=>[this.esc(a.date||''),this.esc(String(a.question||'').slice(0,50)),a.score==null?'-':(a.score+' / '+(a.full||10)),this.esc(a.status||''),(a.aiFeedback||a.audio||a.remarks)?'<button class="btn sm" onclick="AEH.viewMyAnswer(\''+a.id+'\')">👁 View</button>':'—']),'—'):'<div class="empty">You have not submitted any answer yet.</div>')+'</div>';
   },
+  marksBreakdownHTML(a){ const b=a&&a.breakdown; if(!a || a.qtype==='Short' || !Array.isArray(b) || !b.length) return ''; return '<div style="margin-top:8px"><b>Marks breakdown</b><table style="margin-top:4px">'+b.map(x=>'<tr><td>'+this.esc(x.point)+'</td><td style="text-align:right">'+(x.earned?x.marks+' / '+x.marks:'0 / '+x.marks)+'</td></tr>').join('')+'</table><div class="muted-s">Total from key points: '+(a.score==null?'—':a.score)+' / '+(a.full||10)+'</div></div>'; },
   autoCheckAnswer(q, answer){
     const full = q && q.fullMarks ? (Number(q.fullMarks)||10) : 10;
     const isShort = q && (q.type||'Broad')==='Short';
@@ -6011,9 +6142,12 @@ const AEH = {
     if(words && words < minW) fb.push('The answer looks short ('+words+' words) — write in more detail.');
     if(words >= minW && kws.length) fb.push('Good answer length.');
     const score = kws.length ? Math.round(found.length/kws.length*full) : null;
-    return {score, found, missing, feedback:fb, full};
+    let breakdown = null;
+    if(!isShort && kws.length){ const per = Math.round(full/kws.length*10)/10; breakdown = kws.map(k=>({point:k, marks:per, earned:found.includes(k)})); fb.push('Marks breakdown: '+found.length+' of '+kws.length+' key points correct — each key point is worth about '+per+' marks, giving '+score+' / '+full+'.'); if(missing.length) fb.push('Marks lost: '+missing.join(', ')+' — add these points to score more.'); }
+    return {score, found, missing, feedback:fb, full, breakdown};
   },
-  takePhoto(){ const i = document.querySelector('[name=photoFiles]'); if(i) i.click(); },
+  takePhoto(){ const i = document.querySelector('[name=cameraFiles]'); if(i) i.click(); },
+  askTakePhoto(pfx){ const i = document.getElementById((pfx||'')+'askPhotoCam'); if(i) i.click(); },
   voiceToggle(){ if(this._voiceRec && this._voiceRec.mr && this._voiceRec.mr.state==='recording'){ this.voiceStop(); return; } this.voiceStart(); },
   async voiceStart(){
     const btn = document.getElementById('voiceRecBtn'), st = document.getElementById('voiceRecState'), pv = document.getElementById('voicePreview');
@@ -6043,7 +6177,7 @@ const AEH = {
     const question = f.elements.question.value.trim(); const answer = f.elements.answer.value.trim();
     const subject = f.elements.subject.value.trim();
     const photos = [];
-    const pfs = [...(f.elements.photoFiles.files||[])].slice(0,5);
+    const pfs = [...(f.elements.photoFiles.files||[]), ...(f.elements.cameraFiles?f.elements.cameraFiles.files||[]:[])].slice(0,5);
     for(const pf of pfs){ if(!/^image\//.test(pf.type)) continue; const d = await this.shrinkImage(pf, 800, 140*1024); if(d) photos.push(d); }
     let pdfFileId = '', pdfName = '', pdfUrl = '';
     const pdf = f.elements.pdfFile.files[0];
@@ -6055,7 +6189,7 @@ const AEH = {
     if(!answer && !photos.length && !pdfFileId && !audio){ this.toast('Write the answer, add photos, a PDF or a voice answer','err'); return false; }
     const chk = this.autoCheckAnswer(q, answer);
     if(!answer && (audio || photos.length || pdfFileId)){ chk.score = null; chk.feedback = ['Answer sent as '+(audio?'a voice recording':'photos/PDF')+' — the AI will check it and answer you here.']; }
-    const rec = {id:this.uid('AC'), studentId:s.id, name:s.name, cls:s.cls, subject, qid:qid||'', qtype:(q?(q.type||'Broad'):'Broad'), full:(chk.full||10), question, answer, photo:photos[0]||'', photos, pdfFileId, pdfName, pdfUrl, audio, audioMime, score:chk.score, found:chk.found, missing:chk.missing, feedback:chk.feedback, aiFeedback:'', aiScore:null, aiError:'', status: chk.score==null ? 'Pending teacher' : 'Auto-checked', remarks:'', date:this.today(), time:this.nowTimeIST(), createdAt:new Date().toISOString()};
+    const rec = {id:this.uid('AC'), studentId:s.id, name:s.name, cls:s.cls, subject, qid:qid||'', qtype:(q?(q.type||'Broad'):'Broad'), full:(chk.full||10), question, answer, photo:photos[0]||'', photos, pdfFileId, pdfName, pdfUrl, audio, audioMime, score:chk.score, found:chk.found, missing:chk.missing, feedback:chk.feedback, breakdown:chk.breakdown||null, aiFeedback:'', aiScore:null, aiError:'', status: chk.score==null ? 'Pending teacher' : 'Auto-checked', remarks:'', date:this.today(), time:this.nowTimeIST(), createdAt:new Date().toISOString()};
     this.db.answerChecks.push(rec); this._voiceBlob = null; this._voiceMime = ''; const w = this.saveDB(); if(!w.ok){ this.db.answerChecks.pop(); this.toast('Could not submit — browser storage is full. Use fewer photos or a PDF and try again.','err'); return false; }
     const key = (this.db.settings.geminiKey||'').trim();
     const box = document.getElementById('acResult');
@@ -6071,7 +6205,7 @@ const AEH = {
     if(box2){
       if(rec.aiFeedback) box2.innerHTML = '<div class="demo-note" style="background:#EAF2FE;color:#12325E;text-align:left"><b>🤖 AI Feedback — '+(rec.score==null?'':(rec.score+' / '+(rec.full||10)))+'</b><div style="white-space:pre-wrap;margin-top:6px;font-size:13px">'+this.esc(rec.aiFeedback)+'</div></div>';
       else if(rec.aiError) box2.innerHTML = '<div class="demo-note" style="background:#FFF4D6;color:#7A5B00">AI check failed ('+this.esc(rec.aiError.slice(0,120))+') — the teacher will mark it.<br>'+chk.feedback.map(x=>this.esc(x)).join('<br>')+'</div>';
-      else box2.innerHTML = '<div class="demo-note" style="background:#E8F8EE;color:#0F5132"><b>Result: '+(rec.score==null?'Waiting for teacher':(rec.score+' / '+(rec.full||10)))+'</b><br>'+chk.feedback.map(x=>this.esc(x)).join('<br>')+'</div>';
+      else box2.innerHTML = '<div class="demo-note" style="background:#E8F8EE;color:#0F5132;text-align:left"><b>Result: '+(rec.score==null?'Waiting for teacher':(rec.score+' / '+(rec.full||10)))+'</b><br>'+chk.feedback.map(x=>this.esc(x)).join('<br>')+this.marksBreakdownHTML(rec)+'</div>';
     }
     return false;
   },
@@ -6104,12 +6238,13 @@ const AEH = {
       + (rec.answer ? 'Typed answer: ' + rec.answer + '\n' : '')
       + (q && (q.model||q.keywords) ? 'Model answer key points: ' + (q.model||q.keywords) + '\n' : '')
       + '\nWrite the whole feedback in Bengali (Bangla script), including all headings — do not use English headings. Explain like ChatGPT and Gemini would: step by step, in simple clear Bengali, like a professional expert teacher explaining to a school student. The FIRST line must be exactly "Score: X / '+full+'" using English digits (0-9) — do not translate the word Score or the digits. Then give the feedback like this:\n1) Score: X / '+full+' (why this score, in one line)\n2) What is correct: every correct point in the answer\n3) What is wrong: every mistake, with the correct version next to it\n4) How to score more: which points to add to get full marks\n5) Model answer: write the FULL model answer in Bengali, the way the student should write it in the exam\n6) A simple daily-life example and one easy memory trick for this topic\n7) One line of encouragement\nIf the handwriting is unclear, say so in Bengali.';
+    if(qtype==='Broad'){ prompt += '\n\nFor a BROAD question, also give a clear MARKS BREAKDOWN before point 1: a table with one row per marking point (content points, structure — introduction, main points, conclusion — and language/presentation), each row with the marks for that point, and the rows adding up exactly to the total Score. Explain every mark in the breakdown in one short line each, so the student sees exactly where marks were gained and lost.'; }
     if(rec.audio) prompt = 'The student answered by VOICE — an audio recording is attached. First write down (transcribe) exactly what the student said, in the same language the student spoke (Bengali if they spoke Bengali), then check that transcription as the answer. The transcription is item 0, then continue with the same 7 points below.\n' + prompt;
     const parts = [{text: prompt}];
     for(const p of (rec.photos||[])){ const m = String(p).match(/^data:(image\/[a-z+]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
     if(rec.pdfFileId){ try{ const r2 = await fileStore.get(rec.pdfFileId); if(r2 && r2.blob){ const du = await this.fileToDataURL(r2.blob); const m = String(du).match(/^data:(application\/pdf);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); } }catch(_){} }
     if(rec.audio){ const m = String(rec.audio).match(/^data:(audio\/[a-z0-9.+-]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
-    const text = await this.callGemini(parts, key, 3072);
+    const text = await this.callGemini(parts, key, qtype==='Broad'?4096:3072);
     const normText = text.replace(/[\u09E6-\u09EF]/g, d=>String(d.charCodeAt(0)-0x09E6));
     const sm = normText.match(/(?:Score|Marks|\u09A8\u09AE\u09CD\u09AC\u09B0|\u09B8\u09CD\u0995\u09CB\u09B0)\s*:?\s*(\d{1,2})\s*\/\s*(\d{1,2})/);
     let score = null;
@@ -6162,12 +6297,12 @@ const AEH = {
   delBroadQuestion(id){ this.db.broadQuestions = (this.db.broadQuestions||[]).filter(q=>q.id!==id); this.saveDB(); this.renderAnsCheckAdmin(); },
   viewAnswerCheck(id){
     const a = (this.db.answerChecks||[]).find(x=>x.id===id); if(!a) return;
-    const body = '<div style="font-size:13px"><b>'+this.esc(a.name)+'</b> · Class '+this.esc(a.cls)+' · '+this.esc(a.date)+' '+this.esc(a.time||'')+'<br><b>Question:</b> '+this.esc(a.question||'(infer from the photos/PDF)')+'<br><b>Answer:</b><br>'+this.esc(a.answer||'(only photos/PDF given)')+'<br><b>Auto check:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+'<br>'+(a.feedback||[]).map(x=>this.esc(x)).join('<br>')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':'')+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):(a.photo?'<br><img src="'+a.photo+'" style="max-width:100%;border-radius:8px;margin-top:8px">':''))+(a.audio?'<br><b>🎤 Voice answer:</b><br><audio controls src="'+a.audio+'" style="max-width:100%;margin-top:4px"></audio>':'')+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF — '+this.esc(a.name)+'\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
+    const body = '<div style="font-size:13px"><b>'+this.esc(a.name)+'</b> · Class '+this.esc(a.cls)+' · '+this.esc(a.date)+' '+this.esc(a.time||'')+'<br><b>Question:</b> '+this.esc(a.question||'(infer from the photos/PDF)')+'<br><b>Answer:</b><br>'+this.esc(a.answer||'(only photos/PDF given)')+'<br><b>Auto check:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+'<br>'+(a.feedback||[]).map(x=>this.esc(x)).join('<br>')+(!a.aiFeedback?this.marksBreakdownHTML(a):'')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':'')+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):(a.photo?'<br><img src="'+a.photo+'" style="max-width:100%;border-radius:8px;margin-top:8px">':''))+(a.audio?'<br><b>🎤 Voice answer:</b><br><audio controls src="'+a.audio+'" style="max-width:100%;margin-top:4px"></audio>':'')+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF — '+this.esc(a.name)+'\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
     this.showDoc(body, {paper:'A4'});
   },
   viewMyAnswer(id){
     const s = this.currentStudent(); const a = (this.db.answerChecks||[]).find(x=>x.id===id && x.studentId===(s&&s.id)); if(!a) return;
-    const body = '<div style="font-size:13px"><b>Question:</b> '+this.esc(a.question||'(from the photos/PDF/voice)')+'<br><b>Your answer:</b><br>'+this.esc(a.answer||'(sent as photos/PDF/voice)')+'<br><b>Marks:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+' · '+this.esc(a.status||'')+(a.remarks?'<br><b>Teacher remarks:</b> '+this.esc(a.remarks):'')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':(a.aiError?'<br><span class="muted-s">AI could not check this one — the teacher will mark it.</span>':''))+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):'')+(a.audio?'<br><b>🎤 Your voice answer:</b><br><audio controls src="'+a.audio+'" style="max-width:100%;margin-top:4px"></audio>':'')+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
+    const body = '<div style="font-size:13px"><b>Question:</b> '+this.esc(a.question||'(from the photos/PDF/voice)')+'<br><b>Your answer:</b><br>'+this.esc(a.answer||'(sent as photos/PDF/voice)')+'<br><b>Marks:</b> '+(a.score==null?'—':(a.score+' / '+(a.full||10)))+' · '+this.esc(a.status||'')+(!a.aiFeedback?this.marksBreakdownHTML(a):'')+(a.remarks?'<br><b>Teacher remarks:</b> '+this.esc(a.remarks):'')+(a.aiFeedback?'<br><b>🤖 AI Feedback:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(a.aiFeedback)+'</div>':(a.aiError?'<br><span class="muted-s">AI could not check this one — the teacher will mark it.</span>':''))+((a.photos||[]).length?'<br>'+a.photos.map(p=>'<img src="'+p+'" style="max-width:100%;border-radius:8px;margin-top:8px">').join(''):'')+(a.audio?'<br><b>🎤 Your voice answer:</b><br><audio controls src="'+a.audio+'" style="max-width:100%;margin-top:4px"></audio>':'')+(a.pdfFileId?'<br><button class="btn sm" style="margin-top:8px" onclick="AEH.openFileViewer(\''+a.pdfFileId+'\',\'Answer PDF\',{allowDownload:true})">📄 Open the answer PDF</button>':'')+'</div>';
     this.showDoc(body, {paper:'A4'});
   },
   micHelpText(errName){
@@ -6177,15 +6312,16 @@ const AEH = {
     if(errName==='not-allowed' || errName==='service-not-allowed' || errName==='NotAllowedError' || errName==='SecurityError') return 'Microphone is blocked — allow Microphone for this site in your browser settings, or open this site in Chrome (not inside WhatsApp / Facebook / Instagram), then try again. You can also type the question or choose an audio file below.';
     return 'Could not open the microphone — allow Microphone for this site, or open this site in Chrome (not inside WhatsApp / Facebook / Instagram). You can also type the question or choose an audio file below.';
   },
-  askVoiceToggle(){ const r = this._askRec; if(r && ((r.mr && r.mr.state==='recording') || r.sr)){ this.askVoiceStop(); return; } this.askVoiceStart(); },
+  askEl(n){ const p = this._askPfx||''; return document.getElementById(p ? p+n.charAt(0).toUpperCase()+n.slice(1) : n); },
+  askVoiceToggle(pfx){ this._askPfx = pfx||''; const r = this._askRec; if(r && ((r.mr && r.mr.state==='recording') || r.sr)){ this.askVoiceStop(); return; } this.askVoiceStart(); },
   async askVoiceStart(){
-    const btn = document.getElementById('askVoiceBtn'), st = document.getElementById('askVoiceState'), pv = document.getElementById('askVoicePreview');
+    const btn = this.askEl('askVoiceBtn'), st = this.askEl('askVoiceState'), pv = this.askEl('askVoicePreview');
     const SR = (window.SpeechRecognition || window.webkitSpeechRecognition);
     if(SR){
       let rec = null;
       try{ rec = new SR(); }catch(_){ rec = null; }
       if(rec){
-        const ta0 = document.getElementById('askQ'); const base = ta0 ? ta0.value.trim() : '';
+        const ta0 = this.askEl('askQ'); const base = ta0 ? ta0.value.trim() : '';
         let finalText = '';
         const self = this;
         this._askRec = {sr:rec, secs:0, timer:null, base:base};
@@ -6196,11 +6332,11 @@ const AEH = {
         rec.onresult = function(e){
           let interim = '';
           for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r.isFinal) finalText += r[0].transcript; else interim += r[0].transcript; }
-          const t = document.getElementById('askQ'); if(t) t.value = [base, finalText, interim].map(s=>String(s).trim()).filter(Boolean).join(' ').replace(/\s+/g,' ');
+          const t = self.askEl('askQ'); if(t) t.value = [base, finalText, interim].map(s=>String(s).trim()).filter(Boolean).join(' ').replace(/\s+/g,' ');
         };
         rec.onerror = function(e){
           const msg = self.micHelpText(e && e.error);
-          const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = msg;
+          const s2 = self.askEl('askVoiceState'); if(s2) s2.textContent = msg;
           self.toast(msg, 'err');
           if(btn) btn.textContent = '🎤 Ask by voice';
           if(self._askRec && self._askRec.timer) clearInterval(self._askRec.timer);
@@ -6210,7 +6346,7 @@ const AEH = {
           if(!self._askRec || self._askRec.sr!==rec) return;
           if(self._askRec.timer) clearInterval(self._askRec.timer);
           self._askRec = null;
-          const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Tap Ask to send your question.';
+          const s2 = self.askEl('askVoiceState'); if(s2) s2.textContent = 'Tap Ask to send your question.';
           if(btn) btn.textContent = '🎤 Ask by voice';
         };
         try{
@@ -6218,7 +6354,7 @@ const AEH = {
           if(!this._askRec || this._askRec.sr!==rec) return;
           if(btn) btn.textContent = '⏹ Stop';
           if(st) st.textContent = 'Listening… speak now. Tap Stop when done.';
-          this._askRec.timer = setInterval(()=>{ const r2 = this._askRec; if(!r2 || r2.sr!==rec) return; r2.secs++; const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Listening… '+r2.secs+'s — tap Stop when done.'; if(r2.secs>=120) this.askVoiceStop(); }, 1000);
+          this._askRec.timer = setInterval(()=>{ const r2 = this._askRec; if(!r2 || r2.sr!==rec) return; r2.secs++; const s2 = self.askEl('askVoiceState'); if(s2) s2.textContent = 'Listening… '+r2.secs+'s — tap Stop when done.'; if(r2.secs>=120) this.askVoiceStop(); }, 1000);
           return;
         }catch(err){ if(this._askRec && this._askRec.timer) clearInterval(this._askRec.timer); this._askRec = null; }
       }
@@ -6235,45 +6371,49 @@ const AEH = {
       mr.start();
       if(btn) btn.textContent = '⏹ Stop recording';
       if(st) st.textContent = 'Recording… speak your question clearly (max 120s).';
-      this._askRec.timer = setInterval(()=>{ this._askRec.secs++; const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Recording… '+this._askRec.secs+'s (max 120s). Speak clearly.'; if(this._askRec.secs>=120) this.askVoiceStop(); }, 1000);
+      this._askRec.timer = setInterval(()=>{ this._askRec.secs++; const s2 = self.askEl('askVoiceState'); if(s2) s2.textContent = 'Recording… '+this._askRec.secs+'s (max 120s). Speak clearly.'; if(this._askRec.secs>=120) this.askVoiceStop(); }, 1000);
     }catch(err){ const msg = this.micHelpText(err && err.name); if(st) st.textContent = msg; this.toast(msg,'err'); }
   },
   askVoiceStop(){
     const r = this._askRec; if(!r) return;
     if(r.timer) clearInterval(r.timer);
-    if(r.sr){ try{ r.sr.stop(); }catch(_){} const s2 = document.getElementById('askVoiceState'); if(s2) s2.textContent = 'Tap Ask to send your question.'; const b2 = document.getElementById('askVoiceBtn'); if(b2) b2.textContent = '🎤 Ask by voice'; }
+    if(r.sr){ try{ r.sr.stop(); }catch(_){} const s2 = this.askEl('askVoiceState'); if(s2) s2.textContent = 'Tap Ask to send your question.'; const b2 = this.askEl('askVoiceBtn'); if(b2) b2.textContent = '🎤 Ask by voice'; }
     if(r.mr && r.mr.state!=='inactive'){ try{ r.mr.stop(); }catch(_){} }
     this._askRec = null;
   },
-  async askAiTeacher(){
+  async askAiTeacher(pfx){
     const s = this.currentStudent(); if(!s) return;
-    const ta = document.getElementById('askQ'); const q = ta ? ta.value.trim() : '';
+    this._askPfx = pfx||'';
+    const ta = this.askEl('askQ'); const q = ta ? ta.value.trim() : '';
+    const photos = [];
+    for(const nm of ['askPhotoCam','askPhotoUp']){ const inp = this.askEl(nm); if(inp && inp.files){ for(const pf of [...inp.files].slice(0,3)){ if(!/^image\//.test(pf.type)) continue; const d = await this.shrinkImage(pf, 800, 140*1024); if(d) photos.push(d); } } }
     let audio = this._askVoiceBlob || null;
-    if(!audio){ const af = document.getElementById('askAudioFile'); if(af && af.files && af.files[0]) audio = af.files[0]; }
-    if(!q && !audio){ this.toast('Type a question, or record a voice question first.','err'); return; }
+    if(!audio){ const af = this.askEl('askAudioFile'); if(af && af.files && af.files[0]) audio = af.files[0]; }
+    if(!q && !audio && !photos.length){ this.toast('Type a question, speak it, or attach a photo first.','err'); return; }
     const key = (this.db.settings.geminiKey||'').trim();
-    const resEl = document.getElementById('askResult');
+    const resEl = this.askEl('askResult');
     if(!key){ if(resEl) resEl.innerHTML = '<div class="card" style="margin-top:10px">⚠️ The AI teacher needs a Gemini key — the institution adds it once in Admin → Exams → Answer Checker → AI setup. Please ask your teacher.</div>'; return; }
     if(resEl) resEl.innerHTML = '<div class="card" style="margin-top:10px">🤖 The AI teacher is answering...</div>';
-    const prompt = 'You are a professional, expert WBBSE school teacher and a friendly AI tutor like ChatGPT and Gemini. ' + (audio ? 'The student asked by VOICE — an audio recording is attached. First transcribe exactly what the student asked, in the same language they spoke (Bengali if they spoke Bengali), then answer that question. ' : '') + 'Answer in Bengali (Bangla script), in simple clear Bengali, like a good teacher explaining to a school student. Explain step by step, give a simple daily-life example, and end with a one-line summary and encouragement. ' + (q ? ('Student question: ' + q) : 'Student question: (asked by voice — see the transcription)');
+    const prompt = 'You are a professional, expert WBBSE school teacher and a friendly AI tutor like ChatGPT and Gemini. ' + (audio ? 'The student asked by VOICE — an audio recording is attached. First transcribe exactly what the student asked, in the same language they spoke (Bengali if they spoke Bengali), then answer that question. ' : '') + (photos.length ? 'The student also attached a photo of the question — read the question from the photo. ' : '') + 'Answer in Bengali (Bangla script), in simple clear Bengali, like a good teacher explaining to a school student. Explain step by step, give a simple daily-life example, and end with a one-line summary and encouragement. ' + (q ? ('Student question: ' + q) : 'Student question: (asked by voice/photo — see the transcription/photo)');
     const parts = [{text: prompt}];
     if(audio){ try{ const du = await this.fileToDataURL(audio); const m = String(du).match(/^data:(audio\/[a-z0-9.+-]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }catch(_){} }
+    for(const p of photos){ const m = String(p).match(/^data:(image\/[a-z+]+);base64,(.+)$/); if(m) parts.push({inline_data:{mime_type:m[1], data:m[2]}}); }
     try{
       const text = await this.callGemini(parts, key, 4096);
-      const rec2 = {id:this.uid('AQ'), studentId:s.id, name:s.name, cls:s.cls, question:q || '(voice question)', answer:text, date:this.today(), time:this.nowTimeIST(), createdAt:Date.now()};
+      const rec2 = {id:this.uid('AQ'), studentId:s.id, name:s.name, cls:s.cls, question:q || (audio?'(voice question)':'(photo question)'), photo:photos[0]||'', answer:text, date:this.today(), time:this.nowTimeIST(), createdAt:Date.now()};
       (this.db.aiQuestions = this.db.aiQuestions || []).push(rec2); this.saveDB();
       this._askVoiceBlob = null; this._askVoiceMime = '';
       this.renderStuAnswerCheck();
-      const el2 = document.getElementById('askResult');
-      if(el2) el2.innerHTML = '<div class="card" style="margin-top:10px"><b>🤖 AI Teacher:</b><div style="white-space:pre-wrap;margin-top:6px">'+this.esc(text)+'</div></div>';
+      if(this._askPfx==='dash'){ this.renderDashAsk(s); const el2 = document.getElementById('dashAskResult'); if(el2) el2.innerHTML = '<div class="card" style="margin-top:10px"><b>🤖 AI Teacher:</b><div style="white-space:pre-wrap;margin-top:6px">'+this.esc(text)+'</div></div>'; }
+      else { const el2 = document.getElementById('askResult'); if(el2) el2.innerHTML = '<div class="card" style="margin-top:10px"><b>🤖 AI Teacher:</b><div style="white-space:pre-wrap;margin-top:6px">'+this.esc(text)+'</div></div>'; }
     }catch(err){
-      const el2 = document.getElementById('askResult');
+      const el2 = this.askEl('askResult');
       if(el2) el2.innerHTML = '<div class="card" style="margin-top:10px">⚠️ The AI teacher could not answer right now ('+this.esc(err.message||'error')+'). Please try again, or ask your teacher.</div>';
     }
   },
   viewMyQuestion(id){
     const s = this.currentStudent(); const x = (this.db.aiQuestions||[]).find(y=>y.id===id && y.studentId===(s&&s.id)); if(!x) return;
-    const body = '<div style="font-size:13px"><b>Your question:</b> '+this.esc(x.question||'')+'<br><b>🤖 AI Teacher:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(x.answer||'')+'</div></div>';
+    const body = '<div style="font-size:13px"><b>Your question:</b> '+this.esc(x.question||'')+(x.photo?'<br><img src="'+x.photo+'" style="max-width:100%;border-radius:8px;margin-top:8px">':'')+'<br><b>🤖 AI Teacher:</b><br><div style="white-space:pre-wrap;background:#F4F8FF;border:1px solid #D5E3F5;border-radius:8px;padding:10px;margin-top:4px">'+this.esc(x.answer||'')+'</div></div>';
     this.showDoc(body, {paper:'A4'});
   },
   viewAiQuestion(id){
@@ -6475,36 +6615,15 @@ const AEH = {
   },
   deleteHomework(id){ const h = this.db.homework.find(x=>x.id===id); if(!h) return; this.ask('Delete “'+h.title+'”? Students’ completion marks for it will also be removed.', ()=>{ this.delRec(this.db.homework,id); this.db.homeworkDone = this.db.homeworkDone.filter(d=>d.homeworkId!==id); this.persist('Deleted'); this.renderHomework(); }, 'Delete'); },
   /* =====================================================================
-     SCHOOL MANAGEMENT  (suite hub · inventory · library)
+     SCHOOL MANAGEMENT  (suite hub · library)
      ===================================================================== */
-  lowStock(){ return this.db.inventory.items.filter(i=>Number(i.qty)<=Number(i.minQty||0)); },
   renderMgmt(){
     const el = this.box('mgmt'); const t = this.totals(); const act = this.activeStudents().length;
-    const cards = [['g1','🧑‍🎓','Students',act,'students'],['g2','🧑‍🏫','Staff',this.activeStaff().length,'staff'],['g3','🏫','Classes',CLASSES.length,'classes'],['g7','📦','Low stock',this.lowStock().length,'inventory']];
-    const tiles = [['🏫','Class & Sections','Classes, sections, teachers','classes'],['🗓️','Class Routine','Weekly periods','routine'],['📋','Examinations','Exams, subjects and marks','examsetup'],['📤','Marks & Bulk Upload','Upload marks from a file','results'],['🏅','Results & Marksheets','Marks entry and marksheets','results'],['🎫','Admit Cards','Print admit cards','admit'],['📈','Academic Insights','Strength & attendance by class','reports'],['💰','Finance Suite','Income and expenses','finance'],['📦','Inventory','Stock and movements','inventory'],['📚','Library','Books, issue and return','library'],['📤','Attendance Export','Monthly attendance CSV','attendance']];
+    const cards = [['g1','🧑‍🎓','Students',act,'students'],['g2','🧑‍🏫','Staff',this.activeStaff().length,'staff'],['g3','🏫','Classes',CLASSES.length,'classes']];
+    const tiles = [['🏫','Class & Sections','Classes, sections, teachers','classes'],['🗓️','Class Routine','Weekly periods','routine'],['📋','Examinations','Exams, subjects and marks','examsetup'],['📤','Marks & Bulk Upload','Upload marks from a file','results'],['🏅','Results & Marksheets','Marks entry and marksheets','results'],['🎫','Admit Cards','Print admit cards','admit'],['📈','Academic Insights','Strength & attendance by class','reports'],['💰','Finance Suite','Income and expenses','finance'],['📚','Library','Books, issue and return','library'],['📤','Attendance Export','Monthly attendance CSV','attendance']];
     el.innerHTML = this.head('Advanced Management Suite','One place for academic, finance and operational work.','')+'<div class="dash-cards">'+cards.map(c=>'<div class="dash-card grad '+c[0]+'" style="cursor:pointer" onclick="AEH.showAdminView('+this.jsq(c[4])+')"><div class="ic">'+c[1]+'</div><div class="num">'+c[3]+'</div><div class="lbl">'+c[2]+'</div></div>').join('')+'</div>'+
       '<div class="tile-grid">'+tiles.map(t2=>'<div class="tile" tabindex="0" role="button" onclick="AEH.showAdminView('+this.jsq(t2[3])+')" onkeydown="if(event.key===\'Enter\')AEH.showAdminView('+this.jsq(t2[3])+')"><div class="tile-ic">'+t2[0]+'</div><b>'+t2[1]+'</b><div class="muted-s">'+t2[2]+'</div><div class="muted-s" style="color:var(--navy);margin-top:6px">Open management workspace →</div></div>').join('')+'</div>';
   },
-
-  /* ---------- Inventory ---------- */
-  renderInventory(){
-    const el = this.box('inventory'); const tab = this.tab('inventory','items'); const low = this.lowStock();
-    el.innerHTML = this.head('Inventory','Track institution stock and every movement.','<button class="btn gold" onclick="AEH.editItem()">+ Add item</button>')+(low.length?'<div class="demo-note" style="background:#FDECEA;color:#C0392B">Low stock: '+this.esc(low.map(i=>i.name).join(', '))+'</div>':'')+this.tabsHtml('inventory',[['items','Items'],['moves','Stock movements']])+'<div id="invBody"></div>';
-    const b = document.getElementById('invBody');
-    if(tab==='moves'){ const mv = this.db.inventory.moves.slice().reverse().slice(0,100); b.innerHTML = '<div class="card">'+this.tbl(['Date','Item','Type','Qty','Note'],mv.map(m=>{ const it = this.db.inventory.items.find(x=>x.id===m.itemId); return [this.esc(this.fmtDate(m.date)),this.esc(it?it.name:'(deleted)'),m.type==='in'?'<span class="badge green">In</span>':'<span class="badge gold">Out</span>',m.qty,this.esc(m.note||'')]; }),'No stock movements yet.')+'</div>'; return; }
-    b.innerHTML = '<div class="card">'+this.tbl(['Item','Category','In stock','Minimum','Location',''],this.db.inventory.items.map(i=>[this.esc(i.name),this.esc(i.category||'-'),'<b>'+i.qty+'</b> '+this.esc(i.unit||''),i.minQty||0,this.esc(i.location||'-'),(Number(i.qty)<=Number(i.minQty||0)?'<span class="badge red">Low</span> ':'')+'<button class="btn sm" onclick="AEH.stockMove('+this.jsq(i.id)+',\'in\')">+ In</button> <button class="btn sm outline" onclick="AEH.stockMove('+this.jsq(i.id)+',\'out\')">− Out</button> <button class="btn sm outline" onclick="AEH.editItem('+this.jsq(i.id)+')">Edit</button> <button class="btn sm danger" onclick="AEH.deleteItem('+this.jsq(i.id)+')">Delete</button>']),'No items yet. Click “+ Add item”.')+'</div>';
-  },
-  editItem(id){
-    const it = id ? this.db.inventory.items.find(x=>x.id===id) : null;
-    this.openForm({title:it?'Edit item':'Add item', values:it||{qty:0, minQty:0, unit:'pcs'}, fields:[{k:'name',label:'Item name',req:true,max:60},{k:'category',label:'Category',max:30},{k:'qty',label:it?'Quantity in stock (use In/Out to change)':'Opening quantity',type:'number',min:0,int:true,req:true,readonly:!!it},{k:'minQty',label:'Minimum stock alert',type:'number',min:0,int:true},{k:'unit',label:'Unit',max:12},{k:'location',label:'Location',max:40}],
-      onSubmit:v=>{ if(this.db.inventory.items.some(x=>x.id!==(it&&it.id) && x.name.toLowerCase()===v.name.toLowerCase())) return 'An item with this name already exists'; if(it){ Object.assign(it,{name:v.name,category:v.category,minQty:v.minQty||0,unit:v.unit,location:v.location}); } else { const n = {id:this.uid('INV'), name:v.name, category:v.category, qty:v.qty, minQty:v.minQty||0, unit:v.unit, location:v.location}; this.db.inventory.items.push(n); if(v.qty>0) this.db.inventory.moves.push({id:this.uid('MV'), itemId:n.id, type:'in', qty:v.qty, date:this.today(), note:'Opening stock'}); } this.persist('Saved'); this.renderInventory(); }});
-  },
-  stockMove(id, type){
-    const it = this.db.inventory.items.find(x=>x.id===id); if(!it) return;
-    this.openForm({title:(type==='in'?'Stock in — ':'Stock out — ')+it.name, values:{date:this.today()}, fields:[{type:'note',k:'n',text:'Currently in stock: '+it.qty+' '+(it.unit||'')},{k:'qty',label:'Quantity',type:'number',min:1,int:true,req:true},{k:'date',label:'Date',type:'date',req:true},{k:'note',label:'Note / issued to',max:80}],
-      onSubmit:v=>{ if(type==='out' && v.qty>Number(it.qty)) return 'Only '+it.qty+' in stock — cannot issue '+v.qty; it.qty = Number(it.qty) + (type==='in'?v.qty:-v.qty); this.db.inventory.moves.push({id:this.uid('MV'), itemId:id, type, qty:v.qty, date:v.date, note:v.note}); this.activity('stock_'+type, id, it.name+' '+v.qty); this.persist('Stock updated'); this.renderInventory(); }});
-  },
-  deleteItem(id){ const it = this.db.inventory.items.find(x=>x.id===id); if(!it) return; this.ask('Delete “'+it.name+'” and its movement history?', ()=>{ this.delRec(this.db.inventory.items,id); this.db.inventory.moves = this.db.inventory.moves.filter(m=>m.itemId!==id); this.persist('Deleted'); this.renderInventory(); }, 'Delete'); },
 
   /* ---------- Library ---------- */
   bookAvail(b){ const out = this.db.library.issues.filter(i=>i.bookId===b.id && !i.returnedOn).length; return {out, avail:Number(b.copies)-out}; },
@@ -6560,8 +6679,8 @@ const AEH = {
     } else if(tab==='staff'){
       b.innerHTML = '<div class="card">'+this.tbl(['Name','Designation','Subject','Phone','Joined'],this.activeStaff().map(s=>[this.esc(s.name),this.esc(s.designation||'-'),this.esc(s.subject||'-'),this.esc(s.phone||'-'),this.esc(s.joiningDate?this.fmtDate(s.joiningDate):'-')]),'No staff yet.')+'</div>';
     } else {
-      const items = this.db.inventory.items; const out = this.db.library.issues.filter(i=>!i.returnedOn).length; const over = this.db.library.issues.filter(i=>!i.returnedOn && i.dueOn<this.today()).length;
-      b.innerHTML = '<div class="grid c2"><div class="card"><h4 style="margin-top:0">Library</h4><div class="id-row">Titles: <b>'+this.db.library.books.length+'</b></div><div class="id-row">Currently issued: <b>'+out+'</b></div><div class="id-row">Overdue: <b style="color:var(--danger)">'+over+'</b></div></div><div class="card"><h4 style="margin-top:0">Inventory</h4><div class="id-row">Items: <b>'+items.length+'</b></div><div class="id-row">Low stock: <b style="color:var(--danger)">'+this.lowStock().length+'</b></div></div></div>';
+      const out = this.db.library.issues.filter(i=>!i.returnedOn).length; const over = this.db.library.issues.filter(i=>!i.returnedOn && i.dueOn<this.today()).length;
+      b.innerHTML = '<div class="card"><h4 style="margin-top:0">Library</h4><div class="id-row">Titles: <b>'+this.db.library.books.length+'</b></div><div class="id-row">Currently issued: <b>'+out+'</b></div><div class="id-row">Overdue: <b style="color:var(--danger)">'+over+'</b></div></div>';
     }
   },
   strengthCsv(){ return CLASSES.map(c=>{ const l = this.activeStudents(c); return {Class:c, Students:l.length, Boys:l.filter(s=>s.gender==='Male').length, Girls:l.filter(s=>s.gender==='Female').length}; }); },
@@ -6804,6 +6923,8 @@ const AEH = {
     if(pg){ const items = this.csvList(st.classesOffered).length ? this.csvList(st.classesOffered) : CLASSES.map(c=>'Class '+c); pg.innerHTML = items.slice(0,12).map(p=>'<div class="card prog"><b>'+this.esc(p)+'</b></div>').join(''); }
     const ci = document.getElementById('contactInfo');
     if(ci){ const wa = this.waLink(st.whatsapp,'Hello, I would like to know more about '+st.instName); ci.innerHTML = '<div class="grid c3">'+[['📍','Address',st.address],['📞','Phone',st.phone],['✉️','Email',st.email]].map(r=>'<div class="card"><div style="font-size:22px">'+r[0]+'</div><b>'+r[1]+'</b><div class="muted-s">'+this.esc(r[2]||'Not added yet')+'</div></div>').join('')+'</div>'+(wa?'<p><a class="btn gold" target="_blank" rel="noopener" href="'+wa+'">Chat on WhatsApp</a></p>':''); }
+    const lb = document.getElementById('liveClassBand'); if(lb) lb.innerHTML = this.liveClassPanel(Date.now(), null, true);
+    const vb = document.getElementById('videoLibraryBand'); if(vb) vb.innerHTML = this.videoLibraryPanel();
   },
 
   /* ---------- Student portal pages ---------- */
@@ -6934,7 +7055,7 @@ const AEH = {
     return r;
   },
   defaultSettings(){
-    return {adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', regNo:'', website:'', classesOffered:'', approxStudents:'', studentIdFormat:'', receiptPrefix:'', principalName:'', primaryColor:'#0B2545', secondaryColor:'#C9A227', logo:'', signature:'', paymentQR:'', staffSeq:1, youtubePrivacyMode:true};
+    return {adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', regNo:'', website:'', classesOffered:'', approxStudents:'', studentIdFormat:'', receiptPrefix:'', principalName:'', primaryColor:'#0B2545', secondaryColor:'#C9A227', logo:'', signature:'', paymentQR:'', staffSeq:1, youtubePrivacyMode:true, youtubeChannel:'', youtubeChannelId:'', youtubeHandle:'', liveNow:false};
   },
   // v36 addition: the live institution phone was stored with an extra
   // leading zero ("09062340275"). normalizeInstPhone strips it when the
@@ -6998,9 +7119,10 @@ const AEH = {
     const slot6 = (arr)=>{ const out=[]; for(let i=0;i<6;i++){ const it=(arr&&arr[i])||{}; out.push({photo:it.photo||'', name:it.name||'', role:it.role||''}); } return out; };
     if(!db.gallery) db.gallery = {teachers:[], students:[]};
     db.gallery.teachers = slot6(db.gallery.teachers); db.gallery.students = slot6(db.gallery.students);
-    ['courses','videoProgress','exams','examAttempts','subjects','activityLog','students','notices','answerChecks','broadQuestions','aiQuestions'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
+    ['courses','videoProgress','exams','examAttempts','subjects','activityLog','students','notices','answerChecks','broadQuestions','aiQuestions','videos'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
     if(!db.examSnaps || typeof db.examSnaps!=='object') db.examSnaps = {};
     if(!Array.isArray(db.notes)) db.notes = [];
+    if(!Array.isArray(st.liveSchedule)) st.liveSchedule = [];
     // configurable lists
     if(!Array.isArray(st.boards) || !st.boards.length) st.boards = ['WBBSE','WBCHSE','CBSE','ICSE'];
     if(!Array.isArray(st.classes) || !st.classes.length) st.classes = ['V','VI','VII','VIII','IX','X','XI','XII'];
@@ -7097,6 +7219,63 @@ const AEH = {
     if(num && (num.length<10 || num.length>15)){ this.toast('Enter a valid WhatsApp number (10–15 digits)','err'); return; }
     this.db.settings.whatsapp = num; this.db.settings.waTemplate = document.getElementById('setWaMsg').value; this.saveDB(); this.toast('Saved','ok');
   },
+  /* ---------- Live Class (admin) ---------- */
+  renderLiveClassAdmin(){
+    const el = document.getElementById('adm-liveclass'); if(!el) return;
+    const st = this.db.settings;
+    const ch = st.youtubeChannelId ? 'Channel ID: '+st.youtubeChannelId : (st.youtubeHandle ? 'Handle: '+st.youtubeHandle+' — paste the UC channel ID for in-app playback' : 'No channel added yet');
+    const list = Array.isArray(st.liveSchedule)?st.liveSchedule:[];
+    const rows = list.map((x,i)=>['Class '+this.esc(x.cls), this.esc(x.subject), this.esc(this.fmtDate(x.date))+' '+this.esc(x.time), x.videoUrl?'<a target="_blank" rel="noopener" href="'+this.esc(x.videoUrl)+'">Video link</a>':'Channel live', '<button class="btn sm danger" onclick="AEH.deleteLiveSchedule('+i+')">Delete</button>']);
+    el.innerHTML = this.head('Live Class','Go live on YouTube and let students watch inside the app.','')+
+      '<div class="card"><h4 style="margin-top:0">YouTube channel</h4><div class="muted-s" style="margin-bottom:8px">Paste the channel link (e.g. youtube.com/channel/UC...), an @handle (e.g. @alameeneduhelp) or the UC channel ID. The live stream plays inside the app from the channel ID; with only a handle, students get a Watch on YouTube button.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="liveChannelInput" placeholder="Channel link, @handle or UC channel ID" style="flex:2;min-width:220px" value="'+this.esc(st.youtubeChannel||'')+'"><button class="btn gold" onclick="AEH.saveLiveChannel()">Save channel</button></div><div class="muted-s" style="margin-top:6px">'+this.esc(ch)+'</div></div>'+
+      '<div class="card"><h4 style="margin-top:0">We are LIVE now</h4><div class="muted-s" style="margin-bottom:8px">Switch this on when you start a live class on YouTube — students immediately see the LIVE badge and the player. Switch it off when the class ends. (No automatic detection: YouTube does not tell the app when you go live.)</div><button class="btn '+(st.liveNow?'danger':'gold')+'" onclick="AEH.toggleLiveNow()">'+(st.liveNow?'● LIVE now — tap to end':'○ Go LIVE now')+'</button>'+(st.youtubeChannelId?'<div class="muted-s" style="margin-top:6px">Students will watch: '+this.esc(this.liveEmbedUrl())+'</div>':'')+'</div>'+
+      '<div class="card"><h4 style="margin-top:0">Live class schedule</h4><div class="grid c3"><div class="field"><label>Class</label>'+this.sel('liveCls',CLASSES,'','Select class')+'</div><div class="field"><label>Subject</label><input id="liveSubject" maxlength="60" placeholder="e.g. Mathematics"></div><div class="field"><label>Date</label><input id="liveDate" type="date"></div><div class="field"><label>Time</label><input id="liveTime" type="time"></div><div class="field"><label>Specific live video link (optional)</label><input id="liveVideoUrl" placeholder="YouTube link for this class"></div></div><button class="btn gold" onclick="AEH.addLiveSchedule()">+ Add to schedule</button><div style="margin-top:10px">'+this.tbl(['Class','Subject','When','Video',''], rows, 'No live classes scheduled yet.')+'</div></div>';
+  },
+  saveLiveChannel(){
+    const inp=document.getElementById('liveChannelInput'); const v=inp?inp.value:'';
+    const p=this.parseYouTubeChannel(v);
+    if(v.trim() && !p){ this.toast('Enter a valid YouTube channel link, @handle or channel ID','err'); return; }
+    const st=this.db.settings; st.youtubeChannel=v.trim(); st.youtubeChannelId=p?p.id:''; st.youtubeHandle=p?p.handle:'';
+    this.persist('YouTube channel saved'); this.renderLiveClassAdmin(); this.renderPublicExtras();
+  },
+  toggleLiveNow(){ const st=this.db.settings; st.liveNow=!st.liveNow; this.persist(st.liveNow?'You are LIVE now — students can watch in the app':'Live ended'); this.renderLiveClassAdmin(); this.renderPublicExtras(); },
+  addLiveSchedule(){
+    const st=this.db.settings; if(!Array.isArray(st.liveSchedule)) st.liveSchedule=[];
+    const cls=this.val('liveCls'), subject=this.val('liveSubject').trim(), date=this.val('liveDate'), time=this.val('liveTime'), videoUrl=this.val('liveVideoUrl').trim();
+    if(!cls){ this.toast('Choose a class','err'); return; }
+    if(!subject){ this.toast('Enter a subject','err'); return; }
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ this.toast('Choose a date','err'); return; }
+    if(!/^\d{2}:\d{2}$/.test(time)){ this.toast('Choose a time','err'); return; }
+    if(videoUrl && !this.extractYouTubeId(videoUrl)){ this.toast('Enter a valid YouTube link for the video','err'); return; }
+    st.liveSchedule.push({id:'lv'+Date.now().toString(36), cls:cls, subject:subject, date:date, time:time, videoUrl:videoUrl});
+    st.liveSchedule.sort((a,b)=>((this.liveScheduleMs(a)||0)-(this.liveScheduleMs(b)||0)));
+    this.persist('Live class scheduled'); this.renderLiveClassAdmin(); this.renderPublicExtras();
+  },
+  deleteLiveSchedule(i){ const st=this.db.settings; if(!Array.isArray(st.liveSchedule)) return; const x=st.liveSchedule[Number(i)]; if(!x) return; this.ask('Delete the scheduled live class (Class '+x.cls+' — '+x.subject+')?', ()=>{ st.liveSchedule.splice(Number(i),1); this.persist('Scheduled live class deleted'); this.renderLiveClassAdmin(); this.renderPublicExtras(); }, 'Delete'); },
+  /* ---------- Video Library (admin) ---------- */
+  renderVideoLibraryAdmin(){
+    const el = document.getElementById('adm-videolib'); if(!el) return;
+    const list = Array.isArray(this.db.videos)?this.db.videos:[];
+    const ed = (this._vidEdit!=null && list[this._vidEdit]) ? list[this._vidEdit] : null;
+    const rows = list.map((v,i)=>[this.esc(v.title), 'Class '+this.esc(v.cls), this.esc(v.subject), v.youtubeUrl?'<a target="_blank" rel="noopener" href="'+this.esc(v.youtubeUrl)+'">Watch</a>':'-', '<button class="btn sm outline" onclick="AEH.editVideo('+i+')">Edit</button> <button class="btn sm danger" onclick="AEH.deleteVideo('+i+')">Delete</button>']);
+    el.innerHTML = this.head('Video Library','Add recorded classes (YouTube) — students watch them inside the app, organised by class then subject.','')+
+      '<div class="card"><h4 style="margin-top:0">'+(ed?'Edit video':'Add a video')+'</h4><div class="grid c3"><div class="field"><label>Title</label><input id="vidTitle" maxlength="120" placeholder="e.g. Fractions — Part 1" value="'+this.esc(ed?ed.title:'')+'"></div><div class="field"><label>Class</label>'+this.sel('vidCls',CLASSES,ed?ed.cls:'','Select class')+'</div><div class="field"><label>Subject</label><input id="vidSubject" maxlength="60" placeholder="e.g. Mathematics" value="'+this.esc(ed?ed.subject:'')+'"></div><div class="field"><label>YouTube URL</label><input id="vidUrl" placeholder="YouTube link" value="'+this.esc(ed?ed.youtubeUrl:'')+'"></div><div class="field"><label>Description (optional)</label><input id="vidDesc" maxlength="200" placeholder="What this video covers" value="'+this.esc(ed?ed.description:'')+'"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn gold" onclick="AEH.addVideo()">'+(ed?'Save changes':'+ Add video')+'</button>'+(ed?'<button class="btn outline" onclick="AEH.cancelVideoEdit()">Cancel edit</button>':'')+'</div><div class="muted-s" style="margin-top:8px">Videos play inside the app from YouTube. Only videos added here appear in the library — lesson videos are not pulled in automatically.</div></div>'+
+      '<div class="card"><h4 style="margin-top:0">Videos ('+list.length+')</h4>'+this.tbl(['Title','Class','Subject','Link',''], rows, 'No videos added yet.')+'</div>';
+  },
+  addVideo(){
+    if(!Array.isArray(this.db.videos)) this.db.videos=[];
+    const title=this.val('vidTitle').trim(), cls=this.val('vidCls'), subject=this.val('vidSubject').trim(), url=this.val('vidUrl').trim(), desc=this.val('vidDesc').trim();
+    if(!title){ this.toast('Enter a video title','err'); return; }
+    if(!cls){ this.toast('Choose a class','err'); return; }
+    if(!subject){ this.toast('Enter a subject','err'); return; }
+    const vid=this.extractYouTubeId(url); if(!vid){ this.toast('Enter a valid YouTube link','err'); return; }
+    if(this._vidEdit!=null && this.db.videos[this._vidEdit]){ const v=this.db.videos[this._vidEdit]; v.title=title; v.cls=cls; v.subject=subject; v.youtubeUrl=url; v.youtubeId=vid; v.description=desc; this._vidEdit=null; this.persist('Video updated'); }
+    else { this.db.videos.push({id:'vd'+Date.now().toString(36), title:title, cls:cls, subject:subject, youtubeUrl:url, youtubeId:vid, description:desc}); this.persist('Video added to the library'); }
+    this.renderVideoLibraryAdmin(); this.renderPublicExtras();
+  },
+  editVideo(i){ const v=(this.db.videos||[])[Number(i)]; if(!v) return; this._vidEdit=Number(i); this.renderVideoLibraryAdmin(); },
+  cancelVideoEdit(){ this._vidEdit=null; this.renderVideoLibraryAdmin(); },
+  deleteVideo(i){ const v=(this.db.videos||[])[Number(i)]; if(!v) return; this.ask('Delete the video "'+v.title+'" (Class '+v.cls+' — '+v.subject+')?', ()=>{ this.db.videos.splice(Number(i),1); this._vidEdit=null; this.persist('Video deleted'); this.renderVideoLibraryAdmin(); this.renderPublicExtras(); }, 'Delete'); },
   async changeAdminPassword(e){
     e.preventDefault(); const f=e.target;
     try{
@@ -7324,7 +7503,7 @@ const AEH = {
   },
 
   /* ---------- Navigation ---------- */
-  goSite(){ this.showView('view-site'); },
+  goSite(){ this.renderPublicExtras(); this.showView('view-site'); },
   openLoginModal(){
     const lg = document.getElementById('loginLogo'); if(lg) lg.src = this.logoSrc();
     document.getElementById('loginStepRoles').style.display='block';
@@ -7569,7 +7748,7 @@ const AEH = {
     document.querySelectorAll('#view-admin .subview').forEach(s=>s.classList.remove('active'));
     document.getElementById('adm-'+v).classList.add('active');
     document.getElementById('adminSidebar').classList.remove('open');
-    const groups = {Students:['students','promotion','import','enquiries','registrations','transfer','certificates'], Attendance:['attendance','attqr','attstaff','attbio'], Academics:['classes','routine','homework','timetable'], Staff:['staff','payroll'], Fees:['fees','demand','finance'], Exams:['examsetup','admit','results','anscheck'], Online:['exams','examcentre','courses','notes'], Institution:['mgmt','inventory','library'], Comms:['notices','comms'], Web:['website','director','settings','backup']};
+    const groups = {Students:['students','promotion','import','enquiries','registrations','transfer','certificates'], Attendance:['attendance','attqr','attstaff','attbio'], Academics:['classes','routine','homework','timetable'], Staff:['staff','payroll'], Fees:['fees','demand','finance'], Exams:['examsetup','admit','results','anscheck'], Online:['exams','examcentre','courses','liveclass','videolib','notes'], Institution:['mgmt','library'], Comms:['notices','comms'], Web:['website','director','settings','backup']};
     Object.keys(groups).forEach(g=>{ if(groups[g].includes(v)) this.openSideGroup(g); });
     if(v==='students') this.renderStudentTable();
     if(v==='enquiries') this.renderEnquiryTable();
@@ -7611,7 +7790,7 @@ const AEH = {
     if(v==='answercheck') this.renderStuAnswerCheck();
     if(v==='examhist') this.renderStudentResults();
     if(v==='leaderboard') this.renderStudentLeaderboard();
-    if(stu && ['results','fees','attendance','homework','routine','library','studynotes'].includes(v)) this.renderStudentPage(v, stu);
+    if(stu && ['results','fees','attendance','homework','routine','library','studynotes','liveclass','videolib'].includes(v)) this.renderStudentPage(v, stu);
     if(stu && v==='dash'){ this.renderStudentPanel(stu); this.renderStudentExamStats(stu); }
   },
   showAskAi(){
