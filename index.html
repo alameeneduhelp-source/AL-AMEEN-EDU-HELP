@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v36 (ID Card Per-Line Drag)</title>
+<title>AL AMEEN EDU HELP — v37 (ID Card 3D Corporate)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -196,25 +196,27 @@ input[type=color]{height:38px;padding:2px 4px;cursor:pointer}
 .idc-qr>div{font-size:6px!important;padding:2px!important;line-height:1.1;word-break:break-all}
 /* ---- ID card (physical size in mm) ---- */
 .idc{--hc:#0B2545;--mc:#fff;--fc:#0B2545;--ht:#fff;--mt:#1B2A41;--ft:#fff;--ac:#C9A227;box-sizing:border-box;display:flex;flex:none;flex-direction:column;overflow:hidden;background:var(--mc);color:var(--mt);border:1.5px solid var(--hc);border-radius:3mm;font-family:Arial,Helvetica,sans-serif;vertical-align:top;margin:6px;page-break-inside:avoid;break-inside:avoid;position:relative}
-.idc-h{background:var(--hc);color:var(--ht);padding:.8mm 2mm .6mm;display:flex;flex-direction:column;gap:.5mm;align-items:stretch;border-bottom:2px solid var(--ac);flex:none;min-height:0}
-.idc-hbox{background:rgba(201,162,39,.16);background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid var(--ac);border-radius:1.5mm;padding:.7mm 1.5mm;display:flex;gap:1.5mm;align-items:center}
-.idc-logo{width:6.5mm;height:6.5mm;border-radius:2mm;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;overflow:hidden;flex:none}.idc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
-.idc-ht{min-width:0;flex:1}.idc-school{font-weight:800;line-height:1.1}.idc-sub{font-size:7px;opacity:.9;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.idc-hmeta{display:flex;flex-wrap:wrap;gap:0 1.2mm;align-items:baseline;font-size:6.5px;opacity:.92;line-height:1.25;margin-top:.3mm}
+.idc-h{background:var(--hc);color:var(--ht);padding:.5mm 2mm .4mm;display:flex;flex-direction:column;gap:.3mm;align-items:stretch;border-bottom:2px solid var(--ac);flex:none;min-height:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.14)}
+.idc-hbox{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%),rgba(201,162,39,.16);background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid var(--ac);border-radius:1.5mm;padding:.4mm 1.5mm;display:flex;gap:1.5mm;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.idc-logo{width:5.5mm;height:5.5mm;border-radius:2mm;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;overflow:hidden;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}.idc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.idc-ht{min-width:0;flex:1}.idc-school{font-weight:900;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.25)}.idc-sub{font-size:7px;opacity:.9;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idc-hmeta{display:flex;flex-wrap:wrap;gap:0 1.2mm;align-items:baseline;justify-content:center;font-size:6.5px;opacity:.92;line-height:1.25;margin-top:.2mm}
 .idc-hmeta-i{white-space:nowrap}.idc-hsep{opacity:.6}
 .idc-hphone{font-weight:800;font-size:8px;letter-spacing:.02em;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:1px}
-.idc-tagbox{border:1px solid var(--ac);background:rgba(201,162,39,.08);background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:1mm;padding:.3mm 1.5mm;font-size:6.5px;font-style:italic;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
-.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word}
-.idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-photo{width:17mm;height:21mm;background:#E3ECFA;color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:1px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
+.idc-tagbox{border:1px solid var(--ac);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0)),rgba(201,162,39,.08);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0)),color-mix(in srgb,var(--ac) 8%,transparent);border-radius:1mm;padding:.15mm 1.5mm;font-size:6.5px;font-style:italic;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.idc-coach{font-size:6px;font-weight:800;letter-spacing:.03em;text-align:center;line-height:1.2}
+.idc-addr{font-size:6.5px;line-height:1.15;text-align:center;opacity:.94;overflow-wrap:break-word}
+.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);background:linear-gradient(165deg,color-mix(in srgb,var(--hc) 7%,var(--mc)),var(--mc) 45%,color-mix(in srgb,var(--ac) 9%,var(--mc)));color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
+.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word;text-shadow:0 1px 2px rgba(0,0,0,.14)}
+.idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-photo{width:17mm;height:21mm;background:linear-gradient(160deg,#F4F8FF,#DCE8FA);color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:2px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
 .idc.portrait .idc-photo{width:22mm;height:27mm}.idc-photo.ph-rounded{border-radius:2mm}.idc-photo.ph-circle{border-radius:50%;width:19mm;height:19mm}.idc-photo.ph-square{border-radius:0}
-.idc-qr{flex:none;overflow:hidden;background:#fff}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
-.idc-f{background:var(--fc);color:var(--ft);font-size:8px;text-align:center;padding:1.5mm 2mm 1mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7mm;min-height:5mm}.idc-sign{height:6mm;background:#fff;border-radius:1mm;padding:0 1mm}.idc-ftext{font-size:7px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.idc-dir{display:flex;align-items:center;justify-content:center;gap:2mm;max-width:100%}.idc-dirmeta{text-align:left;line-height:1.15;min-width:0}.idc-dirname{font-weight:800;font-size:8.5px;white-space:nowrap;text-transform:none}.idc-dirrole{font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.idc-signline{display:inline-block;width:14mm;height:6mm;border-bottom:1px solid currentColor;flex:none}
+.idc-qr{flex:none;overflow:hidden;background:#fff;border:1px solid var(--ac);border-radius:1mm;box-shadow:0 2px 6px rgba(10,37,64,.28)}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
+.idc-f{background:var(--fc);background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 72%,#FFFFFF),var(--fc) 55%);color:var(--ft);font-size:8px;text-align:center;padding:1.5mm 2mm 1mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7mm;min-height:5mm;border-top:1px solid var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.idc-sign{height:6mm;background:#fff;border-radius:1mm;padding:0 1mm}.idc-ftext{font-size:7px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.idc-dir{display:flex;align-items:center;justify-content:center;gap:2mm;max-width:100%}.idc-dirmeta{text-align:left;line-height:1.15;min-width:0}.idc-dirname{font-weight:800;font-size:8.5px;white-space:nowrap;text-transform:none}.idc-dirrole{font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.idc-signline{display:inline-block;width:14mm;height:6mm;border-bottom:1px solid currentColor;flex:none}
 .idc-list{margin:0;padding-left:4mm;line-height:1.3}.idc-pair{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.id-sheet{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm}
 .idc.d-modern{border-radius:3mm;border-left:2.5mm solid var(--ac)}.idc.d-modern .idc-h{border-bottom:0;background:var(--mc);color:var(--hc)}.idc.d-modern .idc-sub{opacity:.75}.idc.d-modern .idc-logo{background:var(--hc)}.idc.d-modern .idc-h{border-bottom:1px solid #E1E7F1}
 .idc.d-minimal{border-radius:1mm;border:1px solid #888}.idc.d-minimal .idc-h{background:var(--mc);color:var(--hc);border-bottom:1px solid #999}.idc.d-minimal .idc-f{background:var(--mc);color:var(--hc);border-top:1px solid #999}.idc.d-minimal .idc-logo{background:var(--hc)}
 .idc.d-bold{background:var(--hc);border-color:var(--ac)}.idc.d-bold .idc-m{background:transparent;color:var(--ht)}.idc.d-bold .idc-name{color:var(--ac)}.idc.d-bold .idc-photo{border:2px solid var(--ac)}
-.idc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.idc-controls{max-height:78vh;overflow:auto;overscroll-behavior:contain}.idc-stage{overflow:auto;padding:6px;max-width:100%;box-sizing:content-box}.idc-preview-card{position:sticky;top:8px}.idc-m.idc-free{display:block;position:relative;padding:0}.idc-blk{position:absolute}.idc-layout-stage{overflow:hidden;padding:10px;background:#EDF1F7;border:1px solid #D0D7E2;border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}.idc-layout-stage [data-blk]{touch-action:none;cursor:grab;outline:2px dashed #2F6FE4;outline-offset:1px}.idc-layout-stage [data-blk].dragging{cursor:grabbing;outline-color:#C9A227;box-shadow:0 6px 18px rgba(11,37,69,.35)}html.idc-dragging,html.idc-dragging body{overflow:hidden!important}.idc-stage-scaler{transform-origin:top left;width:max-content}.idc-m .idc-row{line-height:1.3}.idc-line-row{display:flex;gap:8px;align-items:center;margin-bottom:6px}.idc-line-row .idc-line-lbl{flex:1;min-width:0;font-weight:600}.idc-line-row select{width:112px;flex:none}.idc-line-pos{font-size:11px;color:#5A6B84;white-space:nowrap}
+.idc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.idc-controls{max-height:78vh;overflow:auto;overscroll-behavior:contain}.idc-stage{overflow:auto;padding:6px;max-width:100%;box-sizing:content-box}.idc-preview-card{position:sticky;top:8px}.idc-m.idc-free{display:block;position:relative;padding:0}.idc-blk{position:absolute}.idc-layout-stage{overflow:hidden;padding:10px;background:#EDF1F7;border:1px solid #D0D7E2;border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}.idc-layout-stage [data-blk]{touch-action:none;cursor:grab;outline:2px dashed #2F6FE4;outline-offset:1px}.idc-layout-stage [data-blk].dragging{cursor:grabbing;outline-color:#C9A227;box-shadow:0 6px 18px rgba(11,37,69,.35)}html.idc-dragging,html.idc-dragging body{overflow:hidden!important}.idc-stage-scaler{transform-origin:top left;width:max-content}.idc-m .idc-row{line-height:1.1}.idc-line-row{display:flex;gap:8px;align-items:center;margin-bottom:6px}.idc-line-row .idc-line-lbl{flex:1;min-width:0;font-weight:600}.idc-line-row select{width:112px;flex:none}.idc-line-pos{font-size:11px;color:#5A6B84;white-space:nowrap}
 @media(max-width:900px){.idc-layout{grid-template-columns:1fr}.idc-preview-card{position:static}}
 .chk{display:flex;gap:6px;align-items:center;font-weight:400;font-size:13px;margin:0}.chk input{width:auto}.chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 12px;margin-bottom:8px}
 /* ---- public banner ---- */
@@ -351,6 +353,8 @@ html.dark .btn.outline{background:transparent;color:#E4EAF5;border-color:#40557D
 .idc.d-sky .idc-h{background:linear-gradient(90deg,#146EB4,#3BA9E0)}
 .idc.d-violet .idc-h{background:linear-gradient(90deg,#5B2A86,#7C4DFF)}
 .idc.d-teal .idc-h{background:linear-gradient(90deg,#0F766E,#14B8A6)}
+.idc.d-classic .idc-h{background:linear-gradient(135deg,#0B2545,#14365F 55%,#1D4E89)}
+.idc.d-bold .idc-h{background:linear-gradient(135deg,#081A33,#0B2545 60%,#1B3A5C)}
 .idc.d-royal,.idc.d-emerald,.idc.d-crimson,.idc.d-sky,.idc.d-violet,.idc.d-teal{border-radius:3mm}
 @media print{.idc{box-shadow:none!important}}
 
@@ -455,11 +459,11 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .banner-prev{box-shadow:var(--shadow-md)}
 
 /* ---- ID cards: corporate finish, exact 55 x 85 mm kept ---- */
-.idc{border-radius:3mm;box-shadow:0 6px 18px rgba(10,37,64,.16)}
-.idc-h{padding:.8mm 2mm .6mm;letter-spacing:.02em}
+.idc{border-radius:3mm;box-shadow:0 8px 22px rgba(10,37,64,.22),0 2px 6px rgba(10,37,64,.18)}
+.idc-h{padding:.5mm 2mm .4mm;letter-spacing:.02em}
 .idc-school{letter-spacing:.03em}
 .idc-m{padding:2.2mm 2.6mm}
-.idc-photo{box-shadow:0 1px 4px rgba(10,37,64,.18)}
+.idc-photo{box-shadow:0 3px 8px rgba(10,37,64,.30),inset 0 0 0 1px rgba(255,255,255,.55)}
 .idc-f{letter-spacing:.06em;text-transform:uppercase;font-size:7.5px}
 .id-design-btn{border-radius:12px}
 .id-design-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -1748,7 +1752,7 @@ const CloudSync = {
       Object.keys(data).forEach(k=>{ const s=JSON.stringify(data[k]); if(s===this.last[k]) return;
         if(AEH.db[k]!==undefined && JSON.stringify(AEH.db[k])!==this.last[k]) return;   // local unsent edit wins
         AEH.db[k]=data[k]; this.last[k]=s; changed=true; });
-      if(changed){ storageService.write(DB_KEY, JSON.stringify(AEH.db)); AEH.migrate(AEH.db); if(AEH._instPhoneFixed) AEH.fixInstPhoneOnce(); AEH.applyConfigLists(); AEH.checkSession(); this._pend=true; this.refresh(); }
+      if(changed){ storageService.write(DB_KEY, JSON.stringify(AEH.db)); AEH.migrate(AEH.db); if(AEH._instPhoneFixed) AEH.fixInstPhoneOnce(); if(AEH._instAddrFixed) AEH.fixInstAddressOnce(); if(AEH._schoolSizeFixed) AEH.fixSchoolSizeOnce(); AEH.applyConfigLists(); AEH.checkSession(); this._pend=true; this.refresh(); }
     }, err=>console.error('Cloud listen',err));
     setInterval(()=>this.refresh(),3000);
   },
@@ -4621,7 +4625,7 @@ const AEH = {
      ===================================================================== */
   idDefaults(){
     return {preset:'cr80p', w:55, h:85, design:'classic', headColor:'#0B2545', midColor:'#FFFFFF', footColor:'#0B2545', headText:'#FFFFFF', midText:'#1B2A41', footText:'#FFFFFF', accent:'#C9A227',
-      schoolSize:11, nameSize:13, detailSize:9, hLogo:true, hName:true, hType:true, hAddress:true, hUdise:false, hPhone:false, showSession:true,
+      schoolSize:12, nameSize:13, detailSize:9, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:false, showSession:true,
       photo:true, photoShape:'rounded', qrShow:true, qrSize:60,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:false, fDob:false, fBlood:false, fMobile:false, fAddress:false,
       footerText:'Scan QR for attendance', custom:[],
@@ -4708,10 +4712,14 @@ const AEH = {
   // migrated line (natural spot 94.2% from AL's 66.8% anchor) up onto the
   // line above it. Same bound the drag handler already uses (real row
   // height over the estimated middle height); adapts to detailSize.
+  // v37: the header grew (big name + coaching line + full address), so the
+  // middle is shorter — the estimate uses 0.56 of the card height (kept
+  // conservative so the step never comes out smaller than a real row), and
+  // the row height is detailSize x 1.1 (rows use line-height 1.1 now).
   idLineMaxY(c){
-    const midH = Math.max(120, (((c&&c.h)||85)*96/25.4*0.69));
+    const midH = Math.max(120, (((c&&c.h)||85)*96/25.4*0.56));
     const ds = Math.min(13, Math.max(7, Number((c&&c.detailSize)||9)||9));
-    return Math.min(96, Math.max(88, 100 - (ds*1.3)/midH*100));
+    return Math.min(96, Math.max(88, 100 - (ds*1.1)/midH*100));
   },
   // v36: saved per-line positions; a line without one stacks below the old
   // combined Details position (the v35/v34 anchor), in its current order.
@@ -4719,8 +4727,15 @@ const AEH = {
     const keys = this.idLineKeys(c);
     const LL = (c && c.lineLayout && typeof c.lineLayout==='object') ? c.lineLayout : {};
     const base = this.idLayout(c).details;
-    const midH = Math.max(120, (c.h||85)*96/25.4*0.69);
-    const step = Math.min(9, Math.max(4, ((c.detailSize||9)*1.35)/midH*100));
+    const midH = Math.max(120, (c.h||85)*96/25.4*0.56);
+    const ds = Math.min(13, Math.max(7, Number((c&&c.detailSize)||9)||9));
+    const rowPct = (ds*1.1)/midH*100;
+    let step = Math.min(9, Math.max(4, ((c.detailSize||9)*1.15)/midH*100));
+    // v37: if the stacked lines would run past the middle bottom (the header
+    // is taller now), tighten the step so the whole stack still fits above
+    // the footer — rows sit closer together but never overlap, the first
+    // line keeps its saved anchor, and ~1.5% slack is kept at the bottom.
+    if(keys.length > 1){ const avail = Math.max(rowPct, 98.5 - base.y - rowPct); step = Math.max(rowPct, Math.min(step, avail/(keys.length-1))); }
     const out = {};
     keys.forEach((k,i)=>{ const p = (LL[k.key] && typeof LL[k.key]==='object') ? LL[k.key] : {};
       const nx = Number(p.x), ny = Number(p.y);
@@ -4740,19 +4755,22 @@ const AEH = {
     const w = c.w, h = c.h; const portrait = h>w; const design = c.design;
     const sty = '--hc:'+c.headColor+';--mc:'+c.midColor+';--fc:'+c.footColor+';--ht:'+c.headText+';--mt:'+c.midText+';--ft:'+c.footText+';--ac:'+c.accent+';width:'+w+'mm;height:'+h+'mm;';
     const logo = '<img src="'+this.logoSrc()+'" alt="">';
-    // v36 addition: header redesign — a distinct highlighted box at the very
-    // top (logo + institution name + contact meta), then a small tagline box
-    // below it. Every part still obeys its show/hide toggle; the header stays
-    // a fixed flex-none area above the middle, never draggable, never covered.
+    // v37: header rebuilt — logo + BIG institution name in a highlighted 3D
+    // box, then the tagline box, the coaching line, the full address, and
+    // the contact number. Every part still obeys its show/hide toggle; the
+    // header stays a fixed flex-none area above the middle, never draggable.
     const hMeta = [];
-    if(c.hAddress && st.address) hMeta.push('<span class="idc-hmeta-i">'+this.esc(st.address)+'</span>');
     if(c.showSession && st.session) hMeta.push('<span class="idc-hmeta-i">Session '+this.esc(st.session)+'</span>');
     if(c.hUdise && (st.udise||st.regNo)) hMeta.push('<span class="idc-hmeta-i">'+(st.udise?'UDISE: '+this.esc(st.udise):'')+(st.udise&&st.regNo?' \u00b7 ':'')+(st.regNo?'Reg: '+this.esc(st.regNo):'')+'</span>');
     if(c.hPhone && st.phone) hMeta.push('<span class="idc-hphone">Ph: '+this.esc(st.phone)+'</span>');
-    const hHasBox = c.hLogo || c.hName || hMeta.length>0;
-    const hBox = hHasBox ? '<div class="idc-hbox">'+(c.hLogo?'<div class="idc-logo">'+logo+'</div>':'')+'<div class="idc-ht">'+(c.hName?'<div class="idc-school" style="font-size:'+c.schoolSize+'px">'+this.esc(st.instName)+'</div>':'')+(hMeta.length?'<div class="idc-hmeta">'+hMeta.join('<span class="idc-hsep">\u00b7</span>')+'</div>':'')+'</div></div>' : '';
+    const hBox = (c.hLogo || c.hName) ? '<div class="idc-hbox">'+(c.hLogo?'<div class="idc-logo">'+logo+'</div>':'')+'<div class="idc-ht">'+(c.hName?'<div class="idc-school" style="font-size:'+c.schoolSize+'px">'+this.esc(st.instName)+'</div>':'')+'</div></div>' : '';
     const hTag = (c.hType && st.tagline) ? '<div class="idc-tagbox">'+this.esc(st.tagline)+'</div>' : '';
-    const hdr = (hBox||hTag) ? '<div class="idc-h">'+hBox+hTag+'</div>' : '';
+    // v37: coaching line (own toggle hCoach), then the full address on its
+    // own wrapping lines, then the contact number / session / UDISE row.
+    const hCoach = c.hCoach ? '<div class="idc-coach">Renowned Coaching Center for Class V to XII</div>' : '';
+    const hAddr = (c.hAddress && st.address) ? '<div class="idc-addr">'+this.esc(st.address)+'</div>' : '';
+    const hMetaRow = hMeta.length ? '<div class="idc-hmeta">'+hMeta.join('<span class="idc-hsep">\u00b7</span>')+'</div>' : '';
+    const hdr = (hBox||hTag||hCoach||hAddr||hMetaRow) ? '<div class="idc-h">'+hBox+hTag+hCoach+hAddr+hMetaRow+'</div>' : '';
     const lineItems = []; const row = (key,l,v,nw)=>{ if(v!=null && String(v).trim()!=='') lineItems.push({key:key, html:'<span>'+l+'</span> '+(nw===false?'<span>':'<span class="idc-val">')+this.esc(v)+'</span>'}); };
     if(c.fAdm) row('adm','Adm No:', s.admissionNo); if(c.fClass) row('class','Class:', s.cls+(s.section?' '+s.section:'')); if(c.fRoll) row('roll','Roll:', s.roll); if(c.fBatch) row('batch','Batch:', s.batch); if(c.fFather) row('father','Father:', s.father, false);
     if(c.fDob) row('dob','DOB:', s.dob?this.fmtDate(s.dob):''); if(c.fBlood) row('blood','Blood:', s.blood); if(c.fMobile) row('mobile','Phone:', s.parentMobile||s.mobile); if(c.fAddress) row('address','Address:', [s.village,s.district].filter(Boolean).join(', '), false);
@@ -4832,7 +4850,7 @@ const AEH = {
       (c.preset==='custom'?I('w','Width (mm, 40–130)','number','min="40" max="130" step="0.5"')+I('h','Height (mm, 40–130)','number','min="40" max="130" step="0.5"'):'')+'</div>'+
       '<h4>2 · Colours</h4><div class="grid c3">'+I('headColor','Header colour','color')+I('midColor','Middle (body) colour','color')+I('footColor','Footer colour','color')+I('headText','Header text','color')+I('midText','Middle text','color')+I('footText','Footer text','color')+I('accent','Accent colour','color')+'</div>'+
       '<h4>3 · Text sizes (px)</h4><div class="grid c3">'+I('schoolSize','Institution name','number','min="8" max="18"')+I('nameSize','Student name','number','min="9" max="20"')+I('detailSize','Details','number','min="7" max="13"')+'</div>'+
-      '<h4>4 · Header information</h4><div class="chk-grid">'+K('hLogo','Institution logo')+K('hName','Institution name')+K('hType','Tagline / type')+K('hAddress','Address')+K('hUdise','UDISE / reg. no.')+K('hPhone','Phone')+K('showSession','Session')+'</div>'+
+      '<h4>4 · Header information</h4><div class="chk-grid">'+K('hLogo','Institution logo')+K('hName','Institution name')+K('hType','Tagline / type')+K('hCoach','Coaching line')+K('hAddress','Address')+K('hUdise','UDISE / reg. no.')+K('hPhone','Phone')+K('showSession','Session')+'</div>'+
       '<h4>5 · Student details</h4><div class="chk-grid">'+K('fName','Name')+K('fAdm','Admission no.')+K('fClass','Class &amp; section'.replace('&amp;','&'))+K('fRoll','Roll no.')+K('fBatch','Batch')+K('fFather','Father’s name')+K('fDob','Date of birth')+K('fBlood','Blood group')+K('fMobile','Phone')+K('fAddress','Village / district')+'</div>'+
       '<h4>6 · Photo &amp; QR</h4><div class="grid c3">'+'<div class="field"><label>Photo</label>'+K('photo','Show photo')+'</div>'+S('photoShape','Photo shape',[['square','Square'],['rounded','Rounded'],['circle','Circle']])+'<div class="field"><label>QR code</label>'+K('qrShow','Show QR (attendance)')+'</div>'+I('qrSize','QR size (px, 40–90)','number','min="40" max="90"')+'</div><div class="muted-s">Photo, QR, Name and every detail line can be dragged to any position in section 8 below.</div>'+
       '<h4>7 · Footer — director name &amp; signature</h4><div class="grid c2">'+I('footerText','Footer text','text','maxlength="60"')+'<div class="field"><label>Director name (shown at the very bottom)</label><input type="text" value="'+this.esc((this.db.settings.dirName||'').trim()||'Mahamudul Hasan Asif')+'" maxlength="60" onchange="AEH.idcDirName(this.value)"><div class="muted-s">Also editable in Director Message. Signature: upload it in Institution profile → Principal Signature; without one, a signature line is shown.</div></div></div>'+
@@ -6941,6 +6959,29 @@ const AEH = {
     if(!this._instPhoneFixed) return false;
     this._instPhoneFixed = false; this.saveDB(); CloudSync.pushNow(); return true;
   },
+  // v37: the stored institution address was only "BARUIPUR". One-time
+  // migration to the full postal address (same pattern as the v36 phone
+  // fix); the address stays editable in Institution Settings.
+  fixInstAddress(db){
+    const st = db && db.settings; if(!st || st.address==null) return false;
+    if(String(st.address).trim() === 'BARUIPUR'){ st.address = 'Village Khasmallik Jogibattala, P.O. Dakshin Gobindapur, Kolkata \u2013 700145, West Bengal'; this._instAddrFixed = true; return true; }
+    return false;
+  },
+  fixInstAddressOnce(){
+    if(!this._instAddrFixed) return false;
+    this._instAddrFixed = false; this.saveDB(); CloudSync.pushNow(); return true;
+  },
+  // v37: the institution name is BIG now — the old default 11px is bumped
+  // to 12px once (same one-time pattern as the phone fix).
+  fixSchoolSize(db){
+    const c = db && db.settings && db.settings.idCard; if(!c || c.schoolSize==null) return false;
+    if(Number(c.schoolSize)===11){ c.schoolSize = 12; this._schoolSizeFixed = true; return true; }
+    return false;
+  },
+  fixSchoolSizeOnce(){
+    if(!this._schoolSizeFixed) return false;
+    this._schoolSizeFixed = false; this.saveDB(); CloudSync.pushNow(); return true;
+  },
   /* Bring any stored database up to the current schema. Never drops existing fields. */
   migrate(db){
     db.settings = Object.assign({}, this.defaultSettings(), db.settings);
@@ -6950,7 +6991,7 @@ const AEH = {
     // v36 addition: strip a stored leading zero from the institution phone
     // (live value was "09062340275"); in-memory only here — fixInstPhoneOnce
     // (after cloud boot, and on cloud updates) saves it and pushes it.
-    this.fixInstPhone(db);
+    this.fixInstPhone(db); this.fixInstAddress(db); this.fixSchoolSize(db);
     // v33: the single front entry is "Register as a Student" — migrate saved banner/announce buttons that still point at the old inquiry form.
     if(st.banner && st.banner.b1Text === 'Apply for Admission →'){ st.banner.b1Text = 'Register as a Student →'; if(st.banner.b1Link === 'apply') st.banner.b1Link = 'register'; }
     if(st.announce && st.announce.btn === 'Apply for Admission →'){ st.announce.btn = 'Register as a Student →'; }
@@ -7129,7 +7170,7 @@ const AEH = {
   seedDemo(){
     return {
       settings:{instName:'AL AMEEN EDU HELP', shortName:'AEH', tagline:'For the education, the education for all',
-        phone:'9062340275', whatsapp:'9999999999', email:'info@alameenedu.help', adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', address:'Kolkata, West Bengal',
+        phone:'9062340275', whatsapp:'9999999999', email:'info@alameenedu.help', adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', address:'Village Khasmallik Jogibattala, P.O. Dakshin Gobindapur, Kolkata \u2013 700145, West Bengal',
         session:'2026-27', admPrefix:'AEH', admSeq:1, staffSeq:1,
         regNo:'', website:'', classesOffered:'V, VI, VII, VIII, IX, X, XI, XII', approxStudents:'',
         studentIdFormat:'AEH/ID/2026/001-0001', receiptPrefix:'AEH/INV/2026/0001', principalName:'',
@@ -7887,7 +7928,7 @@ const AEH = {
     window.addEventListener('resize', ()=>{ clearTimeout(this._fitT); this._fitT=setTimeout(()=>this.fitIdc(),150); });
     setInterval(()=>{ if(!this._takingActive) this.finalizeExpired(); }, 30000);
     // Cloud sync boots in the background — the app never waits for it.
-    CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } this.fixInstPhoneOnce(); }).catch(()=>{});
+    CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } this.fixInstPhoneOnce(); this.fixInstAddressOnce(); this.fixSchoolSizeOnce(); }).catch(()=>{});
   }
 };
 /* ---------- Installable app (PWA) ---------- */
