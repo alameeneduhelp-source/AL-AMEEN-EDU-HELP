@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v35 (ID Card Director Footer)</title>
+<title>AL AMEEN EDU HELP — v36 (ID Card Per-Line Drag)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -196,9 +196,14 @@ input[type=color]{height:38px;padding:2px 4px;cursor:pointer}
 .idc-qr>div{font-size:6px!important;padding:2px!important;line-height:1.1;word-break:break-all}
 /* ---- ID card (physical size in mm) ---- */
 .idc{--hc:#0B2545;--mc:#fff;--fc:#0B2545;--ht:#fff;--mt:#1B2A41;--ft:#fff;--ac:#C9A227;box-sizing:border-box;display:flex;flex:none;flex-direction:column;overflow:hidden;background:var(--mc);color:var(--mt);border:1.5px solid var(--hc);border-radius:3mm;font-family:Arial,Helvetica,sans-serif;vertical-align:top;margin:6px;page-break-inside:avoid;break-inside:avoid;position:relative}
-.idc-h{background:var(--hc);color:var(--ht);padding:2mm 2.5mm;display:flex;gap:2mm;align-items:center;border-bottom:2px solid var(--ac);flex:none;min-height:9mm}
-.idc-logo{width:8mm;height:8mm;border-radius:2mm;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;overflow:hidden;flex:none}.idc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.idc-h{background:var(--hc);color:var(--ht);padding:.8mm 2mm .6mm;display:flex;flex-direction:column;gap:.5mm;align-items:stretch;border-bottom:2px solid var(--ac);flex:none;min-height:0}
+.idc-hbox{background:rgba(201,162,39,.16);background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid var(--ac);border-radius:1.5mm;padding:.7mm 1.5mm;display:flex;gap:1.5mm;align-items:center}
+.idc-logo{width:6.5mm;height:6.5mm;border-radius:2mm;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;overflow:hidden;flex:none}.idc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .idc-ht{min-width:0;flex:1}.idc-school{font-weight:800;line-height:1.1}.idc-sub{font-size:7px;opacity:.9;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idc-hmeta{display:flex;flex-wrap:wrap;gap:0 1.2mm;align-items:baseline;font-size:6.5px;opacity:.92;line-height:1.25;margin-top:.3mm}
+.idc-hmeta-i{white-space:nowrap}.idc-hsep{opacity:.6}
+.idc-hphone{font-weight:800;font-size:8px;letter-spacing:.02em;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:1px}
+.idc-tagbox{border:1px solid var(--ac);background:rgba(201,162,39,.08);background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:1mm;padding:.3mm 1.5mm;font-size:6.5px;font-style:italic;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
 .idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word}
 .idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-photo{width:17mm;height:21mm;background:#E3ECFA;color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:1px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
@@ -209,7 +214,7 @@ input[type=color]{height:38px;padding:2px 4px;cursor:pointer}
 .idc.d-modern{border-radius:3mm;border-left:2.5mm solid var(--ac)}.idc.d-modern .idc-h{border-bottom:0;background:var(--mc);color:var(--hc)}.idc.d-modern .idc-sub{opacity:.75}.idc.d-modern .idc-logo{background:var(--hc)}.idc.d-modern .idc-h{border-bottom:1px solid #E1E7F1}
 .idc.d-minimal{border-radius:1mm;border:1px solid #888}.idc.d-minimal .idc-h{background:var(--mc);color:var(--hc);border-bottom:1px solid #999}.idc.d-minimal .idc-f{background:var(--mc);color:var(--hc);border-top:1px solid #999}.idc.d-minimal .idc-logo{background:var(--hc)}
 .idc.d-bold{background:var(--hc);border-color:var(--ac)}.idc.d-bold .idc-m{background:transparent;color:var(--ht)}.idc.d-bold .idc-name{color:var(--ac)}.idc.d-bold .idc-photo{border:2px solid var(--ac)}
-.idc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.idc-controls{max-height:78vh;overflow:auto}.idc-stage{overflow:auto;padding:6px;max-width:100%;box-sizing:content-box}.idc-preview-card{position:sticky;top:8px}.idc-m.idc-free{display:block;position:relative;padding:0}.idc-blk{position:absolute}.idc-layout-stage{overflow:auto;padding:10px;background:#EDF1F7;border:1px solid #D0D7E2;border-radius:10px;user-select:none;-webkit-user-select:none}.idc-layout-stage [data-blk]{touch-action:none;cursor:grab;outline:2px dashed #2F6FE4;outline-offset:1px}.idc-layout-stage [data-blk].dragging{cursor:grabbing;outline-color:#C9A227;box-shadow:0 6px 18px rgba(11,37,69,.35)}
+.idc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.idc-controls{max-height:78vh;overflow:auto;overscroll-behavior:contain}.idc-stage{overflow:auto;padding:6px;max-width:100%;box-sizing:content-box}.idc-preview-card{position:sticky;top:8px}.idc-m.idc-free{display:block;position:relative;padding:0}.idc-blk{position:absolute}.idc-layout-stage{overflow:hidden;padding:10px;background:#EDF1F7;border:1px solid #D0D7E2;border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}.idc-layout-stage [data-blk]{touch-action:none;cursor:grab;outline:2px dashed #2F6FE4;outline-offset:1px}.idc-layout-stage [data-blk].dragging{cursor:grabbing;outline-color:#C9A227;box-shadow:0 6px 18px rgba(11,37,69,.35)}html.idc-dragging,html.idc-dragging body{overflow:hidden!important}.idc-stage-scaler{transform-origin:top left;width:max-content}.idc-m .idc-row{line-height:1.3}.idc-line-row{display:flex;gap:8px;align-items:center;margin-bottom:6px}.idc-line-row .idc-line-lbl{flex:1;min-width:0;font-weight:600}.idc-line-row select{width:112px;flex:none}.idc-line-pos{font-size:11px;color:#5A6B84;white-space:nowrap}
 @media(max-width:900px){.idc-layout{grid-template-columns:1fr}.idc-preview-card{position:static}}
 .chk{display:flex;gap:6px;align-items:center;font-weight:400;font-size:13px;margin:0}.chk input{width:auto}.chk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 12px;margin-bottom:8px}
 /* ---- public banner ---- */
@@ -451,7 +456,7 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 
 /* ---- ID cards: corporate finish, exact 55 x 85 mm kept ---- */
 .idc{border-radius:3mm;box-shadow:0 6px 18px rgba(10,37,64,.16)}
-.idc-h{padding:2.2mm 2.6mm;letter-spacing:.02em}
+.idc-h{padding:.8mm 2mm .6mm;letter-spacing:.02em}
 .idc-school{letter-spacing:.03em}
 .idc-m{padding:2.2mm 2.6mm}
 .idc-photo{box-shadow:0 1px 4px rgba(10,37,64,.18)}
@@ -1743,7 +1748,7 @@ const CloudSync = {
       Object.keys(data).forEach(k=>{ const s=JSON.stringify(data[k]); if(s===this.last[k]) return;
         if(AEH.db[k]!==undefined && JSON.stringify(AEH.db[k])!==this.last[k]) return;   // local unsent edit wins
         AEH.db[k]=data[k]; this.last[k]=s; changed=true; });
-      if(changed){ storageService.write(DB_KEY, JSON.stringify(AEH.db)); AEH.migrate(AEH.db); AEH.applyConfigLists(); AEH.checkSession(); this._pend=true; this.refresh(); }
+      if(changed){ storageService.write(DB_KEY, JSON.stringify(AEH.db)); AEH.migrate(AEH.db); if(AEH._instPhoneFixed) AEH.fixInstPhoneOnce(); AEH.applyConfigLists(); AEH.checkSession(); this._pend=true; this.refresh(); }
     }, err=>console.error('Cloud listen',err));
     setInterval(()=>this.refresh(),3000);
   },
@@ -3820,7 +3825,7 @@ const AEH = {
   },
   idcAddField(){ const c = this.db.settings.idCard; if(c.custom.length>=12){ this.toast('Up to 12 extra fields','err'); return; } c.custom.push({label:'New field', src:'text', text:'', on:true}); this.saveDB(); this.renderIdDesigner(document.getElementById('adminTools')); },
   idcDelField(i){ const c = this.db.settings.idCard; c.custom.splice(i,1); this.saveDB(); this.renderIdDesigner(document.getElementById('adminTools')); },
-  idcFieldSet(i, k, v){ const c = this.db.settings.idCard; const x = c.custom[i]; if(!x) return; x[k] = v; this.db.settings.idCard = this.idClean(c); this.saveDB(); this.idPreview(); },
+  idcFieldSet(i, k, v){ const c = this.db.settings.idCard; const x = c.custom[i]; if(!x) return; x[k] = v; this.db.settings.idCard = this.idClean(c); this.saveDB(); this.idPreview(); this.renderIdcLayoutStage(); this.idcRenderLineList(); },
   /* ===== Student admission form (printable / Save as PDF) ===== */
   institutionRules(){
     return ['\u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u09c7\u09b0 \u09b8\u09ac \u09a8\u09bf\u09af\u09bc\u09ae \u09ae\u09c7\u09a8\u09c7 \u099a\u09b2\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09b0\u09c1\u099f\u09bf\u09a8 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u0995\u09b0\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u09a8\u09be \u0995\u09b0\u09b2\u09c7 \u09ac\u09be \u09a8\u09bf\u09af\u09bc\u09ae \u09ad\u09be\u0999\u09b2\u09c7 \u0995\u09b0\u09cd\u09a4\u09c3\u09aa\u0995\u09cd\u09b7 \u099b\u09be\u09a4\u09cd\u09b0\u0995\u09c7 \u09ac\u09b9\u09bf\u09b7\u09cd\u0995\u09be\u09b0 \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995 \u09ae\u09bf\u099f\u09bf\u0982\u09af\u09bc\u09c7 \u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995 \u0993 \u099b\u09be\u09a4\u09cd\u09b0 \u2014 \u09a6\u09c1\u099c\u09a8\u0995\u09c7\u0987 \u0989\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4 \u09a5\u09be\u0995\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995\u0995\u09c7 \u09a8\u09bf\u09af\u09bc\u09ae\u09bf\u09a4 \u098f\u09b8\u09c7 \u09ac\u09be \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c7 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be\u09b0 \u0996\u09cb\u0981\u099c \u09a8\u09bf\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be\u09b0 \u0996\u09ac\u09b0 \u09a8\u09bf\u09a4\u09c7 \u09b9\u09b2\u09c7 \u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995\u0995\u09c7 \u09a8\u09bf\u099c\u09c7 \u098f\u09b8\u09c7 \u09ac\u09be \u09ab\u09cb\u09a8 \u0995\u09b0\u09c7 \u099c\u09be\u09a8\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995 \u09ac\u09be \u0985\u09a4\u09bf\u09a5\u09bf\u09b0\u09be \u09b8\u09b0\u09be\u09b8\u09b0\u09bf \u0995\u09cd\u09b2\u09be\u09b8\u09b0\u09c1\u09ae\u09c7 \u09a2\u09c1\u0995\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac\u09c7\u09a8 \u09a8\u09be \u2014 \u0985\u09ab\u09bf\u09b8\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09ae\u09be\u09b8\u09bf\u0995 \u09ab\u09bf\u09b8 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09a4\u09be\u09b0\u09bf\u0996\u09c7\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u09a6\u09bf\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u0986\u0987\u09a1\u09bf \u0995\u09be\u09b0\u09cd\u09a1 \u0986\u09a8\u09a4\u09c7 \u09b9\u09ac\u09c7 \u098f\u09ac\u0982 \u09a8\u09bf\u09b0\u09cd\u09a7\u09be\u09b0\u09bf\u09a4 \u0987\u0989\u09a8\u09bf\u09ab\u09b0\u09cd\u09ae \u09aa\u09b0\u09c7 \u0986\u09b8\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09ae\u09cb\u09ac\u09be\u0987\u09b2 \u09ab\u09cb\u09a8 \u0993 \u0985\u09b8\u09a6\u09be\u099a\u09b0\u09a3 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09a8\u09bf\u09b7\u09bf\u09a6\u09cd\u09a7; \u09b6\u09c3\u0999\u09cd\u0996\u09b2\u09be \u09ac\u099c\u09be\u09af\u09bc \u09b0\u09be\u0996\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964'];
@@ -4620,7 +4625,7 @@ const AEH = {
       photo:true, photoShape:'rounded', qrShow:true, qrSize:60,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:false, fDob:false, fBlood:false, fMobile:false, fAddress:false,
       footerText:'Scan QR for attendance', custom:[],
-      layout:{photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}}, align:{name:'center', details:'left'}};
+      layout:{photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}}, align:{name:'center', details:'left'}, lineLayout:{}};
   },
   idPresets(){ return {cr80l:['Standard card — landscape (85.6 × 54 mm)',85.6,54], cr80p:['Standard ID — portrait (55 × 85 mm)',55,85], lgl:['Large — landscape (100 × 65 mm)',100,65], lgp:['Large — portrait (65 × 100 mm)',65,100], custom:['Custom size',0,0]}; },
   idMigrate(st){
@@ -4639,6 +4644,7 @@ const AEH = {
       if(k==='custom') out[k] = Array.isArray(v) ? v.slice(0,12).map(x=>({label:String(x&&x.label||'').slice(0,24), src:String(x&&x.src||'text').slice(0,20), text:String(x&&x.text||'').slice(0,60), on:!(x&&x.on===false)})) : [];
       else if(k==='layout') out[k] = (v && typeof v==='object' && !Array.isArray(v)) ? v : dv;
       else if(k==='align') out[k] = (v && typeof v==='object' && !Array.isArray(v)) ? v : dv;
+      else if(k==='lineLayout') out[k] = (v && typeof v==='object' && !Array.isArray(v)) ? v : dv;
       else if(typeof dv==='boolean') out[k] = v==null ? dv : !!v;
       else if(typeof dv==='number') out[k] = v==null ? dv : Number(v);
       else out[k] = v==null ? dv : String(v); });
@@ -4650,7 +4656,17 @@ const AEH = {
     // v34 -> v35 migration: the old combined Details position becomes the Name
     // position, and the detail lines go 14% below it.
     if(!(L.name && typeof L.name==='object') && L.details && typeof L.details==='object'){ out.layout.name = {x:out.layout.details.x, y:out.layout.details.y}; out.layout.details = {x:out.layout.details.x, y:Math.min(92, out.layout.details.y+14)}; }
+    // v36: per-line positions live in lineLayout, keyed by field. A saved v35
+    // layout (one combined Details position) is the stack anchor — lines
+    // without a saved position stack below it in order (see idLineLayout),
+    // so the old layout is never lost. Here only validate + prune to the
+    // lines that are currently turned on.
+    const lk = this.idLineKeys(out); const LL0 = (out.lineLayout && typeof out.lineLayout==='object') ? out.lineLayout : {}; out.lineLayout = {};
+    lk.forEach(k=>{ const p = (LL0[k.key] && typeof LL0[k.key]==='object') ? LL0[k.key] : {}; const nx = Number(p.x), ny = Number(p.y); if(!isNaN(nx) || !isNaN(ny)) out.lineLayout[k.key] = {x:isNaN(nx)?0:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?0:Math.min(this.idLineMaxY(out),Math.max(0,ny))}; });
     const da = {name:'center', details:'left'}; const A = (out.align && typeof out.align==='object') ? out.align : {}; out.align = {name:['left','center','right'].includes(A.name)?A.name:da.name, details:['left','center','right'].includes(A.details)?A.details:da.details};
+    // v36: per-line alignments, defaulting to the old combined Details alignment.
+    const LN = (A.lines && typeof A.lines==='object') ? A.lines : {}; out.align.lines = {};
+    lk.forEach(k=>{ const v = LN[k.key]; out.align.lines[k.key] = ['left','center','right'].includes(v) ? v : out.align.details; });
     out.w = num(out.w,40,130,85.6); out.h = num(out.h,40,130,54); out.schoolSize = num(out.schoolSize,8,18,11); out.nameSize = num(out.nameSize,9,20,13); out.detailSize = num(out.detailSize,7,13,9); out.qrSize = num(out.qrSize,40,90,60);
     out.footerText = out.footerText.slice(0,60);
     return out;
@@ -4671,16 +4687,76 @@ const AEH = {
     const ok = v=>['left','center','right'].includes(v) ? v : null;
     return {name: ok(A.name)||d.name, details: ok(A.details)||d.details};
   },
+  // v36: one draggable block per detail line. Keys: adm, class, roll, batch,
+  // father, dob, blood, mobile, address, c0..c11 (extra fields).
+  idLineKeys(c){
+    const keys = [];
+    if(c.fAdm) keys.push({key:'adm', label:'Adm No'});
+    if(c.fClass) keys.push({key:'class', label:'Class'});
+    if(c.fRoll) keys.push({key:'roll', label:'Roll'});
+    if(c.fBatch) keys.push({key:'batch', label:'Batch'});
+    if(c.fFather) keys.push({key:'father', label:'Father'});
+    if(c.fDob) keys.push({key:'dob', label:'DOB'});
+    if(c.fBlood) keys.push({key:'blood', label:'Blood'});
+    if(c.fMobile) keys.push({key:'mobile', label:'Phone'});
+    if(c.fAddress) keys.push({key:'address', label:'Address'});
+    (c.custom||[]).forEach((x,i)=>{ if(x && x.on) keys.push({key:'c'+i, label:String(x.label||'Field '+(i+1)).slice(0,24)}); });
+    return keys;
+  },
+  // v36 addition: highest top % a detail line may sit at so its own bottom
+  // still stays above the footer — the flat 92% clamp pulled the last
+  // migrated line (natural spot 94.2% from AL's 66.8% anchor) up onto the
+  // line above it. Same bound the drag handler already uses (real row
+  // height over the estimated middle height); adapts to detailSize.
+  idLineMaxY(c){
+    const midH = Math.max(120, (((c&&c.h)||85)*96/25.4*0.69));
+    const ds = Math.min(13, Math.max(7, Number((c&&c.detailSize)||9)||9));
+    return Math.min(96, Math.max(88, 100 - (ds*1.3)/midH*100));
+  },
+  // v36: saved per-line positions; a line without one stacks below the old
+  // combined Details position (the v35/v34 anchor), in its current order.
+  idLineLayout(c){
+    const keys = this.idLineKeys(c);
+    const LL = (c && c.lineLayout && typeof c.lineLayout==='object') ? c.lineLayout : {};
+    const base = this.idLayout(c).details;
+    const midH = Math.max(120, (c.h||85)*96/25.4*0.69);
+    const step = Math.min(9, Math.max(4, ((c.detailSize||9)*1.35)/midH*100));
+    const out = {};
+    keys.forEach((k,i)=>{ const p = (LL[k.key] && typeof LL[k.key]==='object') ? LL[k.key] : {};
+      const nx = Number(p.x), ny = Number(p.y);
+      out[k.key] = {x:isNaN(nx)?base.x:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?Math.min(this.idLineMaxY(c), base.y + i*step):Math.min(this.idLineMaxY(c),Math.max(0,ny))}; });
+    return out;
+  },
+  idLineAlign(c){
+    const A = (c && c.align && typeof c.align==='object') ? c.align : {};
+    const L = (A.lines && typeof A.lines==='object') ? A.lines : {};
+    const fb = ['left','center','right'].includes(A.details) ? A.details : 'left';
+    const out = {};
+    this.idLineKeys(c).forEach(k=>{ out[k.key] = ['left','center','right'].includes(L[k.key]) ? L[k.key] : fb; });
+    return out;
+  },
   idCardHTML(s, holderId){
     const st = this.db.settings; const c = st.idCard = this.idClean(st.idCard||{}); const hid = holderId||'qrHolder';
     const w = c.w, h = c.h; const portrait = h>w; const design = c.design;
     const sty = '--hc:'+c.headColor+';--mc:'+c.midColor+';--fc:'+c.footColor+';--ht:'+c.headText+';--mt:'+c.midText+';--ft:'+c.footText+';--ac:'+c.accent+';width:'+w+'mm;height:'+h+'mm;';
     const logo = '<img src="'+this.logoSrc()+'" alt="">';
-    const hdr = '<div class="idc-h">'+(c.hLogo?'<div class="idc-logo">'+logo+'</div>':'')+'<div class="idc-ht">'+(c.hName?'<div class="idc-school" style="font-size:'+c.schoolSize+'px">'+this.esc(st.instName)+'</div>':'')+(c.hType&&st.tagline?'<div class="idc-sub">'+this.esc(st.tagline)+'</div>':'')+(c.hAddress&&st.address?'<div class="idc-sub">'+this.esc(st.address)+'</div>':'')+((c.hUdise&&(st.udise||st.regNo))?'<div class="idc-sub">'+(st.udise?'UDISE: '+this.esc(st.udise):'')+(st.udise&&st.regNo?' · ':'')+(st.regNo?'Reg: '+this.esc(st.regNo):'')+'</div>':'')+(c.hPhone&&st.phone?'<div class="idc-sub">Ph: '+this.esc(st.phone)+'</div>':'')+(c.showSession&&st.session?'<div class="idc-sub">Session '+this.esc(st.session)+'</div>':'')+'</div></div>';
-    const lines = []; const row = (l,v,nw)=>{ if(v!=null && String(v).trim()!=='') lines.push('<div class="idc-row"><span>'+l+'</span> '+(nw===false?'<span>':'<span class="idc-val">')+this.esc(v)+'</span></div>'); };
-    if(c.fAdm) row('Adm No:', s.admissionNo); if(c.fClass) row('Class:', s.cls+(s.section?' '+s.section:'')); if(c.fRoll) row('Roll:', s.roll); if(c.fBatch) row('Batch:', s.batch); if(c.fFather) row('Father:', s.father, false);
-    if(c.fDob) row('DOB:', s.dob?this.fmtDate(s.dob):''); if(c.fBlood) row('Blood:', s.blood); if(c.fMobile) row('Phone:', s.parentMobile||s.mobile); if(c.fAddress) row('Address:', [s.village,s.district].filter(Boolean).join(', '), false);
-    c.custom.forEach(x=>{ if(!x.on) return; let v = x.src==='text' ? x.text : s[x.src]; if(v && (x.src==='dob'||x.src==='admDate')) v = this.fmtDate(v); row(x.label+':', v, false); });
+    // v36 addition: header redesign — a distinct highlighted box at the very
+    // top (logo + institution name + contact meta), then a small tagline box
+    // below it. Every part still obeys its show/hide toggle; the header stays
+    // a fixed flex-none area above the middle, never draggable, never covered.
+    const hMeta = [];
+    if(c.hAddress && st.address) hMeta.push('<span class="idc-hmeta-i">'+this.esc(st.address)+'</span>');
+    if(c.showSession && st.session) hMeta.push('<span class="idc-hmeta-i">Session '+this.esc(st.session)+'</span>');
+    if(c.hUdise && (st.udise||st.regNo)) hMeta.push('<span class="idc-hmeta-i">'+(st.udise?'UDISE: '+this.esc(st.udise):'')+(st.udise&&st.regNo?' \u00b7 ':'')+(st.regNo?'Reg: '+this.esc(st.regNo):'')+'</span>');
+    if(c.hPhone && st.phone) hMeta.push('<span class="idc-hphone">Ph: '+this.esc(st.phone)+'</span>');
+    const hHasBox = c.hLogo || c.hName || hMeta.length>0;
+    const hBox = hHasBox ? '<div class="idc-hbox">'+(c.hLogo?'<div class="idc-logo">'+logo+'</div>':'')+'<div class="idc-ht">'+(c.hName?'<div class="idc-school" style="font-size:'+c.schoolSize+'px">'+this.esc(st.instName)+'</div>':'')+(hMeta.length?'<div class="idc-hmeta">'+hMeta.join('<span class="idc-hsep">\u00b7</span>')+'</div>':'')+'</div></div>' : '';
+    const hTag = (c.hType && st.tagline) ? '<div class="idc-tagbox">'+this.esc(st.tagline)+'</div>' : '';
+    const hdr = (hBox||hTag) ? '<div class="idc-h">'+hBox+hTag+'</div>' : '';
+    const lineItems = []; const row = (key,l,v,nw)=>{ if(v!=null && String(v).trim()!=='') lineItems.push({key:key, html:'<span>'+l+'</span> '+(nw===false?'<span>':'<span class="idc-val">')+this.esc(v)+'</span>'}); };
+    if(c.fAdm) row('adm','Adm No:', s.admissionNo); if(c.fClass) row('class','Class:', s.cls+(s.section?' '+s.section:'')); if(c.fRoll) row('roll','Roll:', s.roll); if(c.fBatch) row('batch','Batch:', s.batch); if(c.fFather) row('father','Father:', s.father, false);
+    if(c.fDob) row('dob','DOB:', s.dob?this.fmtDate(s.dob):''); if(c.fBlood) row('blood','Blood:', s.blood); if(c.fMobile) row('mobile','Phone:', s.parentMobile||s.mobile); if(c.fAddress) row('address','Address:', [s.village,s.district].filter(Boolean).join(', '), false);
+    c.custom.forEach((x,i)=>{ if(!x.on) return; let v = x.src==='text' ? x.text : s[x.src]; if(v && (x.src==='dob'||x.src==='admDate')) v = this.fmtDate(v); row('c'+i, x.label+':', v, false); });
     // Front layout v34: Photo, QR and Details are absolutely positioned
     // blocks inside the middle area, at the positions saved in c.layout
     // (dragged in the designer). Positions are % of the middle area and
@@ -4689,16 +4765,20 @@ const AEH = {
     const phW = (c.photoShape==='circle'?19:(portrait?22:17)), phMaxX = Math.max(0, 100 - phW/c.w*100), qrMaxX = Math.max(0, 100 - (c.qrSize*25.4/96)/c.w*100);
     const px = Math.min(phMaxX, Math.max(0, lay.photo.x)), py = Math.min(92, Math.max(0, lay.photo.y));
     const qx = Math.min(qrMaxX, Math.max(0, lay.qr.x)), qy = Math.min(92, Math.max(0, lay.qr.y));
-    const dx = Math.min(75, Math.max(0, lay.details.x)), dy = Math.min(92, Math.max(0, lay.details.y));
-    const dw = Math.max(20, 95 - dx);
+    // (v36: the combined Details block is gone — each line is its own block below.)
     const photo = c.photo ? '<div class="idc-photo ph-'+c.photoShape+' idc-blk" data-blk="photo" style="left:'+px+'%;top:'+py+'%">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div>' : '';
     const qr = c.qrShow ? '<div class="idc-qr idc-blk" data-blk="qr" id="'+this.esc(hid)+'" style="left:'+qx+'%;top:'+qy+'%;width:'+c.qrSize+'px;height:'+c.qrSize+'px"></div>' : '';
     const al = this.idAlign(c);
     const nx = Math.min(75, Math.max(0, lay.name.x)), ny = Math.min(92, Math.max(0, lay.name.y));
     const nw = Math.max(20, 95 - nx);
     const nameBlk = c.fName ? '<div class="idc-det idc-blk" data-blk="name" style="left:'+nx+'%;top:'+ny+'%;width:'+nw+'%;text-align:'+al.name+'"><div class="idc-name" style="font-size:'+c.nameSize+'px">'+this.esc(s.name)+'</div></div>' : '';
-    const details = '<div class="idc-det idc-blk" data-blk="details" style="left:'+dx+'%;top:'+dy+'%;width:'+dw+'%;font-size:'+c.detailSize+'px;text-align:'+al.details+'">'+lines.join('')+'</div>';
-    const mid = '<div class="idc-m idc-free">'+photo+qr+nameBlk+details+'</div>';
+    // v36: every detail line is its own draggable block, at its own saved
+    // position (or stacked at the old combined Details position). One
+    // setting applies to all student cards; the footer stays fixed below.
+    const ll = this.idLineLayout(c), la = this.idLineAlign(c);
+    const lineBlks = lineItems.map(it=>{ const p = ll[it.key] || {x:lay.details.x, y:lay.details.y}; const x = Math.min(75, Math.max(0, p.x)), y = Math.min(this.idLineMaxY(c), Math.max(0, p.y)); const w = Math.max(20, 95 - x);
+      return '<div class="idc-row idc-blk" data-blk="line:'+it.key+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;font-size:'+c.detailSize+'px;text-align:'+(la[it.key]||'left')+'">'+it.html+'</div>'; }).join('');
+    const mid = '<div class="idc-m idc-free">'+photo+qr+nameBlk+lineBlks+'</div>';
     // v35: director name + signature sit at the very bottom of the front,
     // always — never gated on a toggle. Name comes from settings.dirName
     // (Director Message section, editable in the designer below); the
@@ -4754,9 +4834,9 @@ const AEH = {
       '<h4>3 · Text sizes (px)</h4><div class="grid c3">'+I('schoolSize','Institution name','number','min="8" max="18"')+I('nameSize','Student name','number','min="9" max="20"')+I('detailSize','Details','number','min="7" max="13"')+'</div>'+
       '<h4>4 · Header information</h4><div class="chk-grid">'+K('hLogo','Institution logo')+K('hName','Institution name')+K('hType','Tagline / type')+K('hAddress','Address')+K('hUdise','UDISE / reg. no.')+K('hPhone','Phone')+K('showSession','Session')+'</div>'+
       '<h4>5 · Student details</h4><div class="chk-grid">'+K('fName','Name')+K('fAdm','Admission no.')+K('fClass','Class &amp; section'.replace('&amp;','&'))+K('fRoll','Roll no.')+K('fBatch','Batch')+K('fFather','Father’s name')+K('fDob','Date of birth')+K('fBlood','Blood group')+K('fMobile','Phone')+K('fAddress','Village / district')+'</div>'+
-      '<h4>6 · Photo &amp; QR</h4><div class="grid c3">'+'<div class="field"><label>Photo</label>'+K('photo','Show photo')+'</div>'+S('photoShape','Photo shape',[['square','Square'],['rounded','Rounded'],['circle','Circle']])+'<div class="field"><label>QR code</label>'+K('qrShow','Show QR (attendance)')+'</div>'+I('qrSize','QR size (px, 40–90)','number','min="40" max="90"')+'</div><div class="muted-s">Photo, QR, Name and Details positions are set by dragging the blocks in section 8 below.</div>'+
+      '<h4>6 · Photo &amp; QR</h4><div class="grid c3">'+'<div class="field"><label>Photo</label>'+K('photo','Show photo')+'</div>'+S('photoShape','Photo shape',[['square','Square'],['rounded','Rounded'],['circle','Circle']])+'<div class="field"><label>QR code</label>'+K('qrShow','Show QR (attendance)')+'</div>'+I('qrSize','QR size (px, 40–90)','number','min="40" max="90"')+'</div><div class="muted-s">Photo, QR, Name and every detail line can be dragged to any position in section 8 below.</div>'+
       '<h4>7 · Footer — director name &amp; signature</h4><div class="grid c2">'+I('footerText','Footer text','text','maxlength="60"')+'<div class="field"><label>Director name (shown at the very bottom)</label><input type="text" value="'+this.esc((this.db.settings.dirName||'').trim()||'Mahamudul Hasan Asif')+'" maxlength="60" onchange="AEH.idcDirName(this.value)"><div class="muted-s">Also editable in Director Message. Signature: upload it in Institution profile → Principal Signature; without one, a signature line is shown.</div></div></div>'+
-      '<h4>8 · Card layout — drag the blocks</h4><div class="muted-s" style="margin-bottom:8px">Drag the Photo, QR code, Name and Details blocks to any position on the card below. The positions save automatically and are used on the preview, the student ID card, single print and bulk print. The card stays exactly 55 × 85 mm.</div><div id="idcLayoutStage" class="idc-layout-stage"></div><div class="grid c2" style="margin-top:8px">'+alSel('name','Name alignment')+alSel('details','Details alignment')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn outline" onclick="AEH.idcLayoutReset()">↺ Reset layout</button><span class="muted-s" id="idcLayoutPos"></span></div>'+      this.idcCustomHtml()+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.idcClassPrint()">🖨 Print / download class-wise</button><button class="btn outline" onclick="AEH.idcReset()">Reset to default design</button></div>';
+      '<h4>8 · Card layout — drag the blocks</h4><div class="muted-s" style="margin-bottom:8px">Drag the Photo, QR code, Name and each detail line to any position on the card below. Each line saves separately and is used on the preview, the student ID card, single print and bulk print. The card stays exactly 55 × 85 mm. Dragging never moves the page — the drag stays inside this page.</div><div id="idcLayoutStage" class="idc-layout-stage"></div><div class="grid c2" style="margin-top:8px">'+alSel('name','Name alignment')+'</div><h4 style="margin:10px 0 6px">Detail lines — drag each line on the card, set its alignment here</h4><div id="idcLineAlignList">'+this.idcLineAlignHtml()+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button class="btn outline" onclick="AEH.idcLayoutReset()">↺ Reset layout</button><span class="muted-s" id="idcLayoutPos"></span></div>'+      this.idcCustomHtml()+'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.idcClassPrint()">🖨 Print / download class-wise</button><button class="btn outline" onclick="AEH.idcReset()">Reset to default design</button></div>';
   },
   renderIdDesigner(box){
     this.idMigrate(this.db.settings);
@@ -4777,8 +4857,8 @@ const AEH = {
     if(typeof d[k]==='number' && isNaN(v)){ this.toast('Enter a number','err'); return; }
     c[k] = v; const keep = c.preset; this.db.settings.idCard = this.idClean(c); const nc = this.db.settings.idCard;
     if(k==='preset'){ const p = this.idPresets()[v]; if(p && v!=='custom'){ nc.w = p[1]; nc.h = p[2]; } else if(v==='custom'){ nc.w = nc.w||85.6; nc.h = nc.h||54; } }
-    this.saveDB(); const box = document.getElementById('adminTools'); if(['preset'].includes(k)) this.renderIdDesigner(box); else { const ctl = box.querySelector('.idc-controls'); this.idPreview(); }
-    if(['preset','design','qrShow'].includes(k)) this.renderIdDesigner(box); else this.renderIdcLayoutStage();
+    this.saveDB(); const box = document.getElementById('adminTools');
+    if(['preset','design','qrShow'].includes(k)) this.renderIdDesigner(box); else { this.idPreview(); this.renderIdcLayoutStage(); this.idcRenderLineList(); }
   },
   idcDirName(v){
     const n = String(v||'').trim();
@@ -4788,7 +4868,7 @@ const AEH = {
     this.toast('Director name saved');
   },
   idcAlign(k, v){
-    if(k!=='name' && k!=='details') return;
+    if(k!=='name') return;
     if(!['left','center','right'].includes(v)) return;
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     c.align = c.align || {name:'center', details:'left'}; c.align[k] = v;
@@ -4796,21 +4876,66 @@ const AEH = {
     const box = document.getElementById('adminTools');
     if(box){ this.idPreview(); this.renderIdcLayoutStage(); }
   },
-  idcLayoutZoom(){ return 1.5; },
+  // v36: per-line alignment (Left / Center / Right), one setting per line,
+  // applied to every student card.
+  idcLineAlign(key, v){
+    if(!['left','center','right'].includes(v)) return;
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    if(!this.idLineKeys(c).some(k=>k.key===key)) return;
+    c.align = c.align || {name:'center', details:'left'}; c.align.lines = c.align.lines || {}; c.align.lines[key] = v;
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    const box = document.getElementById('adminTools');
+    if(box){ this.idPreview(); this.renderIdcLayoutStage(); }
+  },
+  idcLineAlignHtml(){
+    const c = this.db.settings.idCard; const la = this.idLineAlign(c); const ll = this.idLineLayout(c);
+    const keys = this.idLineKeys(c);
+    if(!keys.length) return '<div class="muted-s">No detail lines are turned on — turn lines on in section 5 above.</div>';
+    return keys.map(k=>'<div class="idc-line-row"><span class="idc-line-lbl">'+this.esc(k.label)+'</span><select onchange="AEH.idcLineAlign(\''+k.key+'\',this.value)">'+['left','center','right'].map(a=>'<option value="'+a+'"'+(la[k.key]===a?' selected':'')+'>'+a.charAt(0).toUpperCase()+a.slice(1)+'</option>').join('')+'</select><span class="idc-line-pos muted-s" id="idcLinePos-'+k.key+'">'+Math.round(ll[k.key].x)+'%, '+Math.round(ll[k.key].y)+'%</span></div>').join('');
+  },
+  idcRenderLineList(){
+    const box = document.getElementById('idcLineAlignList'); if(!box) return;
+    box.innerHTML = this.idcLineAlignHtml(); this.idcLayoutPos();
+  },
+  // v36: the drag stage fits the phone — the zoom is computed from the
+  // stage's own width, so the card never overflows the stage at 360 px.
+  idcLayoutZoom(){
+    const stage = document.getElementById('idcLayoutStage'); const card = stage ? stage.querySelector('.idc') : null;
+    if(!stage || !card || !card.offsetWidth) return 1.5;
+    const avail = Math.max(120, (stage.clientWidth || window.innerWidth || 360) - 24);
+    return Math.min(1.5, Math.max(0.5, avail / card.offsetWidth));
+  },
   renderIdcLayoutStage(){
     const stage = document.getElementById('idcLayoutStage'); if(!stage) return;
     const sample = this.db.students.find(s=>s.id===this._idStu && s.status!=='archived') || this.activeStudents()[0] || {id:'X', name:'STUDENT NAME', admissionNo:'ADM-0001', cls:'IX', section:'A', roll:'12', batch:'Morning', father:'Father Name', dob:'2012-01-01', blood:'B+', mobile:'9000000000', village:'Village', district:'District'};
+    stage.innerHTML = '<div class="idc-stage-scaler" style="transform:scale(1.5);transform-origin:top left;width:max-content">'+this.idCardHTML(sample,'qrLayout')+'</div>';
+    const card = stage.querySelector('.idc');
     const z = this.idcLayoutZoom();
-    stage.innerHTML = '<div style="transform:scale('+z+');transform-origin:top left;width:max-content">'+this.idCardHTML(sample,'qrLayout')+'</div>';
-    const card = stage.querySelector('.idc'); if(card){ stage.style.height = (card.offsetHeight*z+10)+'px'; }
+    const sc = stage.querySelector('.idc-stage-scaler'); if(sc) sc.style.transform = 'scale('+z+')';
+    // v36: the stage is border-box, so its height must cover the scaled card
+    // PLUS the stage padding (10+10) and border (2) — otherwise the card's
+    // footer is clipped by the stage's overflow:hidden.
+    if(card){ stage.style.height = (card.offsetHeight*z+24)+'px'; }
     this.idcLayoutPos();
     setTimeout(()=>{ this.safeRenderQR('qrLayout', sample.admissionNo+'|'+sample.id); },60);
     stage.querySelectorAll('[data-blk]').forEach(el=>{ el.addEventListener('pointerdown', ev=>this.idcDragStart(ev, el.getAttribute('data-blk'))); });
+    this.idcWatchResize();
+  },
+  // Re-fit the stage when the viewport changes (rotation, keyboard); never
+  // while a drag is in progress.
+  idcWatchResize(){
+    if(this._idcResize) return;
+    let t = null;
+    this._idcResize = ()=>{ if(this._idcDrag) return; if(t) clearTimeout(t); t = setTimeout(()=>{ const s = document.getElementById('idcLayoutStage'); if(s) this.renderIdcLayoutStage(); }, 200); };
+    window.addEventListener('resize', this._idcResize);
   },
   idcLayoutPos(){
-    const el = document.getElementById('idcLayoutPos'); if(!el) return;
+    const el = document.getElementById('idcLayoutPos');
     const L = this.idLayout(this.db.settings.idCard||{});
-    el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Name '+Math.round(L.name.x)+'%, '+Math.round(L.name.y)+'%  ·  Details '+Math.round(L.details.x)+'%, '+Math.round(L.details.y)+'%';
+    const LL = this.idLineLayout(this.db.settings.idCard||{});
+    const keys = this.idLineKeys(this.db.settings.idCard||{});
+    if(el) el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Name '+Math.round(L.name.x)+'%, '+Math.round(L.name.y)+'%  ·  '+keys.length+' detail line'+(keys.length===1?'':'s')+' — drag each line on the card';
+    keys.forEach(k=>{ const sp = document.getElementById('idcLinePos-'+k.key); if(sp && LL[k.key]) sp.textContent = Math.round(LL[k.key].x)+'%, '+Math.round(LL[k.key].y)+'%'; });
   },
   idcDragStart(ev, blk){
     if(ev.button!=null && ev.button!==0) return;
@@ -4819,39 +4944,56 @@ const AEH = {
     const mid = stage.querySelector('.idc-m'); const el = stage.querySelector('[data-blk="'+blk+'"]'); if(!mid || !el) return;
     const mr = mid.getBoundingClientRect(), br = el.getBoundingClientRect();
     const maxX = Math.max(0, 100 - br.width/mr.width*100), maxY = Math.max(0, 100 - br.height/mr.height*100);
-    const L = this.idLayout(this.db.settings.idCard||{});
-    const drag = {blk, sx:ev.clientX, sy:ev.clientY, ox:L[blk].x, oy:L[blk].y, mr, maxX, maxY, el};
+    const isLine = blk.indexOf('line:')===0;
+    const cur = isLine ? (this.idLineLayout(this.db.settings.idCard||{})[blk.slice(5)] || {x:0, y:0}) : this.idLayout(this.db.settings.idCard||{})[blk];
+    const drag = {blk, isLine, key:isLine?blk.slice(5):null, sx:ev.clientX, sy:ev.clientY, ox:cur.x, oy:cur.y, mr, maxX, maxY, el};
     this._idcDrag = drag; el.classList.add('dragging');
+    // v36: lock the page while dragging, so the drag never scrolls or shifts
+    // the page on a phone. touch-action:none on the stage stops the scroll
+    // gesture at its source; the body class stops page scroll; the document
+    // touchmove guard stops any scroll that still gets through.
+    document.documentElement.classList.add('idc-dragging');
+    document.body.classList.add('idc-dragging');
+    if(!this._idcTouchLock){ this._idcTouchLock = function(e){ if(AEH._idcDrag) e.preventDefault(); }; }
+    document.addEventListener('touchmove', this._idcTouchLock, {passive:false});
     const move = e=>{
       const d = this._idcDrag; if(!d) return;
       const nx = Math.min(d.maxX, Math.max(0, d.ox + (e.clientX-d.sx)/d.mr.width*100));
       const ny = Math.min(d.maxY, Math.max(0, d.oy + (e.clientY-d.sy)/d.mr.height*100));
       d.el.style.left = nx+'%'; d.el.style.top = ny+'%';
-      if(blk==='details'||blk==='name'){ d.el.style.width = Math.max(20, 95-nx)+'%'; }
+      if(blk==='name'||isLine){ d.el.style.width = Math.max(20, 95-nx)+'%'; }
       d.nx = nx; d.ny = ny; this.idcLayoutPosLive(nx, ny, blk);
     };
     const up = ()=>{
       const d = this._idcDrag; if(!d) return;
       window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      document.documentElement.classList.remove('idc-dragging');
+      document.body.classList.remove('idc-dragging');
+      if(this._idcTouchLock) document.removeEventListener('touchmove', this._idcTouchLock, {passive:false});
       d.el.classList.remove('dragging'); this._idcDrag = null;
       if(d.nx==null) return;
       const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
-      c.layout[d.blk] = {x:Math.round(d.nx*10)/10, y:Math.round(d.ny*10)/10};
+      if(d.isLine){ c.lineLayout = c.lineLayout || {}; c.lineLayout[d.key] = {x:Math.round(d.nx*10)/10, y:Math.round(d.ny*10)/10}; }
+      else { c.layout[d.blk] = {x:Math.round(d.nx*10)/10, y:Math.round(d.ny*10)/10}; }
       this.db.settings.idCard = this.idClean(c); this.saveDB(); this.idcLayoutPos(); this.idPreview();
-      this.toast('Layout saved — '+d.blk+' at '+Math.round(d.nx)+'%, '+Math.round(d.ny)+'%','ok');
+      const lbl = d.isLine ? ((this.idLineKeys(c).find(k=>k.key===d.key)||{}).label || d.key) : d.blk;
+      this.toast('Layout saved — '+lbl+' at '+Math.round(d.nx)+'%, '+Math.round(d.ny)+'%','ok');
     };
     window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   },
   idcLayoutPosLive(nx, ny, blk){
+    if(blk && blk.indexOf('line:')===0){ const sp = document.getElementById('idcLinePos-'+blk.slice(5)); if(sp) sp.textContent = Math.round(nx)+'%, '+Math.round(ny)+'%'; return; }
     const el = document.getElementById('idcLayoutPos'); if(!el) return;
     const L = this.idLayout(this.db.settings.idCard||{}); L[blk] = {x:nx, y:ny};
-    el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Name '+Math.round(L.name.x)+'%, '+Math.round(L.name.y)+'%  ·  Details '+Math.round(L.details.x)+'%, '+Math.round(L.details.y)+'%';
+    const LL = this.idLineLayout(this.db.settings.idCard||{});
+    el.textContent = 'Photo '+Math.round(L.photo.x)+'%, '+Math.round(L.photo.y)+'%  ·  QR '+Math.round(L.qr.x)+'%, '+Math.round(L.qr.y)+'%  ·  Name '+Math.round(L.name.x)+'%, '+Math.round(L.name.y)+'%  ·  '+Object.keys(LL).length+' detail lines — drag each line on the card';
   },
   idcLayoutReset(){
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     c.layout = {photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}};
-    c.align = {name:'center', details:'left'};
-    this.db.settings.idCard = this.idClean(c); this.saveDB(); this.renderIdcLayoutStage(); this.idPreview();
+    c.lineLayout = {};
+    c.align = {name:'center', details:'left', lines:{}};
+    this.db.settings.idCard = this.idClean(c); this.saveDB(); this.renderIdcLayoutStage(); this.idPreview(); this.idcRenderLineList();
     this.toast('Card layout reset to the default positions','ok');
   },
   idDesigns(){
@@ -5259,7 +5401,7 @@ const AEH = {
     if(f.phone.value && !/^[0-9+\-\s]{7,15}$/.test(f.phone.value)){ this.toast('Enter a valid phone number','err'); return false; }
     if(f.email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value)){ this.toast('Enter a valid email address','err'); return false; }     if(f.adminEmail && f.adminEmail.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.adminEmail.value)){ this.toast('Enter a valid admin email address','err'); return false; }     if(f.adminPassword && f.adminPassword.value && !/^\d{8}$/.test(this.normDigits(f.adminPassword.value))){ this.toast('Admin password must be a date of birth as DDMMYYYY (8 digits)','err'); return false; }
     if(f.estYear.value && !(Number(f.estYear.value)>=1800 && Number(f.estYear.value)<=new Date().getFullYear())){ this.toast('Enter a valid established year','err'); return false; }
-    Object.assign(st, {instName:f.instName.value.trim(), shortName:f.shortName.value, tagline:f.tagline.value, phone:f.phone.value, whatsapp:f.whatsapp.value.replace(/[^0-9]/g,''), email:f.email.value, address:f.address.value,
+    Object.assign(st, {instName:f.instName.value.trim(), shortName:f.shortName.value, tagline:f.tagline.value, phone:this.normalizeInstPhone(f.phone.value), whatsapp:f.whatsapp.value.replace(/[^0-9]/g,''), email:f.email.value, address:f.address.value,
       session:f.session.value.trim(), admPrefix:f.admPrefix.value.trim()||'AEH', regNo:f.regNo.value, website:f.website.value, classesOffered:f.classesOffered.value, approxStudents:f.approxStudents.value, studentIdFormat:f.studentIdFormat.value,
       receiptPrefix:f.receiptPrefix.value, primaryColor:this.safeColor(f.primaryColor.value,'#0B2545'), secondaryColor:this.safeColor(f.secondaryColor.value,'#C9A227'), principalName:f.principalName.value, youtubePrivacyMode:f.youtubePrivacyMode.checked,
       udise:f.udise.value, schoolType:f.schoolType.value, village:f.village.value, district:f.district.value, state:f.state.value, pin:f.pin.value, estYear:f.estYear.value, affiliation:f.affiliation.value});     if(f.adminEmail && f.adminEmail.value.trim()) st.adminEmail = f.adminEmail.value.trim().toLowerCase();     if(f.adminPassword && f.adminPassword.value) st.adminPassword = this.normDigits(f.adminPassword.value);
@@ -6776,12 +6918,39 @@ const AEH = {
   defaultSettings(){
     return {adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', regNo:'', website:'', classesOffered:'', approxStudents:'', studentIdFormat:'', receiptPrefix:'', principalName:'', primaryColor:'#0B2545', secondaryColor:'#C9A227', logo:'', signature:'', paymentQR:'', staffSeq:1, youtubePrivacyMode:true};
   },
+  // v36 addition: the live institution phone was stored with an extra
+  // leading zero ("09062340275"). normalizeInstPhone strips it when the
+  // value is exactly 11 digits starting with 0 whose remaining 10 digits
+  // are a valid Indian mobile (first digit 6-9). Institution phone in
+  // settings ONLY — student and guardian mobiles are never touched.
+  normalizeInstPhone(v){
+    const s = String(v==null?'':v).trim();
+    if(/^0[6-9][0-9]{9}$/.test(s)) return s.slice(1);
+    return s;
+  },
+  fixInstPhone(db){
+    const st = db && db.settings; if(!st || st.phone==null) return false;
+    const fixed = this.normalizeInstPhone(st.phone);
+    if(fixed !== String(st.phone)){ st.phone = fixed; this._instPhoneFixed = true; return true; }
+    return false;
+  },
+  // Called once after cloud boot (and on cloud updates in listen): if migrate
+  // fixed the institution phone, save it locally and push it to the cloud so
+  // the correction sticks. No-op once the value is already correct.
+  fixInstPhoneOnce(){
+    if(!this._instPhoneFixed) return false;
+    this._instPhoneFixed = false; this.saveDB(); CloudSync.pushNow(); return true;
+  },
   /* Bring any stored database up to the current schema. Never drops existing fields. */
   migrate(db){
     db.settings = Object.assign({}, this.defaultSettings(), db.settings);
     const st = db.settings;
     // v30: admin email moved to alameeneduhelp@gmail.com — migrate the old stored value once; saveDB() pushes it to the cloud.
     if(st.adminEmail === 'alameen.admin@gmail.com') st.adminEmail = 'alameeneduhelp@gmail.com';
+    // v36 addition: strip a stored leading zero from the institution phone
+    // (live value was "09062340275"); in-memory only here — fixInstPhoneOnce
+    // (after cloud boot, and on cloud updates) saves it and pushes it.
+    this.fixInstPhone(db);
     // v33: the single front entry is "Register as a Student" — migrate saved banner/announce buttons that still point at the old inquiry form.
     if(st.banner && st.banner.b1Text === 'Apply for Admission →'){ st.banner.b1Text = 'Register as a Student →'; if(st.banner.b1Link === 'apply') st.banner.b1Link = 'register'; }
     if(st.announce && st.announce.btn === 'Apply for Admission →'){ st.announce.btn = 'Register as a Student →'; }
@@ -6960,7 +7129,7 @@ const AEH = {
   seedDemo(){
     return {
       settings:{instName:'AL AMEEN EDU HELP', shortName:'AEH', tagline:'For the education, the education for all',
-        phone:'9999999999', whatsapp:'9999999999', email:'info@alameenedu.help', adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', address:'Kolkata, West Bengal',
+        phone:'9062340275', whatsapp:'9999999999', email:'info@alameenedu.help', adminEmail:'alameeneduhelp@gmail.com', adminPassword:'', address:'Kolkata, West Bengal',
         session:'2026-27', admPrefix:'AEH', admSeq:1, staffSeq:1,
         regNo:'', website:'', classesOffered:'V, VI, VII, VIII, IX, X, XI, XII', approxStudents:'',
         studentIdFormat:'AEH/ID/2026/001-0001', receiptPrefix:'AEH/INV/2026/0001', principalName:'',
@@ -7718,7 +7887,7 @@ const AEH = {
     window.addEventListener('resize', ()=>{ clearTimeout(this._fitT); this._fitT=setTimeout(()=>this.fitIdc(),150); });
     setInterval(()=>{ if(!this._takingActive) this.finalizeExpired(); }, 30000);
     // Cloud sync boots in the background — the app never waits for it.
-    CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } }).catch(()=>{});
+    CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } this.fixInstPhoneOnce(); }).catch(()=>{});
   }
 };
 /* ---------- Installable app (PWA) ---------- */
