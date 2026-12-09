@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v32 (Approvals + Routine + Simple Menu)</title>
+<title>AL AMEEN EDU HELP — v33 (Student Edit Requests)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -655,7 +655,6 @@ body.printing .install-bar{display:none!important}
   <button type="button" onclick="AEH.scrollTo('home')">🏠<span>Home</span></button>
   <button type="button" onclick="AEH.scrollTo('learn3d')">🧊<span>3D Learning</span></button>
   <button type="button" onclick="AEH.scrollTo('register')">📝<span>Register</span></button>
-  <button type="button" onclick="AEH.scrollTo('apply')">🎓<span>Admission</span></button>
   <button type="button" onclick="AEH.openLoginModal()">🔑<span>Login</span></button>
 </nav>
 
@@ -687,9 +686,8 @@ body.printing .install-bar{display:none!important}
     <h1 id="heroHeading">WBBSE Class V–X · Learn in 3D</h1>
     <p id="heroDesc">Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography. Admissions, attendance, fees and records — all in one place.</p>
     <div class="hero-btns">
-      <button class="btn gold" id="heroBtn1" onclick="AEH.scrollTo('apply')">Apply for Admission →</button>
+      <button class="btn gold" id="heroBtn1" onclick="AEH.scrollTo('register')">Register as a Student →</button>
       <button class="btn outline" id="heroBtn2" style="background:transparent;color:inherit;border-color:currentColor" onclick="AEH.scrollTo('programs')">Check Our Programs →</button>
-      <button class="btn" id="heroBtn3" style="background:rgba(255,255,255,.16);color:inherit;border:1px solid currentColor" onclick="AEH.scrollTo('register')">Register as a Student →</button>
     </div>
   </section>
 
@@ -697,8 +695,41 @@ body.printing .install-bar{display:none!important}
   <div class="stat-bar" id="statBar"></div>
   <div class="container" id="admissionCta" style="padding-top:28px">
     <div class="cta-band">
-      <div><h2>Admissions Open &mdash; Apply for Admission</h2><p>Join AL AMEEN EDU HELP for WBBSE Classes V&ndash;XII. Apply online in a minute, or register yourself &mdash; the office approves it and then you can log in.</p></div>
-      <div class="cta-btns"><button class="btn gold" onclick="AEH.scrollTo('apply')">Apply for Admission &rarr;</button><button class="btn outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)" onclick="AEH.scrollTo('register')">Register as a Student &rarr;</button></div>
+      <div><h2>Admissions Open &mdash; Register as a Student</h2><p>Join AL AMEEN EDU HELP for WBBSE Classes V&ndash;XII. Register yourself online in a minute &mdash; the office approves it and then you can log in.</p></div>
+      <div class="cta-btns"><button class="btn gold" onclick="AEH.scrollTo('register')">Register as a Student &rarr;</button></div>
+    </div>
+  </div>
+
+  <div class="container" id="register">
+    <h2>Student Self-Registration — Register Yourself</h2>
+    <div class="card" style="margin-bottom:12px"><b>No need to visit the office first.</b><div style="font-size:13px;color:var(--muted);margin-top:4px">Fill this form yourself with your photo. The institution will approve it, and then you can log in with your admission number. Your monthly fee is set here — every student has their own fee.</div></div>
+    <div class="card">
+      <form id="regForm" onsubmit="return AEH.submitRegistration(event)">
+        <div class="grid c3">
+          <div class="field"><label>Student Photo</label><input type="file" id="regPhotoFile" name="photoFile" accept="image/*" capture="environment" onchange="var p=document.getElementById('regPhotoPrev');if(this.files[0]){p.src=URL.createObjectURL(this.files[0]);p.style.display='block'}"><div class="muted-s" style="margin-top:4px">Photo uploads to the cloud (max 10 MB). If the upload fails, a smaller copy is saved on this device.</div><img id="regPhotoPrev" style="display:none;max-width:84px;max-height:100px;border-radius:8px;margin-top:6px" alt=""></div>
+          <div class="field"><label>Student Name *</label><input required name="name" maxlength="80"></div>
+          <div class="field"><label>Date of Birth *</label><input type="date" required name="dob"></div>
+          <div class="field"><label>Gender</label><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="field"><label>Blood Group</label><select name="blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+          <div class="field"><label>Religion</label><input name="religion" maxlength="30"></div>
+          <div class="field"><label>Class *</label><select required name="cls"></select></div>
+          <div class="field"><label>Father's Name</label><input name="father" maxlength="80"></div>
+          <div class="field"><label>Mother's Name</label><input name="mother" maxlength="80"></div>
+          <div class="field"><label>Guardian Name *</label><input required name="guardian" maxlength="80"></div>
+          <div class="field"><label>Guardian Mobile *</label><input required name="guardianMobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
+          <div class="field"><label>Student Mobile</label><input name="mobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
+          <div class="field"><label>Email</label><input type="email" name="email" maxlength="80"></div>
+          <div class="field"><label>Monthly Fee (₹) *</label><input type="number" required name="monthlyFee" min="0" step="0.01" placeholder="Your monthly fee"></div>
+        </div>
+        <div class="field"><label>Address</label><input name="address" maxlength="200"></div>
+        <div class="grid c2">
+          <div class="field"><label>District</label><div class="fixed-field">South 24 Parganas</div></div>
+          <div class="field"><label>State</label><div class="fixed-field">West Bengal</div></div>
+        </div>
+        <input type="hidden" name="district" value="South 24 Parganas"><input type="hidden" name="state" value="West Bengal">
+        <button class="btn gold" type="submit">Submit Registration</button>
+      </form>
+      <div id="regDone" style="display:none"></div>
     </div>
   </div>
 
@@ -776,46 +807,11 @@ body.printing .install-bar{display:none!important}
       <form id="applyForm" onsubmit="return AEH.submitEnquiry(event)">
         <div class="grid c3">
           <div class="field"><label>Student Name *</label><input required name="name"></div>
-          <div class="field"><label>Date of Birth *</label><input type="date" required name="dob"></div>
-          <div class="field"><label>Gender</label><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
-          <div class="field"><label>Parent Name *</label><input required name="parent"></div>
           <div class="field"><label>Mobile *</label><input required name="mobile" pattern="[0-9]{10}" title="10 digit mobile number"></div>
-          <div class="field"><label>Email</label><input type="email" name="email"></div>
           <div class="field"><label>Desired Class *</label><select required name="cls"></select></div>
-          <div class="field"><label>Desired Batch</label><input name="batch"></div>
-          <div class="field"><label>Board</label><select name="board"></select></div>
         </div>
-        <div class="field"><label>Address</label><input name="address"></div>
-        <div class="field"><label>Message</label><textarea name="message" rows="3"></textarea></div>
         <button class="btn gold" type="submit">Submit Inquiry</button>
       </form>
-    </div>
-  </div>
-
-  <div class="container" id="register">
-    <h2>Student Self-Registration — Register Yourself</h2>
-    <div class="card" style="margin-bottom:12px"><b>No need to visit the office first.</b><div style="font-size:13px;color:var(--muted);margin-top:4px">Fill this form yourself with your photo. The institution will approve it, and then you can log in with your admission number. Your monthly fee is set here — every student has their own fee.</div></div>
-    <div class="card">
-      <form id="regForm" onsubmit="return AEH.submitRegistration(event)">
-        <div class="grid c3">
-          <div class="field"><label>Student Photo</label><input type="file" id="regPhotoFile" name="photoFile" accept="image/*" capture="environment" onchange="var p=document.getElementById('regPhotoPrev');if(this.files[0]){p.src=URL.createObjectURL(this.files[0]);p.style.display='block'}"><div class="muted-s" style="margin-top:4px">Photo uploads to the cloud (max 10 MB). If the upload fails, a smaller copy is saved on this device.</div><img id="regPhotoPrev" style="display:none;max-width:84px;max-height:100px;border-radius:8px;margin-top:6px" alt=""></div>
-          <div class="field"><label>Student Name *</label><input required name="name" maxlength="80"></div>
-          <div class="field"><label>Date of Birth *</label><input type="date" required name="dob"></div>
-          <div class="field"><label>Gender</label><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
-          <div class="field"><label>Class *</label><select required name="cls"></select></div>
-          <div class="field"><label>Guardian Name *</label><input required name="guardian" maxlength="80"></div>
-          <div class="field"><label>Guardian Mobile *</label><input required name="guardianMobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
-          <div class="field"><label>Monthly Fee (₹) *</label><input type="number" required name="monthlyFee" min="0" step="0.01" placeholder="Your monthly fee"></div>
-        </div>
-        <div class="field"><label>Address</label><input name="address" maxlength="200"></div>
-        <div class="grid c2">
-          <div class="field"><label>District</label><div class="fixed-field">South 24 Parganas</div></div>
-          <div class="field"><label>State</label><div class="fixed-field">West Bengal</div></div>
-        </div>
-        <input type="hidden" name="district" value="South 24 Parganas"><input type="hidden" name="state" value="West Bengal">
-        <button class="btn gold" type="submit">Submit Registration</button>
-      </form>
-      <div id="regDone" style="display:none"></div>
     </div>
   </div>
 
@@ -1232,7 +1228,6 @@ body.printing .install-bar{display:none!important}
       <a class="side-link" data-sv="routine" onclick="AEH.showStudentView('routine')"><span class="ic g5">🗓️</span><span class="lbl">Class Routine</span></a>
       <a class="side-link" data-sv="library" onclick="AEH.showStudentView('library')"><span class="ic g6">📚</span><span class="lbl">Library</span></a>
       <a class="side-link" data-sv="notices" onclick="AEH.showStudentView('notices')"><span class="ic g5">📣</span><span class="lbl">Notices</span></a>
-      <a class="side-link" data-sv="account" onclick="AEH.showStudentView('account')"><span class="ic g8">🔑</span><span class="lbl" data-i18n="changePw">Change Password</span></a>
       <a class="side-link" onclick="AEH.openWhatsApp()"><span class="ic g3">💬</span><span class="lbl" data-i18n="needHelp">Need Help?</span></a>
       <a class="side-link" style="margin-top:14px;color:#F5A9A9" onclick="AEH.logout()"><span class="ic g7">⏻</span><span class="lbl">Logout</span></a>
     </aside>
@@ -1353,19 +1348,31 @@ body.printing .install-bar{display:none!important}
         <div class="subview" id="stu-homework"></div>
         <div class="subview" id="stu-routine"></div>
         <div class="subview" id="stu-library"></div>
-        <div class="subview" id="stu-account">
-          <h2 data-i18n="changePw">Change Password</h2>
-          <div class="card" style="max-width:420px"><form onsubmit="return AEH.changeStudentPassword(event)">
-            <div class="field"><label>Current Password</label><input type="password" name="curPw" autocomplete="current-password"></div>
-            <div class="field"><label>New Password (min 6 characters)</label><input type="password" name="newPw" autocomplete="new-password"></div>
-            <div class="field"><label>Confirm New Password</label><input type="password" name="confPw" autocomplete="new-password"></div>
-            <button class="btn gold" type="submit">Change Password</button></form>
-            <div id="studAccountNote" style="font-size:12px;color:var(--muted);margin-top:10px"></div></div>
-        </div>
         <div class="subview" id="stu-profile">
           <h2>My Profile</h2>
           <div class="card" id="studProfile"></div>
-          <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.editMyProfile()">✏️ Edit My Details</button><button class="btn gold" onclick="AEH.printStudentForm()">🖨 Print / Download my Student Form (PDF)</button></div>
+          <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="document.getElementById('studEditReq').scrollIntoView({behavior:'smooth',block:'start'})">✏️ Request an Edit</button><button class="btn gold" onclick="AEH.printStudentForm()">🖨 Print / Download my Student Form (PDF)</button></div>
+          <div class="card" id="studEditReq" style="margin-top:14px;max-width:560px">
+            <h3 style="margin-top:0">Request a correction</h3>
+            <p class="muted-s">You cannot change your own details. Tick the part(s) that need correction, write what they should be, and send the request to the institution owner on WhatsApp. Only the owner can change your record.</p>
+            <form onsubmit="return AEH.sendEditRequest(event)">
+              <div class="field"><label>What needs to be corrected? (tick all that apply)</label>
+                <div class="chk-grid">
+                  <label class="chk"><input type="checkbox" name="portion" value="Student Name"> Student Name</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Date of Birth"> Date of Birth</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Gender"> Gender</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Class"> Class</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Guardian Name"> Guardian Name</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Guardian Mobile"> Guardian Mobile</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Address"> Address</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Photo"> Photo</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Password"> Password</label>
+                </div>
+              </div>
+              <div class="field"><label>What should it be changed to?</label><textarea name="note" rows="3" maxlength="300" placeholder="Write the correct details here"></textarea></div>
+              <button class="btn gold" type="submit">Send request on WhatsApp</button>
+            </form>
+          </div>
         </div>
         <div class="subview" id="stu-idcard">
           <h2>My ID Card</h2>
@@ -1394,6 +1401,17 @@ body.printing .install-bar{display:none!important}
         <div class="field"><label>Student Name *</label><input required name="name" maxlength="80"></div>
         <div class="field"><label>Date of Birth *</label><input required type="date" name="dob"></div>
         <div class="field"><label>Gender</label><select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="field"><label>Blood Group</label><select name="blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+        <div class="field"><label>Religion</label><input name="religion" maxlength="30"></div>
+      </div>
+      <h4>Guardian Information</h4>
+      <div class="grid c3">
+        <div class="field"><label>Father's Name</label><input name="father" maxlength="80"></div>
+        <div class="field"><label>Mother's Name</label><input name="mother" maxlength="80"></div>
+        <div class="field"><label>Guardian Name *</label><input required name="guardian" maxlength="80"></div>
+        <div class="field"><label>Guardian Mobile *</label><input required name="guardianMobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
+        <div class="field"><label>Student Mobile</label><input name="mobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
+        <div class="field"><label>Email</label><input type="email" name="email" maxlength="80"></div>
       </div>
       <h4>Address</h4>
       <div class="grid c3">
@@ -1402,11 +1420,6 @@ body.printing .install-bar{display:none!important}
         <div class="field"><label>State</label><div class="fixed-field">West Bengal</div></div>
       </div>
       <input type="hidden" name="district" value="South 24 Parganas"><input type="hidden" name="state" value="West Bengal">
-      <h4>Guardian Information</h4>
-      <div class="grid c3">
-        <div class="field"><label>Guardian Name *</label><input required name="guardian" maxlength="80"></div>
-        <div class="field"><label>Guardian Mobile *</label><input required name="guardianMobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
-      </div>
       <h4>Class &amp; Fee</h4>
       <div class="grid c3">
         <div class="field"><label>Class *</label><select required name="cls" onchange="AEH.admFeeHint()"></select></div>
@@ -2152,7 +2165,7 @@ const I18N = {
     submit:'Submit Exam', navTitle:'Question Navigator', answered:'Answered', unanswered:'Unanswered', review:'Review', submitTitle:'Are you sure you want to submit this examination?',
     submitFinal:'Submit Final', continueExam:'Continue Exam', startExam:'Start Exam', resumeExam:'Resume Exam', viewResult:'View Result', back:'← Back', needHelp:'Need Help?',
     myResults:'My Results', leaderboard:'Leaderboard', question:'Question', marks:'mark(s)', score:'Score', correct:'Correct', wrong:'Wrong', accuracy:'Accuracy',
-    timeTaken:'Time Taken', changePw:'Change Password', autoSubmitted:'Time is up — your exam was submitted automatically', availableExams:'Available Exams',
+    timeTaken:'Time Taken', autoSubmitted:'Time is up — your exam was submitted automatically', availableExams:'Available Exams',
     attempted:'Attempted', avgScore:'Average Score', bestScore:'Best Score', rank:'Rank', recentActivity:'Recent Activity', finalResult:'Final Result',
     answersSaved:'Your answers are saved automatically.', notSaving:'WARNING: answers are NOT being saved on this device. Submit as soon as possible and do not refresh.' }
 };
@@ -2258,13 +2271,15 @@ const AEH = {
     if(!g('guardian')){ this.toast('Please enter the guardian name','err'); return false; }
     if(!/^[0-9]{10}$/.test(g('guardianMobile'))){ this.toast('Guardian mobile must be 10 digits','err'); return false; }
     if(g('monthlyFee')==='' || !(Number(g('monthlyFee'))>=0)){ this.toast('Please enter the monthly fee (0 or more)','err'); return false; }
+    if(g('mobile') && !/^[0-9]{10}$/.test(g('mobile'))){ this.toast('Student mobile must be 10 digits','err'); return false; }
+    if(g('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){ this.toast('Please enter a valid email address','err'); return false; }
     const now = Date.now(); if(this._lastReg && now-this._lastReg<8000){ this.toast('Please wait a few seconds before submitting again','err'); return false; }
     if((this.db.registrations||[]).some(r=>r.status==='pending' && String(r.name).toLowerCase()===g('name').toLowerCase() && r.guardianMobile===g('guardianMobile') && r.cls===g('cls'))){ this.toast('This registration is already waiting for approval. We will contact you soon.','ok'); return false; }
     this._lastReg = now;
     const file = f.photoFile && f.photoFile.files ? f.photoFile.files[0] : null;
     let photo = '', photoNote = '';
     if(file){ if(!/^image\//.test(file.type)){ this.toast('Photo must be an image file','err'); return false; } const up = await this.regPhotoUpload(file); photo = up.url || up.local; if(!photo) photoNote = 'Your photo could not be saved — please add it later from your profile.'; }
-    const rec = {id:this.uid('REG'), name:g('name'), dob:g('dob'), gender:g('gender'), cls:g('cls'), guardian:g('guardian'), guardianMobile:g('guardianMobile'), address:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(g('monthlyFee'))), photo, status:'pending', reason:'', date:new Date().toISOString()};
+    const rec = {id:this.uid('REG'), name:g('name'), dob:g('dob'), gender:g('gender'), blood:g('blood'), religion:g('religion'), cls:g('cls'), father:g('father'), mother:g('mother'), guardian:g('guardian'), guardianMobile:g('guardianMobile'), mobile:g('mobile'), email:g('email'), address:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(g('monthlyFee'))), photo, status:'pending', reason:'', date:new Date().toISOString()};
     this.db.registrations = this.db.registrations||[]; this.db.registrations.push(rec);
     const w = this.saveDB(); CloudSync.pushNow();
     const done = document.getElementById('regDone'); const form = document.getElementById('regForm');
@@ -2288,7 +2303,7 @@ const AEH = {
   },
   regCardHTML(r){
     const photo = this.safeSrc(r.photo) ? '<img src="'+this.safeSrc(r.photo)+'" style="width:84px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #E3E9F2">' : '<div style="width:84px;height:100px;border-radius:8px;background:#E3ECFA;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;color:var(--navy)">'+this.esc((r.name||'?')[0])+'</div>';
-    const det = [['Name',r.name],['Date of birth',r.dob?this.fmtDate(r.dob):'-'],['Gender',r.gender||'-'],['Class',r.cls],['Guardian',r.guardian],['Guardian mobile',r.guardianMobile],['Address',r.address||'-'],['District',r.district||'South 24 Parganas'],['State',r.state||'West Bengal'],['Monthly fee',this.money(Number(r.monthlyFee)||0)],['Submitted',r.date?this.fmtDateTime(r.date):'-'],['Status',r.status]].map(x=>'<div class="id-row"><b>'+this.esc(x[0])+':</b> '+this.esc(String(x[1]))+'</div>').join('');
+    const det = [['Name',r.name],['Date of birth',r.dob?this.fmtDate(r.dob):'-'],['Gender',r.gender||'-'],['Blood group',r.blood||'-'],['Religion',r.religion||'-'],['Class',r.cls],["Father's name",r.father||r.guardian||'-'],["Mother's name",r.mother||'-'],['Guardian',r.guardian],['Guardian mobile',r.guardianMobile],['Student mobile',r.mobile||'-'],['Email',r.email||'-'],['Address',r.address||'-'],['District',r.district||'South 24 Parganas'],['State',r.state||'West Bengal'],['Monthly fee',this.money(Number(r.monthlyFee)||0)],['Submitted',r.date?this.fmtDateTime(r.date):'-'],['Status',r.status]].map(x=>'<div class="id-row"><b>'+this.esc(x[0])+':</b> '+this.esc(String(x[1]))+'</div>').join('');
     let btns = '<button class="btn outline" onclick="AEH.printRegistration('+this.jsq(r.id)+')">Print form</button>';
     if(r.status==='pending') btns = '<button class="btn gold" onclick="AEH.approveRegistration('+this.jsq(r.id)+')">Approve</button> <button class="btn outline" onclick="AEH.editRegistration('+this.jsq(r.id)+')">Edit</button> <button class="btn danger" onclick="AEH.rejectRegistration('+this.jsq(r.id)+')">Reject</button> '+btns;
     if(r.status==='rejected') btns += ' <button class="btn sm danger" onclick="AEH.deleteRegistration('+this.jsq(r.id)+')">Delete</button>';
@@ -2297,10 +2312,10 @@ const AEH = {
   },
   approveRegistration(id){
     const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r || r.status!=='pending') return;
-    if(this.db.students.some(s=>s.status!=='archived' && String(s.name||'').toLowerCase()===String(r.name).toLowerCase() && s.mobile===r.guardianMobile && s.cls===r.cls)){ this.toast('This student already exists in this class','err'); return; }
+    if(this.db.students.some(s=>s.status!=='archived' && String(s.name||'').toLowerCase()===String(r.name).toLowerCase() && s.parentMobile===r.guardianMobile && s.cls===r.cls)){ this.toast('This student already exists in this class','err'); return; }
     this.ask('Approve '+r.name+' into Class '+r.cls+' with a monthly fee of '+this.money(Number(r.monthlyFee)||0)+'? The student can then log in with the admission number.', ()=>{
       const seq = String(this.db.settings.admSeq).padStart(4,'0'); const year = new Date().getFullYear(); const admissionNo = this.db.settings.admPrefix+'-'+year+'-'+seq; this.db.settings.admSeq++;
-      const s = {id:this.uid('STU'), admissionNo, photo:r.photo||'', name:r.name, dob:r.dob, gender:r.gender||'', cls:r.cls, board:'WBBSE', session:this.db.settings.session||'', admDate:this.today(), father:r.guardian, parentMobile:r.guardianMobile, mobile:r.guardianMobile, village:r.address||'', parentAddress:r.address||'', district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(r.monthlyFee)||0), status:'active'};
+      const s = {id:this.uid('STU'), admissionNo, photo:r.photo||'', name:r.name, dob:r.dob, gender:r.gender||'', blood:r.blood||'', religion:r.religion||'', cls:r.cls, board:'WBBSE', session:this.db.settings.session||'', admDate:this.today(), father:r.father||r.guardian, mother:r.mother||'', guardian:r.guardian, parentMobile:r.guardianMobile, mobile:r.mobile||'', email:r.email||'', village:r.address||'', parentAddress:r.address||'', district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(r.monthlyFee)||0), status:'active'};
       this.db.students.push(s); r.status='approved'; r.studentId=s.id; r.approvedAt=new Date().toISOString();
       this.activity('student_admitted', s.id, s.name+' '+admissionNo+' (self-registration)');
       this.persist('Approved — Admission No: '+admissionNo); this.renderRegistrations(); this.renderDashboard();
@@ -2312,16 +2327,22 @@ const AEH = {
   },
   editRegistration(id){
     const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r || r.status!=='pending') return;
-    this.openForm({title:'Edit registration — '+r.name, submitLabel:'Save changes', values:{name:r.name, dob:r.dob, cls:r.cls, guardian:r.guardian, guardianMobile:r.guardianMobile, address:r.address, monthlyFee:r.monthlyFee}, fields:[
+    this.openForm({title:'Edit registration — '+r.name, submitLabel:'Save changes', values:{name:r.name, dob:r.dob, cls:r.cls, father:r.father, mother:r.mother, guardian:r.guardian, guardianMobile:r.guardianMobile, mobile:r.mobile, email:r.email, blood:r.blood, religion:r.religion, address:r.address, monthlyFee:r.monthlyFee}, fields:[
       {k:'name', label:'Student Name', req:true, max:80},
       {k:'dob', label:'Date of Birth', type:'date', req:true},
       {k:'cls', label:'Class', type:'select', req:true, opts:CLASSES},
+      {k:'father', label:"Father's Name", max:80},
+      {k:'mother', label:"Mother's Name", max:80},
       {k:'guardian', label:'Guardian Name', req:true, max:80},
       {k:'guardianMobile', label:'Guardian Mobile', type:'tel', req:true},
+      {k:'mobile', label:'Student Mobile', type:'tel'},
+      {k:'email', label:'Email', max:80},
       {k:'address', label:'Address', type:'textarea', rows:2, max:200},
       {k:'monthlyFee', label:'Monthly Fee (Rs)', type:'number', req:true, min:0, step:0.01},
+      {k:'blood', label:'Blood Group', type:'select', opts:['A+','A-','B+','B-','AB+','AB-','O+','O-'], blank:'Select'},
+      {k:'religion', label:'Religion', max:30},
       {type:'note', k:'ds', text:'District: South 24 Parganas · State: West Bengal (fixed)'}
-    ], onSubmit:v=>{ Object.assign(r, {name:v.name, dob:v.dob, cls:v.cls, guardian:v.guardian, guardianMobile:String(v.guardianMobile), address:v.address, district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(v.monthlyFee)||0)}); this.persist('Registration updated'); this.renderRegistrations(); }});
+    ], onSubmit:v=>{ Object.assign(r, {name:v.name, dob:v.dob, cls:v.cls, father:v.father, mother:v.mother, guardian:v.guardian, guardianMobile:String(v.guardianMobile), mobile:String(v.mobile||''), email:v.email, blood:v.blood, religion:v.religion, address:v.address, district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(v.monthlyFee)||0)}); this.persist('Registration updated'); this.renderRegistrations(); }});
   },
   deleteRegistration(id){
     this.ask('Delete this registration?', ()=>{ this.db.registrations = (this.db.registrations||[]).filter(x=>x.id!==id); this.persist('Deleted'); this.renderRegistrations(); this.renderDashboard(); }, 'Delete');
@@ -2338,8 +2359,8 @@ const AEH = {
     const photo = '<div class="adm-photo" style="width:34mm;height:42mm;border:1px solid #666;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px;color:#666;text-align:center">'+(this.safeSrc(r.photo)?'<img src="'+this.safeSrc(r.photo)+'" style="width:100%;height:100%;object-fit:cover">':'Passport size<br>photo')+'</div>';
     return '<div class="cert-frame adm-form">'+this.certHeader('STUDENT REGISTRATION FORM','Session '+(st.session||''))+
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:6px"><table style="border-collapse:collapse;flex:1">'+row('Registration status',r.status)+row('Submitted on',r.date?this.fmtDateTime(r.date):'')+row('Class applied for',r.cls)+row('Monthly fee (Rs)',this.money(Number(r.monthlyFee)||0))+'</table>'+photo+'</div>'+
-      sec('STUDENT DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Name of student',r.name)+row('Date of birth',r.dob?this.fmtDate(r.dob):'')+row('Gender',r.gender)+'</table>'+
-      sec('PARENT / GUARDIAN')+'<table style="border-collapse:collapse;width:100%">'+row('Guardian name',r.guardian)+row('Guardian mobile',r.guardianMobile)+'</table>'+
+      sec('STUDENT DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Name of student',r.name)+row('Date of birth',r.dob?this.fmtDate(r.dob):'')+row('Gender',r.gender)+row('Blood group',r.blood)+row('Religion',r.religion)+'</table>'+
+      sec('PARENT / GUARDIAN')+'<table style="border-collapse:collapse;width:100%">'+row("Father's name",r.father||r.guardian)+row("Mother's name",r.mother)+row('Guardian name',r.guardian)+row('Guardian mobile',r.guardianMobile)+row('Student mobile',r.mobile)+row('Email',r.email)+'</table>'+
       sec('ADDRESS')+'<table style="border-collapse:collapse;width:100%">'+row('Address',r.address)+row('District',r.district||'South 24 Parganas')+row('State',r.state||'West Bengal')+'</table>'+
       '<div class="adm-rules-h" style="margin:12px 0 4px;font-weight:800;color:#0B2545;border-bottom:2px solid #0B2545;font-size:13px">Institution Rules &amp; Regulations</div>'+
       '<ol class="adm-rules" style="margin:4px 0 0;padding-left:18px;font-size:11px;line-height:1.5">'+this.institutionRules().map(x=>'<li>'+this.esc(x)+'</li>').join('')+'</ol>'+
@@ -2347,16 +2368,6 @@ const AEH = {
       '<div class="adm-sign" style="display:flex;justify-content:space-between;margin-top:44px;font-size:12px;text-align:center"><div style="border-top:1px solid #000;padding-top:4px;width:30%">Guardian\'s Signature</div><div style="border-top:1px solid #000;padding-top:4px;width:30%">Student\'s Signature</div><div style="border-top:1px solid #000;padding-top:4px;width:30%">Institution\'s Signature (with seal)</div></div>'+
       '<div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px"><div>Date: __________________</div><div>Place: __________________</div></div></div>';
   },
-  editMyProfile(){
-    const s = this.currentStudent(); if(!s){ this.toast('Please log in as a student first','err'); return; }
-    this.openForm({title:'Edit my details', submitLabel:'Save changes', values:{mobile:s.parentMobile||s.mobile, father:s.father||'', village:s.village||''}, fields:[
-      {k:'mobile', label:'Guardian Mobile', type:'tel', req:true},
-      {k:'father', label:"Guardian's Name", max:80},
-      {k:'village', label:'Address', max:200},
-      {type:'note', k:'ds', text:'District: South 24 Parganas · State: West Bengal (fixed)'}
-    ], onSubmit:v=>{ Object.assign(s, {mobile:String(v.mobile), parentMobile:String(v.mobile), father:v.father, village:v.village, district:'South 24 Parganas', state:'West Bengal'}); this.persist('Profile updated'); this.renderStudentPanel(s); }});
-  },
-
   renderQrAttendance(){
     const el = this.box('attqr'); const secure = window.isSecureContext !== false && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     el.innerHTML = this.head('QR Attendance','Scan a student ID-card QR code to mark attendance for today ('+this.fmtDate(this.today())+'). Scan time appears instantly in the student\'s My Attendance and in Staff Attendance.','')+
@@ -3821,8 +3832,8 @@ const AEH = {
     const addr = [s.village,s.district,s.state].filter(Boolean).join(', ');
     return '<div class="cert-frame adm-form">'+this.certHeader('STUDENT ADMISSION FORM','Session '+(s.session||st.session||''))+
       '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:6px"><table style="border-collapse:collapse;flex:1">'+row('Admission No.',s.admissionNo)+row('Date of admission',s.admDate?this.fmtDate(s.admDate):'')+row('Class',s.cls)+row('Board',s.board)+'</table>'+photo+'</div>'+
-      sec('STUDENT DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Name of student',s.name)+row('Date of birth',s.dob?this.fmtDate(s.dob):'')+row('Gender',s.gender)+'</table>'+
-      sec('GUARDIAN')+'<table style="border-collapse:collapse;width:100%">'+row('Guardian name',s.father)+row('Guardian mobile',s.parentMobile||s.mobile)+'</table>'+
+      sec('STUDENT DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Name of student',s.name)+row('Date of birth',s.dob?this.fmtDate(s.dob):'')+row('Gender',s.gender)+row('Blood group',s.blood)+row('Religion',s.religion)+'</table>'+
+      sec('GUARDIAN')+'<table style="border-collapse:collapse;width:100%">'+row("Father's name",s.father)+row("Mother's name",s.mother)+row('Guardian name',s.guardian||s.father)+row('Guardian mobile',s.parentMobile||s.mobile)+row('Student mobile',s.mobile)+row('Email',s.email)+'</table>'+
       sec('ADDRESS')+'<table style="border-collapse:collapse;width:100%">'+row('Present address',addr)+row('District',s.district||'South 24 Parganas')+row('State',s.state||'West Bengal')+'</table>'+
       sec('FEE')+'<table style="border-collapse:collapse;width:100%">'+row('Monthly fee',this.money(s.monthlyFee))+'</table>'+
       '<div class="adm-rules-h" style="margin:12px 0 4px;font-weight:800;color:#0B2545;border-bottom:2px solid #0B2545;font-size:13px">Institution Rules &amp; Regulations</div>'+
@@ -4777,7 +4788,7 @@ const AEH = {
   /* =====================================================================
      WEBSITE: institution banner (editable) · admission band · director · campus gallery
      ===================================================================== */
-  bannerDefaults(){ return {images:[], heading:'WBBSE Class V–X — Learn in 3D', sub:'Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography.', badge:'', showBadge:true, b1Text:'Apply for Admission →', b1Link:'apply', b2Text:'Check Our Programs →', b2Link:'programs', overlay:55, height:'normal', align:'center', textColor:'light', speed:6}; },
+  bannerDefaults(){ return {images:[], heading:'WBBSE Class V–X — Learn in 3D', sub:'Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography.', badge:'', showBadge:true, b1Text:'Register as a Student →', b1Link:'register', b2Text:'Check Our Programs →', b2Link:'programs', overlay:55, height:'normal', align:'center', textColor:'light', speed:6}; },
   bannerMigrate(st){
     const old = st.banner||{}; const d = this.bannerDefaults(); const b = Object.assign({}, d, old);
     if(!old.heading && st.heroHeading) b.heading = st.heroHeading; if(!old.sub && st.heroDesc) b.sub = st.heroDesc;
@@ -4785,7 +4796,7 @@ const AEH = {
     st.banner = this.bannerClean(b); return st.banner;
   },
   bannerClean(b){
-    const d = this.bannerDefaults(); const o = {}; const links = ['apply','about','programs','gallery','contact','login']; const num = (v,lo,hi,fb)=>{ const n = Number(v); return isNaN(n)?fb:Math.min(hi,Math.max(lo,n)); };
+    const d = this.bannerDefaults(); const o = {}; const links = ['apply','register','about','programs','gallery','contact','login']; const num = (v,lo,hi,fb)=>{ const n = Number(v); return isNaN(n)?fb:Math.min(hi,Math.max(lo,n)); };
     o.images = (Array.isArray(b.images)?b.images:[]).filter(x=>this.safeSrc(x)).slice(0,5);
     o.heading = String(b.heading==null?d.heading:b.heading).slice(0,120); o.sub = String(b.sub==null?d.sub:b.sub).slice(0,300); o.badge = String(b.badge||'').slice(0,60); o.showBadge = b.showBadge==null?true:!!b.showBadge;
     o.b1Text = String(b.b1Text==null?d.b1Text:b.b1Text).slice(0,30); o.b2Text = String(b.b2Text==null?d.b2Text:b.b2Text).slice(0,30);
@@ -4793,7 +4804,7 @@ const AEH = {
     o.overlay = num(b.overlay,0,85,55); o.height = ['compact','normal','tall'].includes(b.height)?b.height:'normal'; o.align = ['center','left'].includes(b.align)?b.align:'center'; o.textColor = ['light','dark'].includes(b.textColor)?b.textColor:'light'; o.speed = num(b.speed,3,20,6);
     return o;
   },
-  announceDefaults(){ return {on:true, text:'Admissions Open for Academic Session {session}', sub:'Limited seats available — apply today.', btn:'Apply for Admission →'}; },
+  announceDefaults(){ return {on:true, text:'Admissions Open for Academic Session {session}', sub:'Limited seats available — apply today.', btn:'Register as a Student →'}; },
   applyHero(){
     const hero = document.getElementById('home'); if(!hero) return; const st = this.db.settings; const b = st.banner = this.bannerClean(st.banner||this.bannerDefaults()); clearInterval(this._heroT);
     hero.className = 'hero h-'+b.height+' a-'+b.align+(b.textColor==='dark'?' t-dark':'');
@@ -4827,14 +4838,14 @@ const AEH = {
   applyAnnounce(){
     const el = document.getElementById('announceBand'); if(!el) return; const st = this.db.settings; const a = Object.assign(this.announceDefaults(), st.announce);
     if(!a.on){ el.style.display = 'none'; el.innerHTML=''; return; } el.style.display = '';
-    el.innerHTML = '<div class="announce"><div><b>'+this.esc(String(a.text).replace(/\{session\}/g, st.session||''))+'</b><div style="font-size:12px;opacity:.9">'+this.esc(a.sub)+'</div></div>'+(a.btn?'<button class="btn gold" onclick="AEH.scrollTo(\'apply\')">'+this.esc(a.btn)+'</button>':'')+'</div>';
+    el.innerHTML = '<div class="announce"><div><b>'+this.esc(String(a.text).replace(/\{session\}/g, st.session||''))+'</b><div style="font-size:12px;opacity:.9">'+this.esc(a.sub)+'</div></div>'+(a.btn?'<button class="btn gold" onclick="AEH.scrollTo(\'register\')">'+this.esc(a.btn)+'</button>':'')+'</div>';
   },
   /* ----- admin: Website & Banner ----- */
   renderBannerAdmin(){
     const box = document.getElementById('bannerAdmin'); if(!box) return; const st = this.db.settings; const b = this.bannerMigrate(st); const a = Object.assign(this.announceDefaults(), st.announce); const mq = Object.assign(this.marqueeDefaults(), st.marquee);
     const I = (k,l,type,extra)=>'<div class="field"><label>'+l+'</label><input id="bn_'+k+'" type="'+type+'" value="'+this.esc(b[k])+'" '+(extra||'')+' oninput="AEH.bannerDraft()"></div>';
     const S = (k,l,opts)=>'<div class="field"><label>'+l+'</label><select id="bn_'+k+'" onchange="AEH.bannerDraft()">'+opts.map(o=>'<option value="'+o[0]+'"'+(String(b[k])===String(o[0])?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>';
-    const links = [['apply','Admission form'],['about','About us'],['programs','Programs'],['gallery','Gallery'],['contact','Contact'],['login','Login']];
+    const links = [['apply','Admission form'],['register','Registration form'],['about','About us'],['programs','Programs'],['gallery','Gallery'],['contact','Contact'],['login','Login']];
     box.innerHTML = '<div class="grid c2"><div><h4 style="margin-top:0">Banner images <span class="muted-s">(up to 5, shown as a slideshow)</span></h4><div class="banner-imgs">'+b.images.map((im,i)=>'<div class="bimg"><img src="'+this.safeSrc(im)+'" alt="Banner '+(i+1)+'"><div class="act-row"><button class="btn sm outline" '+(i===0?'disabled':'')+' onclick="AEH.bannerMove('+i+',-1)">←</button><button class="btn sm outline" '+(i===b.images.length-1?'disabled':'')+' onclick="AEH.bannerMove('+i+',1)">→</button><label class="btn sm outline" style="margin:0;cursor:pointer">Replace<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="AEH.bannerImage(this,'+i+')"></label><button class="btn sm danger" onclick="AEH.bannerRemove('+i+')">Remove</button></div></div>').join('')+(b.images.length?'':'<div class="muted-s">No image — the plain coloured banner is shown.</div>')+'</div>'+
       (b.images.length<5?'<div class="field" style="margin-top:8px"><label>Add banner image (JPG / PNG / WEBP)</label><input type="file" accept="image/png,image/jpeg,image/webp" onchange="AEH.bannerImage(this,-1)"></div>':'')+
       '<h4>Text</h4>'+I('heading','Headline','text','maxlength="120"')+'<div class="field"><label>Sub-headline</label><textarea id="bn_sub" rows="2" maxlength="300" oninput="AEH.bannerDraft()">'+this.esc(b.sub)+'</textarea></div>'+I('badge','Badge text (blank = Academic Session …)','text','maxlength="60"')+'<label class="chk"><input type="checkbox" id="bn_showBadge" '+(b.showBadge?'checked':'')+' onchange="AEH.bannerDraft()">Show the badge</label></div>'+
@@ -5002,7 +5013,7 @@ const AEH = {
     this.fillSelect(f.cls, CLASSES);
     document.getElementById('admissionTitle').textContent = id? 'Edit Student' : 'New Admission';
     const idEl = f.elements.namedItem('id'); if(idEl) idEl.value = id||'';
-    if(id){ const s = this.db.students.find(x=>x.id===id); if(!s) return; const map = {name:s.name, dob:s.dob, gender:s.gender||'', cls:s.cls, guardian:s.father||'', guardianMobile:s.parentMobile||s.mobile||'', address:s.village||s.parentAddress||'', monthlyFee:s.monthlyFee||''}; Object.keys(map).forEach(k=>{ const el = f.elements.namedItem(k); if(el) el.value = map[k]; }); }
+    if(id){ const s = this.db.students.find(x=>x.id===id); if(!s) return; const map = {name:s.name, dob:s.dob, gender:s.gender||'', blood:s.blood||'', religion:s.religion||'', cls:s.cls, father:s.father||'', mother:s.mother||'', guardian:s.guardian||s.father||'', guardianMobile:s.parentMobile||s.mobile||'', mobile:s.mobile||'', email:s.email||'', address:s.village||s.parentAddress||'', monthlyFee:s.monthlyFee||''}; Object.keys(map).forEach(k=>{ const el = f.elements.namedItem(k); if(el) el.value = map[k]; }); }
     this.admFeeHint();
     const rl = document.getElementById('admissionRulesList'); if(rl) rl.innerHTML = this.institutionRules().map(r=>'<li>'+this.esc(r)+'</li>').join('');
     this.openModal('modalAdmission');
@@ -5023,12 +5034,14 @@ const AEH = {
     if(!g('guardian')){ this.toast('Guardian name is required','err'); return false; }
     if(!/^[0-9]{10}$/.test(g('guardianMobile'))){ this.toast('Guardian mobile must be 10 digits','err'); return false; }
     if(!g('cls') || !CLASSES.includes(g('cls'))){ this.toast('Please choose a class','err'); return false; }
-    if(!id && this.db.students.some(x=>x.status!=='archived' && String(x.name||'').toLowerCase()===g('name').toLowerCase() && x.mobile===g('guardianMobile') && x.cls===g('cls'))){ this.toast('This student already exists in this class with the same name and mobile','err'); return false; }
+    if(g('mobile') && !/^[0-9]{10}$/.test(g('mobile'))){ this.toast('Student mobile must be 10 digits','err'); return false; }
+    if(g('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){ this.toast('Please enter a valid email address','err'); return false; }
+    if(!id && this.db.students.some(x=>x.status!=='archived' && String(x.name||'').toLowerCase()===g('name').toLowerCase() && x.parentMobile===g('guardianMobile') && x.cls===g('cls'))){ this.toast('This student already exists in this class with the same name and mobile','err'); return false; }
     const fs = (this.db.settings.feeStructure||{})[g('cls')]||{};
     let fee = g('monthlyFee'); if(fee==='' && fs.monthly!=null) fee = String(fs.monthly);
     if(fee==='' || !(Number(fee)>=0)){ this.toast('Please enter the monthly fee (0 or more)','err'); return false; }
     let photo = ''; const file = (f.photoFile && f.photoFile.files) ? f.photoFile.files[0] : null; if(file){ if(!/^image\//.test(file.type)){ this.toast('Photo must be an image','err'); return false; } photo = await this.shrinkImage(file, 360, 28*1024); if(!photo){ this.toast('Could not process the photo','err'); return false; } }
-    const rec = {name:g('name'), dob:g('dob'), gender:g('gender')||'', cls:g('cls'), father:g('guardian'), mobile:g('guardianMobile'), parentMobile:g('guardianMobile'), village:g('address'), parentAddress:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(fee))};
+    const rec = {name:g('name'), dob:g('dob'), gender:g('gender')||'', blood:g('blood'), religion:g('religion'), cls:g('cls'), father:g('father'), mother:g('mother'), guardian:g('guardian'), mobile:g('mobile'), parentMobile:g('guardianMobile'), village:g('address'), parentAddress:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(fee)), email:g('email')};
     let admNo = '';
     if(id){
       const s = this.db.students.find(x=>x.id===id); if(!s){ this.toast('Student not found','err'); return false; } Object.assign(s, rec); if(photo) s.photo = photo; this.activity('student_edited', id, s.name); this.toast('Student updated','ok');
@@ -5161,7 +5174,7 @@ const AEH = {
     document.getElementById('studDashCards').innerHTML = [['Class',s.cls],['Admission No',s.admissionNo],['Fees due',this.money(f.due)],['Attendance (this month)',rows.length?Math.round(present/rows.length*100)+'%':'-'],['Homework pending',hw],['Results published',this.db.examinations.filter(e=>e.cls===s.cls&&e.published).length]].map(c=>'<div class="dash-card"><div class="num" style="font-size:18px">'+this.esc(c[1])+'</div><div class="lbl">'+this.esc(c[0])+'</div></div>').join('');
     const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['💰','My Fees','fees'],['✅','My Attendance','attendance'],['📝','Online Exams','exams'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','My Courses','courses'],['🪪','My ID Card','idcard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:16px 8px;font-size:15px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
     const photoBlock = '<div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><div style="width:84px;height:100px;border-radius:8px;overflow:hidden;background:#E3ECFA;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800;font-size:30px">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h3 style="margin:0">'+this.esc(s.name)+'</h3><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div>';
-    document.getElementById('studProfile').innerHTML = photoBlock + ['Name: '+s.name,'Admission No: '+s.admissionNo,'Class: '+s.cls,'Board: '+(s.board||'-'),"Guardian's Name: "+(s.father||'-'),'Guardian Mobile: '+(s.parentMobile||s.mobile||'-'),'Address: '+([s.village,s.district,s.state].filter(Boolean).join(', ')||'-'),'Date of Birth: '+s.dob].map(l=>'<div class="id-row" style="margin-bottom:8px">'+this.esc(l)+'</div>').join('');
+    document.getElementById('studProfile').innerHTML = photoBlock + ['Name: '+s.name,'Admission No: '+s.admissionNo,'Class: '+s.cls,'Board: '+(s.board||'-'),"Father's Name: "+(s.father||'-'),"Mother's Name: "+(s.mother||'-'),"Guardian's Name: "+(s.guardian||s.father||'-'),'Guardian Mobile: '+(s.parentMobile||s.mobile||'-'),'Student Mobile: '+(s.mobile||'-'),'Email: '+(s.email||'-'),'Blood Group: '+(s.blood||'-'),'Religion: '+(s.religion||'-'),'Address: '+([s.village,s.district,s.state].filter(Boolean).join(', ')||'-'),'Date of Birth: '+s.dob].map(l=>'<div class="id-row" style="margin-bottom:8px">'+this.esc(l)+'</div>').join('');
     const idc = this.db.settings.idCard; document.getElementById('studIdCardWrap').innerHTML = '<div class="idc-pair">'+this.idCardHTML(s,'qrHolder','front')+(idc.backEnabled?this.idCardHTML(s,'qrHolder2','back'):'')+'</div>'; setTimeout(()=>{ this.safeRenderQR('qrHolder', s.admissionNo+'|'+s.id); if(document.getElementById('qrHolder2b')) this.safeRenderQR('qrHolder2b', s.admissionNo+'|'+s.id); this.fitIdc(); },50);
     const rel = this.db.notices.filter(n=>n.audience==='Everyone'||n.audience==='Students');
     document.getElementById('studNoticeList').innerHTML = rel.length ? rel.map(n=>'<div style="padding:10px 0;border-bottom:1px solid #EDF0F5"><b>'+this.esc(n.title)+'</b><p style="color:var(--muted);font-size:13px;margin:4px 0">'+this.esc(n.message)+'</p></div>').join('') : '<div class="empty">No notices.</div>';
@@ -5188,7 +5201,7 @@ const AEH = {
         (arch?'<button class="btn sm gold" onclick="AEH.restoreStudent('+this.jsq(s.id)+')">Restore</button>':'<button class="btn sm outline" onclick="AEH.viewStudent('+this.jsq(s.id)+')">View</button><button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Edit</button><button class="btn sm" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm outline" onclick="AEH.printStudentForm('+this.jsq(s.id)+')">Form PDF</button><button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">Fees</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile,'Hello, regarding '+s.name+' ('+s.admissionNo+') — '+this.db.settings.instName)+'">WhatsApp</a>':'')+'<button class="btn sm danger" onclick="AEH.archiveStudent('+this.jsq(s.id)+')">Archive</button>')+'</div></td></tr>'; }).join('')+'</tbody></table>'+(rows.length>300?'<div class="muted-s" style="margin-top:6px">Showing the first 300. Use the filters to narrow down.</div>':'');
   },
   viewStudent(id){
-    const s = this.db.students.find(x=>x.id===id); if(!s) return; const fe = this.studentFee(id); const rows = [['Admission No',s.admissionNo],['Class',s.cls],['Session',s.session],['Board',s.board],['Date of birth',s.dob?this.fmtDate(s.dob):''],['Gender',s.gender],['Guardian',s.father],['Guardian mobile',s.parentMobile||s.mobile],['Address',[s.village,s.district,s.state].filter(Boolean).join(', ')],['District',s.district||'South 24 Parganas'],['State',s.state||'West Bengal'],['Monthly fee',this.money(s.monthlyFee)],['Fees due',this.money(fe.due)]];
+    const s = this.db.students.find(x=>x.id===id); if(!s) return; const fe = this.studentFee(id); const rows = [['Admission No',s.admissionNo],['Class',s.cls],['Session',s.session],['Board',s.board],['Date of birth',s.dob?this.fmtDate(s.dob):''],['Gender',s.gender],['Blood group',s.blood],['Religion',s.religion],["Father's name",s.father],["Mother's name",s.mother],['Guardian',s.guardian||s.father],['Guardian mobile',s.parentMobile||s.mobile],['Student mobile',s.mobile],['Email',s.email],['Address',[s.village,s.district,s.state].filter(Boolean).join(', ')],['District',s.district||'South 24 Parganas'],['State',s.state||'West Bengal'],['Monthly fee',this.money(s.monthlyFee)],['Fees due',this.money(fe.due)]];
     this.showDoc('<div style="display:flex;gap:14px;align-items:center;margin-bottom:10px"><div style="width:84px;height:100px;background:#E3ECFA;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#0B2545">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h2 style="margin:0">'+this.esc(s.name)+'</h2><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div><table style="width:100%;font-size:13px">'+rows.filter(r=>r[1]).map(r=>'<tr><td style="padding:4px 6px;color:#666;width:34%">'+this.esc(r[0])+'</td><td style="padding:4px 6px"><b>'+this.esc(r[1])+'</b></td></tr>').join('')+'</table>');
   },
   renderStudentPage(v, s){
@@ -6390,7 +6403,7 @@ const AEH = {
   renderEnquiryTable(){
     const el = document.getElementById('enquiryTable'); const rows = this.db.enquiries;
     if(!rows.length){ el.innerHTML='<div class="empty">No admission enquiries yet.</div>'; return; }
-    el.innerHTML = this.tbl(['Name','Parent','Mobile','Class','Date','Message',''],rows.map(r=>[this.esc(r.name),this.esc(r.parent),this.esc(r.mobile),this.esc(r.cls),this.esc(this.fmtDate(r.date)),this.esc(String(r.message||'').slice(0,80)),(this.waLink(r.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(r.mobile,'Hello, thank you for your admission enquiry at '+this.db.settings.instName+'.')+'">WhatsApp</a> ':'')+'<button class="btn sm danger" onclick="AEH.deleteEnquiry('+this.jsq(r.id)+')">Delete</button>']));
+    el.innerHTML = this.tbl(['Name','Mobile','Class','Date',''],rows.map(r=>[this.esc(r.name),this.esc(r.mobile),this.esc(r.cls),this.esc(this.fmtDate(r.date)),(this.waLink(r.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(r.mobile,'Hello, thank you for your admission enquiry at '+this.db.settings.instName+'.')+'">WhatsApp</a> ':'')+'<button class="btn sm danger" onclick="AEH.deleteEnquiry('+this.jsq(r.id)+')">Delete</button>']));
   },
   deleteEnquiry(id){ this.ask('Delete this enquiry?', ()=>{ this.db.enquiries = this.db.enquiries.filter(e=>e.id!==id); this.persist('Deleted'); this.renderEnquiryTable(); }, 'Delete'); },
   renderNoticeList(){
@@ -6667,6 +6680,9 @@ const AEH = {
     const st = db.settings;
     // v30: admin email moved to alameeneduhelp@gmail.com — migrate the old stored value once; saveDB() pushes it to the cloud.
     if(st.adminEmail === 'alameen.admin@gmail.com') st.adminEmail = 'alameeneduhelp@gmail.com';
+    // v33: the single front entry is "Register as a Student" — migrate saved banner/announce buttons that still point at the old inquiry form.
+    if(st.banner && st.banner.b1Text === 'Apply for Admission →'){ st.banner.b1Text = 'Register as a Student →'; if(st.banner.b1Link === 'apply') st.banner.b1Link = 'register'; }
+    if(st.announce && st.announce.btn === 'Apply for Admission →'){ st.announce.btn = 'Register as a Student →'; }
     const slot6 = (arr)=>{ const out=[]; for(let i=0;i<6;i++){ const it=(arr&&arr[i])||{}; out.push({photo:it.photo||'', name:it.name||'', role:it.role||''}); } return out; };
     if(!db.gallery) db.gallery = {teachers:[], students:[]};
     db.gallery.teachers = slot6(db.gallery.teachers); db.gallery.students = slot6(db.gallery.students);
@@ -6724,7 +6740,7 @@ const AEH = {
   t(key){ const L = I18N[this.uiLang()]||I18N.en; return L[key]!=null ? L[key] : (I18N.en[key]!=null ? I18N.en[key] : key); },
   setUiLang(l){ if(!I18N[l]) return; this._uiLang=l; storageService.write('aeh_ui_lang', l); this.applyI18n(); },
   applyI18n(){ document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = this.t(el.getAttribute('data-i18n')); }); },
-  /* ---------- Student: help and password ---------- */
+  /* ---------- Student: help and edit requests ---------- */
   openWhatsApp(){
     const st = this.db.settings; let num = String(st.whatsapp||'').replace(/\D/g,'');
     if(num.length===10) num = '91'+num;
@@ -6733,17 +6749,19 @@ const AEH = {
     const msg = String(st.waTemplate||'').replace(/\{name\}/g, stu? stu.name : '').replace(/\{id\}/g, stu? (stu.admissionNo||stu.id) : '');
     window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg), '_blank', 'noopener');
   },
-  changeStudentPassword(e){
-    e.preventDefault(); const f = e.target; const stu = this.currentStudent(); if(!stu) return false;
-    const cur = f.curPw.value, np = f.newPw.value, cp = f.confPw.value;
-    if(!cur || !np || !cp){ this.toast('All three password fields are required','err'); return false; }
-    if(!AuthService.checkStudent(stu, cur)){ this.toast('Current password is incorrect','err'); return false; }
-    if(np.length<6){ this.toast('New password must be at least 6 characters','err'); return false; }
-    if(np!==cp){ this.toast('New password and confirmation do not match','err'); return false; }
-    if(np===cur){ this.toast('New password must be different from the current one','err'); return false; }
-    AuthService.setStudent(stu, np); this.activity('student_password_changed', stu.id, stu.name, stu);
-    const w = this.saveDB(); f.reset();
-    this.toast(w.ok ? 'Password changed successfully' : 'Password changed, but could not be saved on this device','ok');
+  sendEditRequest(e){
+    e.preventDefault(); const f = e.target; const s = this.currentStudent(); if(!s){ this.toast('Please log in as a student first','err'); return false; }
+    const parts = [...f.querySelectorAll('input[name="portion"]:checked')].map(x=>x.value);
+    const noteEl = f.elements ? f.elements.namedItem('note') : null; const note = String(noteEl ? noteEl.value : '').trim();
+    if(!parts.length){ this.toast('Tick at least one item that needs to be corrected','err'); return false; }
+    if(!note){ this.toast('Write a short note about what should be changed','err'); return false; }
+    const st = this.db.settings;
+    const msg = 'Edit request — ' + (st.instName || 'AL AMEEN EDU HELP') + '\nStudent: ' + s.name + '\nClass: ' + s.cls + '\nAdmission No: ' + (s.admissionNo || s.id) + '\nNeeds correction: ' + parts.join(', ') + '\nWhat it should be: ' + note;
+    const link = this.waLink(st.whatsapp, msg);
+    if(!link){ this.toast('The institution WhatsApp number is not set. Please contact the office directly.','err'); return false; }
+    window.open(link, '_blank', 'noopener');
+    f.reset();
+    this.toast('Request ready — please send it on WhatsApp','ok');
     return false;
   },
   /* ---------- Exam safety helpers (visibility, start checks, images) ---------- */
@@ -7467,12 +7485,10 @@ const AEH = {
     if(!g('name')){ this.toast('Please enter the student’s name','err'); return false; } if(g('name').length>80){ this.toast('The name is too long','err'); return false; }
     if(!/^[0-9]{10}$/.test(g('mobile'))){ this.toast('Please enter a valid 10-digit mobile number','err'); return false; }
     if(!g('cls')){ this.toast('Please choose the class you are applying for','err'); return false; }
-    if(g('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){ this.toast('Please enter a valid email address','err'); return false; }
-    if(g('dob') && !this.validDate(g('dob'))){ this.toast('Please enter a valid date of birth','err'); return false; }
     const now = Date.now(); if(this._lastEnq && now-this._lastEnq<8000){ this.toast('Please wait a few seconds before submitting again','err'); return false; }
     if(this.db.enquiries.some(x=>x.mobile===g('mobile') && String(x.name).toLowerCase()===g('name').toLowerCase() && this.istDay(x.date)===this.today())){ this.toast('This enquiry was already submitted today. We will contact you soon.','ok'); f.reset(); return false; }
     this._lastEnq = now;
-    this.db.enquiries.push({id:this.uid('ENQ'), name:g('name'), dob:g('dob'), gender:g('gender'), parent:g('parent').slice(0,80), mobile:g('mobile'), email:g('email'), cls:g('cls'), batch:g('batch'), board:g('board'), address:g('address').slice(0,200), message:g('message').slice(0,400), date:new Date().toISOString()});
+    this.db.enquiries.push({id:this.uid('ENQ'), name:g('name'), mobile:g('mobile'), cls:g('cls'), date:new Date().toISOString()});
     const w = this.saveDB(); f.reset();
     this.toast(w.ok ? 'Your admission inquiry has been submitted successfully.' : 'Your enquiry could not be saved on this device. Please call the institution.', w.ok?'ok':'err');
     return false;
