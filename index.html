@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v44 (Admission Form One Page)</title>
+<title>AL AMEEN EDU HELP — v45 (Registration Without Fee)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -779,7 +779,7 @@ body.printing .install-bar{display:none!important}
   <div class="stat-bar" id="statBar"></div>
   <div class="container" id="register">
     <h2>Student Self-Registration — Register Yourself</h2>
-    <div class="card" style="margin-bottom:12px"><b>No need to visit the office first.</b><div style="font-size:13px;color:var(--muted);margin-top:4px">Fill this form yourself with your photo. The institution will approve it, and then you can log in with your admission number. Your monthly fee is set here — every student has their own fee.</div></div>
+    <div class="card" style="margin-bottom:12px"><b>No need to visit the office first.</b><div style="font-size:13px;color:var(--muted);margin-top:4px">Fill this form yourself with your photo. The institution will approve it, and then you can log in with your admission number. The institution will set your monthly fee when your registration is approved — every student has their own fee.</div></div>
     <div class="card">
       <form id="regForm" onsubmit="return AEH.submitRegistration(event)">
         <div class="grid c3">
@@ -796,7 +796,6 @@ body.printing .install-bar{display:none!important}
           <div class="field"><label>Guardian Mobile *</label><input required name="guardianMobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
           <div class="field"><label>Student Mobile</label><input name="mobile" pattern="[0-9]{10}" inputmode="numeric" maxlength="10"></div>
           <div class="field"><label>Email</label><input type="email" name="email" maxlength="80"></div>
-          <div class="field"><label>Monthly Fee (₹) *</label><input type="number" required name="monthlyFee" min="0" step="0.01" placeholder="Your monthly fee"></div>
         </div>
         <div class="field"><label>Address</label><input name="address" maxlength="200"></div>
         <div class="grid c2">
@@ -1452,6 +1451,7 @@ body.printing .install-bar{display:none!important}
                   <label class="chk"><input type="checkbox" name="portion" value="Address"> Address</label>
                   <label class="chk"><input type="checkbox" name="portion" value="Photo"> Photo</label>
                   <label class="chk"><input type="checkbox" name="portion" value="Password"> Password</label>
+                  <label class="chk"><input type="checkbox" name="portion" value="Monthly Fee"> Monthly Fee</label>
                 </div>
               </div>
               <div class="field"><label>What should it be changed to?</label><textarea name="note" rows="3" maxlength="300" placeholder="Write the correct details here"></textarea></div>
@@ -1522,7 +1522,7 @@ body.printing .install-bar{display:none!important}
   <div class="modal">
     <button class="modal-close" onclick="AEH.closeModal('modalPending')">&times;</button>
     <h3>⏳ Pending student approvals <span id="pendCount"></span></h3>
-    <div class="muted-s" style="margin-bottom:10px">These students registered themselves from the public page. Approve to confirm their admission into the class with their own monthly fee.</div>
+    <div class="muted-s" style="margin-bottom:10px">These students registered themselves from the public page. Approve to confirm their admission into the class. You set the monthly fee when you approve.</div>
     <div id="pendList"></div>
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.closeModal('modalPending');AEH.showAdminView('registrations')">View all registrations</button><button class="btn" onclick="AEH.closeModal('modalPending')">Close</button></div>
   </div>
@@ -2355,7 +2355,6 @@ const AEH = {
     if(!g('cls')){ this.toast('Please choose a class','err'); return false; }
     if(!g('guardian')){ this.toast('Please enter the guardian name','err'); return false; }
     if(!/^[0-9]{10}$/.test(g('guardianMobile'))){ this.toast('Guardian mobile must be 10 digits','err'); return false; }
-    if(g('monthlyFee')==='' || !(Number(g('monthlyFee'))>=0)){ this.toast('Please enter the monthly fee (0 or more)','err'); return false; }
     if(g('mobile') && !/^[0-9]{10}$/.test(g('mobile'))){ this.toast('Student mobile must be 10 digits','err'); return false; }
     if(g('email') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){ this.toast('Please enter a valid email address','err'); return false; }
     const now = Date.now(); if(this._lastReg && now-this._lastReg<8000){ this.toast('Please wait a few seconds before submitting again','err'); return false; }
@@ -2364,7 +2363,7 @@ const AEH = {
     const file = f.photoFile && f.photoFile.files ? f.photoFile.files[0] : null;
     let photo = '', photoNote = '';
     if(file){ if(!/^image\//.test(file.type)){ this.toast('Photo must be an image file','err'); return false; } const up = await this.regPhotoUpload(file); photo = up.url || up.local; if(!photo) photoNote = 'Your photo could not be saved — please add it later from your profile.'; }
-    const rec = {id:this.uid('REG'), name:g('name'), dob:g('dob'), gender:g('gender'), blood:g('blood'), religion:g('religion'), cls:g('cls'), father:g('father'), mother:g('mother'), guardian:g('guardian'), guardianMobile:g('guardianMobile'), mobile:g('mobile'), email:g('email'), address:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(g('monthlyFee'))), photo, status:'pending', reason:'', date:new Date().toISOString()};
+    const rec = {id:this.uid('REG'), name:g('name'), dob:g('dob'), gender:g('gender'), blood:g('blood'), religion:g('religion'), cls:g('cls'), father:g('father'), mother:g('mother'), guardian:g('guardian'), guardianMobile:g('guardianMobile'), mobile:g('mobile'), email:g('email'), address:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:'', photo, status:'pending', reason:'', date:new Date().toISOString()};
     this.db.registrations = this.db.registrations||[]; this.db.registrations.push(rec);
     const w = this.saveDB(); CloudSync.pushNow();
     const done = document.getElementById('regDone'); const form = document.getElementById('regForm');
@@ -2380,7 +2379,7 @@ const AEH = {
     const rows = all.filter(r=>r.status===tab).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
     const pend = all.filter(r=>r.status==='pending').length;
     const cR = document.getElementById('cntRegistrations'); if(cR) cR.textContent = pend;
-    el.innerHTML = this.head('Student Registrations','Students register themselves from the public page. Approve to admit them into the class with their own monthly fee, or reject with a reason.','')+
+    el.innerHTML = this.head('Student Registrations','Students register themselves from the public page. Approve to admit them into the class and set their monthly fee, or reject with a reason.','')+
       this.tabsHtml('registrations',[['pending','Pending ('+pend+')'],['approved','Approved'],['rejected','Rejected']])+
       '<div id="regQueue"></div>';
     const q = document.getElementById('regQueue');
@@ -2388,7 +2387,7 @@ const AEH = {
   },
   regCardHTML(r){
     const photo = this.safeSrc(r.photo) ? '<img src="'+this.safeSrc(r.photo)+'" style="width:84px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #E3E9F2">' : '<div style="width:84px;height:100px;border-radius:8px;background:#E3ECFA;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px;color:var(--navy)">'+this.esc((r.name||'?')[0])+'</div>';
-    const det = [['Name',r.name],['Date of birth',r.dob?this.fmtDate(r.dob):'-'],['Gender',r.gender||'-'],['Blood group',r.blood||'-'],['Religion',r.religion||'-'],['Class',r.cls],["Father's name",r.father||r.guardian||'-'],["Mother's name",r.mother||'-'],['Guardian',r.guardian],['Guardian mobile',r.guardianMobile],['Student mobile',r.mobile||'-'],['Email',r.email||'-'],['Address',r.address||'-'],['District',r.district||'South 24 Parganas'],['State',r.state||'West Bengal'],['Monthly fee',this.money(Number(r.monthlyFee)||0)],['Submitted',r.date?this.fmtDateTime(r.date):'-'],['Status',r.status]].map(x=>'<div class="id-row"><b>'+this.esc(x[0])+':</b> '+this.esc(String(x[1]))+'</div>').join('');
+    const det = [['Name',r.name],['Date of birth',r.dob?this.fmtDate(r.dob):'-'],['Gender',r.gender||'-'],['Blood group',r.blood||'-'],['Religion',r.religion||'-'],['Class',r.cls],["Father's name",r.father||r.guardian||'-'],["Mother's name",r.mother||'-'],['Guardian',r.guardian],['Guardian mobile',r.guardianMobile],['Student mobile',r.mobile||'-'],['Email',r.email||'-'],['Address',r.address||'-'],['District',r.district||'South 24 Parganas'],['State',r.state||'West Bengal'],['Monthly fee',(r.monthlyFee==null||String(r.monthlyFee).trim()===''?'Not set yet':this.money(Number(r.monthlyFee)||0))],['Submitted',r.date?this.fmtDateTime(r.date):'-'],['Status',r.status]].map(x=>'<div class="id-row"><b>'+this.esc(x[0])+':</b> '+this.esc(String(x[1]))+'</div>').join('');
     let btns = '<button class="btn outline" onclick="AEH.printRegistration('+this.jsq(r.id)+')">Print form</button>';
     if(r.status==='pending') btns = '<button class="btn gold" onclick="AEH.approveRegistration('+this.jsq(r.id)+')">Approve</button> <button class="btn outline" onclick="AEH.editRegistration('+this.jsq(r.id)+')">Edit</button> <button class="btn danger" onclick="AEH.rejectRegistration('+this.jsq(r.id)+')">Reject</button> '+btns;
     if(r.status==='rejected') btns += ' <button class="btn sm danger" onclick="AEH.deleteRegistration('+this.jsq(r.id)+')">Delete</button>';
@@ -2398,13 +2397,22 @@ const AEH = {
   approveRegistration(id){
     const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r || r.status!=='pending') return;
     if(this.db.students.some(s=>s.status!=='archived' && String(s.name||'').toLowerCase()===String(r.name).toLowerCase() && s.parentMobile===r.guardianMobile && s.cls===r.cls)){ this.toast('This student already exists in this class','err'); return; }
-    this.ask('Approve '+r.name+' into Class '+r.cls+' with a monthly fee of '+this.money(Number(r.monthlyFee)||0)+'? The student can then log in with the admission number.', ()=>{
+    // v45: the student does not know their fee, so the admin sets it here at approval time.
+    // Prefill with the fee already on the registration (old records / edited), else the
+    // class fee-structure default, else blank. An empty or invalid fee blocks approval.
+    const fs = (this.db.settings.feeStructure||{})[r.cls]||{};
+    const defFee = (r.monthlyFee!=null && String(r.monthlyFee).trim()!=='' && Number(r.monthlyFee)>=0) ? String(Number(r.monthlyFee)) : (fs.monthly!=null ? String(fs.monthly) : '');
+    this.openForm({title:'Approve registration — '+r.name, submitLabel:'Approve', values:{monthlyFee:defFee}, fields:[
+      {k:'monthlyFee', label:'Monthly Fee (Rs)', type:'number', req:true, min:0, step:0.01},
+      {type:'note', k:'n', text:'Approve '+r.name+' into Class '+r.cls+' with this monthly fee. The student can then log in with the admission number.'}
+    ], onSubmit:v=>{
+      const fee = Number(v.monthlyFee); if(!(fee>=0)) return 'Please enter a valid monthly fee (0 or more)';
       const seq = String(this.db.settings.admSeq).padStart(4,'0'); const year = new Date().getFullYear(); const admissionNo = this.db.settings.admPrefix+'-'+year+'-'+seq; this.db.settings.admSeq++;
-      const s = {id:this.uid('STU'), admissionNo, photo:r.photo||'', name:r.name, dob:r.dob, gender:r.gender||'', blood:r.blood||'', religion:r.religion||'', cls:r.cls, board:'WBBSE', session:this.db.settings.session||'', admDate:this.today(), father:r.father||r.guardian, mother:r.mother||'', guardian:r.guardian, parentMobile:r.guardianMobile, mobile:r.mobile||'', email:r.email||'', village:r.address||'', parentAddress:r.address||'', district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(r.monthlyFee)||0), status:'active'};
-      this.db.students.push(s); r.status='approved'; r.studentId=s.id; r.approvedAt=new Date().toISOString();
+      const s = {id:this.uid('STU'), admissionNo, photo:r.photo||'', name:r.name, dob:r.dob, gender:r.gender||'', blood:r.blood||'', religion:r.religion||'', cls:r.cls, board:'WBBSE', session:this.db.settings.session||'', admDate:this.today(), father:r.father||r.guardian, mother:r.mother||'', guardian:r.guardian, parentMobile:r.guardianMobile, mobile:r.mobile||'', email:r.email||'', village:r.address||'', parentAddress:r.address||'', district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(fee), status:'active'};
+      this.db.students.push(s); r.status='approved'; r.studentId=s.id; r.approvedAt=new Date().toISOString(); r.monthlyFee=String(fee);
       this.activity('student_admitted', s.id, s.name+' '+admissionNo+' (self-registration)');
-      this.persist('Approved — Admission No: '+admissionNo); this.renderRegistrations(); this.renderDashboard();
-    }, 'Approve');
+      this.persist('Approved — Admission No: '+admissionNo); this.renderRegistrations(); this.renderDashboard(); this.renderPendingPopup();
+    }});
   },
   rejectRegistration(id){
     const r = (this.db.registrations||[]).find(x=>x.id===id); if(!r || r.status!=='pending') return;
@@ -2443,7 +2451,7 @@ const AEH = {
     const sec = t2=>'<div class="adm-sec" style="margin:14px 0 4px;font-weight:800;color:#0B2545;border-bottom:2px solid #0B2545;font-size:13px;letter-spacing:.04em">'+t2+'</div>';
     const photo = '<div class="adm-photo" style="width:34mm;height:42mm;border:1px solid #666;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px;color:#666;text-align:center">'+(this.safeSrc(r.photo)?'<img src="'+this.safeSrc(r.photo)+'" style="width:100%;height:100%;object-fit:cover">':'Passport size<br>photo')+'</div>';
     return '<div class="cert-frame adm-form">'+this.certHeader('STUDENT REGISTRATION FORM','Session '+(st.session||''))+
-      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:6px"><table style="border-collapse:collapse;flex:1">'+row('Registration status',r.status)+row('Submitted on',r.date?this.fmtDateTime(r.date):'')+row('Class applied for',r.cls)+row('Monthly fee (Rs)',this.money(Number(r.monthlyFee)||0))+'</table>'+photo+'</div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:6px"><table style="border-collapse:collapse;flex:1">'+row('Registration status',r.status)+row('Submitted on',r.date?this.fmtDateTime(r.date):'')+row('Class applied for',r.cls)+row('Monthly fee (Rs)',(r.monthlyFee==null||String(r.monthlyFee).trim()===''?'Not set yet':this.money(Number(r.monthlyFee)||0)))+'</table>'+photo+'</div>'+
       sec('STUDENT DETAILS')+'<table style="border-collapse:collapse;width:100%">'+row('Name of student',r.name)+row('Date of birth',r.dob?this.fmtDate(r.dob):'')+row('Gender',r.gender)+row('Blood group',r.blood)+row('Religion',r.religion)+'</table>'+
       sec('PARENT / GUARDIAN')+'<table style="border-collapse:collapse;width:100%">'+row("Father's name",r.father||r.guardian)+row("Mother's name",r.mother)+row('Guardian name',r.guardian)+row('Guardian mobile',r.guardianMobile)+row('Student mobile',r.mobile)+row('Email',r.email)+'</table>'+
       sec('ADDRESS')+'<table style="border-collapse:collapse;width:100%">'+row('Address',r.address)+row('District',r.district||'South 24 Parganas')+row('State',r.state||'West Bengal')+'</table>'+
