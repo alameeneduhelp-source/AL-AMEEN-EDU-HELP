@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v42 (3D Interactive Everywhere)</title>
+<title>AL AMEEN EDU HELP — v43 (Corporate ID Card Redesign)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -229,25 +229,25 @@ input[type=color]{height:38px;padding:2px 4px;cursor:pointer}
 .idc-qr>div{font-size:6px!important;padding:2px!important;line-height:1.1;word-break:break-all}
 /* ---- ID card (physical size in mm) ---- */
 .idc{--hc:#0B2545;--mc:#fff;--fc:#0B2545;--ht:#fff;--mt:#1B2A41;--ft:#fff;--ac:#C9A227;box-sizing:border-box;display:flex;flex:none;flex-direction:column;overflow:hidden;background:var(--mc);color:var(--mt);border:1.5px solid var(--hc);border-radius:3mm;font-family:Arial,Helvetica,sans-serif;vertical-align:top;margin:6px;page-break-inside:avoid;break-inside:avoid;position:relative}
-.idc-h{background:var(--hc);color:var(--ht);padding:.5mm 2mm .4mm;display:flex;flex-direction:column;gap:.3mm;align-items:stretch;border-bottom:2px solid var(--ac);flex:none;min-height:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.14)}
-.idc-hbox{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 45%),radial-gradient(130% 100% at 15% 0%,rgba(255,255,255,.30),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(201,162,39,.30),rgba(201,162,39,.14));background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 45%),radial-gradient(130% 100% at 15% 0%,rgba(255,255,255,.30),rgba(255,255,255,0) 55%),linear-gradient(180deg,color-mix(in srgb,var(--ac) 32%,#FFFFFF),color-mix(in srgb,var(--ac) 16%,transparent));border:1px solid var(--ac);border-radius:1.5mm;padding:.4mm 1.5mm;display:flex;gap:1.5mm;align-items:center;box-shadow:0 2px 6px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.10)}
+.idc-h{background:var(--hc);color:var(--ht);padding:.5mm 2mm .4mm;display:flex;flex-direction:column;gap:.3mm;align-items:stretch;border-bottom:2px solid var(--ac);flex:none;min-height:0}
+.idc-hbox{background:color-mix(in srgb,var(--hc) 6%,transparent);border:1px solid var(--ac);border-radius:1.5mm;padding:.4mm 1.5mm;display:flex;gap:1.5mm;align-items:center}
 .idc-logo{width:5.5mm;height:5.5mm;border-radius:2mm;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;overflow:hidden;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}.idc-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
-.idc-ht{min-width:0;flex:1}.idc-school{font-weight:900;line-height:1.1;text-shadow:0 1px 2px rgba(0,0,0,.25)}.idc-sub{font-size:7px;opacity:.9;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idc-ht{min-width:0;flex:1}.idc-school{font-weight:900;line-height:1.1}.idc-sub{font-size:7px;opacity:.9;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .idc-hmeta{display:flex;flex-wrap:wrap;gap:0 1.2mm;align-items:baseline;justify-content:center;font-size:6.5px;opacity:.92;line-height:1.25;margin-top:.2mm}
 .idc-hmeta-i{white-space:nowrap}.idc-hsep{opacity:.6}
 .idc-hphone{font-weight:800;font-size:8px;letter-spacing:.02em;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:1px}
-.idc-tagbox{border:1px solid var(--ac);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0)),rgba(201,162,39,.14);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0)),color-mix(in srgb,var(--ac) 14%,transparent);border-radius:1mm;padding:.15mm 1.5mm;font-size:6.5px;font-style:italic;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45)}
+.idc-tagbox{border:1px solid var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);border-radius:1mm;padding:.15mm 1.5mm;font-size:6.5px;font-style:italic;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .idc-coach{font-size:6px;font-weight:800;letter-spacing:.03em;text-align:center;line-height:1.2}
 .idc-addr{font-size:6.5px;line-height:1.15;text-align:center;opacity:.94;overflow-wrap:break-word}
-.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 42%),linear-gradient(165deg,color-mix(in srgb,var(--hc) 7%,var(--mc)),var(--mc) 45%,color-mix(in srgb,var(--ac) 9%,var(--mc)));color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
-.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 60%)}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word;text-shadow:0 1px 2px rgba(0,0,0,.14)}
-.idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-photo{width:17mm;height:21mm;background:linear-gradient(160deg,#F4F8FF,#DCE8FA);color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:2px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
-.idc.portrait .idc-photo{width:22mm;height:27mm}.idc-photo.ph-rounded{border-radius:2mm}.idc-photo.ph-circle{border-radius:50%;width:19mm;height:19mm}.idc-photo.ph-square{border-radius:0}
-.idc-qr{flex:none;overflow:hidden;background:#fff;border:1px solid var(--ac);border-radius:1mm;box-shadow:0 3px 9px rgba(10,37,64,.34)}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
-.idc-f{background:var(--fc);background:linear-gradient(180deg,color-mix(in srgb,var(--fc) 72%,#FFFFFF),var(--fc) 55%);color:var(--ft);font-size:8px;text-align:center;padding:1.5mm 2mm 1mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7mm;min-height:5mm;border-top:1px solid var(--ac);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.idc-sign{height:6mm;background:#fff;border-radius:1mm;padding:0 1mm}.idc-ftext{font-size:7px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.idc-dir{display:flex;align-items:center;justify-content:center;gap:2mm;max-width:100%}.idc-dirmeta{text-align:left;line-height:1.15;min-width:0}.idc-dirname{font-weight:800;font-size:8.5px;white-space:nowrap;text-transform:none}.idc-dirrole{font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.idc-signline{display:inline-block;width:14mm;height:6mm;border-bottom:1px solid currentColor;flex:none}
+.idc-m{flex:1;min-height:0;display:flex;gap:2.5mm;padding:2mm 2.5mm;align-items:center;background:var(--mc);color:var(--mt);overflow:hidden}.idc-m.col{flex-direction:column;align-items:stretch;text-align:left;gap:2mm}
+.idc-side{display:flex;flex-direction:column;gap:2mm;align-items:center;flex:none}.idc-det{flex:1;min-width:0;width:100%;line-height:1.3}.idc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2mm;flex:none}.idc-val{white-space:nowrap}.idc-name{font-weight:800;margin-bottom:1mm;line-height:1.15;word-break:normal;overflow-wrap:break-word;color:var(--hc)}
+.idc-row{white-space:normal}.idc-row span{opacity:.7;white-space:nowrap}.idc-row span:first-child{opacity:.75;font-size:8px;letter-spacing:.05em;text-transform:uppercase}.idc-photo{width:17mm;height:21mm;background:linear-gradient(160deg,#F4F8FF,#DCE8FA);color:var(--hc);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;flex:none;border:2px solid var(--ac)}.idc-photo img{width:100%;height:100%;object-fit:cover}
+.idc.portrait .idc-photo{width:17mm;height:21mm}.idc-photo.ph-rounded{border-radius:2mm}.idc-photo.ph-circle{border-radius:50%;width:19mm;height:19mm}.idc-photo.ph-square{border-radius:0}
+.idc-qr{flex:none;overflow:hidden;background:#fff;border:1px solid #B9C4D2;border-radius:1mm}.idc-qr img,.idc-qr canvas{width:100%!important;height:100%!important}
+.idc-f{background:var(--fc);color:var(--ft);font-size:8px;text-align:center;padding:1.5mm 2mm 1mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7mm;min-height:5mm;border-top:1px solid var(--ac)}.idc-sign{height:6mm;background:#fff;border-radius:1mm;padding:0 1mm}.idc-ftext{font-size:7px;letter-spacing:.08em;text-transform:uppercase;opacity:.92}.idc-dir{display:flex;align-items:center;justify-content:center;gap:2mm;max-width:100%}.idc-dirmeta{text-align:left;line-height:1.15;min-width:0}.idc-dirname{font-weight:800;font-size:8.5px;white-space:nowrap;text-transform:none}.idc-dirrole{font-size:6.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}.idc-signline{display:inline-block;width:14mm;height:6mm;border-bottom:1px solid currentColor;flex:none}
 .idc-list{margin:0;padding-left:4mm;line-height:1.3}.idc-pair{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.id-sheet{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm}
 .idc.d-modern{border-radius:3mm;border-left:2.5mm solid var(--ac)}.idc.d-modern .idc-h{border-bottom:0;background:var(--mc);color:var(--hc)}.idc.d-modern .idc-sub{opacity:.75}.idc.d-modern .idc-logo{background:var(--hc)}.idc.d-modern .idc-h{border-bottom:1px solid #E1E7F1}
-.idc.d-minimal{border-radius:1mm;border:1px solid #888}.idc.d-minimal .idc-h{background:var(--mc);color:var(--hc);border-bottom:1px solid #999}.idc.d-minimal .idc-f{background:var(--mc);color:var(--hc);border-top:1px solid #999}.idc.d-minimal .idc-logo{background:var(--hc)}
+.idc.d-minimal{border-radius:1mm;border:1px solid #888}.idc.d-minimal .idc-h{background:var(--mc);color:var(--ht);border-bottom:1px solid #999}.idc.d-minimal .idc-f{background:var(--mc);color:var(--ft);border-top:1px solid #999}.idc.d-minimal .idc-name{color:var(--ht)}.idc.d-minimal .idc-photo{color:var(--ht)}.idc.d-minimal .idc-logo{background:var(--hc)}
 .idc.d-bold{background:var(--hc);border-color:var(--ac)}.idc.d-bold .idc-m{background:transparent;color:var(--ht)}.idc.d-bold .idc-name{color:var(--ac)}.idc.d-bold .idc-photo{border:2px solid var(--ac)}
 .idc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}.idc-controls{max-height:78vh;overflow:auto;overscroll-behavior:contain}.idc-stage{overflow:auto;padding:6px;max-width:100%;box-sizing:content-box}.idc-preview-card{position:sticky;top:8px}.idc-m.idc-free{display:block;position:relative;padding:0}.idc-blk{position:absolute}.idc-layout-stage{overflow:hidden;padding:10px;background:#EDF1F7;border:1px solid #D0D7E2;border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:contain}.idc-layout-stage [data-blk]{touch-action:none;cursor:grab;outline:2px dashed #2F6FE4;outline-offset:1px}.idc-layout-stage [data-blk].dragging{cursor:grabbing;outline-color:#C9A227;box-shadow:0 6px 18px rgba(11,37,69,.35)}html.idc-dragging,html.idc-dragging body{overflow:hidden!important}.idc-stage-scaler{transform-origin:top left;width:max-content}.idc-m .idc-row{line-height:1.1}.idc-line-row{display:flex;gap:8px;align-items:center;margin-bottom:6px}.idc-line-row .idc-line-lbl{flex:1;min-width:0;font-weight:600}.idc-line-row select{width:112px;flex:none}.idc-line-pos{font-size:11px;color:#5A6B84;white-space:nowrap}
 @media(max-width:900px){.idc-layout{grid-template-columns:1fr}.idc-preview-card{position:static}}
@@ -386,14 +386,7 @@ html.dark .btn.outline{background:transparent;color:#E4EAF5;border-color:#40557D
 .id-design-btn.on{border-color:var(--gold);background:#FBF2D9}
 .id-design-btn .id-sw{width:26px;height:34px;border-radius:4px;flex:none;background:linear-gradient(180deg,var(--dc) 0 55%,#fff 55% 78%,var(--dc) 78%);border:2px solid var(--da);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .fee-summary .num{font-size:24px}
-.idc.d-royal .idc-h{background:linear-gradient(90deg,#2B1B5E,#5B2A86)}
-.idc.d-emerald .idc-h{background:linear-gradient(90deg,#0B6B4A,#12A150)}
-.idc.d-crimson .idc-h{background:linear-gradient(90deg,#7B1E2B,#A83246)}
-.idc.d-sky .idc-h{background:linear-gradient(90deg,#146EB4,#3BA9E0)}
-.idc.d-violet .idc-h{background:linear-gradient(90deg,#5B2A86,#7C4DFF)}
-.idc.d-teal .idc-h{background:linear-gradient(90deg,#0F766E,#14B8A6)}
-.idc.d-classic .idc-h{background:linear-gradient(135deg,#0B2545,#14365F 55%,#1D4E89)}
-.idc.d-bold .idc-h{background:linear-gradient(135deg,#081A33,#0B2545 60%,#1B3A5C)}
+/* v43: corporate flat headers — each design uses its solid head colour (var(--hc)) */
 .idc.d-royal,.idc.d-emerald,.idc.d-crimson,.idc.d-sky,.idc.d-violet,.idc.d-teal{border-radius:3mm}
 @media print{.idc{box-shadow:none!important}}
 
@@ -502,7 +495,7 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-h{padding:.5mm 2mm .4mm;letter-spacing:.02em}
 .idc-school{letter-spacing:.03em}
 .idc-m{padding:2.2mm 2.6mm}
-.idc-photo{box-shadow:0 4px 12px rgba(10,37,64,.38),inset 0 0 0 1px rgba(255,255,255,.65)}
+.idc-photo{box-shadow:0 1px 3px rgba(10,37,64,.25)}
 .idc-f{letter-spacing:.06em;text-transform:uppercase;font-size:7.5px}
 .id-design-btn{border-radius:12px}
 .id-design-btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
@@ -3979,7 +3972,7 @@ const AEH = {
   idcFieldSet(i, k, v){ const c = this.db.settings.idCard; const x = c.custom[i]; if(!x) return; x[k] = v; this.db.settings.idCard = this.idClean(c); this.saveDB(); this.idPreview(); this.renderIdcLayoutStage(); this.idcRenderLineList(); },
   /* ===== Student admission form (printable / Save as PDF) ===== */
   institutionRules(){
-    return ['\u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u09c7\u09b0 \u09b8\u09ac \u09a8\u09bf\u09af\u09bc\u09ae \u09ae\u09c7\u09a8\u09c7 \u099a\u09b2\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09b0\u09c1\u099f\u09bf\u09a8 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u0995\u09b0\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u09a8\u09be \u0995\u09b0\u09b2\u09c7 \u09ac\u09be \u09a8\u09bf\u09af\u09bc\u09ae \u09ad\u09be\u0999\u09b2\u09c7 \u0995\u09b0\u09cd\u09a4\u09c3\u09aa\u0995\u09cd\u09b7 \u099b\u09be\u09a4\u09cd\u09b0\u0995\u09c7 \u09ac\u09b9\u09bf\u09b7\u09cd\u0995\u09be\u09b0 \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995 \u09ae\u09bf\u099f\u09bf\u0982\u09af\u09bc\u09c7 \u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995 \u0993 \u099b\u09be\u09a4\u09cd\u09b0 \u2014 \u09a6\u09c1\u099c\u09a8\u0995\u09c7\u0987 \u0989\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4 \u09a5\u09be\u0995\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995\u0995\u09c7 \u09a8\u09bf\u09af\u09bc\u09ae\u09bf\u09a4 \u098f\u09b8\u09c7 \u09ac\u09be \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09c7 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be\u09b0 \u0996\u09cb\u0981\u099c \u09a8\u09bf\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be\u09b0 \u0996\u09ac\u09b0 \u09a8\u09bf\u09a4\u09c7 \u09b9\u09b2\u09c7 \u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995\u0995\u09c7 \u09a8\u09bf\u099c\u09c7 \u098f\u09b8\u09c7 \u09ac\u09be \u09ab\u09cb\u09a8 \u0995\u09b0\u09c7 \u099c\u09be\u09a8\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995 \u09ac\u09be \u0985\u09a4\u09bf\u09a5\u09bf\u09b0\u09be \u09b8\u09b0\u09be\u09b8\u09b0\u09bf \u0995\u09cd\u09b2\u09be\u09b8\u09b0\u09c1\u09ae\u09c7 \u09a2\u09c1\u0995\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac\u09c7\u09a8 \u09a8\u09be \u2014 \u0985\u09ab\u09bf\u09b8\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997 \u0995\u09b0\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09ae\u09be\u09b8\u09bf\u0995 \u09ab\u09bf\u09b8 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09a4\u09be\u09b0\u09bf\u0996\u09c7\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u09a6\u09bf\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u0986\u0987\u09a1\u09bf \u0995\u09be\u09b0\u09cd\u09a1 \u0986\u09a8\u09a4\u09c7 \u09b9\u09ac\u09c7 \u098f\u09ac\u0982 \u09a8\u09bf\u09b0\u09cd\u09a7\u09be\u09b0\u09bf\u09a4 \u0987\u0989\u09a8\u09bf\u09ab\u09b0\u09cd\u09ae \u09aa\u09b0\u09c7 \u0986\u09b8\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09ae\u09cb\u09ac\u09be\u0987\u09b2 \u09ab\u09cb\u09a8 \u0993 \u0985\u09b8\u09a6\u09be\u099a\u09b0\u09a3 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09a8\u09bf\u09b7\u09bf\u09a6\u09cd\u09a7; \u09b6\u09c3\u0999\u09cd\u0996\u09b2\u09be \u09ac\u099c\u09be\u09af\u09bc \u09b0\u09be\u0996\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964'];
+    return ['\u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf \u099b\u09be\u09a4\u09cd\u09b0-\u099b\u09be\u09a4\u09cd\u09b0\u09c0\u0995\u09c7 \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u09c7\u09b0 \u09b8\u0995\u09b2 \u09a8\u09bf\u09af\u09bc\u09ae \u09ae\u09c7\u09a8\u09c7 \u099a\u09b2\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09b0\u09c1\u099f\u09bf\u09a8 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be \u0995\u09b0\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964 \u09aa\u09a1\u09bc\u09be\u09b0 \u09b8\u09ae\u09af\u09bc\u09c7\u09b0 \u09e7\u09e6 \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u0997\u09c7 \u09aa\u09cc\u0981\u099b\u09be\u09a4\u09c7 \u09b9\u09ac\u09c7 \u098f\u09ac\u0982 \u09aa\u09cd\u09b0\u09a5\u09ae \u0986\u09a7\u09be \u0998\u09a3\u09cd\u099f\u09be\u09af\u09bc \u0986\u0997\u09c7\u09b0 \u09a6\u09bf\u09a8\u09c7\u09b0 \u09aa\u09a1\u09bc\u09be \u098f\u0996\u09be\u09a8\u09c7 \u098f\u09b8\u09c7 \u09b2\u09bf\u0996\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u09c7\u09b0 \u0985\u09a8\u09c1\u09ae\u09a4\u09bf \u099b\u09be\u09a1\u09bc\u09be \u0997\u09cd\u09b0\u09c1\u09aa \u09a5\u09c7\u0995\u09c7 \u09ac\u09be \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf\u0997\u09a4\u09ad\u09be\u09ac\u09c7 \u0995\u09c7\u0989 \u0995\u09be\u09b0\u0993 \u09ab\u09cb\u09a8 \u09a8\u09ae\u09cd\u09ac\u09b0 \u0986\u09a6\u09be\u09a8-\u09aa\u09cd\u09b0\u09a6\u09be\u09a8 \u0995\u09b0\u09ac\u09c7 \u09a8\u09be\u0964','\u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995\u09b0\u09be \u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09b0\u09cd\u09a5\u09c0\u09b0 \u09a1\u09be\u09af\u09bc\u09c7\u09b0\u09bf \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09ac\u09c7\u09a8 \u098f\u09ac\u0982 \u09b0\u09c1\u099f\u09bf\u09a8 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u09ac\u09be\u09a1\u09bc\u09bf\u09b0 \u09aa\u09a1\u09bc\u09be \u0995\u09b0\u09be\u09ac\u09c7\u09a8\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf \u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995\u0995\u09c7 \u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09c7 \u0985\u09a8\u09cd\u09a4\u09a4 \u098f\u0995\u09ac\u09be\u09b0 \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u09c7 \u098f\u09b8\u09c7 \u0985\u09a5\u09ac\u09be \u09ab\u09cb\u09a8 \u0995\u09b2\u09c7\u09b0 \u09ae\u09be\u09a7\u09cd\u09af\u09ae\u09c7 \u09a8\u09bf\u099c\u09c7\u09b0 \u09b8\u09a8\u09cd\u09a4\u09be\u09a8\u09c7\u09b0 \u09aa\u09a1\u09bc\u09be\u09b6\u09cb\u09a8\u09be\u09b0 \u0996\u09cb\u0981\u099c \u09a8\u09bf\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8 \u09ae\u09bf\u099f\u09bf\u0982 \u09a1\u09be\u0995\u09b2\u09c7 \u099b\u09be\u09a4\u09cd\u09b0-\u099b\u09be\u09a4\u09cd\u09b0\u09c0 \u0993 \u0985\u09ad\u09bf\u09ad\u09be\u09ac\u0995\u09a6\u09c7\u09b0 \u09b8\u09c7\u0987 \u09ae\u09bf\u099f\u09bf\u0982\u09af\u09bc\u09c7 \u0989\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4 \u09a5\u09be\u0995\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u09c7\u09b0 \u0986\u0987\u09a1\u09bf \u0995\u09be\u09b0\u09cd\u09a1 \u09aa\u09b0\u09c7 \u0986\u09b8\u09a4\u09c7 \u09b9\u09ac\u09c7, \u09a1\u09be\u09af\u09bc\u09c7\u09b0\u09bf \u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8 \u0986\u09a8\u09a4\u09c7 \u09b9\u09ac\u09c7 \u098f\u09ac\u0982 \u09b0\u09c1\u099f\u09bf\u09a8 \u0985\u09a8\u09c1\u09af\u09be\u09af\u09bc\u09c0 \u09ac\u0987 \u0993 \u0996\u09be\u09a4\u09be \u0989\u09ad\u09af\u09bc\u0987 \u0997\u09c1\u099b\u09bf\u09af\u09bc\u09c7 \u0986\u09a8\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09ae\u09cb\u09ac\u09be\u0987\u09b2 \u09ab\u09cb\u09a8 \u098f\u09ac\u0982 \u0985\u09b8\u09ce \u0986\u099a\u09b0\u09a3 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u09a8\u09bf\u09b7\u09bf\u09a6\u09cd\u09a7\u0964 \u09aa\u09cd\u09b0\u09a4\u09bf\u09b7\u09cd\u09a0\u09be\u09a8\u09c7\u09b0 \u09b6\u09c3\u0999\u09cd\u0996\u09b2\u09be \u09ac\u099c\u09be\u09af\u09bc \u09b0\u09be\u0996\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u09ae\u09be\u09b8\u09c7 \u0985\u09a8\u09cd\u09a4\u09a4 \u09ef\u09e6% \u09b9\u09be\u099c\u09bf\u09b0\u09be \u09a5\u09be\u0995\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964 \u099b\u09c1\u099f\u09bf \u09a8\u09bf\u09b2\u09c7 \u0986\u0997\u09c7\u09b0 \u09a6\u09bf\u09a8, \u0985\u09a5\u09ac\u09be \u09aa\u09a1\u09bc\u09be\u09b0 \u0995\u09af\u09bc\u09c7\u0995 \u0998\u09a3\u09cd\u099f\u09be \u0986\u0997\u09c7, \u0985\u09a5\u09ac\u09be \u09aa\u09a1\u09bc\u09be\u09b0 \u09b8\u09ae\u09af\u09bc\u09c7\u09b0 \u0985\u09a8\u09cd\u09a4\u09a4 \u09e7\u09e6\u2013\u09e7\u09eb \u09ae\u09bf\u09a8\u09bf\u099f \u0986\u0997\u09c7 \u099c\u09be\u09a8\u09be\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u0989\u09aa\u09b0\u09cb\u0995\u09cd\u09a4 \u09a8\u09bf\u09af\u09bc\u09ae\u0997\u09c1\u09b2\u09bf \u09a8\u09be \u09ae\u09be\u09a8\u09b2\u09c7 \u09ac\u09be \u09ad\u09be\u0999\u09b2\u09c7 \u0995\u09b0\u09cd\u09a4\u09c3\u09aa\u0995\u09cd\u09b7 \u099b\u09be\u09a4\u09cd\u09b0-\u099b\u09be\u09a4\u09cd\u09b0\u09c0\u0995\u09c7 \u09ac\u09b9\u09bf\u09b7\u09cd\u0995\u09be\u09b0 \u0995\u09b0\u09a4\u09c7 \u09aa\u09be\u09b0\u09ac\u09c7\u0964','\u09aa\u09cd\u09b0\u09a4\u09bf \u09ae\u09be\u09b8\u09c7\u09b0 \u09eb \u09a4\u09be\u09b0\u09bf\u0996\u09c7\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u09ae\u09be\u09b8\u09bf\u0995 \u09ab\u09bf \u09aa\u09b0\u09bf\u09b6\u09cb\u09a7 \u0995\u09b0\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964','\u0995\u09cd\u09b2\u09be\u09b8\u09b0\u09c1\u09ae\u09c7\u09b0 \u09ad\u09bf\u09a4\u09b0\u09c7 \u0995\u09cb\u09a8\u09cb \u09ac\u09be\u0987\u09b0\u09c7\u09b0 \u0995\u09a5\u09be \u0986\u09b2\u09cb\u099a\u09a8\u09be \u0995\u09b0\u09be \u09af\u09be\u09ac\u09c7 \u09a8\u09be \u098f\u09ac\u0982 \u0995\u09cd\u09b2\u09be\u09b8\u09b0\u09c1\u09ae\u09c7\u09b0 \u0995\u09a5\u09be \u09ac\u09be\u0987\u09b0\u09c7 \u0997\u09bf\u09af\u09bc\u09c7 \u0986\u09b2\u09cb\u099a\u09a8\u09be \u0995\u09b0\u09be \u09af\u09be\u09ac\u09c7 \u09a8\u09be\u0964'];
   },
   studentFormHTML(s){
     const st = this.db.settings; const v = x=>(x==null||String(x).trim()==='')?'':String(x); const row = (a,b)=>'<tr><td style="padding:6px 8px;border:1px solid #999;background:#F3F5F9;width:30%;font-size:12px">'+this.esc(a)+'</td><td style="padding:6px 8px;border:1px solid #999;font-size:13px"><b>'+this.esc(v(b)||'')+'</b>&nbsp;</td></tr>';
@@ -4776,7 +4769,7 @@ const AEH = {
       photo:true, photoShape:'rounded', qrShow:true, qrSize:60,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:false, fDob:false, fBlood:false, fMobile:false, fAddress:false,
       footerText:'Scan QR for attendance', custom:[],
-      layout:{photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}}, align:{name:'center', details:'left'}, lineLayout:{}};
+      layout:{photo:{x:4,y:16}, qr:{x:66,y:16}, name:{x:4,y:2}, details:{x:4,y:62}}, align:{name:'center', details:'left'}, lineLayout:{}};
   },
   idPresets(){ return {cr80l:['Standard card — landscape (85.6 × 54 mm)',85.6,54], cr80p:['Standard ID — portrait (55 × 85 mm)',55,85], lgl:['Large — landscape (100 × 65 mm)',100,65], lgp:['Large — portrait (65 × 100 mm)',65,100], custom:['Custom size',0,0]}; },
   idMigrate(st){
@@ -4802,7 +4795,7 @@ const AEH = {
     ['headColor','midColor','footColor','headText','midText','footText','accent'].forEach(k=>{ out[k] = this.safeColor(out[k], d[k]); });
     if(!this.idPresets()[out.preset]) out.preset = 'cr80l'; if(!['classic','modern','minimal','bold','royal','emerald','crimson','sky','violet','teal'].includes(out.design)) out.design = 'classic';
     if(!['square','rounded','circle'].includes(out.photoShape)) out.photoShape = 'rounded';
-    const dl = {photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}}; const L = (out.layout && typeof out.layout==='object') ? out.layout : {}; out.layout = {};
+    const dl = {photo:{x:4,y:16}, qr:{x:66,y:16}, name:{x:4,y:2}, details:{x:4,y:62}}; const L = (out.layout && typeof out.layout==='object') ? out.layout : {}; out.layout = {};
     ['photo','qr','name','details'].forEach(k=>{ const p = (L[k] && typeof L[k]==='object') ? L[k] : {}; const nx = Number(p.x), ny = Number(p.y); out.layout[k] = {x:isNaN(nx)?dl[k].x:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?dl[k].y:Math.min(92,Math.max(0,ny))}; });
     // v34 -> v35 migration: the old combined Details position becomes the Name
     // position, and the detail lines go 14% below it.
@@ -4823,7 +4816,7 @@ const AEH = {
     return out;
   },
   idLayout(c){
-    const d = {photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}};
+    const d = {photo:{x:4,y:16}, qr:{x:66,y:16}, name:{x:4,y:2}, details:{x:4,y:62}};
     const L = (c && c.layout && typeof c.layout==='object') ? c.layout : {};
     const out = {};
     ['photo','qr','name','details'].forEach(k=>{ const p = (L[k] && typeof L[k]==='object') ? L[k] : {}; const nx = Number(p.x), ny = Number(p.y); out[k] = {x:isNaN(nx)?d[k].x:Math.min(92,Math.max(0,nx)), y:isNaN(ny)?d[k].y:Math.min(92,Math.max(0,ny))}; });
@@ -4897,6 +4890,14 @@ const AEH = {
     this.idLineKeys(c).forEach(k=>{ out[k.key] = ['left','center','right'].includes(L[k.key]) ? L[k.key] : fb; });
     return out;
   },
+  // v43: QR rendered synchronously inside the card (no setTimeout race) —
+  // the QR is in the DOM before print, preview and bulk print. Same inline
+  // QRGen (error correction M, no network), same admissionNo|id payload
+  // the attendance scanner reads, with the spec 4-module quiet zone.
+  qrSvgHtml(text, px){
+    try{ const svg = QRGen.svg(String(text), Math.max(40, Math.min(200, px||84)), 4); return svg.replace(/width="\d+"/, 'width="100%"').replace(/height="\d+"/, 'height="100%"'); }
+    catch(err){ return '<div style="font-size:10px;color:var(--muted);border:1px dashed #D0D7E2;padding:6px;border-radius:6px;text-align:center">QR could not be made<br><b style="color:var(--navy)">'+this.esc(String(text))+'</b></div>'; }
+  },
   idCardHTML(s, holderId){
     const st = this.db.settings; const c = st.idCard = this.idClean(st.idCard||{}); const hid = holderId||'qrHolder';
     const w = c.w, h = c.h; const portrait = h>w; const design = c.design;
@@ -4927,12 +4928,12 @@ const AEH = {
     // (dragged in the designer). Positions are % of the middle area and
     // are clamped here so a block can never leave the card.
     const lay = this.idLayout(c);
-    const phW = (c.photoShape==='circle'?19:(portrait?22:17)), phMaxX = Math.max(0, 100 - phW/c.w*100), qrMaxX = Math.max(0, 100 - (c.qrSize*25.4/96)/c.w*100);
+    const phW = (c.photoShape==='circle'?19:17), phMaxX = Math.max(0, 100 - phW/c.w*100), qrMaxX = Math.max(0, 100 - (c.qrSize*25.4/96)/c.w*100);
     const px = Math.min(phMaxX, Math.max(0, lay.photo.x)), py = Math.min(92, Math.max(0, lay.photo.y));
     const qx = Math.min(qrMaxX, Math.max(0, lay.qr.x)), qy = Math.min(92, Math.max(0, lay.qr.y));
     // (v36: the combined Details block is gone — each line is its own block below.)
     const photo = c.photo ? '<div class="idc-photo ph-'+c.photoShape+' idc-blk" data-blk="photo" style="left:'+px+'%;top:'+py+'%">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div>' : '';
-    const qr = c.qrShow ? '<div class="idc-qr idc-blk" data-blk="qr" id="'+this.esc(hid)+'" style="left:'+qx+'%;top:'+qy+'%;width:'+c.qrSize+'px;height:'+c.qrSize+'px"></div>' : '';
+    const qr = c.qrShow ? '<div class="idc-qr idc-blk" data-blk="qr" id="'+this.esc(hid)+'" style="left:'+qx+'%;top:'+qy+'%;width:'+c.qrSize+'px;height:'+c.qrSize+'px">'+this.qrSvgHtml(s.admissionNo+'|'+s.id, c.qrSize)+'</div>' : '';
     const al = this.idAlign(c);
     const nx = Math.min(75, Math.max(0, lay.name.x)), ny = Math.min(92, Math.max(0, lay.name.y));
     const nw = Math.max(20, 95 - nx);
@@ -4993,7 +4994,7 @@ const AEH = {
     const K = (k,l)=>'<label class="chk"><input type="checkbox" '+(c[k]?'checked':'')+' onchange="AEH.idcSet(\''+k+'\',this.checked)">'+l+'</label>';
     const al = this.idAlign(c);
     const alSel = (k,l)=>'<div class="field"><label>'+l+'</label><select onchange="AEH.idcAlign(\''+k+'\',this.value)">'+['left','center','right'].map(a=>'<option value="'+a+'"'+(al[k]===a?' selected':'')+'>'+a.charAt(0).toUpperCase()+a.slice(1)+'</option>').join('')+'</select></div>';
-    return this.idDesignGalleryHtml()+'<h4 style="margin-top:0">1 · Size &amp; design</h4><div class="grid c2">'+S('preset','Card size',Object.keys(pr).map(k=>[k,pr[k][0]]))+S('design','Design style',[['classic','1 · Classic — Navy + Gold'],['modern','2 · Modern — Navy, side accent'],['minimal','3 · Minimal — Clean white'],['bold','4 · Bold — Full navy'],['royal','5 · Royal — Navy + Purple'],['emerald','6 · Emerald — Green'],['crimson','7 · Crimson — Maroon + Gold'],['sky','8 · Sky — Bright blue'],['violet','9 · Violet — Purple'],['teal','10 · Teal — Green-blue']])+
+    return this.idDesignGalleryHtml()+'<h4 style="margin-top:0">1 · Size &amp; design</h4><div class="grid c2">'+S('preset','Card size',Object.keys(pr).map(k=>[k,pr[k][0]]))+S('design','Design style',[['classic','1 · Classic Corporate — Navy + Gold'],['modern','2 · Modern Corporate — Navy, side accent'],['minimal','3 · Minimal Corporate — Clean white'],['bold','4 · Bold Corporate — Full navy'],['royal','5 · Royal Corporate — Navy + Purple'],['emerald','6 · Emerald Corporate — Green'],['crimson','7 · Crimson Corporate — Maroon + Gold'],['sky','8 · Sky Corporate — Bright blue'],['violet','9 · Violet Corporate — Purple'],['teal','10 · Teal Corporate — Green-blue']])+
       (c.preset==='custom'?I('w','Width (mm, 40–130)','number','min="40" max="130" step="0.5"')+I('h','Height (mm, 40–130)','number','min="40" max="130" step="0.5"'):'')+'</div>'+
       '<h4>2 · Colours</h4><div class="grid c3">'+I('headColor','Header colour','color')+I('midColor','Middle (body) colour','color')+I('footColor','Footer colour','color')+I('headText','Header text','color')+I('midText','Middle text','color')+I('footText','Footer text','color')+I('accent','Accent colour','color')+'</div>'+
       '<h4>3 · Text sizes (px)</h4><div class="grid c3">'+I('schoolSize','Institution name','number','min="8" max="18"')+I('nameSize','Student name','number','min="9" max="20"')+I('detailSize','Details','number','min="7" max="13"')+'</div>'+
@@ -5156,7 +5157,7 @@ const AEH = {
   },
   idcLayoutReset(){
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
-    c.layout = {photo:{x:5,y:5}, qr:{x:66,y:5}, name:{x:5,y:52}, details:{x:5,y:66}};
+    c.layout = {photo:{x:4,y:16}, qr:{x:66,y:16}, name:{x:4,y:2}, details:{x:4,y:62}};
     c.lineLayout = {};
     c.align = {name:'center', details:'left', lines:{}};
     this.db.settings.idCard = this.idClean(c); this.saveDB(); this.renderIdcLayoutStage(); this.idPreview(); this.idcRenderLineList();
@@ -5164,16 +5165,16 @@ const AEH = {
   },
   idDesigns(){
     return {
-      classic:{label:'1 · Classic — Navy + Gold', head:'#0B2545', foot:'#0B2545', mid:'#FFFFFF', accent:'#C9A227', design:'classic'},
-      modern:{label:'2 · Modern — Navy, side accent', head:'#0B2545', foot:'#123B6D', mid:'#FFFFFF', accent:'#2F6FE4', design:'modern'},
-      minimal:{label:'3 · Minimal — Clean white', head:'#FFFFFF', foot:'#FFFFFF', mid:'#FFFFFF', accent:'#0B2545', design:'minimal'},
-      bold:{label:'4 · Bold — Full navy', head:'#0B2545', foot:'#0B2545', mid:'#0B2545', accent:'#C9A227', design:'bold'},
-      royal:{label:'5 · Royal — Navy + Purple', head:'#2B1B5E', foot:'#2B1B5E', mid:'#FFFFFF', accent:'#C9A227', design:'royal'},
-      emerald:{label:'6 · Emerald — Green', head:'#0B6B4A', foot:'#0B6B4A', mid:'#FFFFFF', accent:'#F5C542', design:'emerald'},
-      crimson:{label:'7 · Crimson — Maroon + Gold', head:'#7B1E2B', foot:'#7B1E2B', mid:'#FFFFFF', accent:'#C9A227', design:'crimson'},
-      sky:{label:'8 · Sky — Bright blue', head:'#146EB4', foot:'#146EB4', mid:'#FFFFFF', accent:'#F5C542', design:'sky'},
-      violet:{label:'9 · Violet — Purple', head:'#5B2A86', foot:'#5B2A86', mid:'#FFFFFF', accent:'#E9C46A', design:'violet'},
-      teal:{label:'10 · Teal — Green-blue', head:'#0F766E', foot:'#0F766E', mid:'#FFFFFF', accent:'#F5C542', design:'teal'}
+      classic:{label:'1 · Classic Corporate — Navy + Gold', head:'#0B2545', foot:'#0B2545', mid:'#FFFFFF', accent:'#C9A227', design:'classic'},
+      modern:{label:'2 · Modern Corporate — Navy, side accent', head:'#0B2545', foot:'#123B6D', mid:'#FFFFFF', accent:'#2F6FE4', design:'modern'},
+      minimal:{label:'3 · Minimal Corporate — Clean white', head:'#FFFFFF', foot:'#FFFFFF', mid:'#FFFFFF', accent:'#0B2545', design:'minimal'},
+      bold:{label:'4 · Bold Corporate — Full navy', head:'#0B2545', foot:'#0B2545', mid:'#0B2545', accent:'#C9A227', design:'bold'},
+      royal:{label:'5 · Royal Corporate — Navy + Purple', head:'#2B1B5E', foot:'#2B1B5E', mid:'#FFFFFF', accent:'#C9A227', design:'royal'},
+      emerald:{label:'6 · Emerald Corporate — Green', head:'#0B6B4A', foot:'#0B6B4A', mid:'#FFFFFF', accent:'#F5C542', design:'emerald'},
+      crimson:{label:'7 · Crimson Corporate — Maroon + Gold', head:'#7B1E2B', foot:'#7B1E2B', mid:'#FFFFFF', accent:'#C9A227', design:'crimson'},
+      sky:{label:'8 · Sky Corporate — Bright blue', head:'#146EB4', foot:'#146EB4', mid:'#FFFFFF', accent:'#F5C542', design:'sky'},
+      violet:{label:'9 · Violet Corporate — Purple', head:'#5B2A86', foot:'#5B2A86', mid:'#FFFFFF', accent:'#E9C46A', design:'violet'},
+      teal:{label:'10 · Teal Corporate — Green-blue', head:'#0F766E', foot:'#0F766E', mid:'#FFFFFF', accent:'#F5C542', design:'teal'}
     };
   },
   idDesignGalleryHtml(){
@@ -7518,7 +7519,7 @@ const AEH = {
   },
   safeRenderQR(elId, text){
     const el = document.getElementById(elId); if(!el) return;
-    try{ const px = Math.max(40, Math.min(200, parseInt(el.style.width,10) || el.offsetWidth || 84)); el.innerHTML = QRGen.svg(String(text), px, 3); const sv = el.firstElementChild; if(sv){ sv.style.width = '100%'; sv.style.height = '100%'; sv.removeAttribute('width'); sv.removeAttribute('height'); } }
+    try{ const px = Math.max(40, Math.min(200, parseInt(el.style.width,10) || el.offsetWidth || 84)); el.innerHTML = QRGen.svg(String(text), px, 4); const sv = el.firstElementChild; if(sv){ sv.style.width = '100%'; sv.style.height = '100%'; sv.removeAttribute('width'); sv.removeAttribute('height'); } }
     catch(err){ el.innerHTML = '<div style="font-size:10px;color:var(--muted);border:1px dashed #D0D7E2;padding:6px;border-radius:6px;text-align:center">QR could not be made<br><b style="color:var(--navy)">'+this.esc(text)+'</b></div>'; }
   },
 
