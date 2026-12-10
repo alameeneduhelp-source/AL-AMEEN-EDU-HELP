@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v40 (Futuristic Mobile Redesign)</title>
+<title>AL AMEEN EDU HELP — v42 (3D Interactive Everywhere)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -43,7 +43,7 @@ body{background:linear-gradient(180deg,#EDF1F7,#F4F6F9 240px)}
 .btn{transition:transform .12s ease,box-shadow .15s ease,background .15s ease}
 .btn:active{transform:scale(.97)}
 .btn.gold{background:linear-gradient(180deg,#EACB6E,#C9A227);box-shadow:0 4px 14px rgba(201,162,39,.35),inset 0 1px 0 rgba(255,255,255,.55)}
-.btn:not(.outline):not(.gold):not(.danger):not(.sm){background:linear-gradient(180deg,#143C6E,#0B2545);box-shadow:0 4px 14px rgba(11,37,69,.28)}
+.btn:not(.outline):not(.gold):not(.blue):not(.danger):not(.sm){background:linear-gradient(180deg,#143C6E,#0B2545);box-shadow:0 4px 14px rgba(11,37,69,.28)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.28)}
 .dash-card,.tile,.course-card{transition:transform .18s ease,box-shadow .18s ease}
 .dash-card:hover,.tile:hover,.course-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(11,37,69,.14)}
@@ -577,6 +577,8 @@ input,select,textarea,button{font-family:inherit}
 .btn{background:linear-gradient(135deg,#14386E,#0A1F44);border-radius:12px;padding:10px 18px;font-weight:600;box-shadow:0 2px 8px rgba(10,31,68,.18);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(10,31,68,.22)}
 .btn.gold{background:linear-gradient(135deg,#F0CD6B,#C9A227);color:#0A1F44;box-shadow:0 4px 14px rgba(201,162,39,.35)}
+.btn.blue{background:linear-gradient(135deg,#2F6FE4,#4A2BB0);color:#fff;box-shadow:0 4px 14px rgba(47,111,228,.4)}
+.btn.blue:hover{background:linear-gradient(135deg,#4A7BF0,#5B3BD6)}
 .btn.outline{background:#fff;color:var(--navy);border:1.5px solid #C9D4E6;box-shadow:none}
 .btn.outline:hover{background:#F2F6FC;border-color:var(--navy)}
 .btn.sm{padding:7px 12px;border-radius:9px}
@@ -688,6 +690,41 @@ body.printing .install-bar{display:none!important}
   header.site-header .brand .logo{width:36px;height:36px;font-size:13px}
   header.site-header .brand-tag{display:none}
 }
+
+<style>
+/* ============ v42 3D Interactive Everywhere — CSS 3D only, fast on low-end phones ============ */
+.dash-card,.tile,.course-card,#programsGrid .card,.vid-grid>.card{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;will-change:transform;background:linear-gradient(180deg,#FFFFFF,#F6F8FC)}
+.dash-card:hover,.tile:hover,.course-card:hover,#programsGrid .card:hover,.vid-grid>.card:hover{box-shadow:0 18px 34px rgba(11,37,69,.22),0 0 0 1px rgba(201,162,39,.3),0 0 26px rgba(47,111,228,.14)}
+#studQuickTiles .btn{transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.btn:active{transform:translateY(1px) scale(.98)}
+.side-link:hover,.side-sublink:hover{transform:translateX(4px);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.section-title h2{text-shadow:0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(11,37,69,.16)}
+.hero-3d{transform:translateY(var(--px,0px));will-change:transform}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.fglobe{position:absolute;left:96px;top:6px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#7DD3FC,#1D4ED8 45%,#0B2545 78%);box-shadow:inset -8px -10px 18px rgba(0,0,0,.35),0 0 22px rgba(29,78,216,.35);animation:floaty 11s ease-in-out infinite}
+.fglobe i{position:absolute;inset:-6px;border:1.5px solid rgba(125,211,252,.7);border-radius:50%}
+.fglobe i:nth-child(1){transform:rotateY(65deg)}
+.fglobe i:nth-child(2){transform:rotateX(65deg)}
+.fatom{position:absolute;left:8px;top:96px;width:70px;height:70px;animation:floaty 12s ease-in-out infinite;animation-delay:-4s}
+.fatom i{position:absolute;inset:6px;border:1.5px solid rgba(233,196,106,.8);border-radius:50%}
+.fatom i:nth-child(1){transform:rotate(0deg) scaleY(.42)}
+.fatom i:nth-child(2){transform:rotate(60deg) scaleY(.42)}
+.fatom i:nth-child(3){transform:rotate(120deg) scaleY(.42)}
+.fatom b{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDE68A,#C9A227 60%,#92400E);box-shadow:0 0 12px rgba(201,162,39,.7)}
+.fatom span{position:absolute;width:7px;height:7px;border-radius:50%;background:#F0CD6B;box-shadow:0 0 8px rgba(240,205,107,.9)}
+.fatom span:nth-of-type(1){left:2px;top:26px}
+.fatom span:nth-of-type(2){right:4px;top:12px}
+.fatom span:nth-of-type(3){left:30px;bottom:2px}
+.fbooks{position:absolute;left:118px;top:118px;width:64px;height:52px;transform-style:preserve-3d;animation:floaty 10s ease-in-out infinite;animation-delay:-2s}
+.fbooks i{position:absolute;left:0;right:0;height:13px;border-radius:3px;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 6px rgba(0,0,0,.25)}
+.fbooks i:nth-child(1){top:0;background:#0B2545;transform:rotate(-4deg)}
+.fbooks i:nth-child(2){top:15px;background:#C9A227;transform:rotate(2deg)}
+.fbooks i:nth-child(3){top:30px;background:#0E7C7B;transform:rotate(-2deg)}
+.fpyr{position:absolute;left:52px;top:44px;width:56px;height:48px;background:linear-gradient(135deg,#34D399,#0E7C7B 60%,#0B2545);clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));animation:floaty 13s ease-in-out infinite;animation-delay:-7s}
+.fpyr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 55%);clip-path:polygon(50% 0,100% 100%,50% 100%)}
+@media (max-width:640px){.hero-3d{transform:translateY(var(--px,0px)) scale(.62);transform-origin:top right;opacity:.75}}
+@media (prefers-reduced-motion:reduce){.fcube,.fglobe,.fatom,.fbooks,.fpyr{animation:none!important}.dash-card,.tile,.course-card,#programsGrid .card,.vid-grid>.card,#studQuickTiles .btn{transition:none}}
+</style>
 </style>
 </head>
 <body>
@@ -729,28 +766,18 @@ body.printing .install-bar{display:none!important}
   <div id="marqueeBand"></div>
 
   <section class="hero" id="home">
-    <div class="hero-3d" aria-hidden="true"><div class="fcube f-a"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fcube f-b"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fcube f-c"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="hero-3d" aria-hidden="true"><div class="fcube f-a"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fcube f-b"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fcube f-c"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fglobe" title="Globe"><i></i><i></i></div><div class="fatom" title="Atom"><i></i><i></i><i></i><b></b><span></span><span></span><span></span></div><div class="fbooks" title="Books"><i></i><i></i><i></i></div><div class="fpyr" title="Geometry"></div></div>
     <div class="hero-badge" id="heroBadge">🎓 Academic Session <span id="heroSession">2026-27</span></div>
     <h1 id="heroHeading">WBBSE Class V–X · Learn in 3D</h1>
     <p id="heroDesc">Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography. Admissions, attendance, fees and records — all in one place.</p>
     <div class="hero-btns">
-      <button class="btn gold" id="heroBtn1" onclick="AEH.scrollTo('register')">Register as a Student →</button>
+      <button class="btn blue" id="heroBtn1" onclick="AEH.scrollTo('register')">Register as a Student →</button>
       <button class="btn outline" id="heroBtn2" style="background:transparent;color:inherit;border-color:currentColor" onclick="AEH.scrollTo('programs')">Check Our Programs →</button>
     </div>
   </section>
 
   <div id="announceBand"></div>
   <div class="stat-bar" id="statBar"></div>
-  <div class="container" id="admissionCta" style="padding-top:28px">
-    <div class="cta-band">
-      <div><h2>Admissions Open &mdash; Register as a Student</h2><p>Join AL AMEEN EDU HELP for WBBSE Classes V&ndash;XII. Register yourself online in a minute &mdash; the office approves it and then you can log in.</p></div>
-      <div class="cta-btns"><button class="btn gold" onclick="AEH.scrollTo('register')">Register as a Student &rarr;</button></div>
-    </div>
-  </div>
-
-  <div class="container" id="liveClassBand"></div>
-  <div class="container" id="videoLibraryBand"></div>
-
   <div class="container" id="register">
     <h2>Student Self-Registration — Register Yourself</h2>
     <div class="card" style="margin-bottom:12px"><b>No need to visit the office first.</b><div style="font-size:13px;color:var(--muted);margin-top:4px">Fill this form yourself with your photo. The institution will approve it, and then you can log in with your admission number. Your monthly fee is set here — every student has their own fee.</div></div>
@@ -5187,7 +5214,7 @@ const AEH = {
     o.overlay = num(b.overlay,0,85,55); o.height = ['compact','normal','tall'].includes(b.height)?b.height:'normal'; o.align = ['center','left'].includes(b.align)?b.align:'center'; o.textColor = ['light','dark'].includes(b.textColor)?b.textColor:'light'; o.speed = num(b.speed,3,20,6);
     return o;
   },
-  announceDefaults(){ return {on:true, text:'Admissions Open for Academic Session {session}', sub:'Limited seats available — apply today.', btn:'Register as a Student →'}; },
+  announceDefaults(){ return {on:true, text:'Admissions Open for Academic Session {session}', sub:'Limited seats available — apply today.'}; },
   applyHero(){
     const hero = document.getElementById('home'); if(!hero) return; const st = this.db.settings; const b = st.banner = this.bannerClean(st.banner||this.bannerDefaults()); clearInterval(this._heroT);
     hero.className = 'hero h-'+b.height+' a-'+b.align+(b.textColor==='dark'?' t-dark':'');
@@ -5221,7 +5248,7 @@ const AEH = {
   applyAnnounce(){
     const el = document.getElementById('announceBand'); if(!el) return; const st = this.db.settings; const a = Object.assign(this.announceDefaults(), st.announce);
     if(!a.on){ el.style.display = 'none'; el.innerHTML=''; return; } el.style.display = '';
-    el.innerHTML = '<div class="announce"><div><b>'+this.esc(String(a.text).replace(/\{session\}/g, st.session||''))+'</b><div style="font-size:12px;opacity:.9">'+this.esc(a.sub)+'</div></div>'+(a.btn?'<button class="btn gold" onclick="AEH.scrollTo(\'register\')">'+this.esc(a.btn)+'</button>':'')+'</div>';
+    el.innerHTML = '<div class="announce"><div><b>'+this.esc(String(a.text).replace(/\{session\}/g, st.session||''))+'</b><div style="font-size:12px;opacity:.9">'+this.esc(a.sub)+'</div></div>'+'</div>';
   },
   /* ----- admin: Website & Banner ----- */
   renderBannerAdmin(){
@@ -5236,7 +5263,7 @@ const AEH = {
       '<h4>Look</h4><div class="grid c2">'+S('height','Banner height',[['compact','Compact'],['normal','Normal'],['tall','Tall']])+S('align','Text alignment',[['center','Centre'],['left','Left']])+S('textColor','Text colour',[['light','Light text (on dark image)'],['dark','Dark text (on light image)']])+I('overlay','Image overlay % (0–85)','number','min="0" max="85"')+I('speed','Slide change (seconds)','number','min="3" max="20"')+'</div>'+
       '<h4>Preview</h4><div id="bannerPreview" class="banner-prev"></div></div></div>'+
       '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.bannerSave()">Save banner</button><button class="btn outline" onclick="AEH.bannerReset()">Reset to default</button></div>'+
-      '<hr style="margin:16px 0"><h4 style="margin-top:0">Admission band <span class="muted-s">(strip under the banner)</span></h4><div class="grid c3"><div class="field"><label>Message — {session} is replaced</label><input id="an_text" maxlength="100" value="'+this.esc(a.text)+'"></div><div class="field"><label>Small text</label><input id="an_sub" maxlength="120" value="'+this.esc(a.sub)+'"></div><div class="field"><label>Button text</label><input id="an_btn" maxlength="30" value="'+this.esc(a.btn)+'"></div></div><label class="chk"><input type="checkbox" id="an_on" '+(a.on?'checked':'')+'>Show the admission band</label> <button class="btn sm gold" onclick="AEH.announceSave()">Save band</button>'+
+      '<hr style="margin:16px 0"><h4 style="margin-top:0">Admission band <span class="muted-s">(strip under the banner)</span></h4><div class="grid c3"><div class="field"><label>Message — {session} is replaced</label><input id="an_text" maxlength="100" value="'+this.esc(a.text)+'"></div><div class="field"><label>Small text</label><input id="an_sub" maxlength="120" value="'+this.esc(a.sub)+'"></div></div><label class="chk"><input type="checkbox" id="an_on" '+(a.on?'checked':'')+'>Show the admission band</label> <button class="btn sm gold" onclick="AEH.announceSave()">Save band</button>'+
       '<hr style="margin:16px 0"><h4 style="margin-top:0">Marquee — scrolling ticker <span class="muted-s">(strip at the very top of the website)</span></h4><div class="grid c3"><div class="field"><label>Marquee text (blank = latest notices scroll automatically — {session} is replaced)</label><input id="mq_text" maxlength="300" value="'+this.esc(mq.text)+'"></div><div class="field"><label>Speed</label><select id="mq_speed"><option value="slow"'+(mq.speed==='slow'?' selected':'')+'>Slow</option><option value="normal"'+(mq.speed==='normal'?' selected':'')+'>Normal</option><option value="fast"'+(mq.speed==='fast'?' selected':'')+'>Fast</option></select></div></div><label class="chk"><input type="checkbox" id="mq_on" '+(mq.on?'checked':'')+'>Show the marquee</label> <button class="btn sm gold" onclick="AEH.marqueeSave()">Save marquee</button>';
     this.bannerDraft();
   },
@@ -5248,7 +5275,7 @@ const AEH = {
   bannerDraft(){
     const b = this.bannerRead(); this._bnWork = b; const el = document.getElementById('bannerPreview'); if(!el) return;
     const col = b.textColor==='dark' ? '255,255,255' : '11,37,69'; const img = b.images[0]; const bg = img ? 'background-image:linear-gradient(rgba('+col+','+(b.overlay/100)+'),rgba('+col+','+(b.overlay/100)+')),url(&quot;'+this.safeSrc(img)+'&quot;);' : '';
-    el.innerHTML = '<div class="hero has-img h-compact a-'+b.align+(b.textColor==='dark'?' t-dark':'')+'" style="'+bg+'min-height:170px;padding:16px;margin:0">'+(b.showBadge?'<div class="hero-badge">🎓 '+this.esc(b.badge||('Academic Session '+(this.db.settings.session||'')))+'</div>':'')+'<h1 style="font-size:20px;margin:6px 0">'+this.esc(b.heading)+'</h1><p style="font-size:12px;margin:0 0 8px">'+this.esc(b.sub)+'</p><div class="hero-btns">'+(b.b1Text?'<span class="btn gold sm">'+this.esc(b.b1Text)+'</span>':'')+(b.b2Text?'<span class="btn outline sm" style="background:transparent;color:inherit;border-color:currentColor">'+this.esc(b.b2Text)+'</span>':'')+'</div></div>';
+    el.innerHTML = '<div class="hero has-img h-compact a-'+b.align+(b.textColor==='dark'?' t-dark':'')+'" style="'+bg+'min-height:170px;padding:16px;margin:0">'+(b.showBadge?'<div class="hero-badge">🎓 '+this.esc(b.badge||('Academic Session '+(this.db.settings.session||'')))+'</div>':'')+'<h1 style="font-size:20px;margin:6px 0">'+this.esc(b.heading)+'</h1><p style="font-size:12px;margin:0 0 8px">'+this.esc(b.sub)+'</p><div class="hero-btns">'+(b.b1Text?'<span class="btn blue sm">'+this.esc(b.b1Text)+'</span>':'')+(b.b2Text?'<span class="btn outline sm" style="background:transparent;color:inherit;border-color:currentColor">'+this.esc(b.b2Text)+'</span>':'')+'</div></div>';
   },
   bannerSave(){
     const b = this.bannerRead(); if(!b.heading.trim()){ this.toast('The banner needs a headline','err'); return; } const nb = Number(document.getElementById('bn_overlay').value), sp = Number(document.getElementById('bn_speed').value);
@@ -5265,7 +5292,7 @@ const AEH = {
   },
   bannerRemove(i){ this.ask('Remove this banner image?', ()=>{ const b = this.bannerRead(); this.db.settings.banner.images.splice(i,1); this.db.settings.banner = Object.assign({}, b, {images:this.db.settings.banner.images}); this._bnWork = null; this.persist('Image removed'); this.applyHero(); this.renderBannerAdmin(); }, 'Remove'); },
   bannerMove(i, d){ const imgs = this.db.settings.banner.images; const j = i+d; if(j<0||j>=imgs.length) return; const b = this.bannerRead(); [imgs[i],imgs[j]] = [imgs[j],imgs[i]]; this.db.settings.banner = Object.assign({}, b, {images:imgs}); this._bnWork = null; this.persist(); this.applyHero(); this.renderBannerAdmin(); },
-  announceSave(){ this.db.settings.announce = {on:document.getElementById('an_on').checked, text:document.getElementById('an_text').value.slice(0,100), sub:document.getElementById('an_sub').value.slice(0,120), btn:document.getElementById('an_btn').value.slice(0,30)}; this.persist('Admission band saved'); this.applyAnnounce(); },
+  announceSave(){ this.db.settings.announce = {on:document.getElementById('an_on').checked, text:document.getElementById('an_text').value.slice(0,100), sub:document.getElementById('an_sub').value.slice(0,120)}; this.persist('Admission band saved'); this.applyAnnounce(); },
   /* ----- admin: Director message page ----- */
   renderDirector(){
     const el = this.box('director'); const st = this.db.settings;
@@ -6923,8 +6950,6 @@ const AEH = {
     if(pg){ const items = this.csvList(st.classesOffered).length ? this.csvList(st.classesOffered) : CLASSES.map(c=>'Class '+c); pg.innerHTML = items.slice(0,12).map(p=>'<div class="card prog"><b>'+this.esc(p)+'</b></div>').join(''); }
     const ci = document.getElementById('contactInfo');
     if(ci){ const wa = this.waLink(st.whatsapp,'Hello, I would like to know more about '+st.instName); ci.innerHTML = '<div class="grid c3">'+[['📍','Address',st.address],['📞','Phone',st.phone],['✉️','Email',st.email]].map(r=>'<div class="card"><div style="font-size:22px">'+r[0]+'</div><b>'+r[1]+'</b><div class="muted-s">'+this.esc(r[2]||'Not added yet')+'</div></div>').join('')+'</div>'+(wa?'<p><a class="btn gold" target="_blank" rel="noopener" href="'+wa+'">Chat on WhatsApp</a></p>':''); }
-    const lb = document.getElementById('liveClassBand'); if(lb) lb.innerHTML = this.liveClassPanel(Date.now(), null, true);
-    const vb = document.getElementById('videoLibraryBand'); if(vb) vb.innerHTML = this.videoLibraryPanel();
   },
 
   /* ---------- Student portal pages ---------- */
@@ -7113,9 +7138,8 @@ const AEH = {
     // (live value was "09062340275"); in-memory only here — fixInstPhoneOnce
     // (after cloud boot, and on cloud updates) saves it and pushes it.
     this.fixInstPhone(db); this.fixInstAddress(db); this.fixSchoolSize(db);
-    // v33: the single front entry is "Register as a Student" — migrate saved banner/announce buttons that still point at the old inquiry form.
+    // v33: the single front entry is "Register as a Student" — migrate a saved banner button that still points at the old inquiry form.
     if(st.banner && st.banner.b1Text === 'Apply for Admission →'){ st.banner.b1Text = 'Register as a Student →'; if(st.banner.b1Link === 'apply') st.banner.b1Link = 'register'; }
-    if(st.announce && st.announce.btn === 'Apply for Admission →'){ st.announce.btn = 'Register as a Student →'; }
     const slot6 = (arr)=>{ const out=[]; for(let i=0;i<6;i++){ const it=(arr&&arr[i])||{}; out.push({photo:it.photo||'', name:it.name||'', role:it.role||''}); } return out; };
     if(!db.gallery) db.gallery = {teachers:[], students:[]};
     db.gallery.teachers = slot6(db.gallery.teachers); db.gallery.students = slot6(db.gallery.students);
@@ -8073,6 +8097,56 @@ const AEH = {
   currentStudent(){ return this.db.students.find(s=>s.id===this.db.session.id); },
   /* ---------- Init ---------- */
   init(){ this._init(); /* local-first: the app opens and logs in even if Firebase/cloud is slow or blocked */ },
+  initTilt3d(){
+    if(this._tilt3dOn || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    this._tilt3dOn = true;
+    var SEL = ".dash-card,.tile,.course-card,#programsGrid .card,.vid-grid>.card,#studQuickTiles .btn";
+    var MAX = 7, raf = null, cur = null, lx = 0, ly = 0;
+    var apply = function(el, rx, ry){ el.style.transform = "perspective(700px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)"; };
+    var reset = function(el){ if(el) el.style.transform = ""; };
+    var pick = function(t){ return (t && t.closest) ? t.closest(SEL) : null; };
+    document.addEventListener("pointermove", function(e){
+      if(e.pointerType === "touch") return;
+      var el = pick(e.target);
+      if(el !== cur){ reset(cur); cur = el; }
+      if(!cur) return;
+      lx = e.clientX; ly = e.clientY;
+      if(raf) return;
+      raf = requestAnimationFrame(function(){ raf = null; if(!cur) return;
+        var r = cur.getBoundingClientRect();
+        var px = (lx - r.left) / Math.max(r.width, 1) - 0.5;
+        var py = (ly - r.top) / Math.max(r.height, 1) - 0.5;
+        apply(cur, (-py * MAX).toFixed(2), (px * MAX).toFixed(2));
+      });
+    }, {passive:true});
+    document.addEventListener("pointerout", function(e){
+      if(!cur) return;
+      var to = e.relatedTarget;
+      if(!to || !cur.contains(to)){ reset(cur); cur = null; }
+    }, {passive:true});
+    document.addEventListener("pointerdown", function(e){
+      if(e.pointerType !== "touch") return;
+      var el = pick(e.target);
+      if(el) apply(el, -4, 4);
+    }, {passive:true});
+    var endTouch = function(e){
+      if(e.pointerType !== "touch") return;
+      reset(pick(e.target));
+    };
+    document.addEventListener("pointerup", endTouch, {passive:true});
+    document.addEventListener("pointercancel", endTouch, {passive:true});
+    var hero3d = document.querySelector(".hero-3d");
+    if(hero3d){
+      var ticking = false;
+      window.addEventListener("scroll", function(){
+        if(ticking) return; ticking = true;
+        requestAnimationFrame(function(){ ticking = false;
+          var y = window.scrollY || 0;
+          if(y < 600) hero3d.style.setProperty("--px", (y * 0.08).toFixed(1) + "px");
+        });
+      }, {passive:true});
+    }
+  },
   _init(){
     this.initDatabase();
     if(this._recoveryMode){ this.showRecoveryScreen(); return; }
@@ -8085,7 +8159,7 @@ const AEH = {
     document.querySelectorAll('#applyForm select[name=board]').forEach(el=>this.fillSelect(el, BOARDS, 'Select Board'));
     this.applyI18n();
     this.checkSession();
-    this.updateBottomNav();
+    this.updateBottomNav();     this.initTilt3d();
     // resume session
     if(this.db.session){
       if(this.db.session.role==='admin') this.enterAdmin();
