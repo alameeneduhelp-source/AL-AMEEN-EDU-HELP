@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v43 (Corporate ID Card Redesign)</title>
+<title>AL AMEEN EDU HELP — v44 (Admission Form One Page)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -211,15 +211,21 @@ sub{font-size:75%} sup{font-size:75%}
   body.printing .pa-hide{display:none!important}
   body.printing .pa-keep{position:static!important;display:block!important;overflow:visible!important;height:auto!important;min-height:0!important;max-height:none!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;box-shadow:none!important;background:#fff!important;border:0!important;transform:none!important;opacity:1!important;inset:auto!important}
   body.printing #docContent{border:0!important;padding:0!important}
-  /* v28: compact admission form so it fits on ONE A4 page */
-  body.printing .adm-form{padding:10px 14px!important;min-height:0!important}
-  body.printing .adm-form .adm-photo{width:28mm!important;height:36mm!important}
-  body.printing .adm-form td{padding:2px 6px!important;font-size:11px!important}
-  body.printing .adm-form .adm-sec{margin:8px 0 2px!important;font-size:12px!important}
-  body.printing .adm-form .adm-rules-h{margin:8px 0 2px!important;font-size:12px!important}
-  body.printing .adm-form .adm-rules{font-size:10px!important;line-height:1.35!important}
-  body.printing .adm-form .adm-decl{margin-top:6px!important;font-size:11px!important}
-  body.printing .adm-form .adm-sign{margin-top:16px!important}
+  /* v44: compact admission form so it fits on ONE A4 page even from a phone.
+     Applies in ANY print, not only the printNow flow: the doc button used to
+     call window.print() directly, so body.printing was never set, the form
+     printed at screen sizes (~1457px tall) and the PDF came out 2 pages.
+     Tightened for headroom under phone margins + header/footer. */
+  .adm-form{padding:8px 12px!important;min-height:0!important}
+  .adm-form .adm-photo{width:26mm!important;height:33mm!important}
+  .adm-form td{padding:1px 5px!important;font-size:11px!important}
+  .adm-form .adm-sec{margin:6px 0 2px!important;font-size:12px!important}
+  .adm-form .adm-rules-h{margin:6px 0 2px!important;font-size:12px!important}
+  .adm-form .adm-rules{font-size:10px!important;line-height:1.3!important}
+  .adm-form .adm-decl{margin-top:4px!important;font-size:11px!important}
+  .adm-form .adm-sign{margin-top:12px!important}
+  .adm-form .adm-sign+div{margin-top:8px!important}
+  .adm-form>div:last-child{margin-top:6px!important}
   body.printing .idc-pair,body.printing .idc-sheet{transform:none!important;height:auto!important}
   .no-print{display:none!important}
   .toast,#toastWrap{display:none!important}
@@ -1755,7 +1761,7 @@ body.printing .install-bar{display:none!important}
     </div>
     <div class="print-area"><div id="docContent" style="padding:30px;border:1px solid #D0D7E2;font-family:Georgia,serif"></div></div>
     <div style="text-align:center;margin-top:16px" class="no-print">
-      <button class="btn gold" onclick="window.print()">🖨 Click Here to Download / Print PDF</button>
+      <button class="btn gold" onclick="AEH.printNow()">🖨 Click Here to Download / Print PDF</button>
       <div style="font-size:12px;color:var(--muted);margin-top:6px">🎨 Colour print: if colours come out white, turn on “Background graphics” in the print dialog — then the card colours will print correctly.</div>
       <div style="font-size:12px;color:var(--muted);margin-top:6px">If the PDF preview does not look right on mobile, tap the button above and choose “Save as PDF”.</div>
     </div>
@@ -5684,7 +5690,7 @@ const AEH = {
   setPrintPaper(p){
     p = p || (this.db.settings.docs && this.db.settings.docs.paper) || 'A4';
     let st = document.getElementById('printPaperStyle'); if(!st){ st = document.createElement('style'); st.id='printPaperStyle'; document.head.appendChild(st); }
-    st.textContent = '@page{size:'+(['A4','A5','Letter'].includes(p)?p:'A4')+';margin:10mm}';
+    st.textContent = '@page{size:'+(['A4','A5','Letter'].includes(p)?p:'A4')+';margin:6mm}';
   },
   docHeader(title){
     const st = this.db.settings;
@@ -7421,13 +7427,16 @@ const AEH = {
   closeModal(id){ document.getElementById(id).classList.remove('active'); },
   scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); },
   /* Print only the document that is open (or the page's print area). Works for any number of pages. */
-  printNow(){
+  _printSetup(){
     let area = null; const open = [...document.querySelectorAll('.modal-bg.active')].reverse().find(m=>m.querySelector('.print-area'));
     if(open) area = open.querySelector('.print-area');
     else { const v = document.querySelector('.view.active .subview.active, #view-admin.active .subview.active, #view-student.active .subview.active'); area = v ? (v.querySelector('.print-area') || v) : document.body; }
     this.printClear(); const chain = [];
     for(let el = area; el && el!==document.documentElement; el = el.parentElement){ chain.push(el); el.classList.add('pa-keep'); if(el.parentElement) [...el.parentElement.children].forEach(sib=>{ if(sib!==el && !sib.classList.contains('pa-keep') && !['SCRIPT','STYLE','LINK'].includes(sib.tagName)) sib.classList.add('pa-hide'); }); }
     document.body.classList.add('printing');
+  },
+  printNow(){
+    this._printSetup();
     const done = ()=>{ this.printClear(); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done);
     setTimeout(()=>{ try{ window.print(); }catch(err){ this.printClear(); this.toast('Printing is not available in this browser','err'); } }, 60);
   },
@@ -8180,6 +8189,9 @@ const AEH = {
     document.addEventListener('visibilitychange', ()=>{ if(!this._takingActive) return; if(document.hidden){ this.flushDBSave(); const a = this.db.examAttempts.find(x=>x.id===this._activeAttemptId); if(a){ this.logEvent(a,'Tab Hidden'); this.liveSave(a); } } else if(this._tick) this._tick(); });
     window.addEventListener('online', ()=>this.netChange(true)); window.addEventListener('offline', ()=>this.netChange(false));
     window.addEventListener('resize', ()=>{ clearTimeout(this._fitT); this._fitT=setTimeout(()=>this.fitIdc(),150); });
+    // v44: if printing starts any other way (browser menu / Ctrl+P), route it through
+    // the same one-page print setup, so the admission form still fits on 1 page.
+    window.addEventListener('beforeprint', ()=>{ if(document.body.classList.contains('printing')) return; this._printSetup(); const done=()=>{ this.printClear(); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); });
     setInterval(()=>{ if(!this._takingActive) this.finalizeExpired(); }, 30000);
     // Cloud sync boots in the background — the app never waits for it.
     CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } this.fixInstPhoneOnce(); this.fixInstAddressOnce(); this.fixSchoolSizeOnce(); }).catch(()=>{});
