@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v52 (Director Name Left, Sign Right)</title>
+<title>AL AMEEN EDU HELP — v53 (Details One Column, Photo Border, Body Colour)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -553,7 +553,7 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-f{padding-bottom:.8mm}
 /* v52: no decorative frames around photo/QR (AL: remove the extra borders).
    Photo keeps shape + tint; QR keeps its white background for scanning. */
-.idc-photo{border:none!important;outline:none!important;box-shadow:none!important}
+.idc-photo{border:1.5px solid var(--ac)!important;outline:none!important;box-shadow:none!important;box-sizing:border-box}
 .idc-qr{border:none!important;outline:none!important;box-shadow:none!important}
 /* v52: per-line label/value colours + field-picker chips */
 .idc-row .idc-lbl{color:var(--llc,var(--lc,var(--ac)))}
@@ -562,7 +562,22 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-field-chip{padding:5px 10px;border:1px solid #D0D7E2;border-radius:999px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:#334155}
 .idc-field-chip.on{background:#0B2545;border-color:#0B2545;color:#fff}
 .idc-line-ctl{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#64748B;font-weight:600}
-.idc-2col .idc-row{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v53: details are ONE column, serial order; long values (address) wrap
+   onto a second line instead of being cut off. */
+.idc-row{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.idc-row .idc-val{overflow-wrap:break-word}
+/* v53: signature on top, small Director Sign caption directly below it,
+   both on the right side of the footer. */
+.idc-signwrap{display:flex;flex-direction:column;align-items:center;gap:.15mm;flex:none;margin-left:auto}
+.idc-signcap{font-size:5.5px;line-height:1;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.idc-signwrap .idc-sign{height:5.2mm;margin-left:0}
+.idc-signwrap .idc-signline{margin-left:0}
+/* v53: DIRECTOR label centred under the (left) director name */
+.idc-dirrole{text-align:center;margin-top:1px}
+.idc-dirmeta{line-height:1.25}
+/* v53: long detail values (address) wrap inside the card, never clip */
+.idc-row span{white-space:normal;overflow-wrap:break-word}
+.idc-row .idc-lbl{white-space:nowrap}
 
 
 
@@ -4830,7 +4845,7 @@ const AEH = {
      ===================================================================== */
   idDefaults(){
     return {preset:'cr80p', w:55, h:85, design:'d1', headColor:'#0B2545', midColor:'#FFFFFF', footColor:'#0B2545', headText:'#FFFFFF', midText:'#1B2A41', footText:'#FFFFFF', accent:'#C9A227',
-      schoolSize:12, nameSize:13, detailSize:8, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:false, showSession:false,
+      schoolSize:12, nameSize:13, detailSize:8, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:true, showSession:false,
       photo:true, photoShape:'rounded', qrShow:true,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:true, fMother:false, fGuardian:false, fDob:true, fBlood:true, fMobile:true, fStudentMobile:false, fGender:false, fReligion:false, fAddress:false, fEmail:false, fFee:false, lineStyle:{},
       footerText:'Scan QR for attendance', custom:[], customInst:[], qrSize:0, colours:{},
@@ -4875,7 +4890,7 @@ const AEH = {
     // v48: colour overrides — only valid #RRGGBB values survive; qrSize clamps to 40-80px.
     const co = (c.colours && typeof c.colours === 'object' && !Array.isArray(c.colours)) ? c.colours : {};
     out.colours = {};
-    ['head','headText','name','accent','foot','footText'].forEach(k=>{ if(typeof co[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(co[k])) out.colours[k] = co[k]; });
+    ['head','headText','body','name','accent','foot','footText'].forEach(k=>{ if(typeof co[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(co[k])) out.colours[k] = co[k]; });
     out.colours.lines = {};
     if(co.lines && typeof co.lines === 'object'){ Object.keys(co.lines).forEach(k=>{ if(typeof co.lines[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(co.lines[k])) out.colours.lines[k] = co.lines[k]; }); }
     out.qrSize = (typeof out.qrSize === 'number' && out.qrSize > 0) ? Math.min(80, Math.max(40, Math.round(out.qrSize))) : 0;
@@ -4933,6 +4948,17 @@ const AEH = {
     let h = ['left','center','right'].includes(p.h) ? p.h : d.anchor[blk][0];
     let v = ['top','middle','bottom'].includes(p.v) ? p.v : d.anchor[blk][1];
     const nAll = (typeof nLines === 'number') ? nLines : this.idLineKeys(c).length;
+    const shortMid = (c.customInst||[]).some(x=>x&&x.on);
+    // v53: crowded card (many detail lines, or institution lines + 6 details):
+    // a middle-anchored photo/QR moves up under the name so the single-column
+    // details below it still fit above the footer.
+    const maxReq = Math.max(0, ...this.idLineKeys(c).map(k=>Number(((c.lineStyle||{})[k.key]||{}).size)||0));
+    const crowded = nAll >= 7 || (shortMid && nAll >= 6) || (nAll >= 5 && maxReq > 8) || (nAll >= 4 && maxReq > 9);
+    if((blk === 'photo' || blk === 'qr') && crowded && v === 'middle' && !p.v) v = 'top';
+    // v53: on the tall minimal header (d3) a middle name leaves no room for a
+    // single-column details block under it when crowded — name moves to the
+    // top (photo/QR drop to y=20 under it) so everything fits.
+    if(blk === 'name' && crowded && v === 'middle' && !p.v && d.header === 'minimal') v = 'top';
     // v48: max-lines fit guard — with >8 detail lines the details block is tall and
     // bottom-anchored, so a bottom QR would sit under it. Re-seat it at the top,
     // on the opposite side from the photo (unless the photo is centred).
@@ -4942,13 +4968,48 @@ const AEH = {
     if(blk === 'photo'){ wPct = d.photo.w/MW*100; hPct = d.photo.h/MIDH*100; }
     else if(blk === 'qr'){ const mm = this.idQrPx(c)*25.4/96; wPct = mm/MW*100; hPct = mm/MIDH*100; }
     else if(blk === 'name'){ wPct = d.nameW; hPct = 9.4; }
-    else { const twoCol = this.idEffCols(c, nAll) === 2; wPct = (twoCol && d.anchor.details[1] === 'bottom') ? Math.max(d.detailsW, 92) : d.detailsW; const ks = this.idLineKeys(c); const sizes = ks.map(k=>this.idLineSize(c, k.key, nAll)); while(sizes.length < nAll) sizes.push(this.idEffDetail(c, nAll)); const colSum = arr=>arr.reduce((a,b)=>a+b,0); const half = Math.ceil(sizes.length/2); const sumPx = twoCol ? Math.max(colSum(sizes.slice(0,half)), colSum(sizes.slice(half))) : colSum(sizes); hPct = sumPx*1.1*25.4/96/MIDH*100; }
+    else {
+      // v53: ONE column, serial order, full width, starting right below the
+      // photo/QR/name so the gap above is used (AL's screenshot feedback).
+      // A wrapping address counts as an extra row in the height estimate.
+      const ks = this.idLineKeys(c); const sizes = ks.map(k=>this.idLineSize(c, k.key, nAll));
+      while(sizes.length < nAll) sizes.push(this.idEffDetail(c, nAll));
+      let sumPx = sizes.reduce((a,b)=>a+b,0);
+      if(c.fAddress) sumPx += this.idLineSize(c, 'address', nAll);
+      hPct = sumPx*1.1*25.4/96/MIDH*100;
+      if(p.v){
+        // admin pressed a position button for the details: respect it
+        wPct = 92;
+        const x = h === 'left' ? 4 : h === 'right' ? Math.max(0, 100-wPct-4) : Math.max(0, (100-wPct)/2);
+        const y = v === 'top' ? (shortMid ? 20 : 15) : v === 'bottom' ? Math.max(0, 100-hPct-(shortMid?4:2)-(d.padB||0)) : Math.max(0, (100-hPct)/2);
+        return {x:Math.round(x*10)/10, y:Math.round(y*10)/10, w:92, h:Math.round(hPct*10)/10, align:h};
+      }
+      const gP = this.idBlockGeom(c,'photo',nAll), gQ = this.idBlockGeom(c,'qr',nAll), gN = this.idBlockGeom(c,'name',nAll);
+      // Estimate the real middle height (mm) so the details start just
+      // below the photo/QR/name instead of leaving a big gap: header height
+      // varies by design, institution lines grow it, footer is ~10mm.
+      const headMm = ({minimal:22.5,badge:25,side:23,center:23,rule:23,frame:18,split:17.5}[d.header] || 17)
+        + (c.customInst||[]).filter(x=>x&&x.on).length*2.2;
+      const midMm = Math.max(38, 85 - headMm - 10.2);
+      const botMm = Math.max(gP.y/100*midMm + d.photo.h, gQ.y/100*midMm + this.idQrPx(c)*25.4/96, gN.y/100*midMm + 6.4);
+      const belowTopMm = botMm + 1.6;
+      const detHmm = sumPx*1.1*25.4/96;
+      hPct = detHmm/midMm*100;
+      if(belowTopMm + detHmm <= midMm - 0.6){
+        return {x:4, y:Math.round(belowTopMm/midMm*1000)/10, w:92, h:Math.round(hPct*10)/10, align:'left'};
+      }
+      // Does not fit below (e.g. d9 stacked photo/QR column): keep the
+      // design's own side column for the details.
+      wPct = d.detailsW;
+      const x = h === 'left' ? 4 : h === 'right' ? Math.max(0, 100-wPct-4) : Math.max(0, (100-wPct)/2);
+      const y = v === 'bottom' ? Math.max(0, 100-hPct-(shortMid?4:2)-(d.padB||0)) : v === 'top' ? (shortMid ? 20 : 15) : Math.max(0, (100-hPct)/2);
+      return {x:Math.round(x*10)/10, y:Math.round(y*10)/10, w:Math.round(wPct*10)/10, h:Math.round(hPct*10)/10, align:h};
+    }
     const m = (blk === 'photo' || blk === 'qr') ? 3 : 4;
     const x = h === 'left' ? m : h === 'right' ? Math.max(0, 100-wPct-m) : Math.max(0, (100-wPct)/2);
-    // v48: compact mode — see part 4 header. shortMid = institution lines are on.
-    const shortMid = (c.customInst||[]).some(x=>x&&x.on);
     const _np = (c.pos && c.pos.name && typeof c.pos.name === 'object') ? c.pos.name : {};
-    const nameV = ['top','middle','bottom'].includes(_np.v) ? _np.v : d.anchor.name[1];
+    let nameV = ['top','middle','bottom'].includes(_np.v) ? _np.v : d.anchor.name[1];
+    if(crowded && nameV === 'middle' && !_np.v && d.header === 'minimal') nameV = 'top';
     const y = v === 'top' ? (blk === 'name' ? 2 : (shortMid && nameV === 'top' ? 20 : 15)) : v === 'bottom' ? Math.max(0, 100-hPct-(shortMid?4:2)-(d.padB||0)) : blk === 'name' ? (shortMid ? 52 : 47) : Math.max(0, (100-hPct)/2);
     return {x:Math.round(x*10)/10, y:Math.round(y*10)/10, w:Math.round(wPct*10)/10, h:Math.round(hPct*10)/10, align:h};
   },  // v48: effective QR size — saved qrSize (40-80px) wins, else the design default.
@@ -4965,7 +5026,7 @@ const AEH = {
     const d = this.idDesigns()[c.design] || this.idDesigns().d1;
     const o = (c.colours && typeof c.colours === 'object') ? c.colours : {};
     const sc = (v, fb)=>this.safeColor(v, fb);
-    return { head: sc(o.head, c.headColor || d.head), headText: sc(o.headText, c.headText || d.headText), name: sc(o.name, d.nameColor), accent: sc(o.accent, c.accent || d.accent), foot: sc(o.foot, c.footColor || d.foot), footText: sc(o.footText, c.footText || d.footText), lines: (o.lines && typeof o.lines === 'object') ? o.lines : {} };
+    return { head: sc(o.head, c.headColor || d.head), headText: sc(o.headText, c.headText || d.headText), body: sc(o.body, c.midColor || d.mid), name: sc(o.name, d.nameColor), accent: sc(o.accent, c.accent || d.accent), foot: sc(o.foot, c.footColor || d.foot), footText: sc(o.footText, c.footText || d.footText), lines: (o.lines && typeof o.lines === 'object') ? o.lines : {} };
   },  // v48: effective detail font — shrinks when many lines are on so the card still fits.
   idEffDetail(c, nLines){
     const d = this.idDesigns()[c.design] || this.idDesigns().d1;
@@ -4982,22 +5043,21 @@ const AEH = {
     const n = (typeof nLines === 'number') ? nLines : this.idLineKeys(c).length;
     const st = ((c.lineStyle || {})[key]) || {};
     let req = Number(st.size); if(!(req > 0)) req = this.idEffDetail(c, n);
-    let cap = n <= 4 ? 11 : n === 5 ? 10 : n === 6 ? 11 : n === 7 ? 9 : n === 8 ? 8 : 6;
-    if((c.customInst||[]).some(x=>x&&x.on)) cap = Math.min(cap, n <= 4 ? 9 : n === 5 ? 9 : n === 6 ? 9 : n === 7 ? 7.5 : 7);
+    // v53: single-column caps. A wrapping address counts as an extra row.
+    const rows = n + (c.fAddress ? 1 : 0);
+    let cap = rows <= 4 ? 11 : rows === 5 ? 10 : rows === 6 ? 9 : rows === 7 ? 8.5 : rows === 8 ? 7.5 : 7;
+    if((c.customInst||[]).some(x=>x&&x.on)) cap = Math.min(cap, rows <= 4 ? 9 : rows === 5 ? 8.5 : rows === 6 ? 8 : rows === 7 ? 7 : 6);
+    const _d = this.idDesigns()[c.design] || this.idDesigns().d1;
+    if(['minimal','badge'].includes(_d.header)) cap = Math.min(cap, rows <= 5 ? cap : rows === 6 ? 8.5 : rows === 7 ? 7.5 : 6.5);
+    if((c.customInst||[]).some(x=>x&&x.on) && ['badge','side','center','rule'].includes(_d.header)) cap = Math.min(cap, rows <= 7 ? cap : 5);
     if(n > 8) cap = 6;
     return Math.min(cap, Math.max(6, req));
   },
   // v48: effective detail columns — 2 columns when the design says so, or when
   // many lines are on (>8): a tall 1-column block would run into the photo/QR/footer.
   idEffCols(c, nLines){
-    const d = this.idDesigns()[c.design] || this.idDesigns().d1;
-    const n = (typeof nLines === 'number') ? nLines : this.idLineKeys(c).length;
-    if(d.detailsCols === 2 || n > 6) return 2;
-    // v52: large per-line sizes also use 2 columns (a tall 1-column block
-    // would run into the photo/QR/footer); default sizes keep 1 column.
-    const maxReq = Math.max(0, ...this.idLineKeys(c).map(k=>Number(((c.lineStyle||{})[k.key]||{}).size)||0));
-    if(n >= 5 && maxReq > 8) return 2;
-    if(n >= 4 && maxReq > 9) return 2;
+    // v53: AL wants the details in ONE column, one after another serially —
+    // the 2-column side-by-side mode is gone in every design.
     return 1;
   },
   idAlign(c){
@@ -5058,7 +5118,7 @@ const AEH = {
     const st = this.db.settings; const c = st.idCard = this.idClean(st.idCard||{}); const hid = holderId||'qrHolder';
     const w = c.w, h = c.h; const portrait = h>w; const design = c.design;
     const d = this.idDesigns()[design] || this.idDesigns().d1;
-    const ec = this.idEffColours(c); const sty = 'border:1.5px solid var(--hc);--hc:'+ec.head+';--mc:'+c.midColor+';--fc:'+ec.foot+';--ht:'+ec.headText+';--mt:'+c.midText+';--ft:'+ec.footText+';--ac:'+ec.accent+';--nc:'+ec.name+';width:'+w+'mm;height:'+h+'mm;';
+    const ec = this.idEffColours(c); const sty = 'border:1.5px solid var(--hc);--hc:'+ec.head+';--mc:'+ec.body+';--fc:'+ec.foot+';--ht:'+ec.headText+';--mt:'+c.midText+';--ft:'+ec.footText+';--ac:'+ec.accent+';--nc:'+ec.name+';width:'+w+'mm;height:'+h+'mm;';
     const logo = '<img src="'+this.logoSrc()+'" alt="">';
     // v46: header rebuilt — flat, per-design styles (band / white / minimal /
     // split / stripe / dark / side / center / rule / panel). The old glossy
@@ -5095,13 +5155,8 @@ const AEH = {
     const lineDiv = it=>{ const ls = (c.lineStyle||{})[it.key] || {}; const legacy = (ec.lines||{})[it.key]; const okCol = v=>(typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : ''; const lcol = okCol(ls.labelColor) || okCol(legacy); const vcol = okCol(ls.valueColor) || okCol(legacy); const col = (lcol?';--llc:'+lcol:'') + (vcol?';--lvc:'+vcol+';color:'+vcol:''); return '<div class="idc-row" style="font-size:'+this.idLineSize(c, it.key, lineItems.length)+'px;text-align:'+(la[it.key]||detAlign)+col+'">'+it.html+'</div>'; };
     let detBlk = '';
     if(lineItems.length){
-      if(this.idEffCols(c, lineItems.length) === 2){
-        const half = Math.ceil(lineItems.length/2);
-        const col = arr=>arr.map(lineDiv).join('');
-        detBlk = '<div class="idc-detblk idc-blk idc-2col" style="left:'+gDet.x+'%;top:'+gDet.y+'%;width:'+gDet.w+'%"><div style="display:flex;gap:2mm"><div style="flex:1;min-width:0">'+col(lineItems.slice(0,half))+'</div><div style="flex:1;min-width:0">'+col(lineItems.slice(half))+'</div></div></div>';
-      } else {
-        detBlk = '<div class="idc-detblk idc-blk" style="left:'+gDet.x+'%;top:'+gDet.y+'%;width:'+gDet.w+'%">'+lineItems.map(lineDiv).join('')+'</div>';
-      }
+      // v53: one column, serial order (no side-by-side columns)
+      detBlk = '<div class="idc-detblk idc-blk" style="left:'+gDet.x+'%;top:'+gDet.y+'%;width:'+gDet.w+'%">'+lineItems.map(lineDiv).join('')+'</div>';
     }
     const mid = '<div class="idc-m idc-free">'+photo+qr+nameBlk+detBlk+'</div>';
     // v35: director name + signature sit at the very bottom of the front,
@@ -5110,7 +5165,7 @@ const AEH = {
     // Signature upload. With no image uploaded, a signature line is shown
     // instead so the footer is never empty.
     const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
-    const signImg = st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '<span class="idc-signline" aria-hidden="true"></span>';
+    const signImg = '<span class="idc-signwrap">'+(st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '<span class="idc-signline" aria-hidden="true"></span>')+'<span class="idc-signcap">Director Sign</span></span>';
     const fText = (c.footerText||'').trim() ? '<span class="idc-ftext">'+this.esc(c.footerText)+'</span>' : '';
     const foot = '<div class="idc-f">'+fText+'<div class="idc-dir"><div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director</div></div>'+signImg+'</div></div>';
     return '<div class="idc d-'+design+(portrait?' portrait':'')+'" style="'+sty+'">'+hdr+mid+foot+'</div>';
@@ -5209,7 +5264,7 @@ const AEH = {
     return '<div class="idc-field-grid">'+this.idFieldDefs().map(f=>{
       const on = !!c[f[1]];
       return '<button type="button" class="idc-field-chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="AEH.idcField(\''+f[0]+'\')">'+(on?'✓ ':'')+this.esc(f[2])+'</button>';
-    }).join('')+'</div><div class="muted-s">'+n+' of maximum '+cap+' detail lines are on (including your own added lines). Turn one off before turning another on when the maximum is reached.</div>';
+    }).join('')+'</div><div class="muted-s">'+n+' of maximum '+cap+' detail lines are on (including your own added lines). Turn one off before turning another on when the maximum is reached.</div><div style="margin-top:8px"><button type="button" class="idc-posbtn'+(c.hPhone?' on':'')+'" aria-pressed="'+!!c.hPhone+'" onclick="AEH.idcHPhone()">'+(c.hPhone?'\u2713 ':'')+'Header phone number</button></div>';
   },
   idcField(key){
     const def = this.idFieldDefs().find(f=>f[0]===key); if(!def) return;
@@ -5220,6 +5275,13 @@ const AEH = {
       return;
     }
     c[def[1]] = !c[def[1]];
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    this.renderIdDesigner(document.getElementById('adminTools'));
+  },
+  // v53: header phone toggle (phone shows in the header by default).
+  idcHPhone(){
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    c.hPhone = !c.hPhone;
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
   },
@@ -5265,11 +5327,11 @@ const AEH = {
   // v48: colour pickers — header bg/text, student name, accent, footer bg/text.
   idcColourHtml(){
     const c = this.db.settings.idCard; const ec = this.idEffColours(c);
-    const rows = [['head','Header background'],['headText','Header text'],['name','Student name'],['accent','Accent'],['foot','Footer background'],['footText','Footer text']];
+    const rows = [['head','Header background'],['headText','Header text'],['body','Card body background'],['name','Student name'],['accent','Accent'],['foot','Footer background'],['footText','Footer text']];
     return rows.map(r=>'<div class="idc-col-row"><span class="idc-line-lbl">'+r[1]+'</span><input type="color" value="'+ec[r[0]]+'" oninput="AEH.idcColour(\''+r[0]+'\',this.value)" title="'+r[1]+'" style="width:34px;height:28px;padding:0;border:1px solid #D0D7E2;border-radius:6px;cursor:pointer"><span class="muted-s">'+ec[r[0]]+'</span></div>').join('')+'<div class="muted-s">Colours save automatically and apply to the preview, the student card, single print and bulk print. “Reset colours” returns to this design’s own palette.</div>';
   },
   idcColour(key, v){
-    if(!['head','headText','name','accent','foot','footText'].includes(key)) return;
+    if(!['head','headText','body','name','accent','foot','footText'].includes(key)) return;
     if(!/^#[0-9a-fA-F]{6}$/.test(String(v||''))) return;
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     c.colours = c.colours || {}; c.colours[key] = String(v);
