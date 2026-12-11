@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v50 (ID Card Session Removed, Director Centred)</title>
+<title>AL AMEEN EDU HELP — v51 (Signature Prominent on ID Card)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -535,6 +535,15 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-dirmeta{text-align:center}
 .idc-signline{height:1.6mm}
 .idc-sign{height:3.8mm}
+/* ---- v51: real signature image prominent in the footer — taller, no white
+   box behind it (transparent PNG sits on the footer colour), centred above
+   the director name. Footer gaps tightened so the card still fits. ---- */
+.idc-f{gap:.15mm;padding-top:.5mm;padding-bottom:.4mm;line-height:1.05}
+.idc-dir{gap:.1mm}
+.idc-name{padding-top:.35mm;padding-bottom:.35mm}
+.idc-dirmeta{line-height:1.05}
+.idc-sign{height:4.8mm;background:transparent;border-radius:0;padding:0}
+
 
 
 
