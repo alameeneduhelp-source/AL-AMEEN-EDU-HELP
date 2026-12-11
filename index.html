@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v54 (More Detail Lines on ID Card)</title>
+<title>AL AMEEN EDU HELP — v55 (Footer Box, Director Name)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -822,6 +822,23 @@ body.printing .install-bar{display:none!important}
 .idc-many .idc-signcap{font-size:5px}
 .idc-many .idc-name{padding:.3mm 1.6mm;margin-bottom:0}
 .idc-many .idc-det{font-size:8px;line-height:1.05}
+
+/* v55: the footer scan text sits in its own distinct box above the
+   director name/sign row — integrated with the footer, but clearly its
+   own element. Box colour = --fbc (default: design accent), text colour
+   --fbt auto-contrasts. Six designs, chosen in the designer. */
+.idc-f{gap:.3mm}
+.idc-fbox{display:inline-block;max-width:96%;padding:.38mm 3.2mm;font-weight:800;line-height:1.15;background:var(--fbc,var(--ac));color:var(--fbt,#0B2545);opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.idc-fbox.fb-pill{border-radius:999px}
+.idc-fbox.fb-rounded{border-radius:1.6mm}
+.idc-fbox.fb-outline{background:transparent;color:var(--fbc,var(--ac));border:1.3px solid var(--fbc,var(--ac));border-radius:1.6mm;box-shadow:none}
+.idc-fbox.fb-gradient{background:linear-gradient(90deg,color-mix(in srgb,var(--fbc,var(--ac)) 68%,#fff),var(--fbc,var(--ac)) 45%,color-mix(in srgb,var(--fbc,var(--ac)) 76%,#000));border-radius:999px}
+.idc-fbox.fb-ribbon{clip-path:polygon(2.2mm 0,calc(100% - 2.2mm) 0,100% 50%,calc(100% - 2.2mm) 100%,2.2mm 100%,0 50%);padding:.38mm 5mm;box-shadow:none}
+.idc-fbox.fb-framed{border-radius:1.2mm;padding:.52mm 3.4mm;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 0 0 2.4px var(--fbc,var(--ac)),0 1px 3px rgba(0,0,0,.28)}
+.idc-many .idc-f{gap:.2mm}
+.idc-many .idc-fbox{padding:.24mm 2.6mm}
+.idc-many .idc-fbox.fb-ribbon{padding:.24mm 4.2mm}
+.idc-many .idc-fbox.fb-framed{padding:.36mm 3mm}
 </style>
 </style>
 </head>
@@ -4870,7 +4887,7 @@ const AEH = {
       schoolSize:12, nameSize:13, detailSize:8, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:true, showSession:false,
       photo:true, photoShape:'rounded', qrShow:true,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:true, fMother:false, fGuardian:false, fDob:true, fBlood:true, fMobile:true, fStudentMobile:false, fGender:false, fReligion:false, fAddress:false, fEmail:false, fFee:false, lineStyle:{},
-      footerText:'Scan QR for attendance', custom:[], customInst:[], qrSize:0, colours:{},
+      footerText:'Scan QR for attendance', footerBox:'pill', custom:[], customInst:[], qrSize:0, colours:{},
       pos:{}, align:{name:'center', details:'left'}};
   },  idPresets(){ return {cr80l:['Standard card — landscape (85.6 × 54 mm)',85.6,54], cr80p:['Standard ID — portrait (55 × 85 mm)',55,85], lgl:['Large — landscape (100 × 65 mm)',100,65], lgp:['Large — portrait (65 × 100 mm)',65,100], custom:['Custom size',0,0]}; },
   idMigrate(st){
@@ -4912,7 +4929,7 @@ const AEH = {
     // v48: colour overrides — only valid #RRGGBB values survive; qrSize clamps to 40-80px.
     const co = (c.colours && typeof c.colours === 'object' && !Array.isArray(c.colours)) ? c.colours : {};
     out.colours = {};
-    ['head','headText','body','name','accent','foot','footText'].forEach(k=>{ if(typeof co[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(co[k])) out.colours[k] = co[k]; });
+    ['head','headText','body','name','accent','foot','footText','footerBox'].forEach(k=>{ if(typeof co[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(co[k])) out.colours[k] = co[k]; });
     out.colours.lines = {};
     if(co.lines && typeof co.lines === 'object'){ Object.keys(co.lines).forEach(k=>{ if(typeof co.lines[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(co.lines[k])) out.colours.lines[k] = co.lines[k]; }); }
     out.qrSize = (typeof out.qrSize === 'number' && out.qrSize > 0) ? Math.min(80, Math.max(40, Math.round(out.qrSize))) : 0;
@@ -4937,6 +4954,7 @@ const AEH = {
     });
     if(!['d1','d2','d3','d4','d5','d6','d7','d8','d9','d10','d11','d12','d13','d14','d15','d16','d17','d18','d19','d20'].includes(out.design)) out.design = 'd1';
     if(!['square','rounded','circle'].includes(out.photoShape)) out.photoShape = 'rounded';
+    if(!['pill','rounded','outline','gradient','ribbon','framed'].includes(out.footerBox)) out.footerBox = 'pill';
     // v46: the card is exactly 55 x 85 mm portrait — the size selector is gone,
     // so any saved size (incl. an old landscape preset) is forced back here.
     out.preset = 'cr80p'; out.w = 55; out.h = 85;
@@ -5090,7 +5108,10 @@ const AEH = {
     const d = this.idDesigns()[c.design] || this.idDesigns().d1;
     const o = (c.colours && typeof c.colours === 'object') ? c.colours : {};
     const sc = (v, fb)=>this.safeColor(v, fb);
-    return { head: sc(o.head, c.headColor || d.head), headText: sc(o.headText, c.headText || d.headText), body: sc(o.body, c.midColor || d.mid), name: sc(o.name, d.nameColor), accent: sc(o.accent, c.accent || d.accent), foot: sc(o.foot, c.footColor || d.foot), footText: sc(o.footText, c.footText || d.footText), lines: (o.lines && typeof o.lines === 'object') ? o.lines : {} };
+    const accent = sc(o.accent, c.accent || d.accent); const foot = sc(o.foot, c.footColor || d.foot);
+    // v55: box must stay distinct from the footer — white when accent == footer colour
+    const boxDefault = accent.toLowerCase() === foot.toLowerCase() ? '#FFFFFF' : accent;
+    return { head: sc(o.head, c.headColor || d.head), headText: sc(o.headText, c.headText || d.headText), body: sc(o.body, c.midColor || d.mid), name: sc(o.name, d.nameColor), accent: accent, foot: foot, footText: sc(o.footText, c.footText || d.footText), footerBox: sc(o.footerBox, boxDefault), lines: (o.lines && typeof o.lines === 'object') ? o.lines : {} };
   },  // v48: effective detail font — shrinks when many lines are on so the card still fits.
   idEffDetail(c, nLines){
     const d = this.idDesigns()[c.design] || this.idDesigns().d1;
@@ -5187,7 +5208,11 @@ const AEH = {
     const st = this.db.settings; const c = st.idCard = this.idClean(st.idCard||{}); const hid = holderId||'qrHolder';
     const w = c.w, h = c.h; const portrait = h>w; const design = c.design;
     const d = this.idDesigns()[design] || this.idDesigns().d1;
-    const ec = this.idEffColours(c); const sty = 'border:1.5px solid var(--hc);--hc:'+ec.head+';--mc:'+ec.body+';--fc:'+ec.foot+';--ht:'+ec.headText+';--mt:'+c.midText+';--ft:'+ec.footText+';--ac:'+ec.accent+';--nc:'+ec.name+';width:'+w+'mm;height:'+h+'mm;';
+    const ec = this.idEffColours(c);
+    // v55: footer box colour + readable text colour on it (luminance pick)
+    const _fb = ec.footerBox; const _r = parseInt(_fb.slice(1,3),16), _g = parseInt(_fb.slice(3,5),16), _b = parseInt(_fb.slice(5,7),16);
+    const _fbt = (0.299*_r + 0.587*_g + 0.114*_b) > 150 ? '#0B2545' : '#FFFFFF';
+    const sty = 'border:1.5px solid var(--hc);--hc:'+ec.head+';--mc:'+ec.body+';--fc:'+ec.foot+';--ht:'+ec.headText+';--mt:'+c.midText+';--ft:'+ec.footText+';--ac:'+ec.accent+';--nc:'+ec.name+';--fbc:'+_fb+';--fbt:'+_fbt+';width:'+w+'mm;height:'+h+'mm;';
     const logo = '<img src="'+this.logoSrc()+'" alt="">';
     // v46: header rebuilt — flat, per-design styles (band / white / minimal /
     // split / stripe / dark / side / center / rule / panel). The old glossy
@@ -5245,8 +5270,8 @@ const AEH = {
     // instead so the footer is never empty.
     const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
     const signImg = '<span class="idc-signwrap">'+(st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '<span class="idc-signline" aria-hidden="true"></span>')+'<span class="idc-signcap">Director Sign</span></span>';
-    const fText = (c.footerText||'').trim() ? '<span class="idc-ftext">'+this.esc(c.footerText)+'</span>' : '';
-    const foot = '<div class="idc-f">'+fText+'<div class="idc-dir"><div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director</div></div>'+signImg+'</div></div>';
+    const fText = (c.footerText||'').trim() ? '<span class="idc-ftext idc-fbox fb-'+c.footerBox+'">'+this.esc(c.footerText)+'</span>' : '';
+    const foot = '<div class="idc-f">'+fText+'<div class="idc-dir"><div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director Name</div></div>'+signImg+'</div></div>';
     return '<div class="idc d-'+design+(portrait?' portrait':'')+(lineItems.length>8?' idc-many':'')+'" style="'+sty+'">'+hdr+mid+foot+'</div>';
   },  fitIdc(){
     try{
@@ -5287,6 +5312,7 @@ const AEH = {
       '<h4>4 · Colours — card colours</h4><div id="idcColourCtl">'+this.idcColourHtml()+'</div>'+
       '<h4>5 · QR size — bigger is easier to scan</h4><div id="idcQrCtl">'+this.idcQrHtml()+'</div>'+
       '<h4>6 · Add your own lines</h4><div id="idcAddLines">'+this.idcAddLinesHtml()+'</div>'+
+      '<h4>7 · Footer box — the scan text box above the director name</h4><div id="idcFooterBoxCtl">'+this.idcFooterBoxHtml()+'</div>'+
       '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.idcPosReset()">↺ Reset positions</button><button class="btn outline" onclick="AEH.idcResetColours()">Reset colours</button><button class="btn gold" onclick="AEH.idcClassPrint()">🖨 Print / download class-wise</button><button class="btn outline" onclick="AEH.idcReset()">Reset to default design</button></div>';
   },
   // v46: per-block position buttons (Left / Centre / Right + Up / Middle /
@@ -5410,7 +5436,7 @@ const AEH = {
     return rows.map(r=>'<div class="idc-col-row"><span class="idc-line-lbl">'+r[1]+'</span><input type="color" value="'+ec[r[0]]+'" oninput="AEH.idcColour(\''+r[0]+'\',this.value)" title="'+r[1]+'" style="width:34px;height:28px;padding:0;border:1px solid #D0D7E2;border-radius:6px;cursor:pointer"><span class="muted-s">'+ec[r[0]]+'</span></div>').join('')+'<div class="muted-s">Colours save automatically and apply to the preview, the student card, single print and bulk print. “Reset colours” returns to this design’s own palette.</div>';
   },
   idcColour(key, v){
-    if(!['head','headText','body','name','accent','foot','footText'].includes(key)) return;
+    if(!['head','headText','body','name','accent','foot','footText','footerBox'].includes(key)) return;
     if(!/^#[0-9a-fA-F]{6}$/.test(String(v||''))) return;
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     c.colours = c.colours || {}; c.colours[key] = String(v);
@@ -5419,7 +5445,7 @@ const AEH = {
   },
   idcResetColours(){
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
-    c.colours = {};
+    c.colours = {}; c.footerBox = 'pill';
     Object.keys(c.lineStyle || {}).forEach(k=>{ delete c.lineStyle[k].labelColor; delete c.lineStyle[k].valueColor; });
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
@@ -5436,6 +5462,26 @@ const AEH = {
       c.colours = c.colours || {}; c.colours.lines = c.colours.lines || {}; c.colours.lines[key] = String(v); }
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.idPreview();
+  },
+  // v55: footer box designs — the scan text box above the director row.
+  idFooterBoxDefs(){
+    return [['pill','Pill'],['rounded','Rounded'],['outline','Outline'],['gradient','Gradient'],['ribbon','Ribbon'],['framed','Framed']];
+  },
+  idcFooterBoxHtml(){
+    const c = this.db.settings.idCard; const ec = this.idEffColours(c);
+    return '<div class="idc-field-grid">'+this.idFooterBoxDefs().map(d=>{
+      const on = c.footerBox === d[0];
+      return '<button type="button" class="idc-field-chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="AEH.idcFooterBox(\''+d[0]+'\')">'+(on?'\u2713 ':'')+d[1]+'</button>';
+    }).join('')+'</div>'+
+      '<div class="idc-col-row"><span class="idc-line-lbl">Footer box colour</span><input type="color" value="'+ec.footerBox+'" oninput="AEH.idcColour(\'footerBox\',this.value)" title="Footer box colour" style="width:34px;height:28px;padding:0;border:1px solid #D0D7E2;border-radius:6px;cursor:pointer"><span class="muted-s">'+ec.footerBox+'</span></div>'+
+      '<div class="muted-s">The box holds the footer text (e.g. “Scan QR for attendance”) above the director name and signature. Design and colour save automatically and apply to the preview, the student card, single print and bulk print. Default colour follows the design accent; “Reset colours” restores the default box.</div>';
+  },
+  idcFooterBox(style){
+    if(!this.idFooterBoxDefs().some(d=>d[0]===style)) return;
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    c.footerBox = style;
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    this.renderIdDesigner(document.getElementById('adminTools'));
   },
   // v48: QR size slider (40-80px). Saves and applies everywhere the card renders.
   idcQrHtml(){
@@ -5551,7 +5597,7 @@ const AEH = {
     c.headColor = d.head; c.footColor = d.foot; c.midColor = d.mid; c.accent = d.accent;
     c.headText = d.headText; c.footText = d.footText; c.midText = d.midText;
     c.schoolSize = d.schoolSize; c.nameSize = d.nameSize; c.detailSize = d.detailSize;
-    c.photoShape = d.photoShape; c.pos = {}; c.qrSize = 0; c.colours = {}; Object.keys(c.lineStyle || {}).forEach(k=>{ delete c.lineStyle[k].labelColor; delete c.lineStyle[k].valueColor; });
+    c.photoShape = d.photoShape; c.pos = {}; c.qrSize = 0; c.colours = {}; c.footerBox = 'pill'; Object.keys(c.lineStyle || {}).forEach(k=>{ delete c.lineStyle[k].labelColor; delete c.lineStyle[k].valueColor; });
     c.align = {name:'center', details:d.detailsAlign, lines:{}};
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
