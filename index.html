@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v51 (Signature Prominent on ID Card)</title>
+<title>AL AMEEN EDU HELP — v52 (Director Name Left, Sign Right)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -543,6 +543,27 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-name{padding-top:.35mm;padding-bottom:.35mm}
 .idc-dirmeta{line-height:1.05}
 .idc-sign{height:4.8mm;background:transparent;border-radius:0;padding:0}
+/* ---- v52: director name LEFT with Director below it, sign RIGHT beside
+   the name (AL's explicit layout). Signature larger now that it has the
+   full row height; transparent, no white box. ---- */
+.idc-dir{flex-direction:row;align-items:center;justify-content:space-between;gap:2mm;text-align:left;width:100%}
+.idc-dirmeta{text-align:left;flex:0 1 auto;min-width:0}
+.idc-sign{height:6mm;flex:none;margin-left:auto}
+.idc-signline{flex:none;margin-left:auto}
+.idc-f{padding-bottom:.8mm}
+/* v52: no decorative frames around photo/QR (AL: remove the extra borders).
+   Photo keeps shape + tint; QR keeps its white background for scanning. */
+.idc-photo{border:none!important;outline:none!important;box-shadow:none!important}
+.idc-qr{border:none!important;outline:none!important;box-shadow:none!important}
+/* v52: per-line label/value colours + field-picker chips */
+.idc-row .idc-lbl{color:var(--llc,var(--lc,var(--ac)))}
+.idc-row .idc-val{color:var(--lvc,var(--lc,var(--mt)))}
+.idc-field-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.idc-field-chip{padding:5px 10px;border:1px solid #D0D7E2;border-radius:999px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:#334155}
+.idc-field-chip.on{background:#0B2545;border-color:#0B2545;color:#fff}
+.idc-line-ctl{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#64748B;font-weight:600}
+.idc-2col .idc-row{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 
 
 
@@ -855,7 +876,7 @@ body.printing .install-bar{display:none!important}
     <div class="card director">
       <div class="photo" id="dirPhoto">👤</div>
       <div>
-        <h3 id="dirName">Mahamudul Hasan Asif</h3>
+        <h3 id="dirName">Mahamudul Hasan Shaik</h3>
         <div class="badge blue" id="dirDesg">Founder &amp; Director</div>
         <p id="dirMsg" style="margin-top:10px;color:var(--muted)">Welcome to AL AMEEN EDU HELP. Since 2019 we have worked to give every student access to structured, caring and modern education.</p>
       </div>
@@ -938,7 +959,7 @@ body.printing .install-bar{display:none!important}
   </div>
 
   <footer class="site-footer">
-    <div id="footInfo">AL AMEEN EDU HELP · ESTD-2019 · Founder &amp; Director: Mahamudul Hasan Asif</div>
+    <div id="footInfo">AL AMEEN EDU HELP · ESTD-2019 · Founder &amp; Director: Mahamudul Hasan Shaik</div>
     <div style="margin-top:6px;opacity:.8">© <span id="footYear"></span> AL AMEEN EDU HELP. All rights reserved.</div>
   </footer>
 </div>
@@ -4811,7 +4832,7 @@ const AEH = {
     return {preset:'cr80p', w:55, h:85, design:'d1', headColor:'#0B2545', midColor:'#FFFFFF', footColor:'#0B2545', headText:'#FFFFFF', midText:'#1B2A41', footText:'#FFFFFF', accent:'#C9A227',
       schoolSize:12, nameSize:13, detailSize:8, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:false, showSession:false,
       photo:true, photoShape:'rounded', qrShow:true,
-      fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:false, fDob:false, fBlood:false, fMobile:false, fAddress:false,
+      fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:true, fMother:false, fGuardian:false, fDob:true, fBlood:true, fMobile:true, fStudentMobile:false, fGender:false, fReligion:false, fAddress:false, fEmail:false, fFee:false, lineStyle:{},
       footerText:'Scan QR for attendance', custom:[], customInst:[], qrSize:0, colours:{},
       pos:{}, align:{name:'center', details:'left'}};
   },  idPresets(){ return {cr80l:['Standard card — landscape (85.6 × 54 mm)',85.6,54], cr80p:['Standard ID — portrait (55 × 85 mm)',55,85], lgl:['Large — landscape (100 × 65 mm)',100,65], lgp:['Large — portrait (65 × 100 mm)',65,100], custom:['Custom size',0,0]}; },
@@ -4825,6 +4846,21 @@ const AEH = {
     st.idCard = this.idClean(c); return st.idCard;
   },
   safeColor(v, fb){ return /^#[0-9a-fA-F]{6}$/.test(String(v||'')) ? String(v) : fb; },
+  // v52: student fields the admin can switch on/off on the card.
+  // [lineKey, settingsFlag, pickerLabel, cardLabel]
+  idFieldDefs(){
+    return [
+      ['adm','fAdm','Admission No','Adm No'], ['class','fClass','Class','Class'],
+      ['father','fFather',"Father's Name",'Father'], ['mother','fMother',"Mother's Name",'Mother'],
+      ['guardian','fGuardian','Guardian Name','Guardian'], ['mobile','fMobile','Guardian Mobile','Phone'],
+      ['studentMobile','fStudentMobile','Student Mobile','Student Mobile'], ['dob','fDob','Date of Birth','DOB'],
+      ['blood','fBlood','Blood Group','Blood'], ['gender','fGender','Gender','Gender'],
+      ['religion','fReligion','Religion','Religion'], ['address','fAddress','Address','Address'],
+      ['email','fEmail','Email','Email'], ['fee','fFee','Monthly Fee','Monthly Fee']
+    ];
+  },
+  idLineCap(){ return 8; },
+  idEnabledLineCount(c){ return this.idLineKeys(c).length; },
   idClean(c){
     const d = this.idDefaults(); const out = {}; const num = (v,lo,hi,fb)=>{ const n = Number(v); return isNaN(n) ? fb : Math.min(hi,Math.max(lo,n)); };
     Object.keys(d).forEach(k=>{ const dv = d[k], v = c[k];
@@ -4843,6 +4879,25 @@ const AEH = {
     out.colours.lines = {};
     if(co.lines && typeof co.lines === 'object'){ Object.keys(co.lines).forEach(k=>{ if(typeof co.lines[k] === 'string' && /^#[0-9a-fA-F]{6}$/.test(co.lines[k])) out.colours.lines[k] = co.lines[k]; }); }
     out.qrSize = (typeof out.qrSize === 'number' && out.qrSize > 0) ? Math.min(80, Math.max(40, Math.round(out.qrSize))) : 0;
+    // v52: per-line style — label colour, value colour, text size (6-11px).
+    const lsRaw = (c.lineStyle && typeof c.lineStyle === 'object' && !Array.isArray(c.lineStyle)) ? c.lineStyle : {};
+    const validLineKeys = new Set(this.idFieldDefs().map(f=>f[0]).concat(['roll','batch','c0','c1','c2','c3']));
+    out.lineStyle = {};
+    Object.keys(lsRaw).forEach(k=>{
+      if(!validLineKeys.has(k)) return;
+      const v = (lsRaw[k] && typeof lsRaw[k] === 'object') ? lsRaw[k] : {};
+      const st = {};
+      const legacy = out.colours.lines[k];
+      const lc = this.safeColor(v.labelColor, legacy || ''); if(lc) st.labelColor = lc;
+      const vc = this.safeColor(v.valueColor, legacy || ''); if(vc) st.valueColor = vc;
+      const sz = Number(v.size); if(sz > 0) st.size = Math.min(11, Math.max(6, Math.round(sz*2)/2));
+      if(Object.keys(st).length) out.lineStyle[k] = st;
+    });
+    // legacy single line colours also seed label+value for lines with no style yet
+    Object.keys(out.colours.lines).forEach(k=>{
+      if(!validLineKeys.has(k)) return;
+      if(!out.lineStyle[k]) out.lineStyle[k] = {labelColor:out.colours.lines[k], valueColor:out.colours.lines[k]};
+    });
     if(!['d1','d2','d3','d4','d5','d6','d7','d8','d9','d10','d11','d12','d13','d14','d15','d16','d17','d18','d19','d20'].includes(out.design)) out.design = 'd1';
     if(!['square','rounded','circle'].includes(out.photoShape)) out.photoShape = 'rounded';
     // v46: the card is exactly 55 x 85 mm portrait — the size selector is gone,
@@ -4887,7 +4942,7 @@ const AEH = {
     if(blk === 'photo'){ wPct = d.photo.w/MW*100; hPct = d.photo.h/MIDH*100; }
     else if(blk === 'qr'){ const mm = this.idQrPx(c)*25.4/96; wPct = mm/MW*100; hPct = mm/MIDH*100; }
     else if(blk === 'name'){ wPct = d.nameW; hPct = 9.4; }
-    else { const twoCol = this.idEffCols(c, nAll) === 2; wPct = (twoCol && d.anchor.details[1] === 'bottom') ? Math.max(d.detailsW, 92) : d.detailsW; const n = nAll; const rows = twoCol ? Math.ceil(n/2) : n; hPct = rows*(this.idEffDetail(c, nAll)*1.1*25.4/96)/MIDH*100; }
+    else { const twoCol = this.idEffCols(c, nAll) === 2; wPct = (twoCol && d.anchor.details[1] === 'bottom') ? Math.max(d.detailsW, 92) : d.detailsW; const ks = this.idLineKeys(c); const sizes = ks.map(k=>this.idLineSize(c, k.key, nAll)); while(sizes.length < nAll) sizes.push(this.idEffDetail(c, nAll)); const colSum = arr=>arr.reduce((a,b)=>a+b,0); const half = Math.ceil(sizes.length/2); const sumPx = twoCol ? Math.max(colSum(sizes.slice(0,half)), colSum(sizes.slice(half))) : colSum(sizes); hPct = sumPx*1.1*25.4/96/MIDH*100; }
     const m = (blk === 'photo' || blk === 'qr') ? 3 : 4;
     const x = h === 'left' ? m : h === 'right' ? Math.max(0, 100-wPct-m) : Math.max(0, (100-wPct)/2);
     // v48: compact mode — see part 4 header. shortMid = institution lines are on.
@@ -4920,12 +4975,30 @@ const AEH = {
     if((c.customInst||[]).some(x=>x&&x.on)) e = Math.min(e, 7);
     return e;
   },
+  // v52: effective size of one detail line. The slider saves 6-11px; the
+  // rendered size is capped by how many lines are on (and by institution
+  // header lines) so the card always fits in every design.
+  idLineSize(c, key, nLines){
+    const n = (typeof nLines === 'number') ? nLines : this.idLineKeys(c).length;
+    const st = ((c.lineStyle || {})[key]) || {};
+    let req = Number(st.size); if(!(req > 0)) req = this.idEffDetail(c, n);
+    let cap = n <= 4 ? 11 : n === 5 ? 10 : n === 6 ? 11 : n === 7 ? 9 : n === 8 ? 8 : 6;
+    if((c.customInst||[]).some(x=>x&&x.on)) cap = Math.min(cap, n <= 4 ? 9 : n === 5 ? 9 : n === 6 ? 9 : n === 7 ? 7.5 : 7);
+    if(n > 8) cap = 6;
+    return Math.min(cap, Math.max(6, req));
+  },
   // v48: effective detail columns — 2 columns when the design says so, or when
   // many lines are on (>8): a tall 1-column block would run into the photo/QR/footer.
   idEffCols(c, nLines){
     const d = this.idDesigns()[c.design] || this.idDesigns().d1;
     const n = (typeof nLines === 'number') ? nLines : this.idLineKeys(c).length;
-    return (d.detailsCols === 2 || n > 8) ? 2 : 1;
+    if(d.detailsCols === 2 || n > 6) return 2;
+    // v52: large per-line sizes also use 2 columns (a tall 1-column block
+    // would run into the photo/QR/footer); default sizes keep 1 column.
+    const maxReq = Math.max(0, ...this.idLineKeys(c).map(k=>Number(((c.lineStyle||{})[k.key]||{}).size)||0));
+    if(n >= 5 && maxReq > 8) return 2;
+    if(n >= 4 && maxReq > 9) return 2;
+    return 1;
   },
   idAlign(c){
     const d = {name:'center', details:'left'};
@@ -4942,10 +5015,17 @@ const AEH = {
     if(c.fRoll) keys.push({key:'roll', label:'Roll'});
     if(c.fBatch) keys.push({key:'batch', label:'Batch'});
     if(c.fFather) keys.push({key:'father', label:'Father'});
+    if(c.fMother) keys.push({key:'mother', label:'Mother'});
+    if(c.fGuardian) keys.push({key:'guardian', label:'Guardian'});
     if(c.fDob) keys.push({key:'dob', label:'DOB'});
     if(c.fBlood) keys.push({key:'blood', label:'Blood'});
+    if(c.fGender) keys.push({key:'gender', label:'Gender'});
+    if(c.fReligion) keys.push({key:'religion', label:'Religion'});
     if(c.fMobile) keys.push({key:'mobile', label:'Phone'});
+    if(c.fStudentMobile) keys.push({key:'studentMobile', label:'Student Mobile'});
     if(c.fAddress) keys.push({key:'address', label:'Address'});
+    if(c.fEmail) keys.push({key:'email', label:'Email'});
+    if(c.fFee) keys.push({key:'fee', label:'Monthly Fee'});
     (c.custom||[]).forEach((x,i)=>{ if(x && x.on) keys.push({key:'c'+i, label:String(x.label||'Field '+(i+1)).slice(0,24)}); });
     return keys;
   },
@@ -4994,7 +5074,12 @@ const AEH = {
     const hdr = (hTop||hCoach||hAddr||hMetaRow||hInst) ? '<div class="idc-h h-'+d.header+'">'+hTop+hCoach+hAddr+hMetaRow+hInst+'</div>' : '';
     const lineItems = []; const row = (key,l,v,nw)=>{ if(v!=null && String(v).trim()!=='') lineItems.push({key:key, html:'<span class="idc-lbl">'+l+'</span> '+(nw===false?'<span>':'<span class="idc-val">')+this.esc(v)+'</span>'}); };
     if(c.fAdm) row('adm','Adm No:', s.admissionNo); if(c.fClass) row('class','Class:', s.cls+(s.section?' '+s.section:'')); if(c.fRoll) row('roll','Roll:', s.roll); if(c.fBatch) row('batch','Batch:', s.batch); if(c.fFather) row('father','Father:', s.father, false);
-    if(c.fDob) row('dob','DOB:', s.dob?this.fmtDate(s.dob):''); if(c.fBlood) row('blood','Blood:', s.blood); if(c.fMobile) row('mobile','Phone:', s.parentMobile||s.mobile); if(c.fAddress) row('address','Address:', [s.village,s.district].filter(Boolean).join(', '), false);
+    if(c.fMother) row('mother','Mother:', s.mother, false); if(c.fGuardian) row('guardian','Guardian:', s.guardian||s.father, false);
+    if(c.fDob) row('dob','DOB:', s.dob?this.fmtDate(s.dob):''); if(c.fBlood) row('blood','Blood:', s.blood); if(c.fGender) row('gender','Gender:', s.gender); if(c.fReligion) row('religion','Religion:', s.religion, false);
+    if(c.fMobile) row('mobile','Phone:', s.parentMobile||s.mobile); if(c.fStudentMobile) row('studentMobile','Student Mobile:', s.mobile);
+    if(c.fAddress) row('address','Address:', [s.village||s.parentAddress,s.district].filter(Boolean).join(', '), false);
+    if(c.fEmail) row('email','Email:', s.email, false);
+    if(c.fFee) row('fee','Monthly Fee:', (s.monthlyFee==null || String(s.monthlyFee).trim()==='') ? '' : this.money(s.monthlyFee));
     c.custom.forEach((x,i)=>{ if(!x.on) return; let v = x.src==='text' ? x.text : s[x.src]; if(v && (x.src==='dob'||x.src==='admDate')) v = this.fmtDate(v); row('c'+i, x.label+':', v, false); });
     // v46: blocks are placed by the design's own layout + the button-set
     // anchors in c.pos (Left/Centre/Right + Up/Middle/Down). No dragging:
@@ -5007,13 +5092,13 @@ const AEH = {
     // applies inside it); a 2-column design splits the lines side by side.
     const la = this.idLineAlign(c);
     const detAlign = this.idAlign(c).details;
-    const effDetail = this.idEffDetail(c, lineItems.length); const lineDiv = it=>{ const lc = (ec.lines||{})[it.key]; const col = (typeof lc === 'string' && /^#[0-9a-fA-F]{6}$/.test(lc)) ? ';color:'+lc+';--lc:'+lc : ''; return '<div class="idc-row" style="font-size:'+effDetail+'px;text-align:'+(la[it.key]||detAlign)+col+'">'+it.html+'</div>'; };
+    const lineDiv = it=>{ const ls = (c.lineStyle||{})[it.key] || {}; const legacy = (ec.lines||{})[it.key]; const okCol = v=>(typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : ''; const lcol = okCol(ls.labelColor) || okCol(legacy); const vcol = okCol(ls.valueColor) || okCol(legacy); const col = (lcol?';--llc:'+lcol:'') + (vcol?';--lvc:'+vcol+';color:'+vcol:''); return '<div class="idc-row" style="font-size:'+this.idLineSize(c, it.key, lineItems.length)+'px;text-align:'+(la[it.key]||detAlign)+col+'">'+it.html+'</div>'; };
     let detBlk = '';
     if(lineItems.length){
       if(this.idEffCols(c, lineItems.length) === 2){
         const half = Math.ceil(lineItems.length/2);
         const col = arr=>arr.map(lineDiv).join('');
-        detBlk = '<div class="idc-detblk idc-blk" style="left:'+gDet.x+'%;top:'+gDet.y+'%;width:'+gDet.w+'%"><div style="display:flex;gap:2mm"><div style="flex:1;min-width:0">'+col(lineItems.slice(0,half))+'</div><div style="flex:1;min-width:0">'+col(lineItems.slice(half))+'</div></div></div>';
+        detBlk = '<div class="idc-detblk idc-blk idc-2col" style="left:'+gDet.x+'%;top:'+gDet.y+'%;width:'+gDet.w+'%"><div style="display:flex;gap:2mm"><div style="flex:1;min-width:0">'+col(lineItems.slice(0,half))+'</div><div style="flex:1;min-width:0">'+col(lineItems.slice(half))+'</div></div></div>';
       } else {
         detBlk = '<div class="idc-detblk idc-blk" style="left:'+gDet.x+'%;top:'+gDet.y+'%;width:'+gDet.w+'%">'+lineItems.map(lineDiv).join('')+'</div>';
       }
@@ -5024,10 +5109,10 @@ const AEH = {
     // (Director Message section); the signature image is the Principal
     // Signature upload. With no image uploaded, a signature line is shown
     // instead so the footer is never empty.
-    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Asif';
+    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
     const signImg = st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '<span class="idc-signline" aria-hidden="true"></span>';
     const fText = (c.footerText||'').trim() ? '<span class="idc-ftext">'+this.esc(c.footerText)+'</span>' : '';
-    const foot = '<div class="idc-f">'+fText+'<div class="idc-dir">'+signImg+'<div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director</div></div></div></div>';
+    const foot = '<div class="idc-f">'+fText+'<div class="idc-dir"><div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director</div></div>'+signImg+'</div></div>';
     return '<div class="idc d-'+design+(portrait?' portrait':'')+'" style="'+sty+'">'+hdr+mid+foot+'</div>';
   },  fitIdc(){
     try{
@@ -5063,10 +5148,11 @@ const AEH = {
   /* ----- designer UI (Settings → ID card designer) ----- */
   idcCtl(){
     return this.idDesignGalleryHtml()+'<h4 style="margin-top:0">1 · Move the parts — buttons only, no dragging</h4><div id="idcPosCtl">'+this.idcPosCtlHtml()+'</div>'+
-      '<h4>2 · Detail lines — alignment + colour</h4><div id="idcLineAlignList">'+this.idcLineAlignHtml()+'</div>'+
-      '<h4>3 · Colours — change any line colour</h4><div id="idcColourCtl">'+this.idcColourHtml()+'</div>'+
-      '<h4>4 · QR size — bigger is easier to scan</h4><div id="idcQrCtl">'+this.idcQrHtml()+'</div>'+
-      '<h4>5 · Add your own lines</h4><div id="idcAddLines">'+this.idcAddLinesHtml()+'</div>'+
+      '<h4>2 · Student details — click to choose what shows on the card</h4><div id="idcFieldCtl">'+this.idcFieldHtml()+'</div>'+
+      '<h4>3 · Detail lines — position, label colour, value colour, size</h4><div id="idcLineAlignList">'+this.idcLineAlignHtml()+'</div>'+
+      '<h4>4 · Colours — card colours</h4><div id="idcColourCtl">'+this.idcColourHtml()+'</div>'+
+      '<h4>5 · QR size — bigger is easier to scan</h4><div id="idcQrCtl">'+this.idcQrHtml()+'</div>'+
+      '<h4>6 · Add your own lines</h4><div id="idcAddLines">'+this.idcAddLinesHtml()+'</div>'+
       '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.idcPosReset()">↺ Reset positions</button><button class="btn outline" onclick="AEH.idcResetColours()">Reset colours</button><button class="btn gold" onclick="AEH.idcClassPrint()">🖨 Print / download class-wise</button><button class="btn outline" onclick="AEH.idcReset()">Reset to default design</button></div>';
   },
   // v46: per-block position buttons (Left / Centre / Right + Up / Middle /
@@ -5110,10 +5196,42 @@ const AEH = {
     this.idPreview();
   },  idPreview(){
     const box = document.getElementById('idPreview'); if(!box) return; const z = this._idZoom||1.25;
-    const sample = this.db.students.find(s=>s.id===this._idStu && s.status!=='archived') || this.activeStudents()[0] || {id:'X', name:'STUDENT NAME', admissionNo:'ADM-0001', cls:'IX', section:'A', roll:'12', batch:'Morning', father:'Father Name', dob:'2012-01-01', blood:'B+', mobile:'9000000000', village:'Village', district:'District'};
+    const sample = this.db.students.find(s=>s.id===this._idStu && s.status!=='archived') || this.activeStudents()[0] || {id:'X', name:'STUDENT NAME', admissionNo:'ADM-0001', cls:'IX', section:'A', roll:'12', batch:'Morning', father:'Father Name', mother:'Mother Name', guardian:'Guardian Name', dob:'2012-01-01', blood:'B+', gender:'Male', religion:'Religion', mobile:'9000000000', parentMobile:'9800000002', email:'student@example.com', monthlyFee:'500', village:'Village', district:'District'};
     box.innerHTML = '<div style="transform:scale('+z+');transform-origin:top left;width:max-content">'+this.idCardHTML(sample,'qrPrev')+'</div>';
     const card = box.querySelector('.idc'); if(card){ box.style.height = (card.offsetHeight*z+8)+'px'; box.style.width = (card.offsetWidth*z+8)+'px'; }
     setTimeout(()=>{ this.safeRenderQR('qrPrev', sample.admissionNo+'|'+sample.id); const m = box.querySelector('.idc-m'); const fit = document.getElementById('idFit'); if(m && fit){ const over = m.scrollHeight>m.clientHeight+2 || m.scrollWidth>m.clientWidth+2; fit.innerHTML = over ? '<b style="color:var(--danger)">⚠ Content does not fit this card — try another design or move a part with the position buttons.</b>' : '<span style="color:var(--success)">✓ Everything fits.</span>'; } },80);
+  },
+  // v52: field picker — click a chip to show/hide that student detail.
+  // Total enabled detail lines (fields + custom) are capped so the card fits.
+  idcFieldHtml(){
+    const c = this.db.settings.idCard;
+    const n = this.idEnabledLineCount(c); const cap = this.idLineCap();
+    return '<div class="idc-field-grid">'+this.idFieldDefs().map(f=>{
+      const on = !!c[f[1]];
+      return '<button type="button" class="idc-field-chip'+(on?' on':'')+'" aria-pressed="'+on+'" onclick="AEH.idcField(\''+f[0]+'\')">'+(on?'✓ ':'')+this.esc(f[2])+'</button>';
+    }).join('')+'</div><div class="muted-s">'+n+' of maximum '+cap+' detail lines are on (including your own added lines). Turn one off before turning another on when the maximum is reached.</div>';
+  },
+  idcField(key){
+    const def = this.idFieldDefs().find(f=>f[0]===key); if(!def) return;
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    if(!c[def[1]] && this.idEnabledLineCount(c) >= this.idLineCap()){
+      this.toast('Maximum '+this.idLineCap()+' detail lines fit on the card — turn one off first','err');
+      const box = document.getElementById('idcFieldCtl'); if(box) box.innerHTML = this.idcFieldHtml();
+      return;
+    }
+    c[def[1]] = !c[def[1]];
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    this.renderIdDesigner(document.getElementById('adminTools'));
+  },
+  // v52: per-line text size slider (6-11px saved; rendered size is fit-capped).
+  idcLineSize(key, v){
+    const n = Math.min(11, Math.max(6, Math.round((Number(v)||0)*2)/2)); if(!n) return;
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    if(!this.idLineKeys(c).some(k=>k.key===key)) return;
+    c.lineStyle = c.lineStyle || {}; c.lineStyle[key] = Object.assign({}, c.lineStyle[key], {size:n});
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    const lbl = document.getElementById('idcLineSizeVal-'+key); if(lbl) lbl.textContent = n+' px';
+    this.idPreview();
   },
   // v46: per-line alignment (Left / Centre / Right), one setting per line,
   // applied to every student card.
@@ -5130,11 +5248,16 @@ const AEH = {
     if(!keys.length) return '<div class="muted-s">No detail lines are turned on.</div>';
     const ec = this.idEffColours(c);
     return keys.map(k=>{
-      const col = (ec.lines && ec.lines[k.key]) || c.midText || '#1B2A41';
+      const ls = (c.lineStyle || {})[k.key] || {};
+      const legacy = ec.lines && ec.lines[k.key];
+      const lcol = ls.labelColor || legacy || ec.accent || '#C9A227';
+      const vcol = ls.valueColor || legacy || c.midText || '#1B2A41';
+      const size = ls.size || this.idEffDetail(c, keys.length);
       const isCustom = /^c\d+$/.test(k.key);
       const idx = isCustom ? Number(k.key.slice(1)) : -1;
-      return '<div class="idc-line-row"><span class="idc-line-lbl">'+this.esc(k.label)+'</span>'+['left','center','right'].map(a=>'<button type="button" class="idc-posbtn'+(la[k.key]===a?' on':'')+'" onclick="AEH.idcLineAlign(\''+k.key+'\',\''+a+'\')">'+a.charAt(0).toUpperCase()+a.slice(1)+'</button>').join('')+'<input type="color" value="'+col+'" oninput="AEH.idcLineColour(\''+k.key+'\',this.value)" title="Line colour" style="width:34px;height:28px;padding:0;border:1px solid #D0D7E2;border-radius:6px;cursor:pointer">'+(isCustom?'<button type="button" class="idc-delbtn" onclick="AEH.idcDelStuLine('+idx+')" title="Remove this line">✕</button>':'')+'</div>';
-    }).join('');
+      const colIn = (part,val,title)=>'<span class="idc-line-ctl">'+title+'<input type="color" value="'+val+'" oninput="AEH.idcLineColour(\''+k.key+'\',this.value,\''+part+'\')" title="'+title+' colour" style="width:32px;height:28px;padding:0;border:1px solid #D0D7E2;border-radius:6px;cursor:pointer"></span>';
+      return '<div class="idc-line-row"><span class="idc-line-lbl">'+this.esc(k.label)+'</span>'+['left','center','right'].map(a=>'<button type="button" class="idc-posbtn'+(la[k.key]===a?' on':'')+'" onclick="AEH.idcLineAlign(\''+k.key+'\',\''+a+'\')">'+a.charAt(0).toUpperCase()+a.slice(1)+'</button>').join('')+colIn('label',lcol,'Label')+colIn('value',vcol,'Value')+'<span class="idc-line-ctl">Size<input type="range" min="6" max="11" step="0.5" value="'+size+'" oninput="AEH.idcLineSize(\''+k.key+'\',this.value)" title="Line text size" style="width:90px"><b id="idcLineSizeVal-'+k.key+'">'+size+' px</b></span>'+(isCustom?'<button type="button" class="idc-delbtn" onclick="AEH.idcDelStuLine('+idx+')" title="Remove this line">✕</button>':'')+'</div>';
+    }).join('')+'<div class="muted-s">Label and value colours are separate. Size saves per line; with many lines on, the card automatically keeps the text small enough to fit.</div>';
   },  idcRenderLineList(){
     const box = document.getElementById('idcLineAlignList'); if(!box) return;
     box.innerHTML = this.idcLineAlignHtml();
@@ -5156,15 +5279,20 @@ const AEH = {
   idcResetColours(){
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     c.colours = {};
+    Object.keys(c.lineStyle || {}).forEach(k=>{ delete c.lineStyle[k].labelColor; delete c.lineStyle[k].valueColor; });
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
     this.toast('Colours reset to the design defaults','ok');
   },
-  idcLineColour(key, v){
+  idcLineColour(key, v, part){
     if(!/^#[0-9a-fA-F]{6}$/.test(String(v||''))) return;
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     if(!this.idLineKeys(c).some(k=>k.key===key)) return;
-    c.colours = c.colours || {}; c.colours.lines = c.colours.lines || {}; c.colours.lines[key] = String(v);
+    c.lineStyle = c.lineStyle || {}; c.lineStyle[key] = Object.assign({}, c.lineStyle[key]);
+    if(part === 'label') c.lineStyle[key].labelColor = String(v);
+    else if(part === 'value') c.lineStyle[key].valueColor = String(v);
+    else { c.lineStyle[key].labelColor = String(v); c.lineStyle[key].valueColor = String(v);
+      c.colours = c.colours || {}; c.colours.lines = c.colours.lines || {}; c.colours.lines[key] = String(v); }
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.idPreview();
   },
@@ -5231,6 +5359,7 @@ const AEH = {
     if(!label || !text){ this.toast('Type a label and a value first','err'); return; }
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     if((c.custom||[]).length >= 4){ this.toast('Maximum 4 student lines','err'); return; }
+    if(this.idEnabledLineCount(c) >= this.idLineCap()){ this.toast('Maximum '+this.idLineCap()+' detail lines fit on the card — turn one off first','err'); return; }
     c.custom = (c.custom||[]).concat([{label:label, src:'text', text:text, on:true}]);
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
@@ -5243,6 +5372,7 @@ const AEH = {
     const remap = (map)=>{ const out = {}; if(!map) return out; c.custom.forEach((x,j)=>{ const oi = j < i ? j : j+1; const v = map['c'+oi]; if(v != null) out['c'+j] = v; }); return out; };
     if(c.align && c.align.lines) c.align.lines = remap(c.align.lines);
     if(c.colours && c.colours.lines) c.colours.lines = remap(c.colours.lines);
+    if(c.lineStyle) c.lineStyle = remap(c.lineStyle);
     c.custom.splice(i, 1);
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
@@ -5280,7 +5410,7 @@ const AEH = {
     c.headColor = d.head; c.footColor = d.foot; c.midColor = d.mid; c.accent = d.accent;
     c.headText = d.headText; c.footText = d.footText; c.midText = d.midText;
     c.schoolSize = d.schoolSize; c.nameSize = d.nameSize; c.detailSize = d.detailSize;
-    c.photoShape = d.photoShape; c.pos = {}; c.qrSize = 0; c.colours = {};
+    c.photoShape = d.photoShape; c.pos = {}; c.qrSize = 0; c.colours = {}; Object.keys(c.lineStyle || {}).forEach(k=>{ delete c.lineStyle[k].labelColor; delete c.lineStyle[k].valueColor; });
     c.align = {name:'center', details:d.detailsAlign, lines:{}};
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
@@ -7473,7 +7603,7 @@ const AEH = {
         primaryColor:'#0B2545', secondaryColor:'#C9A227', logo:'', signature:'', paymentQR:'', youtubePrivacyMode:true,
         heroHeading:'Quality education, guided with care',
         heroDesc:'Admissions, attendance, fees, notices and student records — all managed in one place for AL AMEEN EDU HELP students, staff and parents.',
-        dirName:'Mahamudul Hasan Asif', dirDesg:'Founder & Director',
+        dirName:'Mahamudul Hasan Shaik', dirDesg:'Founder & Director',
         dirMsg:'Welcome to AL AMEEN EDU HELP. Since 2019 we have worked to give every student access to structured, caring and modern education.'
       },
       students:[
