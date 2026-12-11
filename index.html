@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v49 (ID Card Design Fix)</title>
+<title>AL AMEEN EDU HELP — v50 (ID Card Session Removed, Director Centred)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -527,6 +527,15 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-row span{opacity:1}
 .idc-row .idc-lbl{opacity:1;color:var(--lc,var(--ac));font-weight:800;font-size:.92em;letter-spacing:.05em;text-transform:uppercase}
 .idc-row .idc-val{color:var(--lc,var(--mt));font-weight:800}
+/* ---- v50: director block centred — signature centred above the name,
+   name in the middle of the footer, Director label centred below it.
+   Signature space trimmed so the taller stack still fits the card. ---- */
+.idc-f{gap:.5mm;padding-top:1.6mm}
+.idc-dir{flex-direction:column;align-items:center;justify-content:center;gap:.4mm;text-align:center;width:100%}
+.idc-dirmeta{text-align:center}
+.idc-signline{height:1.6mm}
+.idc-sign{height:3.8mm}
+
 
 
 /* ---- student portal ---- */
@@ -4791,7 +4800,7 @@ const AEH = {
      ===================================================================== */
   idDefaults(){
     return {preset:'cr80p', w:55, h:85, design:'d1', headColor:'#0B2545', midColor:'#FFFFFF', footColor:'#0B2545', headText:'#FFFFFF', midText:'#1B2A41', footText:'#FFFFFF', accent:'#C9A227',
-      schoolSize:12, nameSize:13, detailSize:8, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:false, showSession:true,
+      schoolSize:12, nameSize:13, detailSize:8, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:false, showSession:false,
       photo:true, photoShape:'rounded', qrShow:true,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:false, fDob:false, fBlood:false, fMobile:false, fAddress:false,
       footerText:'Scan QR for attendance', custom:[], customInst:[], qrSize:0, colours:{},
@@ -4966,7 +4975,6 @@ const AEH = {
     // split / stripe / dark / side / center / rule / panel). The old glossy
     // highlighted name box is gone. Header parts still obey their toggles.
     const hMeta = [];
-    if(c.showSession && st.session) hMeta.push('<span class="idc-hmeta-i">Session '+this.esc(st.session)+'</span>');
     if(c.hUdise && (st.udise||st.regNo)) hMeta.push('<span class="idc-hmeta-i">'+(st.udise?'UDISE: '+this.esc(st.udise):'')+(st.udise&&st.regNo?' \u00b7 ':'')+(st.regNo?'Reg: '+this.esc(st.regNo):'')+'</span>');
     if(c.hPhone && st.phone) hMeta.push('<span class="idc-hphone">Ph: '+this.esc(st.phone)+'</span>');
     const hTop = (c.hLogo || c.hName || (c.hType && st.tagline)) ? '<div class="idc-htop">'+(c.hLogo?'<div class="idc-logo">'+logo+'</div>':'')+'<div class="idc-hname">'+(c.hName?'<div class="idc-school" style="font-size:'+d.schoolSize+'px">'+this.esc(st.instName)+'</div>':'')+(c.hType && st.tagline?'<div class="idc-tag">'+this.esc(st.tagline)+'</div>':'')+'</div></div>' : '';
