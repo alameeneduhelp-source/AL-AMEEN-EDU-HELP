@@ -336,8 +336,20 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/MBn4yFAz5ig (public on YouTube, embedded in the app)
   - Class X English, **Voice Change: Advanced** —
     https://youtu.be/xcQdOTZuFL8 (public on YouTube, embedded in the app)
-  Class X English chapters 1–3 are embedded; chapters 4–12 remain.
-  That is 74 embedded chapter videos in total.
+  - Class X English, **Narration Change: Advanced** —
+    https://youtu.be/7KCElCamEOM (public on YouTube, embedded in the app)
+  - Class X English, **Transformation: Degrees, Too-To and Joining-Splitting** —
+    https://youtu.be/pIu6hRi-bcU (public on YouTube, embedded in the app)
+  - Class X English, **Clauses and Sentence Transformation** —
+    https://youtu.be/qmLr2jQ4Lhc (public on YouTube, embedded in the app)
+  - Class X English, **Paragraph Writing** —
+    https://youtu.be/wGV4modu6kI (public on YouTube, embedded in the app)
+  - Class X English, **Letter Writing: Official and Editorial** —
+    https://youtu.be/3VaZkXJdZI4 (public on YouTube, embedded in the app)
+  - Class X English, **Notice and Newspaper Report Writing** —
+    https://youtu.be/BXNqOtIb3zs (public on YouTube, embedded in the app)
+  Class X English chapters 1–9 are embedded; chapters 10–12 remain.
+  That is 80 embedded chapter videos in total.
   Chapter videos are published public on YouTube and embedded inside the
   app; only one sample video plus its 3D interactive note shows outside
   the app. As more chapter videos are made, upload public, add their
