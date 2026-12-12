@@ -40,6 +40,9 @@ chapterLibraryData(){ return {
   textbook text).
 - Model types: `atom`, `orbit`, `cell`, `globe`, `prism`, `circuit`,
   `molecule`, `dna`, `wave`, `cube`. Unknown types fall back to a sphere.
+- Optional `videoId` (alias `youtubeId`): YouTube ID of the published
+  chapter video; when set, the chapter plays that video inside the app
+  (see "Published chapter videos" below).
 
 ## Adding chapters (next batches)
 
@@ -135,3 +138,22 @@ the feature works offline inside the single `index.html`.
   graph, triangle & circle, map skills, transverse wave, and a
   writing/grammar map. Labels are large for phones, in English with
   Bengali terms where helpful.
+
+## Published chapter videos (in-app YouTube playback)
+
+- A chapter entry may carry an optional `videoId` (alias `youtubeId`)
+  field with the YouTube video ID of the published chapter video class,
+  e.g. `{ "t": "Light", "m": "prism", "n": [...], "videoId": "lsqAY-XDJes" }`.
+- When `videoId` is present, the chapter detail shows a responsive
+  16:9 embedded player (`youtube-nocookie.com/embed/<videoId>`) labelled
+  **Chapter Video Class / ভিডিও ক্লাস**, after the notes and diagram
+  section and before the 3D model, plus a "Watch on YouTube" link to
+  `https://youtu.be/<videoId>`. Students can watch the full class inside
+  the app. The animated lesson stays below, relabelled
+  **Quick Revision — Animated Lesson**.
+- Chapters without `videoId` are unchanged: animated video lesson plus a
+  YouTube search link for the chapter.
+- First published video: Class X Physical Science, **Light** —
+  https://youtu.be/lsqAY-XDJes (Al Ameen Edu Help channel). As more
+  chapter videos are published, add their `videoId` to the matching
+  chapter entry in `chapterLibraryData()`.
