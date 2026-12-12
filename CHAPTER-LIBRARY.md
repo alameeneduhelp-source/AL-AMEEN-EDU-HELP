@@ -235,8 +235,14 @@ the feature works offline inside the single `index.html`.
   - Class X Mathematics, **Theorems Related to Tangent of a
     Circle** — https://youtu.be/Iqp516LEXjI (unlisted, app students
     only)
-  That is 33 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 31 unlisted app-only videos.
+  - Class X Mathematics, **Right Circular Cone** —
+    https://youtu.be/pujENxgm7Sc (unlisted, app students only)
+  - Class X Mathematics, **Construction: Tangent to a Circle** —
+    https://youtu.be/4d7svY07c3c (unlisted, app students only)
+  - Class X Mathematics, **Similarity** —
+    https://youtu.be/3ZU8XnqG-Sk (unlisted, app students only)
+  That is 36 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 34 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
