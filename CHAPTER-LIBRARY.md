@@ -250,8 +250,23 @@ the feature works offline inside the single `index.html`.
   - Class X Mathematics, **Construction: Determination of Mean
     Proportional** — https://youtu.be/MzasmXa1_T8 (unlisted, app
     students only)
-  That is 39 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 37 unlisted app-only videos.
+  - Class X Mathematics, **Pythagoras Theorem** —
+    https://youtu.be/Zu_dmNbBeys (unlisted, app students only)
+  - Class X Mathematics, **Trigonometric Ratios and Trigonometric
+    Identities** — https://youtu.be/k3IAfkrx3Po (unlisted, app students
+    only)
+  - Class X Mathematics, **Trigonometric Ratios of Complementary
+    Angles** — https://youtu.be/JEA0pl4f6Hc (unlisted, app students
+    only)
+  - Class X Mathematics, **Application of Trigonometric Ratios:
+    Heights and Distances** — https://youtu.be/fDQQ7YLIgAs (unlisted,
+    app students only)
+  - Class X Mathematics, **Statistics: Mean, Median, Ogive, Mode** —
+    https://youtu.be/PF1H5e5vnao (unlisted, app students only)
+  Class X Mathematics is now complete: all 26 chapters have embedded
+  videos.
+  That is 44 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 42 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
