@@ -277,10 +277,21 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/4gDYlPBcRsc (unlisted, app students only)
   - Class X History, **Peasant, Working Class and Left Movements in 20th Century India** —
     https://youtu.be/XLbOHY4H2_0 (unlisted, app students only)
-  Class X History chapters 1–6 now have embedded videos in WBBSE
-  chapter order (chapters 7–8 pending).
-  That is 50 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 48 unlisted app-only videos.
+  - Class X History, **Movements Organized by Women, Students and
+    Marginal People in 20th Century India** —
+    https://youtu.be/XizEnLqMuBA (unlisted, app students only)
+  - Class X History, **Post-Colonial India: Second Half of the 20th
+    Century (1947-1964)** — https://youtu.be/jjnP91yq4TU (unlisted, app
+    students only)
+  Class X History is now complete: all 8 chapters have embedded videos
+  in WBBSE chapter order.
+  - Class X Geography, **Exogenetic Processes and Resultant
+    Landforms** — https://youtu.be/t2f-r0u7ivs (unlisted, app students
+    only)
+  Class X Geography chapter 1 now has an embedded video (chapters 2–7
+  pending).
+  That is 53 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 51 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
