@@ -201,8 +201,14 @@ the feature works offline inside the single `index.html`.
   - Also on the channel (playlist only, not a chapter embed): Class X
     Life Science **Full Revision** — https://youtu.be/JlEpD24U1E4
     (unlisted, in the Class X Life Science playlist).
-  That is 18 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 16 unlisted app-only videos.
+  - Class X Mathematics, **Quadratic Equations in One Variable** —
+    https://youtu.be/ZaoiA9NhJhA (unlisted, app students only)
+  - Class X Mathematics, **Simple Interest** —
+    https://youtu.be/Bu9lDzzuj1g (unlisted, app students only)
+  - Class X Mathematics, **Theorems Related to Circle** —
+    https://youtu.be/5bt-t24TReM (unlisted, app students only)
+  That is 21 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 19 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
