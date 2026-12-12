@@ -220,8 +220,23 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/Zf_gkyPCUS0 (unlisted, app students only)
   - Class X Mathematics, **Quadratic Surds** —
     https://youtu.be/9oudjV5NGoU (unlisted, app students only)
-  That is 27 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 25 unlisted app-only videos.
+  - Class X Mathematics, **Theorems Related to Cyclic
+    Quadrilaterals** — https://youtu.be/8061W7Sm2sQ (unlisted, app
+    students only)
+  - Class X Mathematics, **Construction: Circumcircle and Incircle
+    of a Triangle** — https://youtu.be/ybXvVVXr59Q (unlisted, app
+    students only)
+  - Class X Mathematics, **Sphere** —
+    https://youtu.be/seVA-uv3h7U (unlisted, app students only)
+  - Class X Mathematics, **Variation** —
+    https://youtu.be/MJ2LXJAR-UA (unlisted, app students only)
+  - Class X Mathematics, **Partnership Business** —
+    https://youtu.be/MAFLk3B8R0U (unlisted, app students only)
+  - Class X Mathematics, **Theorems Related to Tangent of a
+    Circle** — https://youtu.be/Iqp516LEXjI (unlisted, app students
+    only)
+  That is 33 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 31 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
