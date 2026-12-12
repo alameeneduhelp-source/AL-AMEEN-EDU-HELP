@@ -50,10 +50,11 @@ chapterLibraryData(){ return {
 3. Pick the closest model type for the chapter.
 4. Reload the page: select the class/subject and open the chapter.
    Check the notes, drag the model, and play the video lesson.
-5. Bengali and English (all classes), Class V–VIII Mathematics and
-   Class V–VI History/Geography are planned for later batches.
+5. Bengali and English for Classes V–VIII are planned for a later
+   batch. Class IX–X Bengali/English entries cover grammar, writing
+   skills and literature-answering technique (no textbook text copied).
 
-## Current coverage (batches 1–3, 202 chapters)
+## Current coverage (batches 1–4, 367 chapters)
 
 - Class X Physical Science — 13 chapters
 - Class X Life Science — 5 chapters
@@ -76,6 +77,17 @@ chapterLibraryData(){ return {
   7 under Physical Science and 5 under Life Science
 - Class V Science (Amader Paribesh) — 11 chapters, under the single
   "Science" selector for Class V
+- Class V Mathematics — 12 topics (Amar Ganit); Class VI Mathematics
+  — 26 chapters, Class VII Mathematics — 22 chapters, Class VIII
+  Mathematics — 23 chapters (Ganit Prabha)
+- Class V History — 6 topics and Class V Geography — 6 topics, drawn
+  from Amader Paribesh (Science-History-Geography)
+- Class VI History — 9 chapters (Atit O Aitihya); Class VI Geography
+  — 11 chapters (Amader Prithibi)
+- Class IX Bengali — 13 entries and Class X Bengali — 12 entries
+  (grammar, writing, literature-answering skills)
+- Class IX English — 13 entries and Class X English — 12 entries
+  (grammar, writing, comprehension skills)
 
 Note: in Classes VI–VIII the board subject is the single
 "Paribesh o Bigyan" (Environment and Science); its chapters are split
