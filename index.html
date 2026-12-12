@@ -1126,6 +1126,32 @@ body.printing .install-bar{display:none!important}
     <div class="grid c3" id="programsGrid"></div>
   </div>
 
+  <div class="container" id="sampleClass">
+    <h2>🎬 Sample Video Class + 🧊 3D Interactive Note — Class X Physical Science: আলো (Light)</h2>
+    <p style="color:var(--muted);max-width:660px">বাইরে শুধু এই একটি chapter-এর sample video আর 3D interactive note। বাকি সব class, subject ও chapter-এর Video Class, Materials/PDF আর Online Exam student / teacher login-এর ভিতরে পরপর সাজানো আছে।</p>
+    <div class="card" style="max-width:760px">
+      <div style="position:relative;padding-top:56.25%;background:#0B2545;border-radius:12px;overflow:hidden">
+        <iframe title="Sample Video Class — Class X Light" src="https://www.youtube-nocookie.com/embed/jeshIKLS5ho" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+      </div>
+      <div id="sample3dNote">
+        <h3 style="margin:18px 0 6px">🧊 Sample 3D Interactive Note — আলো (Light)</h3>
+        <p class="muted-s" style="margin:0 0 8px">একই অধ্যায়ের sample note: নিচের 3D prism model-টা আঙুল / mouse দিয়ে টেনে ঘোরাও (drag to rotate), তারপর notes আর diagram-এর ধাপগুলো পড়ো।</p>
+        <div class="clib-stage" id="sampleStage"><canvas id="sampleCanvas" width="520" height="300" aria-label="Interactive 3D prism model for Light chapter sample note"></canvas><span class="clib-hint">Drag to rotate · Prism and light model</span></div>
+        <h4 style="margin:14px 0 4px">📝 Sample Class Notes — Light</h4>
+        <ul class="clib-notes">
+          <li>Reflection: angle of incidence = angle of reflection. A plane mirror forms a virtual, erect, laterally inverted image.</li>
+          <li>Refraction is the bending of light when it passes from one medium to another, because its speed changes.</li>
+          <li>A convex lens converges light rays and can form real images; a concave lens diverges rays and forms virtual images.</li>
+          <li>Lens formula: 1/f = 1/v - 1/u, and magnification m = v/u. Keep the sign convention carefully.</li>
+          <li>A prism splits white light into seven colours (dispersion) because each colour bends by a different amount.</li>
+          <li>The human eye forms a real, inverted image on the retina; spectacles correct short-sight and long-sight.</li>
+        </ul>
+        <div id="sampleDiagram"></div>
+        <p class="muted-s" style="margin:10px 0 0">বাইরে শুধু এই একটি chapter-এর sample video + 3D interactive note। বাকি সব chapter student / teacher login-এর ভিতরে।</p>
+      </div>
+    </div>
+  </div>
+
   <div id="learn3dSlot"></div>
   <div class="container" id="learn3d" style="display:none">
     <h2>📚 Study Material &amp; 3D Interactive Learning — WBBSE Board · Class V to X</h2>
@@ -3290,9 +3316,9 @@ const AEH = {
   resumeExam(examId){ this._pendingExamId = examId; this.beginExam(true); },
   beginExam(skipAgree){
     if(this._beginBusy) return; this._beginBusy = true; setTimeout(()=>{ this._beginBusy=false; }, 900);
-    const stu = this.currentStudent(); const examId = this._pendingExamId; if(!stu) return;
+    const stu = this.currentStudent(); const examId = this._pendingExamId; if(!stu){ this.toast('Student login করে আবার exam শুরু করুন।','err'); return; } if(!examId){ this.toast('Exam বেছে নিয়ে আবার শুরু করুন।','err'); return; }
     const ex = this.db.exams.find(x=>x.id===examId);
-    let attempt = this.db.examAttempts.find(a=>a.examId===examId && a.studentId===stu.id && !a.submittedAt);
+    let attempt = this.db.examAttempts.find(a=>a.examId===examId && String(a.studentId)===String(stu.id) && !a.submittedAt);
     if(attempt){
       const dl = this.deadlineMs(attempt);
       if(dl!=null && Date.now()>=dl){
@@ -3452,7 +3478,7 @@ const AEH = {
   showExamResult(attempt){
     this._activeAttemptId = attempt.id; this._takingActive = false;
     const snap = this.snapOf(attempt);
-    const stu = this.db.students.find(s=>s.id===attempt.studentId) || {name:'-', admissionNo:'', cls:'', board:''};
+    const stu = this.db.students.find(s=>String(s.id)===String(attempt.studentId)) || {name:'-', admissionNo:'', cls:'', board:''};
     this.applyExamLang(snap); this.examShowPane('examResultPane');
     const st = this.db.settings;
     document.getElementById('resultPrintHead').innerHTML = '<div style="text-align:center;margin-bottom:10px"><b style="font-size:17px;color:var(--navy)">'+this.esc(st.instName)+'</b><div style="font-size:12px;color:var(--muted)">'+this.esc(st.tagline||'')+'</div><div style="font-weight:700;margin-top:6px">'+this.t('finalResult')+'</div></div>';
@@ -3640,10 +3666,10 @@ const AEH = {
   },
   examVisibleTo(stu, ex){
     if(!stu || !ex || ex.deletedAt || ex.status!=='Published') return false;
-    if(ex.cls && ex.cls!==stu.cls) return false;
-    if(ex.board && ex.board!==(stu.board||'')) return false;
-    if(ex.batch && (stu.batch||'').toLowerCase()!==String(ex.batch).toLowerCase()) return false;
-    if(Array.isArray(ex.studentIds) && ex.studentIds.length && !ex.studentIds.includes(stu.id)) return false;
+    if(ex.cls && this.pexNormCls(ex.cls)!==this.pexNormCls(stu.cls)) return false;
+    if(ex.board && String(ex.board).trim().toUpperCase()!==String(stu.board||'').trim().toUpperCase()) return false;
+    if(ex.batch && String(stu.batch||'').trim().toLowerCase()!==String(ex.batch).trim().toLowerCase()) return false;
+    if(Array.isArray(ex.studentIds) && ex.studentIds.length && !ex.studentIds.some(id=>String(id)===String(stu.id))) return false;
     return true;
   },
   startProblems(stu, ex){
@@ -4571,8 +4597,8 @@ const AEH = {
     return bad.length ? ['Not yet approved: '+bad.join(', ')+' — review and Approve these questions first'] : [];
   },
   examState(stu, ex){
-    const done = this.db.examAttempts.filter(a=>a.examId===ex.id && a.studentId===stu.id && a.submittedAt).sort((a,b)=>a.submittedAt.localeCompare(b.submittedAt));
-    const inprog = this.db.examAttempts.find(a=>a.examId===ex.id && a.studentId===stu.id && !a.submittedAt) || null;
+    const done = this.db.examAttempts.filter(a=>a.examId===ex.id && String(a.studentId)===String(stu.id) && a.submittedAt).sort((a,b)=>a.submittedAt.localeCompare(b.submittedAt));
+    const inprog = this.db.examAttempts.find(a=>a.examId===ex.id && String(a.studentId)===String(stu.id) && !a.submittedAt) || null;
     const max = Number(ex.maxAttempts==null ? 1 : ex.maxAttempts);
     const now = Date.now();
     const opens = ex.startAt ? new Date(ex.startAt).getTime() : null, closes = ex.endAt ? new Date(ex.endAt).getTime() : null;
@@ -8115,19 +8141,21 @@ const AEH = {
       cls:src.cls, subject:src.subject, duration:15,
       questions:src.questions.map(()=>({marks:1}))}));
     const shown = cls==='All' ? all : all.filter(ex=>this.pexNormCls(ex.cls)===cls);
-    const loggedIn = !!(this.db && this.db.session && this.db.session.role==='student');
+    const loggedIn = !!(this.db && this.db.session && this.db.session.role==='student'); const staffPreview = !!(this.db && this.db.session && (this.db.session.role==='admin' || this.db.session.role==='staff'));
     list.innerHTML = shown.length ? shown.map(ex=>'<div class="course-card" style="cursor:default"><h4>'+this.esc(ex.name)+'</h4>'+
       '<div class="tags"><span class="badge blue">Class '+this.esc(ex.cls)+'</span><span class="badge gold">'+this.esc(ex.subject)+'</span></div>'+
       '<p style="font-size:12px;color:var(--muted)">'+ex.questions.length+' questions \u00b7 '+ex.duration+' minutes \u00b7 '+this.examTotalMarks(ex)+' marks \u00b7 No negative marking \u00b7 Practice as many times as you like</p>'+
-      '<button type="button" class="btn gold" onclick="AEH.practiceExamStart(\''+ex.id+'\')">'+(loggedIn?'\u25b6 Start Exam':'🔑 Login &amp; Start')+'</button></div>').join('')
+      '<button type="button" class="btn gold" onclick="AEH.practiceExamStart(\''+ex.id+'\')">'+(loggedIn?'\u25b6 Start Exam':(staffPreview?'👁 Preview Exam':'🔑 Login &amp; Start'))+'</button></div>').join('')
       : '<div class="empty">No practice exams for this class yet.</div>';
   },
   practiceExamStart(id){
+    if(this.db && Array.isArray(this.db.exams) && !this.db.exams.some(x=>x.id===id)) this.seedPracticeExams(this.db);
     const ex = this.db && Array.isArray(this.db.exams) ? this.db.exams.find(x=>x.id===id) : null;
     if(!ex){ this.toast('This exam is unavailable','err'); return; }
     const s = this.db.session;
+    if(s && (s.role==='admin' || s.role==='staff')){ this.toast('Exam preview: student login করলেই exam দেওয়া যাবে।','ok'); return; }
     if(s && s.role==='student'){
-      const stu = (this.db.students||[]).find(x=>x.id===s.id);
+      const stu = (this.db.students||[]).find(x=>String(x.id)===String(s.id));
       if(stu){
         if(this.pexNormCls(stu.cls)!==this.pexNormCls(ex.cls)){ this.toast('This exam is for Class '+this.pexNormCls(ex.cls)+'. Your class is '+stu.cls+' \u2014 please choose a Class '+stu.cls+' exam.','err'); return; }
         this.enterStudent(stu); this.showStudentView('exams'); this.openExamInstructions(id); return;
@@ -8142,6 +8170,50 @@ const AEH = {
   studyAccess(){ const s = this.db && this.db.session; return !!(s && ['student','admin','staff'].includes(s.role)); },
   studentLoginPrompt(){ this.openLoginModal(); try{ this.setLoginRole('student'); }catch(err){} },
   adminLoginPrompt(){ if(this.studyAccess() && this.db.session.role!=='student'){ this.openStudyMaterial(); return; } this.openLoginModal(); try{ this.setLoginRole('admin'); }catch(err){} },
+  renderSample3dNote(){
+    const box=document.getElementById('sampleDiagram');
+    if(box && !box.dataset.done){
+      try{
+        const data=this.chapterLibraryData();
+        const list=(data && data.X && data.X['Physical Science']) || [];
+        const c=list.find(x=>x && x.t==='Light') || {t:'Light',m:'prism',n:[]};
+        box.innerHTML=this.clibDiagramHtml(c,'Physical Science');
+      }catch(err){ box.innerHTML=''; }
+      box.dataset.done='1';
+    }
+    this.startSampleModel();
+  },
+  startSampleModel(){
+    const canvas=document.getElementById('sampleCanvas'); const stage=document.getElementById('sampleStage');
+    if(!canvas || !stage || !canvas.getContext || stage.dataset.started) return;
+    stage.dataset.started='1';
+    const ctx=canvas.getContext('2d');
+    let rx=-0.45, ry=0.6, drag=false, lx=0, ly=0;
+    stage.onpointerdown=e=>{ drag=true; lx=e.clientX; ly=e.clientY; try{ stage.setPointerCapture(e.pointerId); }catch(_){} };
+    stage.onpointermove=e=>{ if(!drag) return; ry+=(e.clientX-lx)*0.012; rx+=(e.clientY-ly)*0.012; rx=Math.max(-1.4,Math.min(1.4,rx)); lx=e.clientX; ly=e.clientY; };
+    stage.onpointerup=stage.onpointercancel=()=>{ drag=false; };
+    const proj=(x,y,z)=>{
+      const cy=Math.cos(ry), sy=Math.sin(ry), cx=Math.cos(rx), sx=Math.sin(rx);
+      const x1=x*cy+z*sy, z1=-x*sy+z*cy;
+      const y1=y*cx-z1*sx, z2=y*sx+z1*cx;
+      const sc=105*(1+z2*0.10);
+      return [canvas.width/2+x1*sc, canvas.height/2+y1*sc];
+    };
+    const line=(a,b,color,w)=>{ const p=proj(a[0],a[1],a[2]), q=proj(b[0],b[1],b[2]); ctx.strokeStyle=color; ctx.lineWidth=w||2; ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke(); };
+    const draw=()=>{
+      if(!document.getElementById('sampleCanvas')){ stage.dataset.started=''; return; }
+      if(!drag) ry+=0.006;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const a=[-0.9,-0.8,-0.8],b=[0.9,-0.8,-0.8],c=[0,0.85,-0.8],d=[-0.9,-0.8,0.8],e=[0.9,-0.8,0.8],f=[0,0.85,0.8];
+      [[a,b],[b,c],[c,a],[d,e],[e,f],[f,d],[a,d],[b,e],[c,f]].forEach(x=>line(x[0],x[1],'#A5F3FC',2.5));
+      line([-1.9,0.35,0],[-0.25,0.1,0],'#FFFFFF',3);
+      ['#F87171','#FB923C','#FACC15','#4ADE80','#38BDF8','#A78BFA'].forEach((col,i)=>line([0.25,0,0],[1.9,-0.55+i*0.2,0],col,3));
+      ctx.fillStyle='#FFFFFF'; ctx.font='bold 15px sans-serif'; ctx.fillText('White light',18,92);
+      ctx.fillText('VIBGYOR',canvas.width-92,canvas.height-28);
+      requestAnimationFrame(draw);
+    };
+    draw();
+  },
   openStudyMaterial(){
     const s = this.db && this.db.session;
     if(s && s.role==='student'){ const stu=(this.db.students||[]).find(x=>String(x.id)===String(s.id)); if(stu){ this.enterStudent(stu); this.showStudentView('library'); return; } }
@@ -8748,6 +8820,7 @@ const AEH = {
     draw();
   },
   renderPublicExtras(){
+    try{ this.renderSample3dNote(); }catch(err){}
     const st = this.db.settings; const pg = document.getElementById('programsGrid');
     if(pg){ const items = this.csvList(st.classesOffered).length ? this.csvList(st.classesOffered) : CLASSES.map(c=>'Class '+c); pg.innerHTML = items.slice(0,12).map(p=>'<div class="card prog"><b>'+this.esc(p)+'</b></div>').join(''); }
     const ci = document.getElementById('contactInfo');
