@@ -288,10 +288,16 @@ the feature works offline inside the single `index.html`.
   - Class X Geography, **Exogenetic Processes and Resultant
     Landforms** — https://youtu.be/t2f-r0u7ivs (unlisted, app students
     only)
-  Class X Geography chapter 1 now has an embedded video (chapters 2–7
+  - Class X Geography, **Atmosphere** —
+    https://youtu.be/HiXkDN4j2EU (unlisted, app students only)
+  - Class X Geography, **Hydrosphere** —
+    https://youtu.be/TJIiQG86UyE (unlisted, app students only)
+  - Class X Geography, **Waste Management** —
+    https://youtu.be/pf2oMtrcEDA (unlisted, app students only)
+  Class X Geography chapters 1–4 now have embedded videos (chapters 5–7
   pending).
-  That is 53 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 51 unlisted app-only videos.
+  That is 56 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 54 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
