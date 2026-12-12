@@ -310,8 +310,14 @@ the feature works offline inside the single `index.html`.
   - Class X Bengali, **Bakya: Types and Transformation (বাক্য)** —
     https://youtu.be/X9EKQETroEg (public on YouTube, embedded in the
     app)
-  Class X Bengali chapters 1–3 are embedded; chapters 4–12 remain.
-  That is 62 embedded chapter videos in total.
+  - Class X Bengali, **Bachya Paribartan (বাচ্য পরিবর্তন)** —
+    https://youtu.be/l37Egvdtp6w (public on YouTube, embedded in the app)
+  - Class X Bengali, **Sandhi and Shabda Gathan Revision** —
+    https://youtu.be/s-gZDPAJeFI (public on YouTube, embedded in the app)
+  - Class X Bengali, **Prabandha Rachana (প্রবন্ধ রচনা)** —
+    https://youtu.be/ViCN1_GXqv4 (public on YouTube, embedded in the app)
+  Class X Bengali chapters 1–6 are embedded; chapters 7–12 remain.
+  That is 65 embedded chapter videos in total.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
