@@ -191,8 +191,18 @@ the feature works offline inside the single `index.html`.
     Organisms** — https://youtu.be/eEqAj5fgjIc (unlisted, app students only)
   - Class X Life Science, **Heredity and Common Genetic Diseases** —
     https://youtu.be/k0lblgMO_fk (unlisted, app students only)
-  That is 16 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 14 unlisted app-only videos.
+  - Class X Life Science, **Evolution and Adaptation** —
+    https://youtu.be/W646dOWRjR8 (unlisted, app students only)
+  - Class X Life Science, **Environment, Its Resources and Their
+    Conservation** — https://youtu.be/OWHKphfrpuw (unlisted, app
+    students only)
+    Class X Life Science is now complete: all 5 chapters have embedded
+    videos in WBBSE chapter order.
+  - Also on the channel (playlist only, not a chapter embed): Class X
+    Life Science **Full Revision** — https://youtu.be/JlEpD24U1E4
+    (unlisted, in the Class X Life Science playlist).
+  That is 18 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 16 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
