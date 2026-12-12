@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v58 (Fees Card Exact Design)</title>
+<title>AL AMEEN EDU HELP — v59 (Mobile Perfect, Smooth)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -929,6 +929,65 @@ body.printing .install-bar{display:none!important}
 .idc-many .idc-fbox.fb-ribbon{padding:.24mm 4.2mm}
 .idc-many .idc-fbox.fb-framed{padding:.36mm 3mm}
 </style>
+</style>
+
+<style id="v59mobile">
+/* ===== v59 mobile perfection: everything fits one screen width, smooth ===== */
+@media screen and (max-width:640px){
+  html,body{overflow-x:hidden;max-width:100%}
+  body{-webkit-tap-highlight-color:transparent}
+  button,a,input,select,textarea,label{touch-action:manipulation}
+  img,video,iframe{max-width:100%}
+  .idc img,.fc-card img{max-width:none}
+  iframe{width:100%}
+  pre,code{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  input[type=text],input[type=search],input[type=tel],input[type=email],input[type=number],input[type=date],input[type=month],select,textarea{max-width:100%;font-size:16px}
+  .modal{max-width:calc(100vw - 20px);padding:16px 14px}
+  .modal-bg{padding:10px}
+  /* tables become stacked cards: no sideways drag, every column visible */
+  .tablewrap{overflow-x:visible}
+  table{display:block;width:100%}
+  #printArea table,.fc-card table,.idc table,.doc-page table,#modalAdmission table{display:table;width:100%}
+  #printArea thead,.fc-card thead,.idc thead,.doc-page thead,#modalAdmission thead{display:table-header-group}
+  #printArea tbody,.fc-card tbody,.idc tbody,.doc-page tbody,#modalAdmission tbody{display:table-row-group}
+  #printArea tr,.fc-card tr,.idc tr,.doc-page tr,#modalAdmission tr{display:table-row}
+  #printArea td,.fc-card td,.idc td,.doc-page td,#modalAdmission td{display:table-cell}
+  table.v59stack{display:block;width:100%}
+  thead{display:none}
+  tbody,tfoot{display:block}
+  tr{display:block;background:#fff;border:1px solid #E2E8F2;border-radius:12px;margin:0 0 10px;padding:8px 12px;box-shadow:0 1px 4px rgba(11,37,69,.06);content-visibility:auto;contain-intrinsic-size:auto 150px}
+  td{display:flex;align-items:center;justify-content:space-between;gap:12px;border:none!important;border-bottom:1px solid #EEF2F8!important;padding:7px 0!important;text-align:right;overflow-wrap:anywhere;min-height:34px}
+  td:last-child{border-bottom:none!important}
+  td::before{content:attr(data-label);font-weight:700;color:#5B6B82;font-size:11px;letter-spacing:.04em;text-transform:uppercase;text-align:left;flex:0 0 auto;max-width:42%}
+  td[data-label=""]::before,td:not([data-label])::before{content:none}
+  td input[type=number],td input[type=text]{width:120px;max-width:55%}
+  #printArea td::before,.fc-card td::before,.idc td::before,.doc-page td::before,#modalAdmission td::before{content:none}
+  table.v59stack thead{display:none}
+  table.v59stack tbody,table.v59stack tfoot{display:block}
+  table.v59stack tr{display:block;background:#fff;border:1px solid #E2E8F2;border-radius:12px;margin:0 0 10px;padding:8px 12px;box-shadow:0 1px 4px rgba(11,37,69,.06);content-visibility:auto;contain-intrinsic-size:auto 150px}
+  table.v59stack td{display:flex;align-items:center;justify-content:space-between;gap:12px;border:none!important;border-bottom:1px solid #EEF2F8!important;padding:7px 0!important;text-align:right;overflow-wrap:anywhere;min-height:34px}
+  table.v59stack td:last-child{border-bottom:none!important}
+  table.v59stack td::before{content:attr(data-label);font-weight:700;color:#5B6B82;font-size:11px;letter-spacing:.04em;text-transform:uppercase;text-align:left;flex:0 0 auto;max-width:42%}
+  table.v59stack td[data-label=""]::before{content:none}
+  table.v59stack td input[type=number],table.v59stack td input[type=text]{width:120px;max-width:55%}
+  table.v59stack td .btn{flex:0 0 auto}
+  /* grids fit the screen */
+  .routine-grid{grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:visible}
+  .grid,.tile-grid,.vid-grid,.gallery-grid,.campus-grid,.chk-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important}
+  .id-design-grid{grid-template-columns:1fr!important}
+  .idc-field-grid{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))!important}
+  .bars{flex-wrap:wrap}
+  .tabs{flex-wrap:wrap}
+  /* documents/cards fit screen width (JS zoom-fit handles exact scale) */
+  .fc-card{margin-left:auto;margin-right:auto}
+  /* performance: lighter paint on mobile */
+  .card,.panel,.stat-card,.tile{box-shadow:0 2px 8px rgba(11,37,69,.08)!important}
+  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .floatcube,.cube,.hero-3d{animation:none!important}
+}
+@media screen and (max-width:400px){
+  .routine-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -9046,6 +9105,74 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigato
   b.onclick = async()=>{ if(ev){ try{ ev.prompt(); await ev.userChoice; }catch(_){} ev=null; const be=document.getElementById('installBar'); if(be) be.style.display='none'; else b.style.display='none'; return; } installHelp(); };
 })();
 document.addEventListener('DOMContentLoaded', ()=>AEH.init());
+</script>
+
+<script>
+/* v59 mobile helpers: table labels for card-stack layout, fit documents to
+   screen width, lazy images. Safe no-ops on desktop/print. */
+(function(){
+  function labelTables(root){
+    try{
+      var tables=(root||document).querySelectorAll('table');
+      tables.forEach(function(t){
+        if(t.closest('#printArea,.fc-card,.idc,.doc-page,#modalAdmission'))return;
+        if(!t.classList.contains('v59stack'))t.classList.add('v59stack');
+        var heads=[];
+        var ths=t.querySelectorAll('thead th');
+        ths.forEach(function(th){heads.push((th.textContent||'').trim().replace(/\s+/g,' '));});
+        if(!heads.length)return;
+        t.querySelectorAll('tbody tr,tfoot tr').forEach(function(tr){
+          var tds=tr.children;
+          for(var i=0;i<tds.length;i++){
+            if(tds[i].tagName==='TD'&&!tds[i].hasAttribute('data-label'))
+              tds[i].setAttribute('data-label',heads[i]||'');
+          }
+        });
+      });
+    }catch(e){}
+  }
+  function fitDocs(){
+    try{
+      if(window.innerWidth>900)return;
+      document.querySelectorAll('.fc-card,.doc-page').forEach(function(el){
+        if(el.closest('#printArea'))return;
+        var parent=el.parentElement; if(!parent)return;
+        el.style.zoom='';
+        var w=el.offsetWidth; if(!w)return;
+        var avail=Math.min(parent.clientWidth,window.innerWidth-16);
+        if(w>avail&&avail>0){
+          var z=avail/w;
+          if('zoom' in el.style){el.style.zoom=z;}
+          else{el.style.transform='scale('+z+')';el.style.transformOrigin='top left';}
+        }
+      });
+    }catch(e){}
+  }
+  function lazyImgs(root){
+    try{
+      (root||document).querySelectorAll('img:not([loading])').forEach(function(im){
+        im.setAttribute('loading','lazy');im.setAttribute('decoding','async');
+      });
+    }catch(e){}
+  }
+  var pending=false;
+  function refresh(){
+    if(pending)return; pending=true;
+    requestAnimationFrame(function(){pending=false;labelTables();fitDocs();lazyImgs();});
+  }
+  function start(){
+    refresh();
+    try{
+      var mo=new MutationObserver(function(muts){
+        for(var i=0;i<muts.length;i++){if(muts[i].addedNodes.length){refresh();return;}}
+      });
+      mo.observe(document.body,{childList:true,subtree:true});
+    }catch(e){}
+    var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fitDocs,150);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+  else start();
+})();
 </script>
 </body>
 </html>
