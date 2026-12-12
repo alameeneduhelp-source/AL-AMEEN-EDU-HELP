@@ -241,8 +241,17 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/4d7svY07c3c (unlisted, app students only)
   - Class X Mathematics, **Similarity** —
     https://youtu.be/3ZU8XnqG-Sk (unlisted, app students only)
-  That is 36 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 34 unlisted app-only videos.
+  - Class X Mathematics, **Problems Related to Different Solid
+    Objects** — https://youtu.be/kHgbbJbbYqM (unlisted, app students
+    only)
+  - Class X Mathematics, **Trigonometry: Concept of Measurement of
+    Angle** — https://youtu.be/inb31qvO814 (unlisted, app students
+    only)
+  - Class X Mathematics, **Construction: Determination of Mean
+    Proportional** — https://youtu.be/MzasmXa1_T8 (unlisted, app
+    students only)
+  That is 39 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 37 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
