@@ -1,8 +1,12 @@
 # Chapter Library
 
 Chapter-wise class notes, interactive 3D models and video lessons for
-WBBSE Classes V–X, shown in the public **3D Interactive Learning** section
-of `index.html` (the "Chapter Library" card under the 3D Lab).
+WBBSE Classes V–X, shown **inside the student panel only**
+(**📚 Study Material / Library** after student login). The public homepage
+has no Study Material / 3D Learning / Online Exam entry; the sections are
+hidden and unrendered for public visitors (`AEH.applyStudyGate()` moves
+them into the student panel on student login; admin/staff login also
+unlocks them). Note this is client-side gating in a static app.
 
 ## What students see
 
@@ -118,10 +122,8 @@ the feature works offline inside the single `index.html`.
 
 ## Study Material entry, search and diagrams
 
-- Students reach the library from the gold **📚 Study Material** button
-  in the hero, the **📚 Study Material** link in the top navigation, or
-  the **📚 Study Material** button in the public bottom navigation; all
-  scroll to the Chapter Library card (`#chapterLibrary`).
+- Students login, then open **📚 Study Material / Library** in the student
+  panel (sidebar or dashboard tile). There are no public homepage buttons.
 - A search box at the top of the card searches chapter titles (then
   subject, then notes) across all classes/subjects. Tapping a result
   opens that chapter directly. Class/subject selectors still work as
@@ -153,7 +155,47 @@ the feature works offline inside the single `index.html`.
   **Quick Revision — Animated Lesson**.
 - Chapters without `videoId` are unchanged: animated video lesson plus a
   YouTube search link for the chapter.
-- First published video: Class X Physical Science, **Light** —
-  https://youtu.be/jeshIKLS5ho (Al Ameen Edu Help channel). As more
-  chapter videos are published, add their `videoId` to the matching
-  chapter entry in `chapterLibraryData()`.
+- Embedded chapter videos (Al Ameen Edu Help channel), all reachable
+  only inside the student panel Study Material, in WBBSE chapter order:
+  - Class X Physical Science, **Concerns About Our Environment** —
+    https://youtu.be/Aiz3UGC7jtA (unlisted, app students only)
+  - Class X Physical Science, **Behaviour of Gases** —
+    https://youtu.be/ZjNy7NrhioM (unlisted, app students only)
+  - Class X Physical Science, **Chemical Calculations** —
+    https://youtu.be/9gB4NxxcoGo (unlisted, app students only)
+  - Class X Physical Science, **Thermal Phenomena** —
+    https://youtu.be/_stOckDGUnE (unlisted, app students only)
+  - Class X Physical Science, **Light** — https://youtu.be/jeshIKLS5ho
+    (public sample video)
+  - Class X Physical Science, **Current Electricity** —
+    https://youtu.be/aRMT3mtzFHI (public sample video)
+  - Class X Physical Science, **Atomic Nucleus** —
+    https://youtu.be/ui_yZAQLMLk (unlisted, app students only)
+  - Class X Physical Science, **Periodic Table and Periodicity** —
+    https://youtu.be/fv8VydLa064 (unlisted, app students only)
+  - Class X Physical Science, **Ionic and Covalent Bonding** —
+    https://youtu.be/rd7P2AwqIPQ (unlisted, app students only)
+  - Class X Physical Science, **Electricity and Chemical Reactions** —
+    https://youtu.be/boEDhjxipN4 (unlisted, app students only)
+  - Class X Physical Science, **Inorganic Chemistry in Laboratory and
+    Industry** — https://youtu.be/MonBMTSWQPk (unlisted, app students only)
+  - Class X Physical Science, **Metallurgy** —
+    https://youtu.be/GLE6CqSehJg (unlisted, app students only)
+  - Class X Physical Science, **Organic Chemistry** —
+    https://youtu.be/ldOUTiYcrJo (unlisted, app students only)
+    Class X Physical Science is now complete: all 13 chapters have
+    embedded videos in WBBSE chapter order.
+  - Class X Life Science, **Continuity of Life** —
+    https://youtu.be/bcb5qFSI3BI (unlisted, app students only)
+  - Class X Life Science, **Control and Coordination in Living
+    Organisms** — https://youtu.be/eEqAj5fgjIc (unlisted, app students only)
+  - Class X Life Science, **Heredity and Common Genetic Diseases** —
+    https://youtu.be/k0lblgMO_fk (unlisted, app students only)
+  That is 16 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 14 unlisted app-only videos.
+  Only 1–2 high-quality sample videos stay public on YouTube; other
+  chapter videos are unlisted and embedded inside the app for enrolled
+  students. As more chapter videos are made, upload unlisted, add their
+  `videoId` to the matching chapter entry in `chapterLibraryData()`, and
+  list them here. (The earlier Light video containing a religious
+  greeting was deleted and replaced by the neutral jeshIKLS5ho.)
