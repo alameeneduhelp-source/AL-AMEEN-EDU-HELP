@@ -50,11 +50,11 @@ chapterLibraryData(){ return {
 3. Pick the closest model type for the chapter.
 4. Reload the page: select the class/subject and open the chapter.
    Check the notes, drag the model, and play the video lesson.
-5. Bengali and English for Classes V–VIII are planned for a later
-   batch. Class IX–X Bengali/English entries cover grammar, writing
-   skills and literature-answering technique (no textbook text copied).
+5. Bengali and English entries (Classes V–X) cover grammar, writing
+   skills, comprehension and literature-answering technique (no
+   textbook prose or poetry copied).
 
-## Current coverage (batches 1–4, 367 chapters)
+## Final coverage (batches 1–5, 455 chapters)
 
 - Class X Physical Science — 13 chapters
 - Class X Life Science — 5 chapters
@@ -88,6 +88,20 @@ chapterLibraryData(){ return {
   (grammar, writing, literature-answering skills)
 - Class IX English — 13 entries and Class X English — 12 entries
   (grammar, writing, comprehension skills)
+- Class V Bengali — 10 entries and Class V English — 10 entries
+  (Patabahar/Bhasha Path and Butterfly: grammar, vocabulary, writing,
+  comprehension and literature-answering skills)
+- Class VI Bengali — 11 entries and Class VI English — 11 entries
+  (Sahitya Mela/Bhasha Charcha and Blossoms)
+- Class VII Bengali — 11 entries and Class VII English — 11 entries
+  (Sahitya Mela/Maku/Bhasha Charcha and Blossoms)
+- Class VIII Bengali — 12 entries and Class VIII English — 12 entries
+  (Sahitya Mela/Pather Panchali/Bhasha Charcha and Blossoms)
+
+Completeness audit (batch 5): every class (V–X) × subject listed in
+`AEH.wbbseSubjects()` — 41 class/subject combinations — now has
+chapters in `chapterLibraryData()`. No gaps remain; the "coming soon"
+message no longer appears for any listed subject.
 
 Note: in Classes VI–VIII the board subject is the single
 "Paribesh o Bigyan" (Environment and Science); its chapters are split
