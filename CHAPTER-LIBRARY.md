@@ -356,7 +356,29 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/hMpLkc__IW0 (public on YouTube, embedded in the app)
   Class X English chapters 1–12 are embedded; English is complete and
   Class X chapter videos are complete.
-  That is 83 embedded chapter videos in total.
+  - Class IX Bengali, **Dhwani and Dhwani Paribartan (ধ্বনি ও ধ্বনি পরিবর্তন)** —
+    https://youtu.be/41yVOaKpglk (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Sandhi (সন্ধি)** —
+    https://youtu.be/7w2nBsBzsP8 (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Shabda Gathan: Upsarga and Pratyay (শব্দগঠন)** —
+    https://youtu.be/PRBYBRR6NFI (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Bangla Shabda Bhandar (বাংলা শব্দভাণ্ডার)** —
+    https://youtu.be/KG0I2qzdO3E (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Shabda and Pad (শব্দ ও পদ)** —
+    https://youtu.be/bg9Yad3qQI0 (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Bhabartha Likhan (ভাবার্থ লিখন)** —
+    https://youtu.be/v7c_SHHmc5U (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Bhabsamprasaran (ভাবসম্প্রসারণ)** —
+    https://youtu.be/S8mu8gXe4I8 (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Sarangsha Likhan (সারাংশ লিখন)** —
+    https://youtu.be/XoMvFEtlZUE (public on YouTube, embedded in the app)
+  - Class IX Bengali, **Galpo Likhan (গল্প লিখন)** —
+    https://youtu.be/UuZDYPKG8Lg (public on YouTube, embedded in the app)
+  - Class IX Bengali chapter 10 — https://youtu.be/pfYy2-YcqRg (public, embedded)
+  - Class IX Bengali chapter 11 — https://youtu.be/-nTsd1nwv4k (public, embedded)
+  - Class IX Bengali chapter 12 — https://youtu.be/YCMZO1AVThI (public, embedded)
+  Class IX Bengali chapters 1–12 are embedded; chapter 13 remains.
+  That is 95 embedded chapter videos in total.
   Chapter videos are published public on YouTube and embedded inside the
   app; only one sample video plus its 3D interactive note shows outside
   the app. As more chapter videos are made, upload public, add their
