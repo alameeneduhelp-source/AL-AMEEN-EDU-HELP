@@ -43,12 +43,17 @@ and batch are left blank so all students of that class can take it.
   `PRACTICE-VII-ARTS-2`; question IDs are `<examId>-Q1` … `-Q10`.
 - `AEH.seedPracticeExams(db)` runs inside `AEH.migrate(db)`. It adds any
   missing practice exams to `db.exams` as `Published` with
-  `builtinPractice: true`, without overwriting admin-created or
-  admin-edited exams, then sets `db.settings.practiceExamsSeededV1` so it
-  seeds only once per database. If an admin later unpublishes or deletes a
-  practice exam, it stays unpublished/deleted.
-- The public list (`AEH.renderPracticeExams()`) shows seeded exams that are
-  still Published, so admin changes are reflected there too.
+  `builtinPractice: true`, and repairs stale stored/cloud copies of built-in
+  exams (class value normalized to `V`–`X`, duplicated questions removed,
+  duration restored to 15 minutes), without touching admin-created exams or
+  an exam's Published/unpublished/deleted status. If an admin later
+  unpublishes or deletes a practice exam, it stays unpublished/deleted.
+- The public list (`AEH.renderPracticeExams()`) renders from the canonical
+  `practiceExamData()` (so class filtering and the "10 questions · 15
+  minutes · 10 marks" card text can never be broken by a stale stored copy),
+  while a stored copy still controls visibility: admin unpublish/delete
+  hides the exam. Class values are compared through `AEH.pexNormCls()`,
+  which accepts `X`, `Class X` and `10` alike.
 
 ## Adding more exams
 
