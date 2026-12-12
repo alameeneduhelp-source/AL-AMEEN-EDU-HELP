@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v56 (Fee System Update)</title>
+<title>AL AMEEN EDU HELP — v57 (Student Fees Card)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -621,6 +621,73 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .lab3d .tabs .tab.on{background:var(--navy);color:#fff}
 @media(max-width:820px){.hero-3d{display:none}.lab-stage{height:300px}}
 @media(prefers-reduced-motion:reduce){.cube3d,.orbit3d,.ering3d,.fcube{animation:none}}
+
+/* ---- v57 STUDENT FEES CARD (AL's design: navy + gold, two panels) ----
+   One complete card is 142 x 98 mm; four cards print on one A4 landscape
+   page (2 x 2, 5 mm page margin, 3 mm gaps). */
+.fc-card{box-sizing:border-box;width:142mm;height:98mm;flex:none;display:flex;position:relative;overflow:hidden;border:.7mm solid #D4AF37;border-radius:4mm;color:#fff;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(120mm 70mm at 85% 0%,rgba(37,99,235,.55),transparent 60%),radial-gradient(90mm 60mm at 0% 100%,rgba(212,175,55,.28),transparent 55%),linear-gradient(135deg,#02102E 0%,#063A8F 55%,#02163F 100%);page-break-inside:avoid;break-inside:avoid}
+.fc-card:before{content:"";position:absolute;inset:1.1mm;border:.25mm solid rgba(212,175,55,.75);border-radius:3.2mm;pointer-events:none;z-index:5}
+.fc-panel{box-sizing:border-box;width:50%;padding:2.6mm 3.4mm 2.2mm;position:relative;display:flex;flex-direction:column;min-width:0}
+.fc-record{border-right:.35mm dashed rgba(255,255,255,.8)}
+.fc-record:after{content:"\2702";position:absolute;right:-2.1mm;top:47%;font-size:9px;color:#fff;z-index:6}
+.fc-rec-title{display:flex;align-items:center;justify-content:space-between;gap:2mm;background:linear-gradient(180deg,#0A2A63,#041A42);border:.45mm solid #D4AF37;border-radius:2mm;padding:.8mm 2.4mm;font-size:11.5px;font-weight:800;text-align:center;line-height:1.25;box-shadow:0 .6mm 1.6mm rgba(0,0,0,.45)}
+.fc-rec-title .fc-deco{font-size:11px}
+.fc-table{width:100%;border-collapse:collapse;background:#fff;color:#12325E;border-radius:2mm;overflow:hidden;margin-top:1.6mm;font-size:7.5px;box-shadow:0 .6mm 1.8mm rgba(0,0,0,.4)}
+.fc-table th{padding:.7mm 1.6mm;font-size:8px;letter-spacing:.05em;text-align:center}
+.fc-table th.fc-th-month{background:#07306E;color:#fff;text-align:left}
+.fc-table th.fc-th-date{background:#F5C542;color:#231A00}
+.fc-table th.fc-th-sign{background:#1E9E4A;color:#fff}
+.fc-table td{height:4mm;padding:0 1.6mm;border-bottom:.18mm solid #B9C9E8;vertical-align:middle}
+.fc-table tr:last-child td{border-bottom:0}
+.fc-table td.fc-month{text-align:left;font-weight:800;color:#07306E;letter-spacing:.04em}
+.fc-table td.fc-date{text-align:center;font-weight:700;color:#0B2545;white-space:nowrap}
+.fc-table td.fc-sign{text-align:center}
+.fc-sign-img{height:3.7mm;max-width:25mm;object-fit:contain;vertical-align:middle}
+.fc-rules-head{align-self:flex-start;margin-top:1.7mm;background:linear-gradient(180deg,#E11D2E,#9E0B1C);border:.35mm solid #F5C542;border-radius:99px;padding:.55mm 3mm;font-size:9px;font-weight:800;line-height:1.3}
+.fc-rules{margin:1.1mm 0 0;padding:0;list-style:none}
+.fc-rules li{display:flex;gap:1.6mm;align-items:flex-start;font-size:7.1px;line-height:1.3;margin-bottom:.6mm}
+.fc-rule-num{flex:none;width:4mm;height:4mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:800;color:#fff;border:.3mm solid rgba(255,255,255,.85)}
+.fc-rn1{background:#1E9E4A}.fc-rn2{background:#E11D2E}.fc-rn3{background:#6D28D9}
+.fc-rec-foot{margin-top:auto;text-align:center;border-top:.3mm solid rgba(212,175,55,.8);padding-top:1.1mm}
+.fc-slogan{font-size:10.5px;font-weight:800;color:#F5C542;line-height:1.3}
+.fc-slogan-sub{font-size:6.8px;color:#EAF0FF;line-height:1.35}
+.fc-front-top{display:flex;justify-content:space-between;align-items:flex-start;min-height:19.5mm}
+.fc-logo{width:19.5mm;height:19.5mm;border-radius:50%;overflow:hidden;border:.6mm solid #D4AF37;background:#fff;flex:none;box-shadow:0 .8mm 2mm rgba(0,0,0,.5)}
+.fc-logo img{width:100%;height:100%;object-fit:contain}
+.fc-dirphoto{width:17.5mm;height:20.5mm;object-fit:cover;border:.55mm solid #D4AF37;border-radius:10mm 10mm 2mm 2mm;box-shadow:0 .8mm 2mm rgba(0,0,0,.5)}
+.fc-estd{text-align:right;padding-top:2mm}
+.fc-estd b{display:inline-block;background:#B91C1C;border:.35mm solid #F5C542;border-radius:1.4mm;padding:.6mm 2mm;font-size:8px;letter-spacing:.06em}
+.fc-estd div{font-size:6.3px;font-style:italic;color:#DCE8FF;margin-top:1.2mm;line-height:1.35;max-width:30mm}
+.fc-inst{text-align:center;font-weight:900;line-height:.98;letter-spacing:.01em;text-shadow:0 .7mm 1.4mm rgba(0,0,0,.55);margin-top:.6mm}
+.fc-inst .fc-inst-a{display:block;font-size:19px;color:#fff}
+.fc-inst .fc-inst-b{display:block;font-size:21px;color:#FFD21F}
+.fc-inst .fc-inst-one{display:block;font-size:19px;color:#fff}
+.fc-card-title{margin:1.8mm auto 0;background:linear-gradient(180deg,#F43F4E,#B91C1C);border:.4mm solid #F5C542;color:#fff;font-weight:900;font-size:10.5px;letter-spacing:.05em;padding:.8mm 4mm;text-align:center;clip-path:polygon(3% 0,97% 0,100% 50%,97% 100%,3% 100%,0 50%)}
+.fc-card-sub{margin:1.2mm auto 0;background:rgba(3,20,54,.85);border:.3mm solid rgba(212,175,55,.9);border-radius:99px;color:#fff;font-weight:800;font-size:7.5px;letter-spacing:.08em;padding:.6mm 3mm;text-align:center}
+.fc-details{background:#fff;border-radius:3mm;padding:1.7mm 2.6mm .8mm;margin-top:1.7mm;box-shadow:0 .8mm 2mm rgba(0,0,0,.4)}
+.fc-drow{display:flex;align-items:flex-end;gap:1.2mm;font-size:8px;margin-bottom:.9mm}
+.fc-drow label{width:23mm;flex:none;font-weight:800;color:#07306E;line-height:1.25;font-size:8px;text-transform:none;letter-spacing:0;margin:0;display:block}
+.fc-drow .fc-colon{font-weight:800;color:#07306E}
+.fc-drow .fc-val{flex:1;min-width:0;min-height:3.1mm;border-bottom:.3mm dotted #7A8AA5;font-weight:700;color:#102A4D;line-height:1.25;word-break:break-word}
+.fc-drow .fc-val.fc-addr{font-size:7px}
+.fc-front-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:3mm}
+.fc-director-label{font-size:8px;font-weight:800;color:#F5C542;letter-spacing:.04em}
+.fc-director-name{font-size:10.5px;font-weight:900;line-height:1.2}
+.fc-phone{display:inline-flex;align-items:center;gap:1.4mm;margin-top:1mm;border:.35mm solid rgba(212,175,55,.95);border-radius:99px;padding:.6mm 2.6mm;font-size:9.5px;font-weight:900;background:rgba(3,20,54,.65)}
+.fc-wa{display:inline-flex;align-items:center;justify-content:center;width:4.2mm;height:4.2mm;border-radius:50%;background:#25D366;color:#fff;font-size:7px}
+.fc-address{font-size:6.6px;color:#EAF0FF;margin-top:1.1mm;line-height:1.35;max-width:42mm}
+.fc-fit{overflow:hidden;margin:0 auto}
+.fc-sheet{display:flex;flex-direction:column;align-items:center;gap:4mm}
+.fc-page{width:287mm;height:199mm;display:grid;grid-template-columns:142mm 142mm;grid-template-rows:98mm 98mm;gap:3mm;justify-content:center;align-content:start;page-break-inside:avoid;break-inside:avoid}
+.fc-page:not(:last-child){page-break-after:always;break-after:page}
+.modal.fees-wide{max-width:1180px;width:96vw}
+#docContent.fees-doc{padding:10px!important;border:0!important;background:#E8EDF5;overflow:auto}
+@media print{
+  .fc-card,.fc-card *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body.printing .fc-fit{transform:none!important;height:auto!important;overflow:visible!important}
+  body.printing .fc-sheet{gap:0}
+  body.printing #docContent.fees-doc{padding:0!important;background:#fff!important;overflow:visible!important}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1410,6 +1477,7 @@ body.printing .install-bar{display:none!important}
       <a class="side-link active" data-sv="dash" onclick="AEH.showStudentView('dash')"><span class="ic g1">📊</span><span class="lbl">Dashboard</span></a>
       <a class="side-link" data-sv="profile" onclick="AEH.showStudentView('profile')"><span class="ic g2">👤</span><span class="lbl">My Profile</span></a>
       <a class="side-link" data-sv="idcard" onclick="AEH.showStudentView('idcard')"><span class="ic g9">🪪</span><span class="lbl">My ID Card</span></a>
+      <a class="side-link" data-sv="feescard" onclick="AEH.showStudentView('feescard')"><span class="ic g8">💳</span><span class="lbl">My Fees Card</span></a>
       <a class="side-link" data-sv="courses" onclick="AEH.showStudentView('courses')"><span class="ic g9">🎥</span><span class="lbl">My Courses</span></a>
       <a class="side-link" data-sv="liveclass" onclick="AEH.showStudentView('liveclass')"><span class="ic g9">📺</span><span class="lbl">Live Class</span></a>
       <a class="side-link" data-sv="videolib" onclick="AEH.showStudentView('videolib')"><span class="ic g9">🎬</span><span class="lbl">Video Library</span></a>
@@ -1553,7 +1621,7 @@ body.printing .install-bar{display:none!important}
         <div class="subview" id="stu-profile">
           <h2>My Profile</h2>
           <div class="card" id="studProfile"></div>
-          <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="document.getElementById('studEditReq').scrollIntoView({behavior:'smooth',block:'start'})">✏️ Request an Edit</button><button class="btn gold" onclick="AEH.printStudentForm()">🖨 Print / Download my Student Form (PDF)</button></div>
+          <div class="no-print" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.showStudentView('idcard')">🪪 View ID Card</button><button class="btn outline" onclick="AEH.showStudentView('feescard')">💳 View Fees Card</button><button class="btn outline" onclick="document.getElementById('studEditReq').scrollIntoView({behavior:'smooth',block:'start'})">✏️ Request an Edit</button><button class="btn gold" onclick="AEH.printStudentForm()">🖨 Print / Download my Student Form (PDF)</button></div>
           <div class="card" id="studEditReq" style="margin-top:14px;max-width:560px">
             <h3 style="margin-top:0">Request a correction</h3>
             <p class="muted-s">You cannot change your own details. Tick the part(s) that need correction, write what they should be, and send the request to the institution owner on WhatsApp. Only the owner can change your record.</p>
@@ -1579,8 +1647,14 @@ body.printing .install-bar{display:none!important}
         </div>
         <div class="subview" id="stu-idcard">
           <h2>My ID Card</h2>
-          <div id="studIdCardWrap" class="print-area"></div>
-          <div style="text-align:center;margin-top:14px" class="no-print"><button class="btn gold" onclick="AEH.printNow()">Print / Save as PDF</button></div>
+          <div id="studIdCardWrap"></div>
+          <p class="muted-s" style="text-align:center;margin-top:10px">View only — the printed card is given by the institution.</p>
+        </div>
+        <div class="subview" id="stu-feescard">
+          <h2>My Fees Card</h2>
+          <div class="no-print" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><label style="font-weight:700">Year</label><select id="feesCardYear" style="max-width:130px" onchange="this.dataset.touched='1';AEH.renderStudentFeesCard(this.value)"></select><span class="muted-s">Paid months show the payment date and the Director's signature.</span></div>
+          <div id="studFeesCardWrap"></div>
+          <p class="muted-s" style="text-align:center;margin-top:10px">View only — the printed card is given by the institution.</p>
         </div>
                         <div class="subview" id="stu-notices">
           <h2>Notices</h2>
@@ -5311,6 +5385,146 @@ const AEH = {
     this.showDoc('<div class="id-sheet">'+html+'</div>', {paper:'A4'}); this.fitIdc(); setTimeout(()=>this.fitIdc(),150);
     setTimeout(()=>list.forEach((s,i)=>{ const t = s.admissionNo+'|'+s.id; if(document.getElementById('qrB'+i)) this.safeRenderQR('qrB'+i,t); }), 90);
   },
+
+  /* ----- v57 STUDENT FEES CARD (auto-generated, AL's design) -----
+     Record side + front side on one 142 x 98 mm card; four cards print
+     on one A4 landscape page. A month shows the payment date and the
+     Director's signature only when that month's monthly fee is FULLY
+     paid; partial payments stay blank. Bengali text is \uXXXX escapes. */
+  feesCardText(){
+    return {
+      record: '\u09ae\u09be\u09b8\u09bf\u0995 \u09ab\u09bf \u099c\u09ae\u09be\u09a6\u09be\u09a8\u09c7\u09b0 \u09b0\u09c7\u0995\u09b0\u09cd\u09a1',
+      rulesHead: '\u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac\u09aa\u09c2\u09b0\u09cd\u09a3 \u09a8\u09bf\u09b0\u09cd\u09a6\u09c7\u09b6\u09be\u09ac\u09b2\u09c0',
+      rules: [
+        '\u09aa\u09cd\u09b0\u09a4\u09bf \u09ae\u09be\u09b8\u09c7\u09b0 \u09ab\u09bf \u09a8\u09bf\u09b0\u09cd\u09a6\u09bf\u09b7\u09cd\u099f \u09a4\u09be\u09b0\u09bf\u0996\u09c7\u09b0 \u09ae\u09a7\u09cd\u09af\u09c7 \u099c\u09ae\u09be \u09a6\u09bf\u09a4\u09c7 \u09b9\u09ac\u09c7\u0964',
+        '\u09b0\u09b8\u09bf\u09a6 \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09a3 \u0995\u09b0\u09be \u09ac\u09be\u09a7\u09cd\u09af\u09a4\u09be\u09ae\u09c2\u09b2\u0995\u0964',
+        '\u09a8\u09bf\u09af\u09bc\u09ae\u09bf\u09a4 \u0989\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4\u09bf \u0993 \u0995\u09cd\u09b2\u09be\u09b8 \u0995\u09b0\u09be \u09aa\u09cd\u09b0\u09a4\u09cd\u09af\u09c7\u0995 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09b0\u09cd\u09a5\u09c0\u09b0 \u099c\u09a8\u09cd\u09af \u09ac\u09be\u09a7\u09cd\u09af\u09a4\u09be\u09ae\u09c2\u09b2\u0995\u0964'
+      ],
+      slogan: '\u09b6\u09bf\u0995\u09cd\u09b7\u09be\u0987 \u09b6\u0995\u09cd\u09a4\u09bf, \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u0987 \u09ad\u09ac\u09bf\u09b7\u09cd\u09af\u09ce',
+      sloganSub: '\u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u09b8\u09be\u09a5\u09c7 \u09a5\u09be\u0995\u09c1\u09a8, \u09b8\u09ab\u09b2\u09a4\u09be\u09b0 \u09aa\u09a5\u09c7 \u098f\u0997\u09bf\u09af\u09bc\u09c7 \u099a\u09b2\u09c1\u09a8\u0964'
+    };
+  },
+  feesCardYear(y){ const n = Number(y); return (n>=2000 && n<=2100) ? String(n) : this.today().slice(0,4); },
+  feesCardPaid(s, year){
+    year = this.feesCardYear(year);
+    const byMonth = {};
+    this.feeRows(s).forEach(r=>{
+      if(r.c.headId!=='FH-MON' || !r.c.month || r.c.month.slice(0,4)!==year) return;
+      const mm = r.c.month.slice(5,7);
+      const g = byMonth[mm] = byMonth[mm] || {net:0, paid:0, ids:[]};
+      g.net = this.r2(g.net + r.net); g.paid = this.r2(g.paid + r.paid); g.ids.push(r.c.id);
+    });
+    const out = {};
+    Object.keys(byMonth).forEach(mm=>{
+      const g = byMonth[mm];
+      if(!(g.net>0) || g.paid < g.net - 0.005) return; // fully paid only; partial stays blank
+      let date = '';
+      this.db.payments.forEach(p=>{
+        if(p.void || p.studentId!==s.id || !p.date) return;
+        if((p.items||[]).some(it=>g.ids.includes(it.chargeId) && Number(it.amount)>0) && p.date>date) date = p.date;
+      });
+      if(date) out[mm] = {date, net:g.net, paid:g.paid};
+    });
+    return out;
+  },
+  feesCardHTML(s, year){
+    year = this.feesCardYear(year);
+    const st = this.db.settings; const t = this.feesCardText(); const paid = this.feesCardPaid(s, year);
+    const sign = (st.signature && this.safeSrc(st.signature)) ? '<img class="fc-sign-img" src="'+this.safeSrc(st.signature)+'" alt="">' : '';
+    const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+    const rows = months.map((m,i)=>{
+      const mm = String(i+1).padStart(2,'0'); const p = paid[mm];
+      return '<tr data-fc-month="'+mm+'"><td class="fc-month">'+m+'</td><td class="fc-date">'+(p?this.esc(this.fmtDate(p.date)):'')+'</td><td class="fc-sign">'+(p?sign:'')+'</td></tr>';
+    }).join('');
+    const record = '<div class="fc-panel fc-record">'
+      + '<div class="fc-rec-title"><span class="fc-deco">\uD83C\uDF93</span><span>'+t.record+'</span><span class="fc-deco">\u270F\uFE0F</span></div>'
+      + '<table class="fc-table"><thead><tr><th class="fc-th-month">MONTH</th><th class="fc-th-date">DATE</th><th class="fc-th-sign">SIGNATURE</th></tr></thead><tbody>'+rows+'</tbody></table>'
+      + '<div class="fc-rules-head">'+t.rulesHead+'</div>'
+      + '<ol class="fc-rules">'+t.rules.map((r,i)=>'<li><span class="fc-rule-num fc-rn'+(i+1)+'">'+(i+1)+'</span><span>'+r+'</span></li>').join('')+'</ol>'
+      + '<div class="fc-rec-foot"><div class="fc-slogan">\uD83D\uDCD6 '+t.slogan+' \uD83D\uDCDA</div><div class="fc-slogan-sub">'+t.sloganSub+'</div></div>'
+      + '</div>';
+    const inst = String(st.instName||'AL AMEEN EDU HELP').trim();
+    const instHtml = /^AL AMEEN EDU HELP$/i.test(inst)
+      ? '<span class="fc-inst-a">AL AMEEN</span><span class="fc-inst-b">EDU HELP</span>'
+      : '<span class="fc-inst-one">'+this.esc(inst)+'</span>';
+    const dirPhoto = (st.dirPhoto && this.safeSrc(st.dirPhoto))
+      ? '<img class="fc-dirphoto" src="'+this.safeSrc(st.dirPhoto)+'" alt="Director">'
+      : '<div class="fc-estd"><b>ESTD-2019</b><div>'+this.esc(st.tagline||'For the education, the education for all')+'</div></div>';
+    const addr = [s.village||s.parentAddress, s.district, s.state].filter(Boolean).join(', ');
+    const drow = (label, val, cls)=>'<div class="fc-drow"><label>'+label+'</label><span class="fc-colon">:</span><span class="fc-val'+(cls?' '+cls:'')+'">'+this.esc(val||'')+'</span></div>';
+    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
+    const front = '<div class="fc-panel fc-front">'
+      + '<div class="fc-front-top"><div class="fc-logo"><img src="'+this.logoSrc()+'" alt=""></div>'+dirPhoto+'</div>'
+      + '<div class="fc-inst">'+instHtml+'</div>'
+      + '<div class="fc-card-title">STUDENT FEES CARD</div>'
+      + '<div class="fc-card-sub">(JANUARY TO DECEMBER)</div>'
+      + '<div class="fc-details">'
+      + drow('Student Name', s.name) + drow('Class', s.cls) + drow('Admission No.', s.admissionNo)
+      + drow('Guardian Name', s.guardian||s.father) + drow('Phone No.', s.parentMobile||s.mobile)
+      + drow('Address', addr, 'fc-addr')
+      + '</div>'
+      + '<div class="fc-front-foot"><div><div class="fc-director-label">Director</div><div class="fc-director-name">'+this.esc(dirName)+'</div>'
+      + (st.phone?'<div class="fc-phone"><span>\u260E</span><span class="fc-wa">\u2713</span>'+this.esc(st.phone)+'</div>':'')
+      + '<div class="fc-address">\uD83D\uDCCD '+this.esc(st.address||'Khasmallik Jogibattala, Baruipur')+'</div></div>'
+      + '<div style="font-size:15px">\uD83C\uDF0D\uD83C\uDFC6</div></div>'
+      + '</div>';
+    return '<div class="fc-card" data-fc-student="'+this.esc(s.id)+'" data-fc-year="'+year+'">'+record+front+'</div>';
+  },
+  feesCardSheetHTML(list, year){
+    const pages = [];
+    for(let i=0;i<list.length;i+=4) pages.push('<div class="fc-page">'+list.slice(i,i+4).map(s=>this.feesCardHTML(s,year)).join('')+'</div>');
+    return '<div class="fc-sheet">'+pages.join('')+'</div>';
+  },
+  printFeesCardsFor(list, year, title){
+    list = (list||[]).filter(s=>s && s.status!=='archived');
+    if(!list.length){ this.toast('No students found','err'); return; }
+    this.showDoc(this.feesCardSheetHTML(list, year), {paper:'A4 landscape', margin:5, wide:true, docClass:'fees-doc', title:title||'Fees-Cards'});
+  },
+  showFeesCard(id, year){
+    const ses = this.db.session || {};
+    if(ses.role==='student'){ this.showStudentView('feescard'); return; } // student: view only
+    const s = this.db.students.find(x=>x.id===id); if(!s){ this.toast('Student not found','err'); return; }
+    this.printFeesCardsFor([s], year, 'Fees-Card-'+String(s.name||'Student').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-'));
+  },
+  printAllFeesCards(cls, year){
+    let list = this.activeStudents().slice();
+    if(cls) list = list.filter(s=>s.cls===cls);
+    list.sort((a,b)=>CLASSES.indexOf(a.cls)-CLASSES.indexOf(b.cls) || String(a.name).localeCompare(String(b.name)));
+    this.printFeesCardsFor(list, year, cls ? 'Fees-Cards-Class-'+cls : 'Fees-Cards-All-Students');
+  },
+  feesCardsTab(b){
+    const cy = Number(this.today().slice(0,4));
+    b.innerHTML = '<div class="card"><h4 style="margin-top:0">Student Fees Cards</h4>'
+      + '<p class="muted-s">Auto-generated fees card for every student — details filled in, and a paid month shows the payment date with the Director\'s signature. Print gives <b>4 complete cards on one A4 landscape page</b>; choose “Save as PDF” in the print dialog to download.</p>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      + '<label style="font-weight:700">Year</label><input id="fcYear" type="number" min="2000" max="2100" value="'+cy+'" style="max-width:110px">'
+      + '<label style="font-weight:700">Class</label>'+this.sel('fcCls',CLASSES,'','All classes','style="max-width:130px"')
+      + '<button class="btn gold" onclick="AEH.printAllFeesCards(AEH.val(\'fcCls\'),AEH.val(\'fcYear\'))">Print / download fees cards</button>'
+      + '<button class="btn outline" onclick="AEH.printAllFeesCards(\'\',AEH.val(\'fcYear\'))">All students</button></div></div>'
+      + this.feeStudentPicker('fcard','feesCardSearch');
+  },
+  feesCardSearch(q){ const r = document.getElementById('fcardResults'); if(r) r.innerHTML = this.pickList(this.searchStudents(q),'feesCardPick') || (String(q).trim()?'<div class="empty" style="padding:8px">No student found.</div>':''); },
+  feesCardPick(id){ this.showFeesCard(id, this.val('fcYear')); },
+  renderStudentFeesCard(year){
+    const s = this.currentStudent(); const wrap = document.getElementById('studFeesCardWrap');
+    if(!s || !wrap) return;
+    wrap.innerHTML = '<div class="fc-fit">'+this.feesCardHTML(s, year)+'</div>';
+    setTimeout(()=>this.fitFeesCards(), 60);
+  },
+  fitFeesCards(){
+    try{
+      if(document.body.classList.contains('printing')) return;
+      document.querySelectorAll('.fc-fit').forEach(w=>{
+        const card = w.querySelector('.fc-card'); if(!card) return;
+        card.style.transform=''; w.style.height='';
+        const cw = w.clientWidth, sw = card.offsetWidth, sh = card.offsetHeight;
+        if(!cw || !sw || sw<=cw) return;
+        const sc = cw/sw;
+        card.style.transform = 'scale('+sc+')'; card.style.transformOrigin = 'top center';
+        w.style.height = (sh*sc)+'px';
+      });
+    }catch(e){}
+  },
   /* ----- designer UI (Settings → ID card designer) ----- */
   idcCtl(){
     return this.idDesignGalleryHtml()+'<h4 style="margin-top:0">1 · Move the parts — buttons only, no dragging</h4><div id="idcPosCtl">'+this.idcPosCtlHtml()+'</div>'+
@@ -6005,11 +6219,13 @@ const AEH = {
     const hw = this.hwFor(s).filter(h=>h.dueDate>=this.today() && !this.db.homeworkDone.some(d=>d.homeworkId===h.id && d.studentId===s.id)).length;
     const fb = document.getElementById('studFeeBanner'); if(fb){ const info = this.feeReminderInfo(s); fb.innerHTML = info ? '<div class="card" style="border-left:4px solid var(--danger);background:#FDECEA;margin-bottom:12px"><b>🔔 Fee reminder:</b> '+this.money(info.amount)+' is due'+(info.months.length?' for '+this.esc(info.months.map(m=>this.monthLabel(m)).join(', ')):'')+'. Please pay by <b>'+this.esc(this.fmtDate(info.dueDate))+'</b>'+(info.overdueDays?' — <b>'+info.overdueDays+' day(s) overdue</b>':'')+'. <button class="btn sm gold" onclick="AEH.showStudentView(\'fees\')">My Fees</button></div>' : ''; }
     document.getElementById('studDashCards').innerHTML = [['Class',s.cls],['Admission No',s.admissionNo],['Fees due',this.money(f.due)],['Attendance (this month)',rows.length?Math.round(present/rows.length*100)+'%':'-'],['Homework pending',hw],['Results published',this.db.examinations.filter(e=>e.cls===s.cls&&e.published).length]].map(c=>'<div class="dash-card"><div class="num" style="font-size:18px">'+this.esc(c[1])+'</div><div class="lbl">'+this.esc(c[0])+'</div></div>').join('');
-    const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['💰','My Fees','fees'],['✅','My Attendance','attendance'],['📝','Online Exams','exams'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','My Courses','courses'],['📺','Live Class','liveclass'],['🎬','Video Library','videolib'],['🪪','My ID Card','idcard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:18px 8px;font-size:16px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
+    const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['💰','My Fees','fees'],['✅','My Attendance','attendance'],['📝','Online Exams','exams'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','My Courses','courses'],['📺','Live Class','liveclass'],['🎬','Video Library','videolib'],['🪪','My ID Card','idcard'],['💳','My Fees Card','feescard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:18px 8px;font-size:16px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
     this.renderDashAsk(s);
     const photoBlock = '<div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><div style="width:84px;height:100px;border-radius:8px;overflow:hidden;background:#E3ECFA;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800;font-size:30px">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h3 style="margin:0">'+this.esc(s.name)+'</h3><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div>';
     document.getElementById('studProfile').innerHTML = photoBlock + ['Name: '+s.name,'Admission No: '+s.admissionNo,'Class: '+s.cls,'Board: '+(s.board||'-'),"Father's Name: "+(s.father||'-'),"Mother's Name: "+(s.mother||'-'),"Guardian's Name: "+(s.guardian||s.father||'-'),'Guardian Mobile: '+(s.parentMobile||s.mobile||'-'),'Student Mobile: '+(s.mobile||'-'),'Email: '+(s.email||'-'),'Blood Group: '+(s.blood||'-'),'Religion: '+(s.religion||'-'),'Address: '+([s.village,s.district,s.state].filter(Boolean).join(', ')||'-'),'Date of Birth: '+s.dob].map(l=>'<div class="id-row" style="margin-bottom:8px">'+this.esc(l)+'</div>').join('');
     document.getElementById('studIdCardWrap').innerHTML = '<div class="idc-pair">'+this.idCardHTML(s,'qrHolder')+'</div>'; setTimeout(()=>{ this.safeRenderQR('qrHolder', s.admissionNo+'|'+s.id); this.fitIdc(); },50);
+    const fy = document.getElementById('feesCardYear'); if(fy){ const cy = Number(this.today().slice(0,4)); const cur = fy.dataset.touched ? (fy.value || String(cy)) : String(cy); fy.innerHTML = [cy-2,cy-1,cy,cy+1].map(y=>'<option value="'+y+'"'+(String(y)===cur?' selected':'')+'>'+y+'</option>').join(''); }
+    this.renderStudentFeesCard(fy ? fy.value : '');
     const rel = this.db.notices.filter(n=>n.audience==='Everyone'||n.audience==='Students');
     document.getElementById('studNoticeList').innerHTML = rel.length ? rel.map(n=>'<div style="padding:10px 0;border-bottom:1px solid #EDF0F5"><b>'+this.esc(n.title)+'</b><p style="color:var(--muted);font-size:13px;margin:4px 0">'+this.esc(n.message)+'</p></div>').join('') : '<div class="empty">No notices.</div>';
   },
@@ -6024,6 +6240,7 @@ const AEH = {
   bulkAction(){
     const act = this.val('bulkSel'); const ids = this.selectedStudentIds(); if(!act){ this.toast('Choose a bulk action first','err'); return; } if(!ids.length){ this.toast('Select at least one student','err'); return; }
     if(act==='idcards'){ this.idcClassPrint(); return; }
+    if(act==='feescards'){ const list = ids.map(i=>this.db.students.find(x=>x.id===i)).filter(x=>x && x.status!=='archived'); this.printFeesCardsFor(list, '', 'Fees-Cards-Selected-Students'); return; }
     if(act==='archive'){ this.ask('Archive '+ids.length+' student(s)? They can be restored later.', ()=>{ ids.forEach(i=>{ const s = this.db.students.find(x=>x.id===i); if(s) s.status='archived'; }); this.activity('students_archived','',ids.length+' students'); this.persist(ids.length+' archived'); this.renderStudentTable(); }, 'Archive'); return; }
     if(act==='export'){ const set = new Set(ids); this.exportCSV(this.studentsForExport().filter(r=>this.db.students.some(s=>set.has(s.id)&&s.admissionNo===r.AdmissionNo)),'selected_students.csv'); }
   },
@@ -6031,18 +6248,18 @@ const AEH = {
     if(typeof query==='string') this._sf = Object.assign(this.studentFilters(), {q:query});
     const f = this.studentFilters(); const rows = this.filteredStudents(); const el = document.getElementById('studentTable'); const pm = this.paidMap();
     const bar = document.getElementById('studentFilters');
-    if(bar && !bar.dataset.ready){ bar.dataset.ready = '1'; bar.innerHTML = '<input id="sfQ" placeholder="Search name, ID, admission no., mobile…" style="max-width:260px" oninput="AEH._sf=Object.assign(AEH.studentFilters(),{q:this.value});AEH.renderStudentTable()">'+this.sel('sfCls',CLASSES,f.cls,'All classes','onchange="AEH._sf=Object.assign(AEH.studentFilters(),{cls:this.value});AEH.renderStudentTable()" style="max-width:130px"')+''+this.sel('sfGen',['Male','Female','Other'],f.gender,'All genders','onchange="AEH._sf=Object.assign(AEH.studentFilters(),{gender:this.value});AEH.renderStudentTable()" style="max-width:130px"')+this.sel('sfSt',[['active','Active'],['archived','Archived']],f.status,null,'onchange="AEH._sf=Object.assign(AEH.studentFilters(),{status:this.value});AEH.renderStudentTable()" style="max-width:130px"')+'<select id="bulkSel" style="max-width:170px"><option value="">Bulk action…</option><option value="idcards">Print ID cards</option><option value="export">Export CSV</option><option value="archive">Archive</option></select><button class="btn sm outline" onclick="AEH.bulkAction()">Apply</button>'; }
+    if(bar && !bar.dataset.ready){ bar.dataset.ready = '1'; bar.innerHTML = '<input id="sfQ" placeholder="Search name, ID, admission no., mobile…" style="max-width:260px" oninput="AEH._sf=Object.assign(AEH.studentFilters(),{q:this.value});AEH.renderStudentTable()">'+this.sel('sfCls',CLASSES,f.cls,'All classes','onchange="AEH._sf=Object.assign(AEH.studentFilters(),{cls:this.value});AEH.renderStudentTable()" style="max-width:130px"')+''+this.sel('sfGen',['Male','Female','Other'],f.gender,'All genders','onchange="AEH._sf=Object.assign(AEH.studentFilters(),{gender:this.value});AEH.renderStudentTable()" style="max-width:130px"')+this.sel('sfSt',[['active','Active'],['archived','Archived']],f.status,null,'onchange="AEH._sf=Object.assign(AEH.studentFilters(),{status:this.value});AEH.renderStudentTable()" style="max-width:130px"')+'<select id="bulkSel" style="max-width:170px"><option value="">Bulk action…</option><option value="idcards">Print ID cards</option><option value="feescards">Print fees cards</option><option value="export">Export CSV</option><option value="archive">Archive</option></select><button class="btn sm outline" onclick="AEH.bulkAction()">Apply</button>'; }
     const cSel = document.getElementById('sfCls'); if(cSel && cSel.options.length-1!==CLASSES.length) cSel.innerHTML = '<option value="">All classes</option>'+CLASSES.map(c=>'<option value="'+this.esc(c)+'"'+(c===f.cls?' selected':'')+'>'+this.esc(c)+'</option>').join('');
     document.getElementById('studentCount').textContent = rows.length+' student(s)';
     if(!rows.length){ el.innerHTML='<div class="empty">No students found.<br><button class="btn sm gold" style="margin-top:8px" onclick="AEH.openAdmissionForm()">Create New Admission</button></div>'; return; }
     el.innerHTML = '<table><thead><tr><th><input type="checkbox" style="width:auto" aria-label="Select all" onchange="AEH.toggleAllStudents(this.checked)"></th><th>Student</th><th>Guardian</th><th>Class</th><th>Mobile</th><th>Payable</th><th>Paid</th><th>Due / Status</th><th>Actions</th></tr></thead><tbody>'+rows.slice(0,300).map(s=>{ const fe = this.studentFee(s.id,pm); const arch = s.status==='archived';
       return '<tr><td><input type="checkbox" class="stu-chk" style="width:auto" value="'+this.esc(s.id)+'" aria-label="Select '+this.esc(s.name)+'"></td><td><div style="display:flex;gap:8px;align-items:center"><div class="mini-av">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div><div><b>'+this.esc(s.name)+'</b><div class="muted-s">'+this.esc(s.admissionNo)+'</div></div></div></td><td>'+this.esc(s.father||'-')+'</td><td>'+this.esc(s.cls)+'</td><td>'+this.esc(s.mobile)+'</td><td>'+this.money(fe.payable)+'</td><td>'+this.money(fe.paid)+'</td>'+
         '<td>'+(!fe.rows.length?'<span class="badge gold">No dues</span>':(fe.due>0?'<span class="badge red">'+this.money(fe.due)+' due</span>':'<span class="badge green">Fully paid</span>'))+'</td><td><div class="act-row">'+
-        (arch?'<button class="btn sm gold" onclick="AEH.restoreStudent('+this.jsq(s.id)+')">Restore</button>':'<button class="btn sm outline" onclick="AEH.viewStudent('+this.jsq(s.id)+')">View</button><button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Edit</button><button class="btn sm" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm outline" onclick="AEH.printStudentForm('+this.jsq(s.id)+')">Form PDF</button><button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">Fees</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile,'Hello, regarding '+s.name+' ('+s.admissionNo+') — '+this.db.settings.instName)+'">WhatsApp</a>':'')+'<button class="btn sm danger" onclick="AEH.archiveStudent('+this.jsq(s.id)+')">Archive</button>')+'</div></td></tr>'; }).join('')+'</tbody></table>'+(rows.length>300?'<div class="muted-s" style="margin-top:6px">Showing the first 300. Use the filters to narrow down.</div>':'');
+        (arch?'<button class="btn sm gold" onclick="AEH.restoreStudent('+this.jsq(s.id)+')">Restore</button>':'<button class="btn sm outline" onclick="AEH.viewStudent('+this.jsq(s.id)+')">View</button><button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Edit</button><button class="btn sm" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm outline" onclick="AEH.showFeesCard('+this.jsq(s.id)+')">Fees Card</button><button class="btn sm outline" onclick="AEH.printStudentForm('+this.jsq(s.id)+')">Form PDF</button><button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">Fees</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile,'Hello, regarding '+s.name+' ('+s.admissionNo+') — '+this.db.settings.instName)+'">WhatsApp</a>':'')+'<button class="btn sm danger" onclick="AEH.archiveStudent('+this.jsq(s.id)+')">Archive</button>')+'</div></td></tr>'; }).join('')+'</tbody></table>'+(rows.length>300?'<div class="muted-s" style="margin-top:6px">Showing the first 300. Use the filters to narrow down.</div>':'');
   },
   viewStudent(id){
     const s = this.db.students.find(x=>x.id===id); if(!s) return; const fe = this.studentFee(id); const rows = [['Admission No',s.admissionNo],['Class',s.cls],['Session',s.session],['Board',s.board],['Date of birth',s.dob?this.fmtDate(s.dob):''],['Gender',s.gender],['Blood group',s.blood],['Religion',s.religion],["Father's name",s.father],["Mother's name",s.mother],['Guardian',s.guardian||s.father],['Guardian mobile',s.parentMobile||s.mobile],['Student mobile',s.mobile],['Email',s.email],['Address',[s.village,s.district,s.state].filter(Boolean).join(', ')],['District',s.district||'South 24 Parganas'],['State',s.state||'West Bengal'],['Monthly fee',this.money(s.monthlyFee)],['Admission date',s.admDate?this.fmtDate(s.admDate):'Not set (1st/5th fee cycle)'],['Fee date',this.feeCycle(s).day===1?'Issued 1st, due by 5th':'Issued on the '+this.feeCycle(s).day+'th, 5 days grace'],['Fees due',this.money(fe.due)]];
-    this.showDoc('<div style="display:flex;gap:14px;align-items:center;margin-bottom:10px"><div style="width:84px;height:100px;background:#E3ECFA;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#0B2545">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h2 style="margin:0">'+this.esc(s.name)+'</h2><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div><table style="width:100%;font-size:13px">'+rows.filter(r=>r[1]).map(r=>'<tr><td style="padding:4px 6px;color:#666;width:34%">'+this.esc(r[0])+'</td><td style="padding:4px 6px"><b>'+this.esc(r[1])+'</b></td></tr>').join('')+'</table>');
+    this.showDoc('<div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn sm outline" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm gold" onclick="AEH.showFeesCard('+this.jsq(s.id)+')">Fees Card</button></div><div style="display:flex;gap:14px;align-items:center;margin-bottom:10px"><div style="width:84px;height:100px;background:#E3ECFA;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#0B2545">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h2 style="margin:0">'+this.esc(s.name)+'</h2><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div><table style="width:100%;font-size:13px">'+rows.filter(r=>r[1]).map(r=>'<tr><td style="padding:4px 6px;color:#666;width:34%">'+this.esc(r[0])+'</td><td style="padding:4px 6px"><b>'+this.esc(r[1])+'</b></td></tr>').join('')+'</table>');
   },
   renderStudentPage(v, s){
     const el = document.getElementById('stu-'+v); if(!el) return;
@@ -6099,12 +6316,18 @@ const AEH = {
   },
   showDoc(html, opts){
     opts = opts||{}; const dc = document.getElementById('docContent'); dc.removeAttribute('dir'); dc.style.fontFamily = 'Georgia,serif'; dc.innerHTML = html;
-    this.setPrintPaper(opts.paper); this.openModal('modalDoc');
+    dc.className = opts.docClass || '';
+    const modal = dc.closest ? dc.closest('.modal') : null; if(modal){ modal.classList.toggle('fees-wide', !!opts.wide); modal.style.maxWidth = opts.wide ? '1180px' : ''; modal.style.width = opts.wide ? '96vw' : ''; }
+    if(!this._appTitle) this._appTitle = document.title;
+    document.title = opts.title || this._appTitle; // print / Save-as-PDF file name suggestion
+    this.setPrintPaper(opts.paper, opts.margin); this.openModal('modalDoc');
+    if(opts.fitFees) setTimeout(()=>this.fitFeesCards(), 80);
   },
-  setPrintPaper(p){
+  setPrintPaper(p, margin){
     p = p || (this.db.settings.docs && this.db.settings.docs.paper) || 'A4';
     let st = document.getElementById('printPaperStyle'); if(!st){ st = document.createElement('style'); st.id='printPaperStyle'; document.head.appendChild(st); }
-    st.textContent = '@page{size:'+(['A4','A5','Letter'].includes(p)?p:'A4')+';margin:6mm}';
+    if(p==='A4 landscape'){ st.textContent = '@page{size:A4 landscape;margin:'+(margin!=null?margin:5)+'mm}'; return; }
+    st.textContent = '@page{size:'+(['A4','A5','Letter'].includes(p)?p:'A4')+';margin:'+(margin!=null?margin:6)+'mm}';
   },
   docHeader(title){
     const st = this.db.settings;
@@ -6289,10 +6512,10 @@ const AEH = {
 
   renderFees(){
     const el = this.box('fees'); const tab = this.tab('fees','collect');
-    const tabs = [['collect','Collect Fee'],['reminders','Fee Reminders'],['generate','Generate Dues'],['setup','Class Fee Setup'],['bulk','Bulk Upload'],['outstanding','Due Fees'],['receipts','Collection Report'],['heads','Fee Heads']];
+    const tabs = [['collect','Collect Fee'],['reminders','Fee Reminders'],['feescards','Fees Cards'],['generate','Generate Dues'],['setup','Class Fee Setup'],['bulk','Bulk Upload'],['outstanding','Due Fees'],['receipts','Collection Report'],['heads','Fee Heads']];
     el.innerHTML = this.head('Fees Management','Collect fees, create monthly dues and track outstanding amounts.','<button class="btn outline" onclick="AEH.showAdminView(\'demand\')">Demand Slips</button>')+'<div style="margin:14px 0">'+this.feeSummaryHtml()+'</div>'+this.tabsHtml('fees',tabs)+'<div id="feesBody"></div>';
     const b = document.getElementById('feesBody');
-    if(tab==='collect') this.feesCollect(b); else if(tab==='reminders') this.feesReminders(b); else if(tab==='generate') this.feesGenerate(b); else if(tab==='setup') this.feesSetup(b); else if(tab==='bulk') this.feesBulk(b); else if(tab==='outstanding') this.feesOutstanding(b); else if(tab==='receipts') this.feesReceipts(b); else this.feesHeads(b);
+    if(tab==='collect') this.feesCollect(b); else if(tab==='reminders') this.feesReminders(b); else if(tab==='feescards') this.feesCardsTab(b); else if(tab==='generate') this.feesGenerate(b); else if(tab==='setup') this.feesSetup(b); else if(tab==='bulk') this.feesBulk(b); else if(tab==='outstanding') this.feesOutstanding(b); else if(tab==='receipts') this.feesReceipts(b); else this.feesHeads(b);
   },
   feeStudentPicker(prefix, onPick){
     return '<div class="card no-print"><label>Find student (name, admission no. or mobile)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="'+prefix+'Q" style="max-width:340px" placeholder="Type to search…" oninput="AEH.'+onPick+'(this.value)"></div><div id="'+prefix+'Results" class="pick-list"></div></div>';
@@ -6320,7 +6543,7 @@ const AEH = {
         '<td>'+(r.counts&&r.due>0?'<button class="btn sm outline" onclick="AEH.adjustCharge('+this.jsq(r.c.id)+')">Discount</button>':'')+'</td></tr>').join('')+'</tbody></table></div>';
     if(open.length) h += '<div class="grid c3" style="margin-top:12px"><div class="field"><label>Payment date</label><input type="date" id="payDate" value="'+this.today()+'"></div><div class="field"><label>Mode</label>'+this.sel('payMode',['Cash','UPI','Bank Transfer','Cheque','Card'],'Cash')+'</div><div class="field"><label>Note (optional)</label><input id="payNote" maxlength="120"></div></div>'+
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn gold" onclick="AEH.collectFee()">Collect &amp; print receipt</button><b>Receiving: <span id="payTotal">'+this.money(f.due)+'</span></b></div>';
-    h += '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" class="no-print"><button class="btn sm outline" onclick="AEH.addCharge('+this.jsq(s.id)+')">+ Add extra charge</button><button class="btn sm outline" onclick="AEH.openDemandFor('+this.jsq(s.id)+')">Demand slip</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile, this.feeReminderText(s, f.due))+'">WhatsApp reminder</a>':'')+'</div>';
+    h += '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" class="no-print"><button class="btn sm outline" onclick="AEH.addCharge('+this.jsq(s.id)+')">+ Add extra charge</button><button class="btn sm outline" onclick="AEH.openDemandFor('+this.jsq(s.id)+')">Demand slip</button><button class="btn sm gold" onclick="AEH.showFeesCard('+this.jsq(s.id)+')">Fees Card</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile, this.feeReminderText(s, f.due))+'">WhatsApp reminder</a>':'')+'</div>';
     const rc = this.db.payments.filter(p=>p.studentId===s.id).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,6);
     h += '<h4 style="margin:16px 0 6px">Recent receipts</h4>'+(rc.length?this.tbl(['Receipt','Date','Amount','Mode','Status',''],rc.map(p=>[this.esc(p.receiptNo),this.esc(this.fmtDate(p.date)),this.money(p.amount),this.esc(p.mode),p.void?'<span class="badge red">Void</span>':'<span class="badge green">Valid</span>','<button class="btn sm outline" onclick="AEH.printReceipt('+this.jsq(p.id)+')">Print</button>'])):'<div class="empty" style="padding:8px">No receipts yet.</div>')+'</div>';
     b.innerHTML = h; this.feesTotal();
@@ -7484,7 +7707,7 @@ const AEH = {
     const info = this.feeReminderInfo(s); const nx = this.nextFee(s);
     const banner = info ? '<div class="card" style="border-left:4px solid var(--danger);background:#FDECEA"><b>🔔 Fee reminder:</b> '+this.money(info.amount)+' is due'+(info.months.length?' for '+this.esc(info.months.map(m=>this.monthLabel(m)).join(', ')):'')+(info.issueDate?' (issued '+this.esc(this.fmtDate(info.issueDate))+')':'')+'. Please pay by <b>'+this.esc(this.fmtDate(info.dueDate))+'</b>'+(info.overdueDays?' — <b>'+info.overdueDays+' day(s) overdue</b>':'')+'.</div>' : '';
     const status = '<div class="card"><b>Fee status</b><div class="muted-s" style="margin-top:4px">'+(info?'Current fee: <b>'+this.money(info.amount)+'</b>'+(info.issueDate?', issued '+this.esc(this.fmtDate(info.issueDate)):'')+', due by <b>'+this.esc(this.fmtDate(info.dueDate))+'</b>'+(info.overdueDays?', '+info.overdueDays+' day(s) overdue':'')+'.':'No fee is due right now.')+(nx?' Next fee: <b>'+this.money(nx.amount)+'</b> for '+this.esc(this.monthLabel(nx.month))+', issued '+this.esc(this.fmtDate(nx.issueDate))+', due by '+this.esc(this.fmtDate(nx.dueDate))+'.':'')+'</div></div>';
-    return '<h2>My Fees</h2>'+banner+status+'<div class="card" style="border-left:4px solid var(--gold)"><b>💳 Pay / Payment Slip</b><div class="muted-s">See dues below — for the payment slip / receipt, print from Receipts, or pay at the office।</div>'+(this.db.settings.paymentQR&&this.safeSrc(this.db.settings.paymentQR)?'<div style="margin-top:8px">Scan to pay:<br><img src="'+this.safeSrc(this.db.settings.paymentQR)+'" style="height:90px"></div>':'')+'<div style="margin-top:8px"><button class="btn gold" onclick="AEH.printMyDemand()">🧾 My payment / demand slip</button></div></div><div class="dash-cards">'+[['Total payable',this.money(f.payable)],['Paid',this.money(f.paid)],['Due',this.money(f.due)]].map(c=>'<div class="dash-card"><div class="num" style="font-size:20px;color:'+(c[0]==='Due'&&f.due>0?'var(--danger)':'var(--navy)')+'">'+c[1]+'</div><div class="lbl">'+c[0]+'</div></div>').join('')+'</div><div class="card">'+this.tbl(['Fee','Month','Issued','Due by','Amount','Paid','Due'],f.rows.map(r=>[this.esc(r.c.headName),r.c.month?this.esc(this.monthLabel(r.c.month)):'-',r.issued?this.esc(this.fmtDate(r.issued)):'-',r.dueDate?this.esc(this.fmtDate(r.dueDate)):'-',this.money(r.net),this.money(r.paid),!r.counts?'<span class="badge gold">Not issued yet</span>':(r.due>0?'<b style="color:var(--danger)">'+this.money(r.due)+'</b>':'<span class="badge green">Paid</span>')]),'No fees yet. Your first monthly fee will appear here once it is issued.')+'</div><div class="card"><h4 style="margin-top:0">Receipts</h4>'+this.tbl(['Receipt','Date','Amount','Mode',''],pays.map(p=>[this.esc(p.receiptNo),this.esc(this.fmtDate(p.date)),this.money(p.amount),this.esc(p.mode),'<button class="btn sm outline" onclick="AEH.printReceipt('+this.jsq(p.id)+')">View / print</button>']),'No payments yet.')+'</div>';
+    return '<h2>My Fees</h2>'+banner+status+'<div class="card" style="border-left:4px solid var(--gold)"><b>💳 Pay / Payment Slip</b><div class="muted-s">See dues below — for the payment slip / receipt, print from Receipts, or pay at the office।</div>'+(this.db.settings.paymentQR&&this.safeSrc(this.db.settings.paymentQR)?'<div style="margin-top:8px">Scan to pay:<br><img src="'+this.safeSrc(this.db.settings.paymentQR)+'" style="height:90px"></div>':'')+'<div style="margin-top:8px"><button class="btn gold" onclick="AEH.printMyDemand()">🧾 My payment / demand slip</button> <button class="btn outline" onclick="AEH.showStudentView(\'feescard\')">💳 View my Fees Card</button></div></div><div class="dash-cards">'+[['Total payable',this.money(f.payable)],['Paid',this.money(f.paid)],['Due',this.money(f.due)]].map(c=>'<div class="dash-card"><div class="num" style="font-size:20px;color:'+(c[0]==='Due'&&f.due>0?'var(--danger)':'var(--navy)')+'">'+c[1]+'</div><div class="lbl">'+c[0]+'</div></div>').join('')+'</div><div class="card">'+this.tbl(['Fee','Month','Issued','Due by','Amount','Paid','Due'],f.rows.map(r=>[this.esc(r.c.headName),r.c.month?this.esc(this.monthLabel(r.c.month)):'-',r.issued?this.esc(this.fmtDate(r.issued)):'-',r.dueDate?this.esc(this.fmtDate(r.dueDate)):'-',this.money(r.net),this.money(r.paid),!r.counts?'<span class="badge gold">Not issued yet</span>':(r.due>0?'<b style="color:var(--danger)">'+this.money(r.due)+'</b>':'<span class="badge green">Paid</span>')]),'No fees yet. Your first monthly fee will appear here once it is issued.')+'</div><div class="card"><h4 style="margin-top:0">Receipts</h4>'+this.tbl(['Receipt','Date','Amount','Mode',''],pays.map(p=>[this.esc(p.receiptNo),this.esc(this.fmtDate(p.date)),this.money(p.amount),this.esc(p.mode),'<button class="btn sm outline" onclick="AEH.printReceipt('+this.jsq(p.id)+')">View / print</button>']),'No payments yet.')+'</div>';
   },
   printMyDemand(){
     const s = this.currentStudent(); if(!s) return; const f = this.studentFee(s.id);
@@ -7946,7 +8169,7 @@ const AEH = {
     el.innerHTML = (placeholder?'<option value="">'+this.esc(placeholder)+'</option>':'') + arr.map(v=>'<option value="'+this.esc(v)+'">'+this.esc(v)+'</option>').join('');
   },
   openModal(id){ document.getElementById(id).classList.add('active'); },
-  closeModal(id){ document.getElementById(id).classList.remove('active'); },
+  closeModal(id){ document.getElementById(id).classList.remove('active'); if(id==='modalDoc' && this._appTitle) document.title = this._appTitle; },
   scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); },
   /* Print only the document that is open (or the page's print area). Works for any number of pages. */
   _printSetup(){
@@ -8336,6 +8559,7 @@ const AEH = {
     document.querySelectorAll('#view-student .subview').forEach(s=>s.classList.remove('active'));
     document.getElementById('stu-'+v).classList.add('active');
     if(v==='idcard') setTimeout(()=>this.fitIdc(),60);
+    if(v==='feescard') setTimeout(()=>this.fitFeesCards(),60);
     document.getElementById('studSidebar').classList.remove('open');
     this.updateBackBtn();
     const stu = this.currentStudent();
