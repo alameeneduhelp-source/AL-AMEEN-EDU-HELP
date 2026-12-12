@@ -112,3 +112,26 @@ Rendering is wired through `AEH.render3dSection()` →
 `AEH.renderChapterLibrary()`. All DOM lookups are guarded, so admin and
 student views are unaffected. No extra files or libraries are needed;
 the feature works offline inside the single `index.html`.
+
+## Study Material entry, search and diagrams
+
+- Students reach the library from the gold **📚 Study Material** button
+  in the hero, the **📚 Study Material** link in the top navigation, or
+  the **📚 Study Material** button in the public bottom navigation; all
+  scroll to the Chapter Library card (`#chapterLibrary`).
+- A search box at the top of the card searches chapter titles (then
+  subject, then notes) across all classes/subjects. Tapping a result
+  opens that chapter directly. Class/subject selectors still work as
+  before.
+- Every chapter detail now has a **Diagram / ছবি আঁকা** section after
+  the class notes: one or two labelled SVG diagrams chosen by
+  subject/title/keyword mapping (`AEH.clibDiagramsFor`), each with
+  4–6 step-by-step how-to-draw points for exam practice.
+- Diagram library (`AEH.clibDiagramLibrary`, 24 dependency-free SVG
+  diagrams): human heart, human eye, neuron, nephron, plant cell, DNA,
+  atom, convex lens ray diagram, prism dispersion, electric circuit,
+  solar system, Earth layers, volcano, water cycle, flower, digestive
+  system, brain, periodic table mini-map, water molecule, coordinate
+  graph, triangle & circle, map skills, transverse wave, and a
+  writing/grammar map. Labels are large for phones, in English with
+  Bengali terms where helpful.

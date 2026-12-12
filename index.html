@@ -1008,6 +1008,19 @@ body.printing .install-bar{display:none!important}
 .clib-progress i{display:block;height:100%;background:var(--gold-light,#E9C46A);width:0;transition:width .4s ease}
 .clib-vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .clib-empty{border:1px dashed #C3D2EA;border-radius:14px;padding:22px;text-align:center;color:var(--muted);background:#FBFCFD}
+.clib-search{margin:12px 0 4px}
+.clib-search input{width:100%;box-sizing:border-box;padding:13px 16px;border:2px solid #C9A227;border-radius:14px;font-size:16px;background:#FFFDF2}
+.clib-result{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:1px solid #D3DAE3;background:#fff;color:var(--navy);border-radius:12px;padding:11px 14px;margin:6px 0;font-size:14px;min-height:48px;cursor:pointer}
+.clib-result span{color:var(--muted);white-space:nowrap;font-size:12px;padding-top:2px}
+.clib-diagram{border:1px solid #E3E9F2;border-radius:14px;background:#fff;padding:14px;margin:12px 0}
+.clib-diagram-title{font-weight:800;color:var(--navy);font-size:17px;margin-bottom:8px}
+.clib-diagram-title span{color:var(--muted);font-weight:600}
+.clib-diagram svg{width:100%;height:auto;display:block;background:#FBFCFD;border:1px solid #EDF0F5;border-radius:12px}
+.dg-t{font:700 17px system-ui,sans-serif;fill:#0B2545}
+.dg-s{font:600 14px system-ui,sans-serif;fill:#44546A}
+.clib-steps{margin:6px 0 2px;padding-left:22px;line-height:1.6;font-size:15px}
+.clib-steps li{margin-bottom:4px}
+.study-material-btn{box-shadow:0 8px 22px rgba(201,162,39,.45)}
 </style>
 </head>
 <body>
@@ -1021,7 +1034,7 @@ body.printing .install-bar{display:none!important}
 </nav>
 <nav id="pubBottomNav" aria-label="Site navigation">
   <button type="button" onclick="AEH.scrollTo('home')">🏠<span>Home</span></button>
-  <button type="button" onclick="AEH.scrollTo('learn3d')">🧊<span>3D Learning</span></button>
+  <button type="button" onclick="AEH.scrollTo('chapterLibrary')">📚<span>Study Material</span></button>
   <button type="button" onclick="AEH.scrollTo('register')">📝<span>Register</span></button>
   <button type="button" onclick="AEH.openLoginModal()">🔑<span>Login</span></button>
 </nav>
@@ -1038,6 +1051,7 @@ body.printing .install-bar{display:none!important}
       <a href="#" onclick="AEH.scrollTo('about')">About Us</a>
       <a href="#" onclick="AEH.scrollTo('programs')">Programs</a>
       <a href="#" onclick="AEH.scrollTo('learn3d')">3D Learning</a>
+      <a href="#" onclick="AEH.scrollTo('chapterLibrary')" style="font-weight:800;color:#F5D061">📚 Study Material</a>
       <a href="#" onclick="AEH.scrollTo('apply')">Admissions</a>
       <a href="#" onclick="AEH.scrollTo('gallery')">Gallery</a>
       <a href="#" onclick="AEH.scrollTo('contact')">Contact</a>
@@ -1054,6 +1068,7 @@ body.printing .install-bar{display:none!important}
     <h1 id="heroHeading">WBBSE Class V–X · Learn in 3D</h1>
     <p id="heroDesc">Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography. Admissions, attendance, fees and records — all in one place.</p>
     <div class="hero-btns">
+      <button class="btn gold study-material-btn" onclick="AEH.scrollTo('chapterLibrary')">📚 Study Material — Notes, Diagrams &amp; Videos</button>
       <button class="btn blue" id="heroBtn1" onclick="AEH.scrollTo('register')">Register as a Student →</button>
       <button class="btn outline" id="heroBtn2" style="background:transparent;color:inherit;border-color:currentColor" onclick="AEH.scrollTo('programs')">Check Our Programs →</button>
     </div>
@@ -1111,7 +1126,7 @@ body.printing .install-bar{display:none!important}
   </div>
 
   <div class="container" id="learn3d">
-    <h2>3D Interactive Learning — WBBSE Board · Class V to X</h2>
+    <h2>📚 Study Material &amp; 3D Interactive Learning — WBBSE Board · Class V to X</h2>
     <p style="color:var(--muted);max-width:660px">We teach WBBSE Board Classes V to X on the 3D interactive panel — rotate models, zoom in, learn by touch. Pick a class, see the subjects, and rotate the models in the 3D lab below.</p>
     <div class="tabs" id="learn3dTabs">
       <button class="tab" onclick="AEH.set3dClass('V')">Class V</button>
@@ -1151,8 +1166,9 @@ body.printing .install-bar{display:none!important}
     </div>
 
     <div class="card" id="chapterLibrary" style="margin-top:18px">
-      <h3 style="margin-top:0">📚 Chapter Library — Notes, 3D Models &amp; Video Lessons</h3>
-      <p style="color:var(--muted);font-size:13px">Pick a class and subject, then open a chapter. Read the class notes, drag the 3D model to rotate it, and play the video lesson. New chapters are being added class by class.</p>
+      <h3 style="margin-top:0">📚 Study Material — Chapter Library</h3>
+      <p style="color:var(--muted);font-size:14px"><b>Students:</b> search a chapter below, or pick your class and subject. Every chapter has <b>class notes, labelled diagrams with how-to-draw steps (ছবি আঁকা), a 3D interactive model and a video lesson</b> — Class V to X, all subjects.</p>
+      <div class="clib-search"><label for="clibSearchInput" style="font-weight:700">🔍 Search chapter / অধ্যায় খোঁজো</label><input id="clibSearchInput" type="search" placeholder="Type chapter name… e.g. heart, light, fraction, হৃদপিণ্ড" oninput="AEH.clibSearch(this.value)" autocomplete="off"><div id="clibSearchResults"></div></div>
       <div class="clib-controls">
         <div class="field" style="margin:0"><label for="clibClass">Class</label><select id="clibClass" onchange="AEH.clibSetClass(this.value)"></select></div>
         <div class="field" style="margin:0"><label for="clibSubject">Subject</label><select id="clibSubject" onchange="AEH.clibSetSubject(this.value)"></select></div>
@@ -7924,6 +7940,7 @@ const AEH = {
         '<span class="badge blue">WBBSE · Class '+this.esc(this._clibCls)+'</span> <span class="badge gold">'+this.esc(this._clibSubject)+'</span>' +
         '<h4 style="margin:14px 0 4px">📝 Class Notes</h4>' +
         '<ul class="clib-notes">'+c.n.map(n=>'<li>'+this.esc(n)+'</li>').join('')+'</ul>' +
+        this.clibDiagramHtml(c) +
         '<h4 style="margin:14px 0 8px">🧊 Interactive 3D Model</h4>' +
         '<div class="clib-stage" id="clibStage"><canvas id="clibCanvas" width="520" height="300" aria-label="Interactive 3D model for '+this.esc(c.t)+'"></canvas><span class="clib-hint">Drag to rotate · '+this.esc(this.clibModelLabel(c.m))+'</span></div>' +
         '<div class="clib-video" id="clibVideo">' +
@@ -7941,6 +7958,275 @@ const AEH = {
       '</div>';
     this._clibScene = -1;
     this.clibStartModel(c.m);
+  },
+  clibSearch(q){
+    const box = document.getElementById('clibSearchResults'); if(!box) return;
+    q = String(q||'').trim().toLowerCase();
+    if(q.length < 2){ box.innerHTML = ''; return; }
+    const data = this.chapterLibraryData(); const results = [];
+    ['V','VI','VII','VIII','IX','X'].forEach(cls=>{
+      Object.keys(data[cls]||{}).forEach(subject=>{
+        (data[cls][subject]||[]).forEach((c,i)=>{
+          const title = String(c.t||'').toLowerCase();
+          const notes = (c.n||[]).join(' ').toLowerCase();
+          let score = -1;
+          if(title === q) score = 100;
+          else if(title.startsWith(q)) score = 80;
+          else if(title.includes(q)) score = 60;
+          else if(subject.toLowerCase().includes(q)) score = 30;
+          else if(notes.includes(q)) score = 10;
+          if(score >= 0) results.push({cls:cls, subject:subject, i:i, t:c.t, score:score});
+        });
+      });
+    });
+    results.sort((a,b)=>b.score-a.score || a.cls.localeCompare(b.cls) || a.t.localeCompare(b.t));
+    if(!results.length){ box.innerHTML = '<div class="clib-empty" style="padding:14px">No chapter found for “'+this.esc(q)+'”. Try a shorter word, like <b>heart</b>, <b>light</b> or <b>fraction</b>.</div>'; return; }
+    box.innerHTML = '<div class="muted-s" style="margin:4px 0 8px">'+results.length+' chapter(s) found — tap one to open it:</div>' +
+      results.slice(0,30).map(r=>'<button type="button" class="clib-result" data-cls="'+this.esc(r.cls)+'" data-subject="'+this.esc(r.subject)+'" data-i="'+r.i+'" onclick="AEH.clibOpenSearchResult(this.dataset.cls,this.dataset.subject,Number(this.dataset.i))"><b>'+this.esc(r.t)+'</b><span>Class '+this.esc(r.cls)+' · '+this.esc(r.subject)+'</span></button>').join('');
+  },
+  clibOpenSearchResult(cls, subject, i){
+    this._clibCls = cls; this._clibSubject = subject; this._clibIndex = i;
+    this.clibStopVideo(); this.renderChapterLibrary();
+    const det = document.getElementById('clibDetail');
+    if(det && det.scrollIntoView) det.scrollIntoView({behavior:'smooth', block:'start'});
+  },
+  clibDiagramsFor(c){
+    const title = String((c && c.t) || '').toLowerCase();
+    const subject = String(this._clibSubject || '').toLowerCase();
+    const text = title + ' ' + subject + ' ' + ((c && c.n) || []).join(' ').toLowerCase();
+    const checks = [
+      [/heart|cardiac|circulation|blood vessel|হৃদ/, 'heart'],
+      [/neuron|neurone|nerve|nervous|reflex|synapse|স্নায়ু/, 'neuron'],
+      [/nephron|kidney|excretion|urinary|বৃক্ক|রেচন/, 'nephron'],
+      [/eye|vision|retina|চোখ/, 'eye'],
+      [/brain|hormone|endocrine|coordination|মস্তিষ্ক|হরমোন/, 'brain'],
+      [/digest|alimentary|nutrition|human food|পরিপাক|খাদ্য/, 'digestive'],
+      [/flower|photosynthesis|transpiration|plant kingdom|seed germination|morpholog|plant|সালোকসংশ্লেষ|ফুল/, 'flower'],
+      [/dna|heredity|\bgene\b|chromosome|evolution|adaptation|continuity of life|বংশগতি|অভিব্যক্তি/, 'dna'],
+      [/cell|tissue|organelle|microbe|bacteria|virus|diversity|levels of organisation|levels of organization|animal|habitat|কোষ/, 'cell'],
+      [/periodic|পর্যায় সারণি/, 'periodic'],
+      [/atom|atomic|nucleus|radioactiv|electron configuration|পরমাণু/, 'atom'],
+      [/prism|dispersion|rainbow|spectrum|light|বর্ণালি|প্রিজম|আলো/, 'prism'],
+      [/lens|mirror|reflection|refraction|optics|লেন্স|প্রতিফলন|প্রতিসরণ/, 'lens'],
+      [/electric|circuit|current electricity|magnet|electrolysis|তড়িৎ|চুম্বক/, 'circuit'],
+      [/solar system|planet|universe|space|sky|সৌরজগৎ|গ্রহ/, 'solar'],
+      [/volcano|earthquake|plate tectonic|landform|mountain|exogenetic|natural phenomenon|আগ্নেয়গিরি|ভূমিকম্প/, 'volcano'],
+      [/water cycle|hydrosphere|ocean|river|rainfall|climate|atmosphere|weather|জলচক্র|বায়ুমণ্ডল/, 'water'],
+      [/pollution|conservation|ecosystem|biodiversity|waste|পরিবেশ|দূষণ/, 'water'],
+      [/earth|globe|latitude|longitude|rotation|revolution|season|পৃথিবী|অক্ষাংশ|দ্রাঘিমা/, 'globe'],
+      [/map|scale|direction|compass|topograph|satellite|west bengal|মানচিত্র/, 'map'],
+      [/molecule|bond|compound|chemical|acid|base|salt|solution|mixture|gases|organic|carbon|metal|element|substance|matter|অণু|যৌগ|অম্ল|ক্ষার/, 'molecule'],
+      [/graph|coordinate|statistics|probability|algebra|equation|trigonometry|logarithm|set theory|function|simple interest|compound interest|ratio|proportion|percentage|real number|measurement|লেখচিত্র|সমীকরণ/, 'graph'],
+      [/triangle|geometry|circle|angle|mensuration|solid|volume|quadrilateral|polygon|construction|theorem|congruence|similarity|pythagoras|machine|lever|pulley|ত্রিভুজ|বৃত্ত|জ্যামিতি/, 'geometry'],
+      [/sound|wave|heat|temperature|thermal|motion|force|pressure|energy|work|power|phenomena|শব্দ|তাপ|গতি|বল|শক্তি/, 'wave'],
+      [/grammar|writing|comprehension|literature|poetry|prose|paragraph|letter|vocabulary|human rights|values|ব্যাকরণ|রচনা/, 'book']
+    ];
+    const keys = [];
+    const add = k=>{ if(k && !keys.includes(k) && keys.length < 2) keys.push(k); };
+    if(title === 'light'){ add('prism'); add('lens'); return keys; }
+    if(/^environment/.test(title) || /biodiversity/.test(title)) add('water');
+    checks.forEach(pair=>{ if(pair[0].test(title)) add(pair[1]); });
+    if(keys.length < 2) checks.forEach(pair=>{ if(pair[0].test(text)) add(pair[1]); });
+    if(!keys.length){
+      if(subject.includes('life') || subject === 'science') add('cell');
+      else if(subject.includes('physical')) add('atom');
+      else if(subject.includes('geography')) add('globe');
+      else if(subject.includes('history')) add('map');
+      else if(subject.includes('math')) add('geometry');
+      else if(subject.includes('bengali') || subject.includes('english')) add('book');
+    }
+    if(!keys.length){
+      add({atom:'atom',orbit:'solar',cell:'cell',globe:'globe',prism:'prism',circuit:'circuit',molecule:'molecule',dna:'dna',wave:'wave',cube:'geometry'}[c && c.m] || 'book');
+    }
+    return keys;
+  },
+  clibDiagramHtml(c){
+    const lib = this.clibDiagramLibrary();
+    const keys = this.clibDiagramsFor(c).filter(k=>lib[k]);
+    if(!keys.length) return '';
+    return '<h4 style="margin:16px 0 4px">✏️ Diagram / ছবি আঁকা — labelled diagram &amp; how to draw it</h4>' +
+      '<p class="muted-s" style="margin:0 0 10px">Exam tip: draw with a sharp pencil, keep the diagram big and neat, and label with straight lines on the side. / পরীক্ষায় বড় করে, পরিষ্কার করে এঁকে পাশে নাম লিখবে।</p>' +
+      keys.map(k=>{
+        const d = lib[k];
+        return '<div class="clib-diagram"><div class="clib-diagram-title">'+this.esc(d.title)+(d.bn ? ' <span>'+this.esc(d.bn)+'</span>' : '')+'</div>' +
+          '<svg viewBox="0 0 640 380" role="img" aria-label="'+this.esc(d.title)+' labelled diagram">'+d.svg+'</svg>' +
+          '<b style="display:block;margin:8px 0 4px">How to draw / কীভাবে আঁকবে:</b>' +
+          '<ol class="clib-steps">'+d.steps.map(s=>'<li>'+this.esc(s)+'</li>').join('')+'</ol></div>';
+      }).join('');
+  },
+  clibDiagramLibrary(){
+    const T=(x,y,t,a)=>'<text class="dg-t" x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'">'+t+'</text>';
+    const S=(x,y,t,a)=>'<text class="dg-s" x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'">'+t+'</text>';
+    const L=(x1,y1,x2,y2,c,w)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'#0B2545')+'" stroke-width="'+(w||2.5)+'" stroke-linecap="round"/>';
+    const AR=(x,y,r,c)=>'<polygon points="0,-7 16,0 0,7" transform="translate('+x+' '+y+') rotate('+r+')" fill="'+(c||'#0B2545')+'"/>';
+    const C=(cx,cy,r,fill,stroke)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'#0B2545')+'" stroke-width="2.5"/>';
+    const E=(cx,cy,rx,ry,fill,stroke)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'#0B2545')+'" stroke-width="2.5"/>';
+    return {
+    heart:{title:'Human Heart (longitudinal section)',bn:'মানুষের হৃদপিণ্ড',steps:['Draw a big cone shape, pointed slightly to the left at the bottom.','Draw the aorta as an arch at the top and the vena cava and pulmonary artery beside it.','Divide the inside into four chambers with a thick middle wall (septum).','Show valves between the upper and lower chambers.','Use blue arrows for deoxygenated blood (right side) and red arrows for oxygenated blood (left side).','Label every part with straight lines outside the diagram.'],
+      svg:'<path d="M250 92 C215 130 205 205 240 285 C258 325 300 355 330 345 C375 330 420 255 418 180 C417 128 392 96 350 88 L350 60 L300 60 L300 88 Z" fill="#FDECEA" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M300 60 C300 30 360 25 385 52 C400 68 398 92 385 105" fill="none" stroke="#C0392B" stroke-width="13"/>'+
+      '<path d="M252 118 L252 62" stroke="#2F6FE4" stroke-width="13"/><path d="M402 112 L438 70" stroke="#7D5BA6" stroke-width="11"/>'+
+      '<path d="M322 105 L322 338" stroke="#0B2545" stroke-width="7"/><path d="M225 198 L420 198" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M262 198 l18 20 l18-20 M348 198 l18 20 l18-20" fill="none" stroke="#0B2545" stroke-width="3"/>'+
+      AR(268,165,90,'#2F6FE4')+AR(268,255,90,'#2F6FE4')+AR(372,255,-90,'#C0392B')+AR(372,150,-90,'#C0392B')+
+      T(150,58,'Vena cava','end')+L(158,62,238,66)+T(345,28,'Aorta (মহাধমনী)')+T(505,66,'Pulmonary artery','start')+L(498,70,438,78)+
+      T(150,150,'Right atrium','end')+L(158,154,228,158)+T(492,150,'Left atrium','start')+L(484,154,414,158)+
+      T(150,258,'Right ventricle','end')+L(158,262,238,262)+T(492,258,'Left ventricle','start')+L(484,262,404,262)+
+      T(322,368,'Septum (মধ্যপ্রাচীর)')+S(120,330,'Blue = deoxygenated','middle')+S(520,330,'Red = oxygenated','middle')},
+    eye:{title:'Human Eye (vertical section)',bn:'মানুষের চোখ',steps:['Draw a big circle for the eyeball.','Draw a bulge on the front side for the cornea.','Draw the iris with a small gap (pupil) and a biconvex lens behind it.','Draw the retina as the inner back lining and the optic nerve going out at the back.','Show light rays entering, bending at the lens and meeting on the retina.','Label cornea, iris, pupil, lens, retina and optic nerve.'],
+      svg:C(315,190,145,'#EFF6FF')+'<path d="M178 128 A145 145 0 0 0 178 252" fill="none" stroke="#2F6FE4" stroke-width="6"/>'+
+      '<path d="M205 105 L205 160 M205 220 L205 275" stroke="#7D5BA6" stroke-width="10"/><ellipse cx="238" cy="190" rx="20" ry="58" fill="#FDE9A8" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M408 82 A145 145 0 0 1 408 298" fill="none" stroke="#C0392B" stroke-width="7"/><path d="M452 190 L565 165 M452 190 L565 218" stroke="#0B2545" stroke-width="5"/>'+
+      L(70,130,225,168,'#E9A13B',3)+AR(205,162,18,'#E9A13B')+L(70,250,225,212,'#E9A13B',3)+AR(205,218,-18,'#E9A13B')+L(255,172,425,190,'#E9A13B',3)+L(255,208,425,190,'#E9A13B',3)+
+      T(105,105,'Cornea (কর্নিয়া)')+L(140,112,180,140)+T(205,82,'Iris')+T(205,312,'Pupil (তারারন্ধ্র)')+T(320,72,'Lens (লেন্স)')+L(300,80,248,130)+
+      T(500,92,'Retina (রেটিনা)')+L(478,100,430,128)+T(520,300,'Optic nerve')+L(505,288,470,215)+S(320,360,'Image forms on the retina — real and inverted')},
+    neuron:{title:'Neuron (nerve cell)',bn:'স্নায়ুকোষ',steps:['Draw a star-like cell body with many short branches (dendrites).','Draw a round nucleus inside the cell body.','Draw one long fibre (axon) going to the right.','Draw fatty beads around the axon for the myelin sheath, leaving small gaps (nodes).','End with small branches (axon terminals).','Draw an arrow showing the direction of the nerve impulse.'],
+      svg:'<path d="M150 190 L80 120 M150 190 L65 185 M150 190 L85 265 M150 190 L120 95 M150 190 L125 290" stroke="#2F6FE4" stroke-width="5" fill="none"/>'+
+      E(175,190,48,42,'#FDE9A8')+C(175,190,17,'#C0392B')+L(220,190,520,190,'#0B2545',5)+
+      [245,320,395].map(x=>'<rect x="'+x+'" y="168" width="58" height="44" rx="20" fill="#BFE3C6" stroke="#0B2545" stroke-width="2.5"/>').join('')+
+      '<path d="M520 190 L575 140 M520 190 L585 190 M520 190 L575 242" stroke="#2F6FE4" stroke-width="5" fill="none"/>'+AR(470,140,0,'#C0392B')+L(300,140,455,140,'#C0392B',3)+
+      T(95,72,'Dendrites')+T(175,268,'Cell body')+T(175,292,'Nucleus')+T(375,140,'')+T(375,238,'Myelin sheath')+T(340,262,'Node')+L(340,248,338,214)+
+      T(560,105,'Axon terminals')+T(375,105,'Nerve impulse →')+S(320,345,'Impulse travels: dendrite → cell body → axon → terminal')},
+    nephron:{title:'Nephron (unit of kidney)',bn:'নেফ্রন',steps:['Draw a cup shape (Bowman’s capsule) with a ball of capillaries (glomerulus) inside.','Draw a wavy tube after the cup: proximal convoluted tubule.','Draw a long U-shaped loop going down and up: loop of Henle.','Draw another wavy tube: distal convoluted tubule.','Join it to a straight collecting duct going down.','Label each part and show blood entering and urine leaving.'],
+      svg:'<path d="M150 80 A62 62 0 1 0 150 205" fill="none" stroke="#0B2545" stroke-width="4"/><circle cx="150" cy="142" r="34" fill="#F6B8B8" stroke="#C0392B" stroke-width="3"/>'+
+      '<path d="M128 128 q22-18 44 0 q-22 20-44 0 M128 158 q22-18 44 0" fill="none" stroke="#C0392B" stroke-width="3"/>'+
+      '<path d="M205 165 q35-35 65 0 q30 32 62 2" fill="none" stroke="#2F6FE4" stroke-width="7"/><path d="M332 168 L332 300 A26 26 0 0 0 384 300 L384 168" fill="none" stroke="#12A150" stroke-width="7"/>'+
+      '<path d="M384 168 q32-34 62-2 q28 30 58 0" fill="none" stroke="#7D5BA6" stroke-width="7"/><path d="M504 168 L504 330" stroke="#E9A13B" stroke-width="9"/>'+
+      L(70,95,122,122,'#C0392B',5)+AR(118,120,35,'#C0392B')+AR(504,338,90,'#E9A13B')+
+      T(150,52,'Bowman’s capsule')+T(150,238,'Glomerulus')+T(268,112,'Proximal tubule')+T(358,362,'Loop of Henle')+T(455,112,'Distal tubule')+T(545,255,'Collecting','start')+T(545,278,'duct','start')+S(95,330,'Blood in')+S(545,362,'Urine out')},
+    cell:{title:'Plant Cell',bn:'উদ্ভিদকোষ',steps:['Draw a rectangle with rounded corners for the cell wall.','Draw a thin line just inside it for the cell membrane.','Draw a big vacuole in the middle and a round nucleus at one side.','Draw green oval chloroplasts and small mitochondria in the cytoplasm.','Label cell wall, membrane, cytoplasm, nucleus, chloroplast, vacuole and mitochondria.'],
+      svg:'<rect x="120" y="55" width="400" height="270" rx="26" fill="#EAF7EA" stroke="#12A150" stroke-width="6"/><rect x="138" y="73" width="364" height="234" rx="20" fill="#FFFDF2" stroke="#0B2545" stroke-width="2.5"/>'+
+      E(320,190,105,72,'#D6EAF8')+C(445,120,34,'#F6B8B8','#C0392B')+C(445,120,13,'#C0392B')+
+      [[200,120],[255,275],[410,255],[180,215]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="30" ry="15" fill="#7ED491" stroke="#12A150" stroke-width="2.5" transform="rotate(-25 '+p[0]+' '+p[1]+')"/>').join('')+
+      [[300,95],[470,205]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="22" ry="11" fill="#FDE9A8" stroke="#E9A13B" stroke-width="2.5"/>').join('')+
+      T(320,38,'Cell wall (কোষপ্রাচীর)')+T(320,198,'Vacuole')+T(445,82,'Nucleus')+T(200,82,'Chloroplast')+L(200,90,200,104)+T(320,352,'Cytoplasm · Mitochondria (small yellow ovals)')+S(150,352,'Cell membrane = inner line','start')},
+    dna:{title:'DNA Double Helix',bn:'ডিএনএ',steps:['Draw two wavy parallel strands twisting around each other.','Join them with horizontal rungs for base pairs.','Write A–T and C–G on alternate rungs.','Label the sugar–phosphate backbone on the sides.','Write that A pairs with T and C pairs with G.'],
+      svg:'<path d="M270 35 C390 95 250 155 370 215 C450 255 330 315 390 350" fill="none" stroke="#2F6FE4" stroke-width="6"/><path d="M370 35 C250 95 390 155 270 215 C190 255 310 315 250 350" fill="none" stroke="#C0392B" stroke-width="6"/>'+
+      [[292,348,70,'A–T'],[268,372,120,'C–G'],[292,348,170,'T–A'],[268,372,220,'G–C'],[292,348,270,'A–T'],[285,355,318,'C–G']].map(r=>L(r[0],r[2],r[1],r[2],'#0B2545',4)+T(320,r[2]-8,r[3])).join('')+
+      T(150,120,'Sugar–phosphate','end')+T(150,145,'backbone','end')+L(158,128,262,105)+T(492,120,'Base pairs','start')+L(484,128,378,105)+
+      S(320,372,'A pairs with T · C pairs with G (complementary base pairing)')},
+    atom:{title:'Atom (Bohr model)',bn:'পরমাণু',steps:['Draw a small circle in the centre for the nucleus.','Write protons (+) and neutrons (0) inside it.','Draw 2–3 circular shells around the nucleus: K, L, M.','Put small dots (electrons) on the shells.','Label nucleus, proton, neutron, electron and shells.'],
+      svg:C(320,185,150)+C(320,185,105)+C(320,185,62)+C(320,185,34,'#FDE9A8')+
+      [[320,123],[382,185],[258,185],[320,80],[425,185],[215,185],[320,35],[470,185],[170,185]].map(p=>C(p[0],p[1],8,'#2F6FE4','#2F6FE4')).join('')+
+      T(320,178,'Nucleus')+S(320,200,'p⁺ + n⁰')+T(520,70,'Electrons (e⁻)','start')+L(512,78,462,110)+
+      T(320,360,'Shells: K (2) · L (8) · M (18) — maximum electrons 2n²')+S(320,335,'Protons = atomic number · Protons + neutrons = mass number')},
+    lens:{title:'Convex Lens Ray Diagram',bn:'উত্তল লেন্স',steps:['Draw the principal axis as a straight horizontal line.','Draw a biconvex lens in the middle and mark optical centre O.','Mark focus F at equal distances on both sides.','Draw an object arrow on the left; draw one ray parallel to the axis, refracting through F.','Draw a second ray straight through O; where rays meet, draw the image arrow.','Label object, image, O, F and the principal axis.'],
+      svg:L(45,200,600,200,'#0B2545',2.5)+'<path d="M320 70 C355 130 355 270 320 330 C285 270 285 130 320 70 Z" fill="#D6EAF8" stroke="#2F6FE4" stroke-width="3"/>'+
+      L(130,200,130,110,'#12A150',5)+AR(130,102,-90,'#12A150')+L(130,110,320,110,'#E9A13B',3)+AR(250,110,0,'#E9A13B')+L(320,110,470,200,'#E9A13B',3)+AR(410,168,31,'#E9A13B')+
+      L(130,110,470,272,'#C0392B',3)+AR(330,205,25,'#C0392B')+L(470,200,470,272,'#7D5BA6',5)+AR(470,280,90,'#7D5BA6')+
+      [200,470].map(x=>C(x,200,5,'#0B2545')).join('')+C(320,200,5,'#0B2545')+
+      T(130,88,'Object')+T(470,305,'Image (real, inverted)')+T(200,232,'F')+T(470,182,'F')+T(320,232,'O')+T(320,52,'Convex lens')+S(320,362,'Ray parallel to axis passes through F · Ray through O goes straight')},
+    prism:{title:'Prism and Dispersion of Light',bn:'প্রিজম ও বর্ণালি',steps:['Draw a triangle for the glass prism.','Draw a white ray entering one face and bending towards the base.','Draw the ray splitting into seven colours on leaving.','Keep red at the top (deviates least) and violet at the bottom (deviates most).','Write VIBGYOR / বেণীআসহকলা beside the spectrum.'],
+      svg:'<polygon points="320,55 190,300 450,300" fill="#D6EAF8" stroke="#2F6FE4" stroke-width="3"/>'+
+      L(55,150,262,168,'#0B2545',5)+AR(235,166,7)+L(262,168,382,205,'#0B2545',3)+
+      [['#E74C3C',190],['#E67E22',205],['#F1C40F',220],['#27AE60',235],['#2E86C1',250],['#5B5BD6',265],['#8E44AD',282]].map(r=>L(382,205,585,r[1],r[0],7)).join('')+
+      T(110,128,'White light')+T(320,335,'Glass prism')+T(585,168,'Red (least bent)','end')+T(585,318,'Violet (most bent)','end')+S(320,365,'Spectrum: VIBGYOR · বেণীআসহকলা — rainbow forms the same way in raindrops')},
+    circuit:{title:'Electric Circuit',bn:'তড়িৎ বর্তনী',steps:['Draw a rectangle loop with straight wires.','Put the battery (cell) on one side: long line +, short thick line −.','Put a switch, an ammeter (A) and a bulb/resistor in series on the loop.','Connect a voltmeter (V) in parallel across the bulb.','Draw an arrow for conventional current: + to − outside the cell.'],
+      svg:'<rect x="130" y="90" width="380" height="210" fill="none" stroke="#0B2545" stroke-width="4"/><rect x="118" y="72" width="404" height="246" fill="#FFFFFF"/>'+
+      '<rect x="130" y="90" width="380" height="210" fill="none" stroke="#0B2545" stroke-width="4"/>'+
+      L(285,90,285,72,'#0B2545',4)+L(355,90,355,72,'#0B2545',9)+T(285,58,'+')+T(355,58,'−')+T(320,40,'Cell / Battery')+
+      L(130,235,185,190,'#0B2545',4)+C(130,238,6,'#0B2545')+T(92,205,'Switch','end')+
+      C(320,300,27,'#FFF7D6')+T(320,308,'A')+T(320,352,'Ammeter (series)')+
+      C(510,195,30,'#FDE9A8')+pathCross(510,195)+T(565,195,'Bulb','start')+
+      C(320,195,27,'#EAF2FF')+T(320,203,'V')+L(320,168,320,90,'#7D5BA6',3)+L(320,222,320,300,'#7D5BA6',3)+T(320,150,'Voltmeter (parallel)')+
+      AR(455,90,0,'#C0392B')+S(320,375,'Conventional current flows from + to − outside the cell')},
+    solar:{title:'Solar System',bn:'সৌরজগৎ',steps:['Draw the Sun as a big circle in the centre.','Draw elliptical orbits around it.','Place planets in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.','Keep sizes roughly relative, not exact; write “not to scale”.','Label the Sun and each planet.'],
+      svg:C(320,190,42,'#F9C74F','#E9A13B')+T(320,198,'Sun')+
+      [[70,44,'Mercury','#9C9C9C'],[105,66,'Venus','#E9A13B'],[140,88,'Earth','#2F6FE4'],[175,110,'Mars','#C0392B'],[215,136,'Jupiter','#D8A05A'],[255,160,'Saturn','#C9B458']].map((p,i)=>E(320,190,p[0],p[1])+'<circle cx="'+(320+p[0])+'" cy="190" r="'+(7+i*2)+'" fill="'+p[3]+'" stroke="#0B2545" stroke-width="1.5"/>'+S(320+p[0],172-i*4,p[2])).join('')+
+      S(320,368,'Order: Mercury · Venus · Earth · Mars · Jupiter · Saturn · Uranus · Neptune (not to scale)')},
+    globe:{title:'Layers of the Earth',bn:'পৃথিবীর স্তর',steps:['Draw a big circle for the Earth.','Draw a cut-out wedge showing inner layers.','Draw concentric layers: crust, mantle, outer core, inner core.','Shade each layer a different colour.','Label from outside to centre and note the crust is the thinnest.'],
+      svg:C(300,190,150,'#D6EAF8')+C(300,190,118,'#F5CBA7')+C(300,190,78,'#F1948A')+C(300,190,38,'#F9E79F')+
+      '<path d="M300 190 L300 40 A150 150 0 0 1 430 265 Z" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.5"/>'+
+      T(300,198,'Inner core')+T(505,82,'Crust (ভূত্বক)','start')+L(497,90,405,105)+T(505,150,'Mantle','start')+L(497,156,398,162)+
+      T(505,218,'Outer core','start')+L(497,224,368,215)+T(505,286,'Inner core','start')+L(497,280,335,205)+
+      S(300,368,'Crust is thinnest · Temperature increases towards the centre')},
+    volcano:{title:'Volcano (section)',bn:'আগ্নেয়গিরি',steps:['Draw a wide cone with a flat crater at the top.','Draw a magma chamber deep below the cone.','Join chamber to crater with a pipe (conduit/vent).','Draw lava flowing down one side and an ash cloud above.','Draw layers of lava and ash inside the cone and label all parts.'],
+      svg:'<polygon points="320,80 120,320 520,320" fill="#E8DCC8" stroke="#0B2545" stroke-width="3"/><ellipse cx="320" cy="82" rx="58" ry="16" fill="#C0392B" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M320 95 L320 285" stroke="#C0392B" stroke-width="16"/><ellipse cx="320" cy="312" rx="95" ry="26" fill="#E67E22" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M365 92 C420 150 455 220 485 300" fill="none" stroke="#E74C3C" stroke-width="10"/><path d="M205 250 L435 250 M250 190 L392 190" stroke="#B7950B" stroke-width="3"/>'+
+      E(320,42,72,24,'#D5D8DC')+E(265,55,45,18,'#D5D8DC')+E(378,55,45,18,'#D5D8DC')+
+      T(320,48,'Ash cloud')+T(455,82,'Crater','start')+L(447,88,378,88)+T(120,180,'Layers of lava & ash','end')+L(128,186,245,196)+
+      T(520,205,'Lava flow','start')+T(320,372,'Magma chamber')+S(150,345,'Conduit (vent) joins chamber to crater')},
+    water:{title:'Water Cycle',bn:'জলচক্র',steps:['Draw the Sun and a sea/lake at the bottom.','Draw upward arrows from water: evaporation.','Draw a cloud at the top: condensation.','Draw rain falling: precipitation.','Draw a river flowing back to the sea: collection, and groundwater below.','Label each stage with arrows showing the cycle.'],
+      svg:C(90,65,34,'#F9C74F','#E9A13B')+T(90,72,'Sun')+E(430,78,105,36,'#D6EAF8')+E(370,95,70,28,'#D6EAF8')+T(430,85,'Cloud')+
+      '<path d="M60 300 Q180 272 320 300 T600 300 L600 360 L60 360 Z" fill="#AED6F1" stroke="#2F6FE4" stroke-width="3"/>'+
+      '<polygon points="60,300 190,205 300,300" fill="#BFE3C6" stroke="#12A150" stroke-width="3"/>'+
+      [150,215,280].map(x=>L(x,282,x,205,'#2F6FE4',4)+AR(x,198,-90,'#2F6FE4')).join('')+
+      [360,420,480,535].map(x=>L(x,125,x-18,205,'#2F6FE4',4)+AR(x-20,212,104,'#2F6FE4')).join('')+
+      '<path d="M250 285 C330 300 420 305 520 312" fill="none" stroke="#2F6FE4" stroke-width="6"/>'+
+      T(215,185,'Evaporation')+T(430,145,'Condensation')+T(520,185,'Precipitation (rain)')+T(330,338,'Collection: river, lake, sea')+S(320,375,'Sun’s heat drives the water cycle again and again')},
+    flower:{title:'Parts of a Flower',bn:'ফুলের অংশ',steps:['Draw the stem with a leaf and the green sepals at the base.','Draw big petals around the centre.','Draw stamens: thin filament with anther on top (male part).','Draw the carpel in the centre: stigma, style and ovary (female part).','Label petal, sepal, anther, filament, stigma, style and ovary.'],
+      svg:L(320,350,320,235,'#12A150',7)+'<path d="M320 305 C260 285 225 300 205 335 C255 345 300 335 320 305" fill="#7ED491" stroke="#12A150" stroke-width="3"/>'+
+      [[320,105],[225,150],[415,150],[255,225],[385,225]].map(p=>'<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="52" ry="34" fill="#F8BBD0" stroke="#C2185B" stroke-width="3" transform="rotate('+(p[0]<320?-30:p[0]>320?30:0)+' '+p[0]+' '+p[1]+')"/>').join('')+
+      '<path d="M265 238 L320 205 L375 238 L350 262 L290 262 Z" fill="#7ED491" stroke="#12A150" stroke-width="3"/>'+
+      [275,300,340,365].map(x=>L(x,225,x+(x<320?-18:18),150,'#E9A13B',4)+E(x+(x<320?-20:20),142,13,8,'#F9C74F','#E9A13B')).join('')+
+      L(320,232,320,128,'#7D5BA6',6)+C(320,118,13,'#7D5BA6')+E(320,242,24,20,'#D2B4DE','#7D5BA6')+
+      T(120,120,'Petal (পাপড়ি)','end')+L(128,126,205,140)+T(520,120,'Anther','start')+L(512,126,390,140)+T(520,180,'Stigma','start')+L(512,184,338,150)+
+      T(120,255,'Sepal (বৃতি)','end')+L(128,252,272,245)+T(520,255,'Ovary (ডিম্বাশয়)','start')+L(512,250,348,245)+S(320,372,'Stamen = male part · Carpel (stigma+style+ovary) = female part')},
+    digestive:{title:'Human Digestive System (outline)',bn:'পরিপাকতন্ত্র',steps:['Draw the head outline with mouth, then a tube (oesophagus) going down.','Draw the liver on the right and a J-shaped stomach below it.','Draw the pancreas behind the stomach.','Draw coiled small intestine in the middle.','Draw large intestine as a frame around the small intestine, ending in rectum.','Label mouth, oesophagus, liver, stomach, pancreas, small and large intestine.'],
+      svg:C(320,58,34,'#FDEBD0')+E(320,66,14,8,'#C0392B')+L(320,92,320,150,'#0B2545',7)+
+      '<path d="M235 150 L405 150 L385 195 L255 195 Z" fill="#A93226" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M270 195 C240 235 275 270 330 262 C365 257 368 225 340 212 L300 212" fill="#F5B7B1" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M300 272 q25-22 50 0 q25 22 50 0 q25-22 50 0 M300 300 q25-22 50 0 q25 22 50 0" fill="none" stroke="#E67E22" stroke-width="9"/>'+
+      '<path d="M245 255 L245 330 L455 330 L455 255" fill="none" stroke="#7D5BA6" stroke-width="13"/>'+L(350,330,350,358,'#7D5BA6',9)+
+      T(420,58,'Mouth','start')+L(412,62,338,62)+T(420,122,'Oesophagus','start')+L(412,126,330,130)+T(470,172,'Liver','start')+L(462,176,402,176)+
+      T(150,232,'Stomach','end')+L(158,236,258,238)+T(150,292,'Small intestine','end')+L(158,292,292,292)+T(545,292,'Large intestine','start')+L(537,292,462,292)+S(320,375,'Food path: mouth → oesophagus → stomach → small intestine → large intestine')},
+    brain:{title:'Human Brain (side view)',bn:'মানব মস্তিষ্ক',steps:['Draw a big rounded shape for the cerebrum with wavy folds.','Draw a smaller folded part at the back-bottom: cerebellum.','Draw the medulla continuing down into the spinal cord.','Mark frontal, parietal, temporal and occipital lobes lightly.','Label cerebrum, cerebellum, medulla and spinal cord.'],
+      svg:'<path d="M150 190 C120 95 220 38 335 48 C455 58 515 130 485 205 C465 255 400 275 330 268 L215 258 C175 252 160 228 150 190 Z" fill="#F8BBD0" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M190 130 q35-30 70 0 q35 28 72 2 q38-26 75 4 M205 205 q40-28 82-2 q42 24 85-2" fill="none" stroke="#C2185B" stroke-width="3"/>'+
+      E(430,292,72,38,'#D2B4DE','#7D5BA6')+'<path d="M375 285 q55-22 110 0 M380 305 q50-20 100 0" fill="none" stroke="#7D5BA6" stroke-width="3"/>'+
+      '<path d="M345 265 L335 355" stroke="#0B2545" stroke-width="14"/><path d="M300 255 C320 285 345 285 365 262" fill="none" stroke="#0B2545" stroke-width="4"/>'+
+      T(235,92,'Frontal lobe')+T(405,92,'Parietal lobe')+T(320,165,'Cerebrum (গুরুমস্তিষ্ক)')+T(470,205,'Occipital','start')+
+      T(545,292,'Cerebellum','start')+T(250,330,'Medulla → spinal cord','end')+L(258,324,328,315)+S(320,375,'Cerebrum: thinking, memory · Cerebellum: balance · Medulla: heartbeat, breathing')},
+    periodic:{title:'Periodic Table (mini map)',bn:'পর্যায় সারণি',steps:['Draw a grid: columns are groups (1–18), rows are periods (1–7).','Put hydrogen at top-left and helium at top-right.','Shade metals on the left, non-metals on the right, metalloids in between.','Mark group 1 alkali metals, group 17 halogens and group 18 noble gases.','Write that properties repeat periodically with atomic number.'],
+      svg:(()=>{let g='';const cols=['#F6B8B8','#FDE9A8','#D6EAF8','#BFE3C6','#D2B4DE','#F5CBA7','#AED6F1','#D5D8DC'];
+        for(let r=0;r<4;r++)for(let c=0;c<8;c++){const x=105+c*56,y=70+r*56;g+='<rect x="'+x+'" y="'+y+'" width="50" height="50" fill="'+cols[c]+'" stroke="#0B2545" stroke-width="2"/>';}
+        g+=T(130,102,'H')+T(522,102,'He')+T(130,158,'Li')+T(522,158,'Ne')+T(130,214,'Na')+T(466,214,'Cl')+T(522,214,'Ar')+T(130,270,'K')+T(466,270,'Br')+T(522,270,'Kr');
+        return g;})()+
+      T(320,42,'Groups → (columns) · Periods ↓ (rows)')+S(130,318,'Group 1')+S(130,338,'Alkali metals')+S(466,318,'Group 17')+S(466,338,'Halogens')+S(540,318,'Group 18')+S(540,338,'Noble gases')+
+      S(320,368,'Metals left · Non-metals right · Properties repeat with atomic number')},
+    molecule:{title:'Molecule: Water (H₂O)',bn:'অণু: জল',steps:['Draw a big circle for oxygen in the centre-top.','Draw two smaller circles for hydrogen below-left and below-right.','Join them with straight lines for covalent bonds.','Mark the angle between bonds: about 104.5°.','Write H₂O and label oxygen, hydrogen and covalent bond.'],
+      svg:C(320,150,58,'#F1948A','#C0392B')+T(320,162,'O')+C(205,265,36,'#D6EAF8','#2F6FE4')+T(205,275,'H')+C(435,265,36,'#D6EAF8','#2F6FE4')+T(435,275,'H')+
+      L(278,192,232,238,'#0B2545',6)+L(362,192,408,238,'#0B2545',6)+'<path d="M282 235 A70 70 0 0 0 358 235" fill="none" stroke="#0B2545" stroke-width="2.5"/>'+
+      T(320,262,'104.5°')+T(320,72,'Oxygen')+T(205,330,'Hydrogen')+T(435,330,'Hydrogen')+T(120,190,'Covalent','end')+T(120,214,'bond','end')+L(128,198,238,212)+
+      S(320,368,'Water molecule H₂O: 2 hydrogen atoms + 1 oxygen atom, shared electrons')},
+    graph:{title:'Coordinate Graph',bn:'স্থানাঙ্ক লেখচিত্র',steps:['Draw two perpendicular axes crossing at the origin O.','Mark x-axis (horizontal) and y-axis (vertical) with arrows and scale.','Plot points by (x, y) and join them with a straight line/curve.','Label quadrants I, II, III, IV anticlockwise from top-right.','Write the equation, e.g. y = mx + c, beside the line.'],
+      svg:L(70,320,590,320,'#0B2545',3)+AR(596,320,0)+L(320,355,320,35,'#0B2545',3)+AR(320,28,-90)+
+      [120,220,420,520].map(x=>L(x,312,x,328,'#0B2545',2)).join('')+[90,160,230].map(y=>L(312,y,328,y,'#0B2545',2)).join('')+
+      L(150,300,545,80,'#C0392B',4)+[[220,262],[320,207],[420,152]].map(p=>C(p[0],p[1],7,'#C0392B','#C0392B')).join('')+
+      T(585,350,'x-axis')+T(355,48,'y-axis')+T(300,348,'O (0,0)')+T(480,95,'I')+T(160,95,'II')+T(160,300,'III')+T(480,300,'IV')+
+      T(455,120,'y = mx + c')+S(320,375,'Point is written (x, y): first across, then up')},
+    geometry:{title:'Triangle and Circle',bn:'ত্রিভুজ ও বৃত্ত',steps:['Draw triangle ABC with a ruler; mark sides a, b, c opposite A, B, C.','Mark the three angles; remember A + B + C = 180°.','Draw a circle with centre O; draw radius OA and diameter through O.','Draw a chord and a tangent touching at one point.','Label every point, side and angle neatly.'],
+      svg:'<polygon points="120,300 230,95 360,300" fill="#EAF2FF" stroke="#0B2545" stroke-width="3"/>'+
+      T(112,325,'B')+T(230,78,'A')+T(368,325,'C')+S(150,205,'c')+S(315,205,'b')+S(240,325,'a (base)')+
+      '<path d="M205 135 A48 48 0 0 0 255 135" fill="none" stroke="#C0392B" stroke-width="3"/>'+
+      C(500,205,95,'#FFF7D6')+C(500,205,5,'#0B2545')+L(500,205,568,138,'#C0392B',3)+L(405,205,595,205,'#2F6FE4',3)+L(440,275,560,275,'#12A150',3)+L(405,110,595,110,'#7D5BA6',3)+
+      T(500,232,'O')+T(548,160,'Radius')+T(500,190,'Diameter')+S(500,298,'Chord')+T(500,92,'Tangent')+
+      S(240,362,'Triangle: A + B + C = 180°')+S(500,362,'Radius ⊥ tangent at point of contact')},
+    map:{title:'Map Skills: Direction, Scale, Legend',bn:'মানচিত্র',steps:['Draw the outline of the area neatly.','Put a north arrow (N) at the top corner.','Add a scale bar, e.g. 1 cm = 1 km.','Use standard symbols and make a legend/index box.','Label places, river, road and direction clearly.'],
+      svg:'<rect x="80" y="60" width="360" height="260" fill="#F4FBF4" stroke="#0B2545" stroke-width="3"/>'+
+      '<path d="M80 250 C170 210 250 265 340 205 C390 172 420 180 440 165" fill="none" stroke="#2F6FE4" stroke-width="7"/>'+
+      '<path d="M120 320 C190 240 300 190 420 95" fill="none" stroke="#0B2545" stroke-width="4" stroke-dasharray="12 8"/>'+
+      C(250,175,10,'#C0392B','#C0392B')+T(250,150,'Town')+T(300,285,'River')+T(365,150,'Road')+
+      AR(545,72,-90,'#C0392B')+L(545,150,545,82,'#C0392B',4)+T(545,180,'N')+T(545,215,'North')+
+      '<rect x="470" y="245" width="130" height="95" fill="#FFFFFF" stroke="#0B2545" stroke-width="2.5"/>'+T(535,268,'Legend')+
+      L(485,288,520,288,'#2F6FE4',6)+S(560,293,'River','start')+L(485,312,520,312,'#0B2545',3)+S(560,317,'Road','start')+
+      '<rect x="110" y="335" width="90" height="12" fill="#0B2545"/><rect x="200" y="335" width="90" height="12" fill="#FFFFFF" stroke="#0B2545" stroke-width="2"/>'+
+      S(110,365,'0','middle')+S(200,365,'1 km')+S(290,365,'2 km')+T(400,352,'Scale: 1 cm = 1 km')},
+    wave:{title:'Transverse Wave',bn:'তরঙ্গ',steps:['Draw the mean (rest) position as a dashed line.','Draw a smooth up-and-down curve crossing it.','Mark crest (top), trough (bottom) and amplitude.','Mark one full wavelength λ between two neighbouring crests.','Write v = fλ beside the diagram.'],
+      svg:L(55,195,600,195,'#7A8AA0',2.5)+'<path d="M60 195 C120 80 180 80 240 195 C300 310 360 310 420 195 C480 80 540 80 600 195" fill="none" stroke="#2F6FE4" stroke-width="5"/>'+
+      L(150,195,150,112,'#C0392B',3)+AR(150,105,-90,'#C0392B')+T(150,82,'Crest')+T(205,150,'Amplitude')+
+      L(330,195,330,278,'#12A150',3)+AR(330,285,90,'#12A150')+T(330,318,'Trough')+
+      L(150,340,510,340,'#0B2545',3)+AR(150,340,180)+AR(510,340,0)+T(330,368,'Wavelength λ (one full wave)')+T(545,82,'v = fλ')+S(105,225,'Mean position','start')},
+    book:{title:'Writing & Grammar Map',bn:'লেখা ও ব্যাকরণ',steps:['Write the title/topic in a box at the top.','Branch into introduction, main points and conclusion.','For grammar, branch the sentence into subject and predicate.','Add one example under each branch.','Check spelling, punctuation and paragraph gaps before finishing.'],
+      svg:'<rect x="220" y="35" width="200" height="52" rx="12" fill="#FDE9A8" stroke="#0B2545" stroke-width="3"/>'+T(320,68,'Title / Topic')+
+      L(320,87,320,120,'#0B2545',3)+L(130,120,510,120,'#0B2545',3)+[130,320,510].map(x=>L(x,120,x,150,'#0B2545',3)).join('')+
+      [[55,'Introduction','ভূমিকা'],[245,'Main points','মূল বিষয়'],[435,'Conclusion','উপসংহার']].map(b=>'<rect x="'+b[0]+'" y="150" width="150" height="58" rx="12" fill="#EAF2FF" stroke="#2F6FE4" stroke-width="3"/>'+T(b[0]+75,176,b[1])+S(b[0]+75,198,b[2])).join('')+
+      '<rect x="145" y="255" width="150" height="52" rx="12" fill="#EAF7EA" stroke="#12A150" stroke-width="3"/>'+T(220,288,'Subject')+
+      '<rect x="345" y="255" width="150" height="52" rx="12" fill="#FDECEA" stroke="#C0392B" stroke-width="3"/>'+T(420,288,'Predicate')+
+      S(320,240,'Sentence = Subject + Predicate')+S(320,345,'Example: “The student / reads the book carefully.”')+S(320,370,'Plan first, then write — neat paragraphs win marks')}
+    };
+    function pathCross(cx,cy){ return '<path d="M'+(cx-16)+' '+(cy-16)+' L'+(cx+16)+' '+(cy+16)+' M'+(cx+16)+' '+(cy-16)+' L'+(cx-16)+' '+(cy+16)+'" stroke="#0B2545" stroke-width="3"/>'; }
   },
   clibModelLabel(m){
     return {atom:'Atom model',orbit:'Orbit model',cell:'Cell model',globe:'Earth / globe model',prism:'Prism and light model',circuit:'Electric circuit model',molecule:'Molecule model',dna:'DNA double helix',wave:'Wave model',cube:'3D solid model'}[m] || '3D model';
