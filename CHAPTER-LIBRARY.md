@@ -294,10 +294,16 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/TJIiQG86UyE (unlisted, app students only)
   - Class X Geography, **Waste Management** —
     https://youtu.be/pf2oMtrcEDA (unlisted, app students only)
-  Class X Geography chapters 1–4 now have embedded videos (chapters 5–7
-  pending).
-  That is 56 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 54 unlisted app-only videos.
+  - Class X Geography, **India: Physical and Economic Environment** —
+    https://youtu.be/TRRzQSqWJi0 (unlisted, app students only)
+  - Class X Geography, **Satellite Imagery and Topographical Map** —
+    https://youtu.be/uuBsRnQkMec (unlisted, app students only)
+  - Class X Geography, **Map Work (India)** —
+    https://youtu.be/S2f9QaBQqQ8 (unlisted, app students only)
+  Class X Geography is now complete: all 7 chapters have embedded videos
+  in WBBSE chapter order.
+  That is 59 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 57 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
