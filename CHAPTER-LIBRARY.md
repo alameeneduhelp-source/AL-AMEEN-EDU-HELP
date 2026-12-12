@@ -50,10 +50,10 @@ chapterLibraryData(){ return {
 3. Pick the closest model type for the chapter.
 4. Reload the page: select the class/subject and open the chapter.
    Check the notes, drag the model, and play the video lesson.
-5. Classes V–VI and Bengali, English and Mathematics are planned for
-   later batches.
+5. Bengali and English (all classes), Class V–VIII Mathematics and
+   Class V–VI History/Geography are planned for later batches.
 
-## Current coverage (batches 1–2, 92 chapters)
+## Current coverage (batches 1–3, 202 chapters)
 
 - Class X Physical Science — 13 chapters
 - Class X Life Science — 5 chapters
@@ -68,8 +68,16 @@ chapterLibraryData(){ return {
   6 under Life Science
 - Class VII Science (Paribesh o Bigyan) — 12 chapters, mapped the
   same way: 8 under Physical Science and 4 under Life Science
+- Class X Mathematics — 26 chapters (Ganit Prakash)
+- Class IX Mathematics — 21 chapters
+- Class VIII History — 9 chapters; Class VIII Geography — 11 chapters
+- Class VII History — 9 chapters; Class VII Geography — 11 chapters
+- Class VI Science (Paribesh o Bigyan) — 12 chapters, split as
+  7 under Physical Science and 5 under Life Science
+- Class V Science (Amader Paribesh) — 11 chapters, under the single
+  "Science" selector for Class V
 
-Note: in Classes VII–VIII the board subject is the single
+Note: in Classes VI–VIII the board subject is the single
 "Paribesh o Bigyan" (Environment and Science); its chapters are split
 between the app's Physical Science / Life Science selectors to match
 `wbbseSubjects()`.
