@@ -988,6 +988,26 @@ body.printing .install-bar{display:none!important}
 @media screen and (max-width:400px){
   .routine-grid{grid-template-columns:1fr}
 }
+
+/* ---- Chapter Library (WBBSE notes + 3D models + video lessons) ---- */
+.clib-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:640px){.clib-controls{grid-template-columns:1fr}}
+.clib-chapters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.clib-ch{border:1px solid #D3DAE3;background:#fff;color:var(--navy);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600;min-height:44px}
+.clib-ch.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.clib-detail{border:1px solid #E3E9F2;border-radius:14px;padding:16px;background:linear-gradient(180deg,#FFFFFF,#F6F8FC)}
+.clib-notes{margin:10px 0;padding-left:20px;line-height:1.65;font-size:15px}
+.clib-notes li{margin-bottom:6px}
+.clib-stage{position:relative;border-radius:14px;background:radial-gradient(circle at 50% 35%,#1B4E8A,#0B2545 75%);min-height:280px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:grab}
+.clib-stage:active{cursor:grabbing}
+.clib-stage canvas{max-width:100%;height:auto;display:block}
+.clib-hint{position:absolute;left:10px;bottom:8px;color:#C7D6E8;font-size:12px}
+.clib-video{margin-top:14px;border-radius:14px;background:#0B2545;color:#fff;padding:18px;text-align:center}
+.clib-scene{font-size:clamp(18px,4.5vw,26px);font-weight:700;line-height:1.45;min-height:76px;display:flex;align-items:center;justify-content:center}
+.clib-progress{height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin:12px 0}
+.clib-progress i{display:block;height:100%;background:var(--gold-light,#E9C46A);width:0;transition:width .4s ease}
+.clib-vbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.clib-empty{border:1px dashed #C3D2EA;border-radius:14px;padding:22px;text-align:center;color:var(--muted);background:#FBFCFD}
 </style>
 </head>
 <body>
@@ -1128,6 +1148,17 @@ body.printing .install-bar{display:none!important}
           <div class="lab-model" id="labAtom" style="display:none"><div class="atom3d"><div class="nucleus3d"></div><div class="ering3d e1"><span class="electron3d"></span></div><div class="ering3d e2"><span class="electron3d"></span></div><div class="ering3d e3"><span class="electron3d"></span></div></div></div>
         </div>
       </div>
+    </div>
+
+    <div class="card" id="chapterLibrary" style="margin-top:18px">
+      <h3 style="margin-top:0">📚 Chapter Library — Notes, 3D Models &amp; Video Lessons</h3>
+      <p style="color:var(--muted);font-size:13px">Pick a class and subject, then open a chapter. Read the class notes, drag the 3D model to rotate it, and play the video lesson. New chapters are being added class by class.</p>
+      <div class="clib-controls">
+        <div class="field" style="margin:0"><label for="clibClass">Class</label><select id="clibClass" onchange="AEH.clibSetClass(this.value)"></select></div>
+        <div class="field" style="margin:0"><label for="clibSubject">Subject</label><select id="clibSubject" onchange="AEH.clibSetSubject(this.value)"></select></div>
+      </div>
+      <div class="clib-chapters" id="clibChapters"></div>
+      <div id="clibDetail"></div>
     </div>
   </div>
 
@@ -7810,6 +7841,7 @@ const AEH = {
   },
   set3dClass(cls){
     this._cls3d = cls;
+    if(this._clibInit && this._clibCls !== cls){ this._clibCls = cls; this._clibIndex = 0; this.clibStopVideo(); this.renderChapterLibrary(); }
     document.querySelectorAll('#learn3dTabs .tab').forEach(b=>b.classList.toggle('on', b.textContent.trim()==='Class '+cls));
     const g = document.getElementById('learn3dGrid'); if(!g) return;
     g.innerHTML = (this.wbbseSubjects()[cls]||[]).map(s=>'<div class="card tilt3d" style="text-align:center"><div style="font-size:30px">'+s[0]+'</div><b>'+this.esc(s[1])+'</b><div class="muted-s">'+this.esc(s[2])+'</div><div style="margin-top:8px"><span class="badge blue">WBBSE · Class '+cls+'</span></div></div>').join('');
@@ -7822,6 +7854,7 @@ const AEH = {
   render3dSection(){
     if(!document.getElementById('learn3dGrid')) return;
     this.set3dClass(this._cls3d||'IX');
+    this.renderChapterLibrary();
     if(!this._labBound){
       this._labBound = true;
       const stage = document.getElementById('labStage'); const cube = document.getElementById('cube3d');
@@ -7834,6 +7867,271 @@ const AEH = {
         stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
       }
     }
+  },
+
+  /* ---------- Chapter Library: notes + 3D models + video lessons ---------- */
+  chapterLibraryData(){ return {"X":{"Physical Science":[{"t":"Concerns About Our Environment","m":"globe","n":["Greenhouse gases such as carbon dioxide and methane trap heat in the air; more of them means global warming.","Burning coal, petrol and diesel adds carbon dioxide and smoke, so clean energy and tree plantation help the climate.","Acid rain forms when sulphur dioxide and nitrogen oxides mix with rain water; it harms soil, crops and buildings.","The ozone layer in the upper air absorbs harmful ultraviolet rays from the Sun and protects living beings.","Reduce, reuse and recycle: saving electricity, water and plastic protects our environment every day."]},{"t":"Behaviour of Gases","m":"molecule","n":["Gas particles move freely in all directions, so a gas fills the whole vessel and can be compressed easily.","Boyle's law: at constant temperature, pressure x volume = constant. More pressure means less volume.","Charles's law: at constant pressure, volume increases when temperature (in kelvin) increases.","The ideal gas equation is PV = nRT, where n is the number of moles and R is the gas constant.","Real gases follow the gas laws best at low pressure and high temperature."]},{"t":"Chemical Calculations","m":"molecule","n":["One mole of any substance contains 6.022 x 10^23 particles. This number is called Avogadro's number.","Molar mass is the mass of one mole in grams; for water (H2O) it is 2 x 1 + 16 = 18 g/mol.","Moles = mass in grams / molar mass. Use this first in almost every chemical calculation.","A balanced chemical equation shows the mole ratio of reactants and products, like a recipe ratio.","At STP, one mole of a gas occupies 22.4 litres; this helps in gas volume calculations."]},{"t":"Thermal Phenomena","m":"wave","n":["Heat flows from a hotter body to a colder body until both reach the same temperature.","Thermal expansion: solids, liquids and gases expand on heating; liquids usually expand more than solids.","Specific heat tells how much heat is needed to raise 1 kg of a substance by 1 degree Celsius; water has a very high specific heat.","Heat taken or given out: Q = mass x specific heat x change in temperature.","Change of state (melting, boiling) needs latent heat, but the temperature stays constant during the change."]},{"t":"Light","m":"prism","n":["Reflection: angle of incidence = angle of reflection. A plane mirror forms a virtual, erect, laterally inverted image.","Refraction is the bending of light when it passes from one medium to another, because its speed changes.","A convex lens converges light rays and can form real images; a concave lens diverges rays and forms virtual images.","Lens formula: 1/f = 1/v - 1/u, and magnification m = v/u. Keep the sign convention carefully.","A prism splits white light into seven colours (dispersion) because each colour bends by a different amount.","The human eye forms a real, inverted image on the retina; spectacles correct short-sight and long-sight."]},{"t":"Current Electricity","m":"circuit","n":["Electric current is the flow of charge: I = Q/t. Its unit is the ampere (A).","Ohm's law: V = IR. Voltage (volt) = current (ampere) x resistance (ohm), at constant temperature.","In series, resistances add up and the same current flows everywhere; in parallel, voltage is the same across each branch.","Electric power P = VI = I^2 R = V^2/R. The unit of electrical energy used at home is the kilowatt-hour (unit).","The heating effect of current is used in heaters and bulbs; a fuse wire melts and breaks the circuit when current is too high."]},{"t":"Atomic Nucleus","m":"atom","n":["The nucleus at the centre of the atom contains protons and neutrons; electrons move around it.","Atomic number = number of protons. Mass number = protons + neutrons. Isotopes have the same protons but different neutrons.","Radioactivity is the spontaneous breaking of unstable nuclei, giving out alpha, beta and gamma rays.","Alpha rays are helium nuclei, beta rays are fast electrons, and gamma rays are high-energy electromagnetic waves.","Nuclear fission splits a heavy nucleus and releases huge energy; fusion joins light nuclei, as in the Sun."]},{"t":"Periodic Table and Periodicity","m":"cube","n":["In the modern periodic table, elements are arranged by increasing atomic number in 7 periods and 18 groups.","Elements in the same group have similar properties because they have the same number of outer-shell electrons.","Across a period, atomic size generally decreases and metallic character decreases from left to right.","Down a group, atomic size increases and metallic character increases.","Group 18 elements (noble gases) are almost unreactive because their outer shell is full."]},{"t":"Ionic and Covalent Bonding","m":"molecule","n":["Atoms form bonds to get a full outer shell, like a noble gas (octet rule).","Ionic bond: one atom gives electrons and the other takes them, forming ions, e.g. sodium chloride (NaCl).","Ionic compounds have high melting points and conduct electricity when molten or dissolved in water.","Covalent bond: atoms share pairs of electrons, e.g. in water (H2O) and methane (CH4).","Covalent compounds usually have low melting points and do not conduct electricity."]},{"t":"Electricity and Chemical Reactions","m":"circuit","n":["Electrolysis uses electric current to break a compound, e.g. splitting water into hydrogen and oxygen.","In an electrolytic cell, positive ions (cations) move to the negative electrode (cathode).","Electroplating coats a metal object with a thin layer of another metal, like silver plating for shine and protection.","In a simple electric cell, chemical energy changes into electrical energy.","Corrosion such as rusting of iron needs both air (oxygen) and water; painting or galvanising prevents it."]},{"t":"Inorganic Chemistry in Laboratory and Industry","m":"molecule","n":["Acids turn blue litmus red and have pH below 7; bases turn red litmus blue and have pH above 7.","Acid + base gives salt + water. This is called neutralisation, used to treat acidic soil with lime.","Ammonia is made industrially by the Haber process from nitrogen and hydrogen with an iron catalyst.","Sulphuric acid is made by the contact process and is used in fertilisers, batteries and industry.","Hard water contains calcium and magnesium salts; it wastes soap and forms scale in kettles and boilers."]},{"t":"Metallurgy","m":"cube","n":["Ores are rocks from which a metal can be extracted profitably; bauxite is the main ore of aluminium.","Iron is extracted in a blast furnace: coke reduces iron ore, and limestone removes impurities as slag.","Aluminium is extracted by electrolysis of molten alumina because it is too reactive for carbon reduction.","The reactivity series helps predict extraction: very reactive metals need electrolysis, less reactive ones can be reduced by carbon.","Alloys are mixtures of metals, e.g. steel (iron + carbon) and brass (copper + zinc), made stronger for daily use."]},{"t":"Organic Chemistry","m":"molecule","n":["Organic chemistry is the chemistry of carbon compounds; carbon forms four covalent bonds and long chains.","Hydrocarbons contain only carbon and hydrogen: alkanes (single bonds), alkenes (double bond), alkynes (triple bond).","Compounds with the same molecular formula but different structures are called isomers.","Functional groups decide properties: -OH in alcohols, -COOH in carboxylic acids, -CHO in aldehydes.","Polymers are very large molecules made of many small units, e.g. polythene from ethene; use plastics carefully and recycle."]}],"Life Science":[{"t":"Control and Coordination in Living Organisms","m":"wave","n":["Plants respond to light, gravity and touch by growth movements called tropisms; auxin hormone helps shoots grow towards light.","Plant hormones: auxin (growth), gibberellin (stem growth, seed germination) and cytokinin (cell division).","In animals, hormones from endocrine glands (pituitary, thyroid, pancreas, adrenal) control growth, sugar level and stress response.","A neuron carries nerve impulses; the gap between two neurons is the synapse, where chemical messengers pass the signal.","Reflex action is a quick automatic response through a reflex arc, e.g. pulling the hand away from a hot object.","The eye focuses light on the retina; the lens changes shape (accommodation) to see near and far objects clearly."]},{"t":"Continuity of Life","m":"cell","n":["Cell division keeps life going: mitosis makes two identical cells for growth and repair.","Meiosis makes gametes (sperm and egg) with half the chromosome number, so the number stays fixed after fertilisation.","The cell cycle has interphase (growth and DNA copying) followed by division of the nucleus and cytoplasm.","Asexual reproduction needs one parent (e.g. budding in yeast, runners in plants) and offspring are mostly identical.","In flowering plants, pollination and fertilisation in the ovule form seeds inside the fruit."]},{"t":"Heredity and Common Genetic Diseases","m":"dna","n":["Genes on chromosomes carry hereditary information from parents to children; DNA is the hereditary material.","Mendel's pea experiments showed dominant and recessive traits, e.g. tall (dominant) over dwarf (recessive).","In humans, XX is female and XY is male; the father's sperm decides the sex of the child.","Some diseases are inherited, e.g. colour blindness and haemophilia (sex-linked) and thalassaemia.","Variation from heredity and environment makes every individual slightly different."]},{"t":"Evolution and Adaptation","m":"globe","n":["Evolution is the slow change of living beings over many generations.","Fossils, comparative anatomy and embryology give evidence that species change with time.","Darwin explained evolution by natural selection: organisms better fitted to the environment survive and reproduce more.","Adaptation is a feature that helps survival, e.g. thick waxy leaves of cactus to save water in deserts.","Lamarck suggested use and disuse of organs, but inheritance of acquired characters is not accepted today."]},{"t":"Environment, Its Resources and Their Conservation","m":"globe","n":["An ecosystem includes living beings plus air, water, soil and sunlight, all interacting together.","Food chains show energy flow: producers (plants) to herbivores to carnivores; only about 10% energy passes to the next level.","Nitrogen, carbon and water move in cycles between living beings and the environment (biogeochemical cycles).","Biodiversity means the variety of species; forests, wetlands and wildlife must be protected to keep it safe.","Conservation steps: plant trees, save water, stop poaching, reduce pollution and use resources wisely."]}]},"IX":{"Physical Science":[{"t":"Measurement","m":"cube","n":["Measurement compares a quantity with a fixed standard called a unit; SI units are used in science worldwide.","Length is measured in metre, mass in kilogram and time in second; these are fundamental quantities.","Derived units come from fundamental units, e.g. area in m^2 and speed in m/s.","Always write the unit with the number, and estimate the smallest division of your instrument for accuracy."]},{"t":"Force and Motion","m":"orbit","n":["Velocity is speed in a given direction; acceleration is the rate of change of velocity.","Newton's first law: a body stays at rest or moves uniformly unless a net force acts on it (inertia).","Newton's second law: force = mass x acceleration (F = ma).","Newton's third law: every action has an equal and opposite reaction.","Momentum = mass x velocity; total momentum stays constant when no outside force acts."]},{"t":"Matter: Structure and Properties","m":"molecule","n":["Matter is made of tiny particles with spaces between them; particles attract each other and keep moving.","Solids have fixed shape and volume, liquids have fixed volume but take the vessel's shape, gases fill all space.","Heating gives particles more energy, so matter can change state: solid to liquid to gas.","Diffusion is the spreading of particles from high to low concentration, fastest in gases."]},{"t":"Atomic Structure","m":"atom","n":["An atom has a tiny dense nucleus (protons + neutrons) and electrons moving in shells around it.","Protons are positive, electrons negative and neutrons neutral; a normal atom has equal protons and electrons.","Electrons fill shells in order: first shell 2, second shell 8, third shell 8 (for light elements).","Isotopes of an element have the same atomic number but different mass numbers."]},{"t":"Mole Concept","m":"molecule","n":["One mole contains 6.022 x 10^23 particles (Avogadro's number).","Molar mass in grams equals the relative atomic or molecular mass, e.g. CO2 = 44 g/mol.","Number of moles = given mass / molar mass.","The mole lets chemists count atoms and molecules by weighing."]},{"t":"Solution","m":"molecule","n":["A solution is a uniform mixture of a solute dissolved in a solvent, e.g. salt in water.","A saturated solution cannot dissolve more solute at that temperature; heating usually dissolves more solid.","Concentration tells how much solute is present in a given amount of solution.","Suspensions and colloids are not true solutions; their particles are larger and can scatter light."]},{"t":"Acids, Bases and Salts","m":"molecule","n":["Acids taste sour, turn blue litmus red and give H+ ions in water, e.g. HCl and vinegar.","Bases feel soapy, turn red litmus blue and give OH- ions in water, e.g. NaOH and lime water.","The pH scale runs 0-14: below 7 acidic, 7 neutral, above 7 basic.","Acid + base -> salt + water (neutralisation). Common salt, washing soda and baking soda are useful salts."]},{"t":"Separation of Components of a Mixture","m":"prism","n":["Filtration separates an insoluble solid from a liquid, e.g. sand from water.","Evaporation and crystallisation recover a dissolved solid, e.g. salt from sea water.","Distillation separates liquids with different boiling points and can purify water.","Chromatography separates colours in ink; a separating funnel separates immiscible liquids like oil and water."]},{"t":"Water","m":"molecule","n":["Water is a compound of hydrogen and oxygen (H2O) and is called the universal solvent.","Hard water contains calcium and magnesium salts and does not lather easily with soap.","Boiling, filtration and chlorination make water safe for drinking.","Save water: fix leaks, harvest rainwater and do not pollute ponds and rivers."]},{"t":"Work, Power and Energy","m":"cube","n":["Work = force x displacement in the direction of the force; unit is the joule.","Power is the rate of doing work: power = work / time; unit is the watt.","Kinetic energy = 1/2 mv^2 (energy of motion); potential energy = mgh (energy of position).","Energy cannot be created or destroyed, only changed from one form to another."]},{"t":"Heat","m":"wave","n":["Heat is energy that flows due to temperature difference; temperature measures how hot a body is.","Heat travels by conduction (solids), convection (liquids and gases) and radiation (no medium needed).","Metals are good conductors of heat; wood, plastic and air are insulators.","Dark surfaces absorb and radiate heat faster than bright shiny surfaces."]},{"t":"Sound","m":"wave","n":["Sound is produced by vibrations and needs a medium; it cannot travel through vacuum.","Sound travels fastest in solids, slower in liquids and slowest in air (about 332 m/s at 0 degree C).","Pitch depends on frequency, loudness on amplitude; frequency is measured in hertz (Hz).","An echo is reflected sound; we hear a clear echo if the reflecting surface is at least about 17 m away."]}],"Life Science":[{"t":"Life and Its Diversity","m":"globe","n":["Living beings show nutrition, respiration, growth, reproduction, movement and response to stimuli.","Classification groups organisms by similarities; the five kingdoms are Monera, Protista, Fungi, Plantae and Animalia.","Scientific names have two parts (genus + species), e.g. Homo sapiens for humans.","Biodiversity is highest in tropical forests; every species has a role in nature."]},{"t":"Levels of Organisation of Life","m":"cell","n":["The cell is the basic unit of life; plant cells have a cell wall and chloroplasts, animal cells do not.","Similar cells form tissues, tissues form organs, and organs work together in organ systems.","Mitochondria release energy, the nucleus controls the cell, and ribosomes make proteins.","Biomolecules like carbohydrates, proteins, fats and nucleic acids build and run the cell."]},{"t":"Physiological Processes of Life","m":"cell","n":["Photosynthesis: green plants make food using sunlight, carbon dioxide and water, releasing oxygen.","Respiration breaks glucose to release energy; aerobic respiration needs oxygen and gives more energy.","In humans, the heart pumps blood, lungs exchange gases, and kidneys remove nitrogenous waste as urine.","Transpiration is loss of water vapour from leaves; it helps pull water up from roots."]},{"t":"Biology and Human Welfare","m":"dna","n":["Useful microbes help make curd, bread, alcohol and antibiotics like penicillin.","Some microbes cause diseases such as cholera, typhoid and malaria (spread by mosquitoes).","Vaccination trains the immune system to fight a disease before it attacks.","Clean water, sanitation and balanced food keep the community healthy."]},{"t":"Environment and Its Resources","m":"globe","n":["Natural resources are renewable (sunlight, water, forests if managed) or non-renewable (coal, petrol).","Soil, water and air pollution harms health and reduces crop production.","Deforestation causes soil erosion, floods and loss of wildlife homes.","Sustainable use means meeting today's needs without harming the needs of future generations."]}]}}; },
+  clibChapters(cls, subject){
+    const d = this.chapterLibraryData();
+    return (d[cls] && d[cls][subject]) ? d[cls][subject] : [];
+  },
+  renderChapterLibrary(){
+    const card = document.getElementById('chapterLibrary'); if(!card) return;
+    if(!this._clibCls) this._clibCls = 'X';
+    if(!this._clibSubject) this._clibSubject = 'Physical Science';
+    const clsSel = document.getElementById('clibClass');
+    const subSel = document.getElementById('clibSubject');
+    if(clsSel && !clsSel.options.length){
+      clsSel.innerHTML = ['V','VI','VII','VIII','IX','X'].map(c=>'<option value="'+c+'">Class '+c+'</option>').join('');
+    }
+    if(clsSel) clsSel.value = this._clibCls;
+    const subjects = (this.wbbseSubjects()[this._clibCls]||[]).map(s=>s[1]);
+    if(subjects.length && !subjects.includes(this._clibSubject)) this._clibSubject = subjects[0];
+    if(subSel){
+      subSel.innerHTML = subjects.map(s=>'<option value="'+this.esc(s)+'">'+this.esc(s)+'</option>').join('');
+      subSel.value = this._clibSubject;
+    }
+    this._clibInit = true;
+    this.clibRenderChapters();
+  },
+  clibSetClass(cls){ this._clibCls = cls; this._clibIndex = 0; this.clibStopVideo(); this.renderChapterLibrary(); },
+  clibSetSubject(subject){ this._clibSubject = subject; this._clibIndex = 0; this.clibStopVideo(); this.renderChapterLibrary(); },
+  clibRenderChapters(){
+    const box = document.getElementById('clibChapters'); const det = document.getElementById('clibDetail');
+    if(!box || !det) return;
+    const list = this.clibChapters(this._clibCls, this._clibSubject);
+    if(!list.length){
+      box.innerHTML = '';
+      det.innerHTML = '<div class="clib-empty"><div style="font-size:34px">🧊</div><b>Class '+this.esc(this._clibCls)+' '+this.esc(this._clibSubject)+' chapters are coming soon.</b><div style="margin-top:6px">Notes, 3D models and video lessons for this subject are being prepared. Class IX and X Science chapters are ready now — try those above.</div></div>';
+      return;
+    }
+    if(this._clibIndex == null || this._clibIndex >= list.length) this._clibIndex = 0;
+    box.innerHTML = list.map((c,i)=>'<button type="button" class="clib-ch'+(i===this._clibIndex?' on':'')+'" onclick="AEH.clibOpenChapter('+i+')">'+(i+1)+'. '+this.esc(c.t)+'</button>').join('');
+    this.clibRenderDetail();
+  },
+  clibOpenChapter(i){ this._clibIndex = i; this.clibStopVideo(); this.clibRenderChapters(); },
+  clibCurrent(){
+    const list = this.clibChapters(this._clibCls, this._clibSubject);
+    return list[this._clibIndex||0] || null;
+  },
+  clibRenderDetail(){
+    const det = document.getElementById('clibDetail'); if(!det) return;
+    const c = this.clibCurrent(); if(!c){ det.innerHTML=''; return; }
+    const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent('WBBSE Class '+this._clibCls+' '+this._clibSubject+' '+c.t+' chapter explanation Bengali');
+    det.innerHTML =
+      '<div class="clib-detail">' +
+        '<h3 style="margin:0 0 6px">'+this.esc(c.t)+'</h3>' +
+        '<span class="badge blue">WBBSE · Class '+this.esc(this._clibCls)+'</span> <span class="badge gold">'+this.esc(this._clibSubject)+'</span>' +
+        '<h4 style="margin:14px 0 4px">📝 Class Notes</h4>' +
+        '<ul class="clib-notes">'+c.n.map(n=>'<li>'+this.esc(n)+'</li>').join('')+'</ul>' +
+        '<h4 style="margin:14px 0 8px">🧊 Interactive 3D Model</h4>' +
+        '<div class="clib-stage" id="clibStage"><canvas id="clibCanvas" width="520" height="300" aria-label="Interactive 3D model for '+this.esc(c.t)+'"></canvas><span class="clib-hint">Drag to rotate · '+this.esc(this.clibModelLabel(c.m))+'</span></div>' +
+        '<div class="clib-video" id="clibVideo">' +
+          '<div style="font-size:13px;opacity:.85">🎬 Video Lesson — '+this.esc(c.t)+'</div>' +
+          '<div class="clib-scene" id="clibScene">Press play to start the lesson.</div>' +
+          '<div class="clib-progress"><i id="clibBar"></i></div>' +
+          '<div class="clib-vbtns">' +
+            '<button type="button" class="btn gold" id="clibPlayBtn" onclick="AEH.clibToggleVideo()">▶ Play lesson</button>' +
+            '<button type="button" class="btn outline" onclick="AEH.clibStepVideo(-1)">⏮ Back</button>' +
+            '<button type="button" class="btn outline" onclick="AEH.clibStepVideo(1)">Next ⏭</button>' +
+            '<button type="button" class="btn outline" id="clibVoiceBtn" onclick="AEH.clibToggleVoice()">🔊 Voice: '+(this._clibVoice===false?'Off':'On')+'</button>' +
+            '<a class="btn outline" target="_blank" rel="noopener" href="'+yt+'">▶ Watch on YouTube</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    this._clibScene = -1;
+    this.clibStartModel(c.m);
+  },
+  clibModelLabel(m){
+    return {atom:'Atom model',orbit:'Orbit model',cell:'Cell model',globe:'Earth / globe model',prism:'Prism and light model',circuit:'Electric circuit model',molecule:'Molecule model',dna:'DNA double helix',wave:'Wave model',cube:'3D solid model'}[m] || '3D model';
+  },
+  clibScenes(){
+    const c = this.clibCurrent(); if(!c) return [];
+    return ['Class '+this._clibCls+' '+this._clibSubject+': '+c.t].concat(c.n).concat(['Revision: close the notes and say the main points of '+c.t+' in your own words.']);
+  },
+  clibToggleVoice(){
+    this._clibVoice = this._clibVoice === false ? true : false;
+    const b = document.getElementById('clibVoiceBtn');
+    if(b) b.textContent = '🔊 Voice: ' + (this._clibVoice ? 'On' : 'Off');
+    if(!this._clibVoice && window.speechSynthesis) speechSynthesis.cancel();
+  },
+  clibSpeak(text){
+    if(this._clibVoice === false || !window.speechSynthesis) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-IN'; u.rate = 0.95;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  },
+  clibShowScene(i){
+    const scenes = this.clibScenes(); if(!scenes.length) return;
+    this._clibScene = Math.max(0, Math.min(scenes.length-1, i));
+    const el = document.getElementById('clibScene');
+    const bar = document.getElementById('clibBar');
+    if(el) el.textContent = scenes[this._clibScene];
+    if(bar) bar.style.width = Math.round((this._clibScene+1)/scenes.length*100) + '%';
+    this.clibSpeak(scenes[this._clibScene]);
+  },
+  clibToggleVideo(){
+    if(this._clibPlaying){ this.clibPauseVideo(); return; }
+    const scenes = this.clibScenes(); if(!scenes.length) return;
+    if(this._clibScene == null || this._clibScene < 0 || this._clibScene >= scenes.length-1) this._clibScene = -1;
+    this._clibPlaying = true; this._clibSpin = 3;
+    const b = document.getElementById('clibPlayBtn'); if(b) b.textContent = '⏸ Pause';
+    const step = ()=>{
+      if(!this._clibPlaying) return;
+      if(this._clibScene >= scenes.length-1){ this.clibPauseVideo(); return; }
+      this.clibShowScene(this._clibScene+1);
+      this._clibTimer = setTimeout(step, 5200);
+    };
+    step();
+  },
+  clibPauseVideo(){
+    this._clibPlaying = false; this._clibSpin = 1;
+    if(this._clibTimer) clearTimeout(this._clibTimer);
+    if(window.speechSynthesis) speechSynthesis.cancel();
+    const b = document.getElementById('clibPlayBtn'); if(b) b.textContent = '▶ Play lesson';
+  },
+  clibStepVideo(d){
+    this.clibPauseVideo();
+    this.clibShowScene((this._clibScene==null?-1:this._clibScene) + d);
+  },
+  clibStopVideo(){
+    this.clibPauseVideo();
+    this._clibScene = -1;
+  },
+  clibStartModel(type){
+    const canvas = document.getElementById('clibCanvas'); const stage = document.getElementById('clibStage');
+    if(!canvas || !stage || !canvas.getContext) return;
+    if(this._clibRaf) cancelAnimationFrame(this._clibRaf);
+    const ctx = canvas.getContext('2d');
+    let rx = -0.45, ry = 0.6, drag = false, lx = 0, ly = 0, t = 0;
+    this._clibSpin = this._clibSpin || 1;
+    stage.onpointerdown = e=>{ drag = true; lx = e.clientX; ly = e.clientY; try{ stage.setPointerCapture(e.pointerId); }catch(_){} };
+    stage.onpointermove = e=>{ if(!drag) return; ry += (e.clientX-lx)*0.012; rx += (e.clientY-ly)*0.012; rx = Math.max(-1.4, Math.min(1.4, rx)); lx = e.clientX; ly = e.clientY; };
+    stage.onpointerup = stage.onpointercancel = ()=>{ drag = false; };
+    const proj = (x,y,z)=>{
+      const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+      const x1 = x*cy + z*sy, z1 = -x*sy + z*cy;
+      const y1 = y*cx - z1*sx, z2 = y*sx + z1*cx;
+      const s = 105 * (1 + z2*0.10);
+      return [canvas.width/2 + x1*s, canvas.height/2 + y1*s, z2];
+    };
+    const line = (a,b,color,w)=>{
+      const p = proj(a[0],a[1],a[2]), q = proj(b[0],b[1],b[2]);
+      ctx.strokeStyle = color; ctx.lineWidth = w||2; ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke();
+    };
+    const ball = (a,r,color)=>{
+      const p = proj(a[0],a[1],a[2]);
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p[0],p[1],r*(1+p[2]*0.12),0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(p[0]-r*0.3,p[1]-r*0.3,r*0.35,0,Math.PI*2); ctx.fill();
+    };
+    const ring = (r,tilt,color,phase)=>{
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+      for(let i=0;i<=48;i++){
+        const a = i/48*Math.PI*2;
+        const p = proj(Math.cos(a)*r, Math.sin(a)*r*Math.sin(tilt), Math.sin(a)*r*Math.cos(tilt));
+        if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
+      }
+      ctx.stroke();
+      if(phase != null){
+        const a = phase;
+        ball([Math.cos(a)*r, Math.sin(a)*r*Math.sin(tilt), Math.sin(a)*r*Math.cos(tilt)], 7, '#E9C46A');
+      }
+    };
+    const sphere = (r,color)=>{
+      for(let i=0;i<6;i++){
+        const lon = i*Math.PI/6;
+        ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.beginPath();
+        for(let j=0;j<=40;j++){
+          const a = j/40*Math.PI*2;
+          const p = proj(Math.cos(a)*r*Math.cos(lon), Math.sin(a)*r, Math.cos(a)*r*Math.sin(lon));
+          if(j===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
+        }
+        ctx.stroke();
+      }
+      [-0.6,0,0.6].forEach(k=>{
+        const rr = r*Math.sqrt(1-k*k);
+        ctx.strokeStyle = color; ctx.beginPath();
+        for(let j=0;j<=40;j++){
+          const a = j/40*Math.PI*2;
+          const p = proj(Math.cos(a)*rr, k*r, Math.sin(a)*rr);
+          if(j===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
+        }
+        ctx.stroke();
+      });
+    };
+    const draw = ()=>{
+      if(!document.getElementById('clibCanvas')) return;
+      t += 0.016 * (this._clibSpin||1);
+      if(!drag) ry += 0.006 * (this._clibSpin||1);
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      if(type==='cube'){
+        const v=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+        [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(e=>line(v[e[0]],v[e[1]],'#7DD3FC',2.5));
+        v.forEach(p=>ball(p,6,'#E9C46A'));
+      } else if(type==='prism'){
+        const a=[-0.9,-0.8,-0.8],b=[0.9,-0.8,-0.8],c=[0,0.85,-0.8],d=[-0.9,-0.8,0.8],e=[0.9,-0.8,0.8],f=[0,0.85,0.8];
+        [[a,b],[b,c],[c,a],[d,e],[e,f],[f,d],[a,d],[b,e],[c,f]].forEach(x=>line(x[0],x[1],'#A5F3FC',2.5));
+        line([-1.9,0.35,0],[-0.25,0.1,0],'#FFFFFF',3);
+        ['#F87171','#FB923C','#FACC15','#4ADE80','#38BDF8','#A78BFA'].forEach((col,i)=>line([0.25,0,0],[1.9,-0.55+i*0.2,0],col,3));
+      } else if(type==='atom'){
+        ball([0,0,0],17,'#E9C46A'); ball([0.14,0.1,0.1],9,'#F87171'); ball([-0.14,-0.08,-0.05],9,'#38BDF8');
+        ring(1.05,0.25,'rgba(125,211,252,.9)',t*1.6);
+        ring(1.05,1.15,'rgba(167,139,250,.9)',t*1.25+2);
+        ring(1.05,2.05,'rgba(74,222,128,.85)',t*1.9+4);
+      } else if(type==='orbit'){
+        ball([0,0,0],20,'#FACC15');
+        ring(0.62,0.35,'rgba(255,255,255,.55)',t*1.8);
+        ring(1.0,0.35,'rgba(255,255,255,.45)',t*1.15+2.2);
+        ring(1.38,0.35,'rgba(255,255,255,.35)',t*0.75+4.1);
+      } else if(type==='cell'){
+        sphere(1.12,'rgba(74,222,128,.75)');
+        ball([0.15,0.05,0.1],24,'rgba(167,139,250,.95)');
+        [[-0.55,-0.4,0.3],[0.55,0.45,-0.2],[-0.35,0.55,-0.35],[0.45,-0.55,0.25]].forEach(p=>ball(p,9,'#FACC15'));
+      } else if(type==='globe'){
+        sphere(1.12,'rgba(56,189,248,.85)');
+        line([0,-1.45,0],[0,1.45,0],'#E9C46A',2.5);
+        ball([0.75,-0.35,0.75],10,'#4ADE80'); ball([-0.8,0.3,0.55],8,'#4ADE80'); ball([0.1,0.85,-0.65],7,'#4ADE80');
+      } else if(type==='molecule'){
+        const pts=[[0,0,0],[0.95,-0.45,0.25],[-0.9,-0.4,-0.2],[0.15,0.95,-0.35],[-0.2,-0.25,0.95]];
+        pts.slice(1).forEach(p=>line(pts[0],p,'#E2E8F0',4));
+        ball(pts[0],19,'#F87171');
+        pts.slice(1).forEach((p,i)=>ball(p,13,['#38BDF8','#4ADE80','#E9C46A','#A78BFA'][i%4]));
+      } else if(type==='dna'){
+        for(let i=0;i<=28;i++){
+          const y=-1.25+i*(2.5/28), a=i*0.55+t*0.7;
+          const p=[Math.cos(a)*0.55,y,Math.sin(a)*0.55], q=[Math.cos(a+Math.PI)*0.55,y,Math.sin(a+Math.PI)*0.55];
+          if(i%2===0) line(p,q,'rgba(226,232,240,.65)',2);
+          ball(p,6,'#38BDF8'); ball(q,6,'#F472B6');
+        }
+      } else if(type==='circuit'){
+        const r=[[-1.25,-0.75,0],[1.25,-0.75,0],[1.25,0.75,0],[-1.25,0.75,0]];
+        [[0,1],[1,2],[2,3],[3,0]].forEach(e=>line(r[e[0]],r[e[1]],'#FACC15',3.5));
+        ball([1.25,0,0],17,'rgba(250,204,21,.95)');
+        line([-0.25,-0.75,0],[-0.25,-1.05,0],'#FFFFFF',5); line([0.05,-0.75,0],[0.05,-0.95,0],'#FFFFFF',3);
+        for(let i=0;i<8;i++){
+          const u=((t*0.35+i/8)%1)*4, seg=Math.floor(u), f=u-seg;
+          const a=r[seg], b=r[(seg+1)%4];
+          ball([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,0],5,'#7DD3FC');
+        }
+      } else if(type==='wave'){
+        for(let k=-1;k<=1;k++){
+          ctx.strokeStyle=['#38BDF8','#E9C46A','#F472B6'][k+1]; ctx.lineWidth=2.5; ctx.beginPath();
+          for(let i=0;i<=60;i++){
+            const x=-1.5+i*(3/60);
+            const p=proj(x,Math.sin(x*3.2-t*3+k)*0.42,k*0.45);
+            if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
+          }
+          ctx.stroke();
+        }
+      } else {
+        sphere(1.05,'rgba(125,211,252,.8)');
+      }
+      this._clibRaf = requestAnimationFrame(draw);
+    };
+    draw();
   },
   renderPublicExtras(){
     const st = this.db.settings; const pg = document.getElementById('programsGrid');

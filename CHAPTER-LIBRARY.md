@@ -1,0 +1,66 @@
+# Chapter Library
+
+Chapter-wise class notes, interactive 3D models and video lessons for
+WBBSE Classes V–X, shown in the public **3D Interactive Learning** section
+of `index.html` (the "Chapter Library" card under the 3D Lab).
+
+## What students see
+
+- Class selector (V–X) and subject selector (subjects come from the
+  existing `AEH.wbbseSubjects()` list for the chosen class).
+- Chapter buttons for the selected class/subject. Subjects with no
+  chapters yet show a "coming soon" message.
+- Chapter detail: title, class/subject badges, class notes (bullet
+  points), a drag-to-rotate 3D model on a `<canvas>`, and a video lesson
+  player that steps through the notes as scenes with optional
+  `speechSynthesis` narration, plus a "Watch on YouTube" search link for
+  the chapter.
+
+## Data structure
+
+All content lives in one method in `index.html`:
+
+```js
+chapterLibraryData(){ return {
+  "X": {
+    "Physical Science": [
+      { "t": "Light", "m": "prism", "n": ["note point 1", "note point 2"] }
+    ],
+    "Life Science": [ /* ... */ ]
+  },
+  "IX": { "Physical Science": [ /* ... */ ], "Life Science": [ /* ... */ ] }
+}; }
+```
+
+- Keys are class (`"V"` … `"X"`) then subject name. Subject names must
+  match `wbbseSubjects()` exactly (e.g. `"Physical Science"`,
+  `"Life Science"`, `"Mathematics"`, `"Bengali"`).
+- Each chapter: `t` = title, `m` = 3D model type, `n` = array of note
+  bullet strings (simple English, original wording — do not copy
+  textbook text).
+- Model types: `atom`, `orbit`, `cell`, `globe`, `prism`, `circuit`,
+  `molecule`, `dna`, `wave`, `cube`. Unknown types fall back to a sphere.
+
+## Adding chapters (next batches)
+
+1. Find `chapterLibraryData()` in `index.html`.
+2. Add the class/subject key if needed, then append chapter objects in
+   syllabus order. Aim for 4–6 accurate note bullets per chapter
+   (minimum 3).
+3. Pick the closest model type for the chapter.
+4. Reload the page: select the class/subject and open the chapter.
+   Check the notes, drag the model, and play the video lesson.
+5. Classes V–VIII and Arts subjects (Bengali, English, Mathematics,
+   History, Geography) are planned for later batches.
+
+## Current coverage (batch 1)
+
+- Class X Physical Science — 13 chapters
+- Class X Life Science — 5 chapters
+- Class IX Physical Science — 12 chapters
+- Class IX Life Science — 5 chapters
+
+Rendering is wired through `AEH.render3dSection()` →
+`AEH.renderChapterLibrary()`. All DOM lookups are guarded, so admin and
+student views are unaffected. No extra files or libraries are needed;
+the feature works offline inside the single `index.html`.
