@@ -143,7 +143,7 @@ the feature works offline inside the single `index.html`.
 
 - A chapter entry may carry an optional `videoId` (alias `youtubeId`)
   field with the YouTube video ID of the published chapter video class,
-  e.g. `{ "t": "Light", "m": "prism", "n": [...], "videoId": "lsqAY-XDJes" }`.
+  e.g. `{ "t": "Light", "m": "prism", "n": [...], "videoId": "jeshIKLS5ho" }`.
 - When `videoId` is present, the chapter detail shows a responsive
   16:9 embedded player (`youtube-nocookie.com/embed/<videoId>`) labelled
   **Chapter Video Class / ভিডিও ক্লাস**, after the notes and diagram
@@ -154,6 +154,6 @@ the feature works offline inside the single `index.html`.
 - Chapters without `videoId` are unchanged: animated video lesson plus a
   YouTube search link for the chapter.
 - First published video: Class X Physical Science, **Light** —
-  https://youtu.be/lsqAY-XDJes (Al Ameen Edu Help channel). As more
+  https://youtu.be/jeshIKLS5ho (Al Ameen Edu Help channel). As more
   chapter videos are published, add their `videoId` to the matching
   chapter entry in `chapterLibraryData()`.
