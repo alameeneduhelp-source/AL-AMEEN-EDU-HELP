@@ -50,15 +50,29 @@ chapterLibraryData(){ return {
 3. Pick the closest model type for the chapter.
 4. Reload the page: select the class/subject and open the chapter.
    Check the notes, drag the model, and play the video lesson.
-5. Classes V–VIII and Arts subjects (Bengali, English, Mathematics,
-   History, Geography) are planned for later batches.
+5. Classes V–VI and Bengali, English and Mathematics are planned for
+   later batches.
 
-## Current coverage (batch 1)
+## Current coverage (batches 1–2, 92 chapters)
 
 - Class X Physical Science — 13 chapters
 - Class X Life Science — 5 chapters
+- Class X History — 8 chapters
+- Class X Geography — 7 chapters (6 syllabus chapters + Map Work)
 - Class IX Physical Science — 12 chapters
 - Class IX Life Science — 5 chapters
+- Class IX History — 7 chapters
+- Class IX Geography — 9 chapters
+- Class VIII Science (Paribesh o Bigyan) — 14 chapters, mapped onto
+  the app's existing subject names: 8 under Physical Science and
+  6 under Life Science
+- Class VII Science (Paribesh o Bigyan) — 12 chapters, mapped the
+  same way: 8 under Physical Science and 4 under Life Science
+
+Note: in Classes VII–VIII the board subject is the single
+"Paribesh o Bigyan" (Environment and Science); its chapters are split
+between the app's Physical Science / Life Science selectors to match
+`wbbseSubjects()`.
 
 Rendering is wired through `AEH.render3dSection()` →
 `AEH.renderChapterLibrary()`. All DOM lookups are guarded, so admin and
