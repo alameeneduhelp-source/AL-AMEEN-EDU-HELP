@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v55 (Footer Box, Director Name)</title>
+<title>AL AMEEN EDU HELP — v56 (Fee System Update)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -484,6 +484,7 @@ tr:hover td{background:#F8FAFC}
 .tab.on{box-shadow:0 2px 8px rgba(10,37,64,.25)}
 .fee-summary{box-shadow:var(--shadow-md)}
 .fee-summary .dash-card{box-shadow:none}
+.fee-summary .card{color:var(--text)}
 .progress-bar{height:9px}
 
 /* ---- public sections ---- */
@@ -1433,6 +1434,7 @@ body.printing .install-bar{display:none!important}
       <div class="content">
         <div class="subview active" id="stu-dash">
           <h2>My Dashboard</h2>
+          <div id="studFeeBanner"></div>
           <div class="dash-cards" id="studDashCards"></div>
           <div id="studQuickTiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
           <div class="card ask-hero" id="studAskHero" style="margin-bottom:16px"></div>
@@ -1625,7 +1627,9 @@ body.printing .install-bar{display:none!important}
       <div class="grid c3">
         <div class="field"><label>Class *</label><select required name="cls" onchange="AEH.admFeeHint()"></select></div>
         <div class="field"><label>Monthly Fee (₹) *</label><input type="number" required name="monthlyFee" min="0" step="0.01"></div>
+        <div class="field"><label>Admission Date</label><input type="date" name="admDate"></div>
       </div>
+      <div class="muted-s" style="margin-bottom:8px">The admission date sets the fee date: the admission month is ignored and the first fee is issued two months later (admitted by the 10th: issued 1st, due by 5th; admitted after the 10th: issued on the admission date).</div>
       <div class="muted-s" id="admFeeHint" style="margin-bottom:8px"></div>
       <div style="background:#F4F6F9;border:1px solid #D0D7E2;border-radius:8px;padding:10px 12px;margin-bottom:10px"><b>Institution Rules &amp; Regulations</b><ol id="admissionRulesList" style="font-size:13px;line-height:1.6;padding-left:20px;margin:6px 0 0"></ol></div>
       <label class="chk" style="margin-bottom:10px"><input type="checkbox" name="agreeRules" required> Guardian and student agree to follow the institution rules (printed on the form) — Rules accepted</label>
@@ -2518,13 +2522,16 @@ const AEH = {
     // class fee-structure default, else blank. An empty or invalid fee blocks approval.
     const fs = (this.db.settings.feeStructure||{})[r.cls]||{};
     const defFee = (r.monthlyFee!=null && String(r.monthlyFee).trim()!=='' && Number(r.monthlyFee)>=0) ? String(Number(r.monthlyFee)) : (fs.monthly!=null ? String(fs.monthly) : '');
-    this.openForm({title:'Approve registration — '+r.name, submitLabel:'Approve', values:{monthlyFee:defFee}, fields:[
+    this.openForm({title:'Approve registration — '+r.name, submitLabel:'Approve', values:{monthlyFee:defFee, admDate:this.today()}, fields:[
       {k:'monthlyFee', label:'Monthly Fee (Rs)', type:'number', req:true, min:0, step:0.01},
+      {k:'admDate', label:'Admission date', type:'date', req:true},
       {type:'note', k:'n', text:'Approve '+r.name+' into Class '+r.cls+' with this monthly fee. The student can then log in with the admission number.'}
     ], onSubmit:v=>{
       const fee = Number(v.monthlyFee); if(!(fee>=0)) return 'Please enter a valid monthly fee (0 or more)';
+      if(!this.validDate(v.admDate)) return 'Enter a valid admission date';
+      if(v.admDate>this.today()) return 'Admission date cannot be in the future';
       const seq = String(this.db.settings.admSeq).padStart(4,'0'); const year = new Date().getFullYear(); const admissionNo = this.db.settings.admPrefix+'-'+year+'-'+seq; this.db.settings.admSeq++;
-      const s = {id:this.uid('STU'), admissionNo, photo:r.photo||'', name:r.name, dob:r.dob, gender:r.gender||'', blood:r.blood||'', religion:r.religion||'', cls:r.cls, board:'WBBSE', session:this.db.settings.session||'', admDate:this.today(), father:r.father||r.guardian, mother:r.mother||'', guardian:r.guardian, parentMobile:r.guardianMobile, mobile:r.mobile||'', email:r.email||'', village:r.address||'', parentAddress:r.address||'', district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(fee), status:'active'};
+      const s = {id:this.uid('STU'), admissionNo, photo:r.photo||'', name:r.name, dob:r.dob, gender:r.gender||'', blood:r.blood||'', religion:r.religion||'', cls:r.cls, board:'WBBSE', session:this.db.settings.session||'', admDate:v.admDate, father:r.father||r.guardian, mother:r.mother||'', guardian:r.guardian, parentMobile:r.guardianMobile, mobile:r.mobile||'', email:r.email||'', village:r.address||'', parentAddress:r.address||'', district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(fee), status:'active'};
       this.db.students.push(s); r.status='approved'; r.studentId=s.id; r.approvedAt=new Date().toISOString(); r.monthlyFee=String(fee);
       this.activity('student_admitted', s.id, s.name+' '+admissionNo+' (self-registration)');
       this.persist('Approved — Admission No: '+admissionNo); this.renderRegistrations(); this.renderDashboard(); this.renderPendingPopup();
@@ -5833,7 +5840,8 @@ const AEH = {
     this.fillSelect(f.cls, CLASSES);
     document.getElementById('admissionTitle').textContent = id? 'Edit Student' : 'New Admission';
     const idEl = f.elements.namedItem('id'); if(idEl) idEl.value = id||'';
-    if(id){ const s = this.db.students.find(x=>x.id===id); if(!s) return; const map = {name:s.name, dob:s.dob, gender:s.gender||'', blood:s.blood||'', religion:s.religion||'', cls:s.cls, father:s.father||'', mother:s.mother||'', guardian:s.guardian||s.father||'', guardianMobile:s.parentMobile||s.mobile||'', mobile:s.mobile||'', email:s.email||'', address:s.village||s.parentAddress||'', monthlyFee:s.monthlyFee||''}; Object.keys(map).forEach(k=>{ const el = f.elements.namedItem(k); if(el) el.value = map[k]; }); }
+    if(!id){ const adEl = f.elements.namedItem('admDate'); if(adEl) adEl.value = this.today(); }
+    if(id){ const s = this.db.students.find(x=>x.id===id); if(!s) return; const map = {name:s.name, dob:s.dob, gender:s.gender||'', blood:s.blood||'', religion:s.religion||'', cls:s.cls, father:s.father||'', mother:s.mother||'', guardian:s.guardian||s.father||'', guardianMobile:s.parentMobile||s.mobile||'', mobile:s.mobile||'', email:s.email||'', address:s.village||s.parentAddress||'', monthlyFee:s.monthlyFee||'', admDate:s.admDate||''}; Object.keys(map).forEach(k=>{ const el = f.elements.namedItem(k); if(el) el.value = map[k]; }); }
     this.admFeeHint();
     const rl = document.getElementById('admissionRulesList'); if(rl) rl.innerHTML = this.institutionRules().map(r=>'<li>'+this.esc(r)+'</li>').join('');
     this.openModal('modalAdmission');
@@ -5860,14 +5868,16 @@ const AEH = {
     const fs = (this.db.settings.feeStructure||{})[g('cls')]||{};
     let fee = g('monthlyFee'); if(fee==='' && fs.monthly!=null) fee = String(fs.monthly);
     if(fee==='' || !(Number(fee)>=0)){ this.toast('Please enter the monthly fee (0 or more)','err'); return false; }
+    if(g('admDate') && !this.validDate(g('admDate'))){ this.toast('Enter a valid admission date','err'); return false; }
+    if(g('admDate') && g('admDate')>this.today()){ this.toast('Admission date cannot be in the future','err'); return false; }
     let photo = ''; const file = (f.photoFile && f.photoFile.files) ? f.photoFile.files[0] : null; if(file){ if(!/^image\//.test(file.type)){ this.toast('Photo must be an image','err'); return false; } photo = await this.shrinkImage(file, 360, 28*1024); if(!photo){ this.toast('Could not process the photo','err'); return false; } }
-    const rec = {name:g('name'), dob:g('dob'), gender:g('gender')||'', blood:g('blood'), religion:g('religion'), cls:g('cls'), father:g('father'), mother:g('mother'), guardian:g('guardian'), mobile:g('mobile'), parentMobile:g('guardianMobile'), village:g('address'), parentAddress:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(fee)), email:g('email')};
+    const rec = {name:g('name'), dob:g('dob'), gender:g('gender')||'', blood:g('blood'), religion:g('religion'), cls:g('cls'), father:g('father'), mother:g('mother'), guardian:g('guardian'), mobile:g('mobile'), parentMobile:g('guardianMobile'), village:g('address'), parentAddress:g('address'), district:'South 24 Parganas', state:'West Bengal', monthlyFee:String(Number(fee)), email:g('email'), admDate:g('admDate')};
     let admNo = '';
     if(id){
       const s = this.db.students.find(x=>x.id===id); if(!s){ this.toast('Student not found','err'); return false; } Object.assign(s, rec); if(photo) s.photo = photo; this.activity('student_edited', id, s.name); this.toast('Student updated','ok');
     } else {
       const seq = String(this.db.settings.admSeq).padStart(4,'0'); const year = new Date().getFullYear(); admNo = this.db.settings.admPrefix+'-'+year+'-'+seq; this.db.settings.admSeq++;
-      const s = Object.assign({id:this.uid('STU'), admissionNo:admNo, photo, status:'active', board:'WBBSE', session:this.db.settings.session||'', admDate:this.today()}, rec); this.db.students.push(s); this.activity('student_admitted', s.id, s.name+' '+admNo);
+      const s = Object.assign({id:this.uid('STU'), admissionNo:admNo, photo, status:'active', board:'WBBSE', session:this.db.settings.session||'', admDate:this.today()}, rec); if(!s.admDate) s.admDate = this.today(); this.db.students.push(s); this.activity('student_admitted', s.id, s.name+' '+admNo);
     }
     const w = this.saveDB(); CloudSync.pushNow(); if(!w.ok) this.toast('Could not save — browser storage is full or blocked','err'); this.closeModal('modalAdmission'); this.renderStudentTable(); this.renderDashboard();
     if(!id && admNo){ this._sf = Object.assign(this.studentFilters(), {q:admNo, cls:'', gender:'', status:'active'}); this.showAdminView('students'); const qEl = document.getElementById('sfQ'); if(qEl) qEl.value = admNo; this.toast('Student admitted — Admission No: '+admNo,'ok'); }
@@ -5993,6 +6003,7 @@ const AEH = {
     const avatar = document.getElementById('studAvatar'); avatar.innerHTML = this.safeSrc(s.photo) ? '<img src="'+this.safeSrc(s.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover">' : this.esc(s.name?s.name[0]:'?');
     const f = this.studentFee(s.id); const month = this.monthKey(); const rows = this.db.attendance.filter(a=>a.studentId===s.id && a.date.slice(0,7)===month); const present = rows.filter(a=>a.status==='Present'||a.status==='Late').length;
     const hw = this.hwFor(s).filter(h=>h.dueDate>=this.today() && !this.db.homeworkDone.some(d=>d.homeworkId===h.id && d.studentId===s.id)).length;
+    const fb = document.getElementById('studFeeBanner'); if(fb){ const info = this.feeReminderInfo(s); fb.innerHTML = info ? '<div class="card" style="border-left:4px solid var(--danger);background:#FDECEA;margin-bottom:12px"><b>🔔 Fee reminder:</b> '+this.money(info.amount)+' is due'+(info.months.length?' for '+this.esc(info.months.map(m=>this.monthLabel(m)).join(', ')):'')+'. Please pay by <b>'+this.esc(this.fmtDate(info.dueDate))+'</b>'+(info.overdueDays?' — <b>'+info.overdueDays+' day(s) overdue</b>':'')+'. <button class="btn sm gold" onclick="AEH.showStudentView(\'fees\')">My Fees</button></div>' : ''; }
     document.getElementById('studDashCards').innerHTML = [['Class',s.cls],['Admission No',s.admissionNo],['Fees due',this.money(f.due)],['Attendance (this month)',rows.length?Math.round(present/rows.length*100)+'%':'-'],['Homework pending',hw],['Results published',this.db.examinations.filter(e=>e.cls===s.cls&&e.published).length]].map(c=>'<div class="dash-card"><div class="num" style="font-size:18px">'+this.esc(c[1])+'</div><div class="lbl">'+this.esc(c[0])+'</div></div>').join('');
     const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['💰','My Fees','fees'],['✅','My Attendance','attendance'],['📝','Online Exams','exams'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','My Courses','courses'],['📺','Live Class','liveclass'],['🎬','Video Library','videolib'],['🪪','My ID Card','idcard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:18px 8px;font-size:16px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
     this.renderDashAsk(s);
@@ -6030,7 +6041,7 @@ const AEH = {
         (arch?'<button class="btn sm gold" onclick="AEH.restoreStudent('+this.jsq(s.id)+')">Restore</button>':'<button class="btn sm outline" onclick="AEH.viewStudent('+this.jsq(s.id)+')">View</button><button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Edit</button><button class="btn sm" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm outline" onclick="AEH.printStudentForm('+this.jsq(s.id)+')">Form PDF</button><button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">Fees</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile,'Hello, regarding '+s.name+' ('+s.admissionNo+') — '+this.db.settings.instName)+'">WhatsApp</a>':'')+'<button class="btn sm danger" onclick="AEH.archiveStudent('+this.jsq(s.id)+')">Archive</button>')+'</div></td></tr>'; }).join('')+'</tbody></table>'+(rows.length>300?'<div class="muted-s" style="margin-top:6px">Showing the first 300. Use the filters to narrow down.</div>':'');
   },
   viewStudent(id){
-    const s = this.db.students.find(x=>x.id===id); if(!s) return; const fe = this.studentFee(id); const rows = [['Admission No',s.admissionNo],['Class',s.cls],['Session',s.session],['Board',s.board],['Date of birth',s.dob?this.fmtDate(s.dob):''],['Gender',s.gender],['Blood group',s.blood],['Religion',s.religion],["Father's name",s.father],["Mother's name",s.mother],['Guardian',s.guardian||s.father],['Guardian mobile',s.parentMobile||s.mobile],['Student mobile',s.mobile],['Email',s.email],['Address',[s.village,s.district,s.state].filter(Boolean).join(', ')],['District',s.district||'South 24 Parganas'],['State',s.state||'West Bengal'],['Monthly fee',this.money(s.monthlyFee)],['Fees due',this.money(fe.due)]];
+    const s = this.db.students.find(x=>x.id===id); if(!s) return; const fe = this.studentFee(id); const rows = [['Admission No',s.admissionNo],['Class',s.cls],['Session',s.session],['Board',s.board],['Date of birth',s.dob?this.fmtDate(s.dob):''],['Gender',s.gender],['Blood group',s.blood],['Religion',s.religion],["Father's name",s.father],["Mother's name",s.mother],['Guardian',s.guardian||s.father],['Guardian mobile',s.parentMobile||s.mobile],['Student mobile',s.mobile],['Email',s.email],['Address',[s.village,s.district,s.state].filter(Boolean).join(', ')],['District',s.district||'South 24 Parganas'],['State',s.state||'West Bengal'],['Monthly fee',this.money(s.monthlyFee)],['Admission date',s.admDate?this.fmtDate(s.admDate):'Not set (1st/5th fee cycle)'],['Fee date',this.feeCycle(s).day===1?'Issued 1st, due by 5th':'Issued on the '+this.feeCycle(s).day+'th, 5 days grace'],['Fees due',this.money(fe.due)]];
     this.showDoc('<div style="display:flex;gap:14px;align-items:center;margin-bottom:10px"><div style="width:84px;height:100px;background:#E3ECFA;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:#0B2545">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h2 style="margin:0">'+this.esc(s.name)+'</h2><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div><table style="width:100%;font-size:13px">'+rows.filter(r=>r[1]).map(r=>'<tr><td style="padding:4px 6px;color:#666;width:34%">'+this.esc(r[0])+'</td><td style="padding:4px 6px"><b>'+this.esc(r[1])+'</b></td></tr>').join('')+'</table>');
   },
   renderStudentPage(v, s){
@@ -6161,6 +6172,7 @@ const AEH = {
       {id:'FH-MON', name:'Monthly Fee', amount:0, kind:'monthly', system:true},
       {id:'FH-OTH', name:'Other Fee', amount:0, kind:'one-time', system:true}];
     st.feeDueDay = Number(st.feeDueDay)>=1 && Number(st.feeDueDay)<=28 ? Number(st.feeDueDay) : 10;
+    if(!/^\d{4}-\d{2}$/.test(String(st.feeScheduleStart||''))) st.feeScheduleStart = this.monthKey(); // v56: auto-issued monthly fees start from this month; older months stay exactly as already charged/paid
     st.receiptSeq = Number(st.receiptSeq)>0 ? Number(st.receiptSeq) : 1;
     st.weeklyOff = Array.isArray(st.weeklyOff) ? st.weeklyOff : [0];
     st.lateAfter = st.lateAfter || '10:00';
@@ -6189,17 +6201,85 @@ const AEH = {
   r2(n){ return Math.round((Number(n)||0)*100)/100; },
   paidMap(){ const m = {}; this.db.payments.forEach(p=>{ if(p.void) return; p.items.forEach(it=>{ m[it.chargeId] = this.r2((m[it.chargeId]||0)+it.amount); }); }); return m; },
   chargeNet(c){ return Math.max(0, this.r2((Number(c.amount)||0)-(Number(c.discount)||0))); },
-  studentFee(stuId, pm){
-    pm = pm || this.paidMap(); let payable = 0, paid = 0; const rows = [];
-    this.db.charges.forEach(c=>{ if(c.studentId!==stuId || c.void) return; const net = this.chargeNet(c), p = Math.min(net, pm[c.id]||0); payable += net; paid += p; rows.push({c, net, paid:p, due:this.r2(net-p)}); });
+  /* ---- v56 fee schedule ----
+     Admission month is ignored. First fee is issued on the student's cycle
+     date in admission-month + 2. Admitted on/before the 10th: issued on the
+     1st, due by the 5th. Admitted after the 10th: issued on the admission
+     date every month (clamped to the month length), payable from the next
+     day, 5 days' grace from the issue date. A fee counts as due only once
+     issued. Existing charges/payments are never changed: an issued monthly
+     fee with no charge yet is computed virtually and merged in; collecting
+     or discounting it materializes the charge. Auto-issue starts from
+     settings.feeScheduleStart so existing students get no retroactive
+     backfill. No admission date -> 1st/5th cycle (legacy fallback). */
+  feeCycle(s){
+    const adm = (s && this.validDate(s.admDate)) ? s.admDate : '';
+    if(!adm) return {legacy:true, adm:'', day:1, firstMonth:''};
+    const d = Number(adm.slice(8,10));
+    return {legacy:false, adm, day:(d<=10?1:d), firstMonth:this.addMonths(adm.slice(0,7),2)};
+  },
+  addMonths(mk, n){ const t = Number(mk.slice(0,4))*12 + (Number(mk.slice(5,7))-1) + n; return Math.floor(t/12)+'-'+String((t%12)+1).padStart(2,'0'); },
+  daysInMonth(mk){ return new Date(Date.UTC(Number(mk.slice(0,4)), Number(mk.slice(5,7)), 0)).getUTCDate(); },
+  feeIssueDate(s, month){ const d = Math.min(this.feeCycle(s).day, this.daysInMonth(month)); return month+'-'+String(d).padStart(2,'0'); },
+  feeDueDate(s, month){ return this.feeCycle(s).day===1 ? month+'-05' : this.addDays(this.feeIssueDate(s,month),5); },
+  feeScheduleStart(){ const v = this.db.settings.feeScheduleStart; return /^\d{4}-\d{2}$/.test(String(v||'')) ? v : this.monthKey(); },
+  feeMonthIssued(s, month, today){ today = today || this.today(); const cy = this.feeCycle(s); if(cy.firstMonth && month < cy.firstMonth) return false; return this.feeIssueDate(s,month) <= today; },
+  virtualMonthlyCharge(s, month){ return {id:'CHG-MON-'+s.id+'-'+month, studentId:s.id, headId:'FH-MON', headName:'Monthly Fee', month, amount:this.r2(s.monthlyFee), discount:0, note:'', createdAt:this.feeIssueDate(s,month)+'T00:00:00.000Z', virtual:true}; },
+  feeRows(s, pm){
+    pm = pm || this.paidMap(); const today = this.today(); const rows = []; const seenMon = {};
+    this.db.charges.forEach(c=>{ if(c.studentId!==s.id || c.void) return; const net = this.chargeNet(c), p = Math.min(net, pm[c.id]||0);
+      let counts = true;
+      if(c.headId==='FH-MON' && c.month){ seenMon[c.month] = true; if(p<=0 && !this.feeMonthIssued(s,c.month,today)) counts = false; }
+      rows.push({c, net, paid:p, due:this.r2(net-p), counts, issued:(c.headId==='FH-MON'&&c.month)?this.feeIssueDate(s,c.month):'', dueDate:(c.headId==='FH-MON'&&c.month)?this.feeDueDate(s,c.month):''});
+    });
+    const mf = Number(s.monthlyFee)||0;
+    if(mf>0 && s.status!=='archived'){
+      const cy = this.feeCycle(s); let m = this.feeScheduleStart(); if(cy.firstMonth && cy.firstMonth>m) m = cy.firstMonth;
+      const end = this.monthKey(today); let guard = 0;
+      while(m<=end && guard++<600){
+        if(!seenMon[m] && this.feeIssueDate(s,m)<=today){ const c = this.virtualMonthlyCharge(s,m); const net = this.chargeNet(c), p = Math.min(net, pm[c.id]||0);
+          rows.push({c, net, paid:p, due:this.r2(net-p), counts:true, issued:this.feeIssueDate(s,m), dueDate:this.feeDueDate(s,m)}); }
+        m = this.addMonths(m,1);
+      }
+    }
     rows.sort((a,b)=>String(a.c.month||'').localeCompare(String(b.c.month||'')) || String(a.c.createdAt).localeCompare(String(b.c.createdAt)));
+    return rows;
+  },
+  studentFee(stuId, pm){
+    const s = this.db.students.find(x=>x.id===stuId) || {id:stuId};
+    const rows = this.feeRows(s, pm); let payable = 0, paid = 0;
+    rows.forEach(r=>{ if(r.counts){ payable += r.net; paid += r.paid; } });
     return {payable:this.r2(payable), paid:this.r2(paid), due:this.r2(payable-paid), rows};
   },
   totals(){
     const pm = this.paidMap(); let payable = 0, paid = 0;
-    const activeIds = new Set(this.db.students.filter(s=>s.status!=='archived').map(s=>s.id));
-    this.db.charges.forEach(c=>{ if(c.void || !activeIds.has(c.studentId)) return; const net = this.chargeNet(c); payable += net; paid += Math.min(net, pm[c.id]||0); });
+    this.activeStudents().forEach(s=>{ this.feeRows(s,pm).forEach(r=>{ if(r.counts){ payable += r.net; paid += r.paid; } }); });
     return {payable:this.r2(payable), paid:this.r2(paid), due:this.r2(payable-paid)};
+  },
+  materializeCharge(c){ if(!c.virtual) return c; const ex = this.db.charges.find(x=>x.id===c.id); if(ex) return ex; const rec = Object.assign({}, c); delete rec.virtual; this.db.charges.push(rec); return rec; },
+  nextFee(s, today){
+    today = today || this.today(); const cy = this.feeCycle(s); let m = this.monthKey(today); if(cy.firstMonth && cy.firstMonth>m) m = cy.firstMonth;
+    for(let i=0;i<36;i++){ const iss = this.feeIssueDate(s,m); if(iss>today) return {month:m, issueDate:iss, dueDate:this.feeDueDate(s,m), amount:this.r2(s.monthlyFee)}; m = this.addMonths(m,1); }
+    return null;
+  },
+  dayDiff(a, b){ return Math.round((new Date(b+'T00:00:00Z') - new Date(a+'T00:00:00Z'))/86400000); },
+  feeReminderInfo(s, today){
+    today = today || this.today(); const f = this.studentFee(s.id);
+    const open = f.rows.filter(r=>r.counts && r.due>0);
+    if(!open.length) return null;
+    const monthly = open.filter(r=>r.c.headId==='FH-MON' && r.c.month);
+    const oldest = monthly[0] || open[0];
+    const dueDate = oldest.dueDate || today;
+    const overdueDays = Math.max(0, this.dayDiff(dueDate, today));
+    let status, nextReminder;
+    if(today<=dueDate){ status = this.dayDiff(today,dueDate)<=1 ? 'Grace ending' : 'Due now'; nextReminder = today; }
+    else { status = 'Overdue'; const rem = overdueDays%5; nextReminder = rem===0 ? today : this.addDays(today, 5-rem); }
+    return {s, amount:this.r2(open.reduce((t,r)=>t+r.due,0)), months:monthly.map(r=>r.c.month), oldestMonth:oldest.c.month||'', issueDate:oldest.issued||'', dueDate, overdueDays, status, nextReminder, remindToday:nextReminder===today, legacy:this.feeCycle(s).legacy};
+  },
+  feeReminderRows(){ return this.activeStudents().map(s=>this.feeReminderInfo(s)).filter(Boolean).sort((a,b)=>b.overdueDays-a.overdueDays || b.amount-a.amount); },
+  feeReminderMessage(info){
+    const mon = info.months.length ? info.months.map(m=>this.monthLabel(m)).join(', ') : '';
+    return 'Dear Parent, monthly fee of '+this.money(info.amount)+(mon?' for '+mon:'')+' is pending for '+info.s.name+' (Class '+info.s.cls+', '+info.s.admissionNo+'). Kindly pay by '+this.fmtDate(info.dueDate)+'. — '+this.db.settings.instName;
   },
   receiptNumber(){
     const st = this.db.settings; const base = String(st.receiptPrefix||'RCPT/').replace(/\d+$/,'') || 'RCPT/';
@@ -6209,10 +6289,10 @@ const AEH = {
 
   renderFees(){
     const el = this.box('fees'); const tab = this.tab('fees','collect');
-    const tabs = [['collect','Collect Fee'],['generate','Generate Dues'],['setup','Class Fee Setup'],['bulk','Bulk Upload'],['outstanding','Due Fees'],['receipts','Collection Report'],['heads','Fee Heads']];
+    const tabs = [['collect','Collect Fee'],['reminders','Fee Reminders'],['generate','Generate Dues'],['setup','Class Fee Setup'],['bulk','Bulk Upload'],['outstanding','Due Fees'],['receipts','Collection Report'],['heads','Fee Heads']];
     el.innerHTML = this.head('Fees Management','Collect fees, create monthly dues and track outstanding amounts.','<button class="btn outline" onclick="AEH.showAdminView(\'demand\')">Demand Slips</button>')+'<div style="margin:14px 0">'+this.feeSummaryHtml()+'</div>'+this.tabsHtml('fees',tabs)+'<div id="feesBody"></div>';
     const b = document.getElementById('feesBody');
-    if(tab==='collect') this.feesCollect(b); else if(tab==='generate') this.feesGenerate(b); else if(tab==='setup') this.feesSetup(b); else if(tab==='bulk') this.feesBulk(b); else if(tab==='outstanding') this.feesOutstanding(b); else if(tab==='receipts') this.feesReceipts(b); else this.feesHeads(b);
+    if(tab==='collect') this.feesCollect(b); else if(tab==='reminders') this.feesReminders(b); else if(tab==='generate') this.feesGenerate(b); else if(tab==='setup') this.feesSetup(b); else if(tab==='bulk') this.feesBulk(b); else if(tab==='outstanding') this.feesOutstanding(b); else if(tab==='receipts') this.feesReceipts(b); else this.feesHeads(b);
   },
   feeStudentPicker(prefix, onPick){
     return '<div class="card no-print"><label>Find student (name, admission no. or mobile)</label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="'+prefix+'Q" style="max-width:340px" placeholder="Type to search…" oninput="AEH.'+onPick+'(this.value)"></div><div id="'+prefix+'Results" class="pick-list"></div></div>';
@@ -6229,13 +6309,15 @@ const AEH = {
     if(!s){ b.innerHTML = h+'<div class="card empty">Search for a student to collect fees.</div>'; return; }
     const f = this.studentFee(s.id);
     h += '<div class="card"><div class="section-title"><div><h3 style="margin:0">'+this.esc(s.name)+'</h3><div style="font-size:12px;color:var(--muted)">'+this.esc(s.admissionNo)+' · Class '+this.esc(s.cls)+(s.batch?' · '+this.esc(s.batch):'')+' · '+this.esc(s.mobile)+'</div></div>'+
-      '<div style="text-align:right"><div style="font-size:12px;color:var(--muted)">Total due</div><div style="font-size:24px;font-weight:800;color:'+(f.due>0?'var(--danger)':'var(--success)')+'">'+this.money(f.due)+'</div></div></div>';
-    const open = f.rows.filter(r=>r.due>0);
-    if(!f.rows.length) h += '<div class="empty">No fee charges yet for this student. Use “Generate Dues” to create monthly fees, or add an extra charge below.</div>';
+      '<div style="text-align:right"><div style="font-size:12px;color:var(--muted)">Total due</div><div style="font-size:24px;font-weight:800;color:'+(f.due>0?'var(--danger)':'var(--success)')+'">'+this.money(f.due)+'</div></div></div>'
+      + (()=>{ const cy = this.feeCycle(s); const nx = this.nextFee(s);
+          return '<div style="font-size:12px;color:var(--muted);margin:6px 0">Admission date: <b>'+(cy.legacy?'not set (1st/5th cycle)':this.esc(this.fmtDate(cy.adm)))+'</b> · Fee date: <b>'+(cy.day===1?'issued 1st, due by 5th':'issued on the '+cy.day+'th, 5 days grace')+'</b>'+(nx?' · Next fee: <b>'+this.money(nx.amount)+'</b> for '+this.esc(this.monthLabel(nx.month))+', issued '+this.esc(this.fmtDate(nx.issueDate))+', due by '+this.esc(this.fmtDate(nx.dueDate)):'')+'</div>'; })();
+    const open = f.rows.filter(r=>r.counts && r.due>0);
+    if(!f.rows.length) h += '<div class="empty">No fee charges yet for this student. Monthly fees appear automatically once issued; you can also add an extra charge below.</div>';
     else h += '<div class="tablewrap"><table><thead><tr><th></th><th>Fee</th><th>Month</th><th>Amount</th><th>Discount</th><th>Paid</th><th>Due</th><th>Pay now (₹)</th><th></th></tr></thead><tbody>'+
-      f.rows.map(r=>'<tr><td>'+(r.due>0?'<input type="checkbox" style="width:auto" id="pc_'+this.esc(r.c.id)+'" checked onchange="AEH.feesTotal()">':'')+'</td><td>'+this.esc(r.c.headName)+'</td><td>'+(r.c.month?this.esc(this.monthLabel(r.c.month)):'-')+'</td><td>'+this.money(r.c.amount)+'</td><td>'+(r.c.discount?this.money(r.c.discount):'-')+'</td><td>'+this.money(r.paid)+'</td><td><b>'+this.money(r.due)+'</b></td>'+
-        '<td>'+(r.due>0?'<input type="number" min="0" step="0.01" max="'+r.due+'" id="pa_'+this.esc(r.c.id)+'" value="'+r.due+'" style="width:110px" oninput="AEH.feesTotal()">':'<span class="badge green">Paid</span>')+'</td>'+
-        '<td>'+(r.due>0?'<button class="btn sm outline" onclick="AEH.adjustCharge('+this.jsq(r.c.id)+')">Discount</button>':'')+'</td></tr>').join('')+'</tbody></table></div>';
+      f.rows.map(r=>'<tr><td>'+(r.counts&&r.due>0?'<input type="checkbox" style="width:auto" id="pc_'+this.esc(r.c.id)+'" checked onchange="AEH.feesTotal()">':'')+'</td><td>'+this.esc(r.c.headName)+'</td><td>'+(r.c.month?this.esc(this.monthLabel(r.c.month)):'-')+(r.issued?'<br><span style="font-size:11px;color:var(--muted)">Issued '+this.esc(this.fmtDate(r.issued))+' · due by '+this.esc(this.fmtDate(r.dueDate))+'</span>':'')+'</td><td>'+this.money(r.c.amount)+'</td><td>'+(r.c.discount?this.money(r.c.discount):'-')+'</td><td>'+this.money(r.paid)+'</td><td><b>'+this.money(r.due)+'</b></td>'+
+        '<td>'+(!r.counts?'<span class="badge gold">Not issued yet</span>':(r.due>0?'<input type="number" min="0" step="0.01" max="'+r.due+'" id="pa_'+this.esc(r.c.id)+'" value="'+r.due+'" style="width:110px" oninput="AEH.feesTotal()">':'<span class="badge green">Paid</span>'))+'</td>'+
+        '<td>'+(r.counts&&r.due>0?'<button class="btn sm outline" onclick="AEH.adjustCharge('+this.jsq(r.c.id)+')">Discount</button>':'')+'</td></tr>').join('')+'</tbody></table></div>';
     if(open.length) h += '<div class="grid c3" style="margin-top:12px"><div class="field"><label>Payment date</label><input type="date" id="payDate" value="'+this.today()+'"></div><div class="field"><label>Mode</label>'+this.sel('payMode',['Cash','UPI','Bank Transfer','Cheque','Card'],'Cash')+'</div><div class="field"><label>Note (optional)</label><input id="payNote" maxlength="120"></div></div>'+
       '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn gold" onclick="AEH.collectFee()">Collect &amp; print receipt</button><b>Receiving: <span id="payTotal">'+this.money(f.due)+'</span></b></div>';
     h += '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap" class="no-print"><button class="btn sm outline" onclick="AEH.addCharge('+this.jsq(s.id)+')">+ Add extra charge</button><button class="btn sm outline" onclick="AEH.openDemandFor('+this.jsq(s.id)+')">Demand slip</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile, this.feeReminderText(s, f.due))+'">WhatsApp reminder</a>':'')+'</div>';
@@ -6243,7 +6325,7 @@ const AEH = {
     h += '<h4 style="margin:16px 0 6px">Recent receipts</h4>'+(rc.length?this.tbl(['Receipt','Date','Amount','Mode','Status',''],rc.map(p=>[this.esc(p.receiptNo),this.esc(this.fmtDate(p.date)),this.money(p.amount),this.esc(p.mode),p.void?'<span class="badge red">Void</span>':'<span class="badge green">Valid</span>','<button class="btn sm outline" onclick="AEH.printReceipt('+this.jsq(p.id)+')">Print</button>'])):'<div class="empty" style="padding:8px">No receipts yet.</div>')+'</div>';
     b.innerHTML = h; this.feesTotal();
   },
-  feeReminderText(s, due){ const st = this.db.settings; return 'Dear Parent, fees of '+this.money(due)+' are pending for '+s.name+' (Class '+s.cls+', '+s.admissionNo+'). Kindly pay at the earliest. — '+st.instName; },
+  feeReminderText(s, due){ const info = this.feeReminderInfo(s); if(info) return this.feeReminderMessage(info); const st = this.db.settings; return 'Dear Parent, fees of '+this.money(due)+' are pending for '+s.name+' (Class '+s.cls+', '+s.admissionNo+'). Kindly pay at the earliest. — '+st.instName; },
   feesTotal(){
     const f = this._feeStu ? this.studentFee(this._feeStu) : null; if(!f) return; let t = 0;
     f.rows.forEach(r=>{ const cb = document.getElementById('pc_'+r.c.id), inp = document.getElementById('pa_'+r.c.id); if(cb && cb.checked && inp) t += Number(inp.value)||0; });
@@ -6257,7 +6339,8 @@ const AEH = {
       const amt = this.r2(inp.value);
       if(!(amt>0)){ this.toast('Enter an amount greater than 0 for “'+r.c.headName+'”','err'); return; }
       if(amt > r.due+0.001){ this.toast('Amount for “'+r.c.headName+'” cannot be more than its due ('+this.money(r.due)+')','err'); return; }
-      items.push({chargeId:r.c.id, head:r.c.headName+(r.c.month?' ('+this.monthLabel(r.c.month)+')':''), amount:amt}); total += amt;
+      const charge = this.materializeCharge(r.c);
+      items.push({chargeId:charge.id, head:r.c.headName+(r.c.month?' ('+this.monthLabel(r.c.month)+')':''), amount:amt}); total += amt;
     }
     if(!items.length){ this.toast('Select at least one fee to collect','err'); return; }
     const date = this.val('payDate'); if(!this.validDate(date)){ this.toast('Enter a valid payment date','err'); return; }
@@ -6267,7 +6350,9 @@ const AEH = {
     this.feesCollect(document.getElementById('feesBody')); this.printReceipt(p.id);
   },
   adjustCharge(id){
-    const c = this.db.charges.find(x=>x.id===id); if(!c) return; const paid = this.paidMap()[id]||0;
+    let c = this.db.charges.find(x=>x.id===id);
+    if(!c){ const stu = this.db.students.find(x=>x.id===this._feeStu); const row = stu ? this.feeRows(stu).find(r=>r.c.id===id) : null; if(row) c = this.materializeCharge(row.c); }
+    if(!c) return; const paid = this.paidMap()[id]||0;
     this.openForm({title:'Discount / concession — '+c.headName, fields:[{k:'discount', label:'Total discount on this charge (₹)', type:'number', min:0, step:'0.01', req:true},{type:'note', k:'n', text:'Charge '+this.money(c.amount)+', already paid '+this.money(paid)+'. The discount cannot reduce the charge below what was already paid.'},{k:'note', label:'Reason', max:120}], values:{discount:c.discount||0, note:c.note||''},
       onSubmit:v=>{ if(v.discount > this.r2(c.amount-paid)+0.001) return 'Discount is too high: it would make the charge less than the amount already paid'; c.discount = this.r2(v.discount); c.note = v.note; this.activity('fee_discount', c.id, c.headName+' −'+v.discount); this.persist('Discount saved'); this.feesCollect(document.getElementById('feesBody')); }});
   },
@@ -6280,23 +6365,46 @@ const AEH = {
   feesGenerate(b){
     b.innerHTML = '<div class="card"><h4 style="margin-top:0">Generate monthly fee dues</h4><div class="grid c3"><div class="field"><label>Class</label>'+this.sel('genCls',CLASSES,'','All classes')+'</div><div class="field"><label>Month</label><input type="month" id="genMonth" value="'+this.monthKey()+'"></div>'+
       '</div>'+
-      '<button class="btn" onclick="AEH.generateDues(false)">Preview</button> <button class="btn gold" onclick="AEH.generateDues(true)">Generate</button><div style="font-size:12px;color:var(--muted);margin-top:8px">Dues are created from each student’s Monthly Fee (set in the admission form). Running this again for the same month never creates duplicates.</div><div id="genOut" style="margin-top:12px"></div></div>';
+      '<button class="btn" onclick="AEH.generateDues(false)">Preview</button> <button class="btn gold" onclick="AEH.generateDues(true)">Generate</button><div style="font-size:12px;color:var(--muted);margin-top:8px">Monthly fees are issued automatically on each student’s fee date (admission month ignored; admitted by the 10th: issued 1st, due by 5th; admitted after the 10th: issued on the admission date). Generate only records an already-issued month as a charge — for example to backfill a past month. A fee is never created before it is issued, and running this again for the same month never creates duplicates.</div><div id="genOut" style="margin-top:12px"></div></div>';
   },
   generateDues(commit){
     const cls = this.val('genCls'), month = this.val('genMonth'); if(!/^\d{4}-\d{2}$/.test(month)){ this.toast('Choose a month','err'); return; }
-    let nMon = 0, skipped = 0, noFee = 0, total = 0; const add = [];
+    let nMon = 0, skipped = 0, noFee = 0, notIssued = 0, total = 0; const add = [];
     this.activeStudents(cls).forEach(s=>{
       const has = (head,m)=>this.db.charges.some(c=>!c.void && c.studentId===s.id && c.headId===head && (m==null || c.month===m));
       const mf = Number(s.monthlyFee)||0;
-      if(mf>0){ if(has('FH-MON',month)) skipped++; else { add.push({studentId:s.id, headId:'FH-MON', headName:'Monthly Fee', month, amount:mf}); nMon++; total += mf; } } else noFee++;
+      if(mf>0){ if(has('FH-MON',month)) skipped++; else if(!this.feeMonthIssued(s,month)) notIssued++; else { add.push({id:'CHG-MON-'+s.id+'-'+month, studentId:s.id, headId:'FH-MON', headName:'Monthly Fee', month, amount:mf}); nMon++; total += mf; } } else noFee++;
     });
-    const msg = '<b>'+(commit?'Created':'Will create')+':</b> '+nMon+' monthly fee(s) — total '+this.money(total)+'.<br>Already generated for this month: '+skipped+'. Students with no monthly fee set: '+noFee+'.';
+    const msg = '<b>'+(commit?'Created':'Will create')+':</b> '+nMon+' monthly fee(s) — total '+this.money(total)+'.<br>Already generated for this month: '+skipped+'. Not issued yet for this month (fee date not reached, or first fee month is later): '+notIssued+'. Students with no monthly fee set: '+noFee+'.';
     if(!commit){ document.getElementById('genOut').innerHTML = '<div class="card" style="background:#F4F8FF">'+msg+'</div>'; return; }
     if(!add.length){ this.toast('Nothing new to generate','err'); document.getElementById('genOut').innerHTML = '<div class="card">'+msg+'</div>'; return; }
     this.ask('Create '+add.length+' fee charges totalling '+this.money(total)+' for '+this.monthLabel(month)+'?', ()=>{
-      const now = new Date().toISOString(); add.forEach(a=>this.db.charges.push(Object.assign({id:this.uid('CHG'), discount:0, note:'', createdAt:now}, a)));
+      const now = new Date().toISOString(); add.forEach(a=>this.db.charges.push(Object.assign({discount:0, note:'', createdAt:now}, a)));
       this.activity('dues_generated', month, add.length+' charges, '+this.money(total)); this.persist('Dues generated'); document.getElementById('genOut').innerHTML = '<div class="card" style="background:#E8F8EE">'+msg+'</div>';
     }, 'Generate');
+  },
+  /* ---- fee reminders (v56): the app cannot send WhatsApp by itself;
+     this list shows who needs reminding, with one-tap WhatsApp links ---- */
+  feesReminders(b){
+    const rows = this.feeReminderRows();
+    const legacy = this.activeStudents().filter(s=>this.feeCycle(s).legacy);
+    const badge = st => st==='Overdue' ? '<span class="badge red">Overdue</span>' : (st==='Grace ending' ? '<span class="badge gold">Grace ending</span>' : '<span class="badge blue">Due now</span>');
+    b.innerHTML = '<div class="card"><h4 style="margin-top:0">Fee reminders — '+rows.length+' student(s) to remind</h4>'
+      + '<div style="font-size:12px;color:var(--muted);margin-bottom:10px">Monthly fees are issued automatically on each student’s fee date (admitted by the 10th: issued 1st, due by 5th; admitted after the 10th: issued on the admission date, 5 days’ grace, then a reminder every 5 days). The app cannot send WhatsApp messages by itself — tap WhatsApp to open the message ready to send to the guardian.</div>'
+      + this.tbl(['Student','Class','Fee month','Amount due','Issued','Due by','Status','Next reminder','',''],
+        rows.map(x=>{ const wa = this.waLink(x.s.parentMobile||x.s.mobile, this.feeReminderMessage(x));
+          return [this.esc(x.s.name)+'<br><span style="font-size:11px;color:var(--muted)">'+this.esc(x.s.admissionNo)+(x.legacy?' · admission date not set':'')+'</span>', this.esc(x.s.cls),
+            x.months.length?this.esc(x.months.map(m=>this.monthLabel(m)).join(', ')):'-',
+            '<b style="color:var(--danger)">'+this.money(x.amount)+'</b>',
+            x.issueDate?this.esc(this.fmtDate(x.issueDate)):'-', this.esc(this.fmtDate(x.dueDate)),
+            badge(x.status)+(x.overdueDays?' <span style="font-size:11px;color:var(--danger)">'+x.overdueDays+' day(s) overdue</span>':''),
+            x.remindToday?'<b>Today</b>':this.esc(this.fmtDate(x.nextReminder)),
+            '<button class="btn sm" onclick="AEH.openFeesFor('+this.jsq(x.s.id)+')">Collect</button>',
+            wa?'<a class="btn sm gold" target="_blank" rel="noopener" href="'+wa+'">WhatsApp</a>':'<span class="muted-s">no valid number</span>']; }),
+        'No fee reminders. Every issued fee is paid.')
+      + '</div>'
+      + (legacy.length ? '<div class="card"><h4 style="margin-top:0">Admission date not set — '+legacy.length+' student(s)</h4><div style="font-size:12px;color:var(--muted);margin-bottom:10px">These students are on the 1st/5th fee cycle because their admission date is not recorded. Set the admission date so their fee date follows the admission rule.</div>'
+        + this.tbl(['Student','Class','Admission No',''], legacy.map(s=>[this.esc(s.name), this.esc(s.cls), this.esc(s.admissionNo), '<button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Set admission date</button>'])) + '</div>' : '');
   },
   /* ---- outstanding ---- */
   outstandingRows(cls){
@@ -7152,22 +7260,30 @@ const AEH = {
      ===================================================================== */
   monthDue(month){
     const pm = this.paidMap(); let payable = 0, due = 0; const per = {};
-    this.db.charges.forEach(c=>{ if(c.void || c.month!==month) return; const s = this.db.students.find(x=>x.id===c.studentId); if(!s || s.status==='archived') return; const net = this.chargeNet(c), p = Math.min(net, pm[c.id]||0); payable += net; due += net-p; const r = per[c.studentId] || (per[c.studentId] = {s, payable:0, paid:0, due:0}); r.payable += net; r.paid += p; r.due += net-p; });
+    this.activeStudents().forEach(s=>{ this.feeRows(s,pm).forEach(r=>{ if(!r.counts || r.c.month!==month) return; payable += r.net; due += r.net-r.paid;
+      const x = per[s.id] || (per[s.id] = {s, payable:0, paid:0, due:0, issueDate:'', dueDate:''}); x.payable += r.net; x.paid += r.paid; x.due += r.net-r.paid;
+      if(r.issued && (!x.issueDate || r.issued<x.issueDate)) x.issueDate = r.issued;
+      if(r.dueDate && (!x.dueDate || r.dueDate<x.dueDate)) x.dueDate = r.dueDate; }); });
     return {month, payable:this.r2(payable), due:this.r2(due), collected:this.r2(this.monthPayments(month)), students:Object.values(per).filter(r=>r.due>0).sort((a,b)=>b.due-a.due)};
   },
   feeSummaryHtml(){
     const t = this.totals(); const mk = this.monthKey(); const cur = this.monthDue(mk);
     const totalCollected = this.r2(this.db.payments.filter(p=>!p.void).reduce((a,p)=>a+p.amount,0));
     const dueStudents = this.outstandingRows('').length;
+    const reminders = this.feeReminderRows();
+    const upcoming = this.activeStudents().filter(s=>(Number(s.monthlyFee)||0)>0).map(s=>({s, nx:this.nextFee(s)})).filter(x=>x.nx).sort((a,b)=>a.nx.issueDate.localeCompare(b.nx.issueDate));
     const months = []; for(let i=5;i>=0;i--){ const dt = new Date(this.today()+'T00:00:00Z'); dt.setUTCMonth(dt.getUTCMonth()-i,1); const k = dt.toISOString().slice(0,7); const md = this.monthDue(k); months.push({k, label:this.monthLabel(k), due:md.payable, collected:md.collected, outstanding:md.due, students:md.students.length}); }
     const selMonth = this._feeMonth || mk; const sm = selMonth===mk ? cur : this.monthDue(selMonth);
     return '<div class="card fee-summary" style="border-top:4px solid var(--gold)"><div class="section-title"><div><h3 style="margin:0">💰 Fees — Payment &amp; Due Summary</h3><div style="color:var(--muted);font-size:12px">Payments first — which student, which month, how much is due and how much is collected, all here.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.showAdminView(\'fees\')">Collect / Receive fee</button><button class="btn outline" onclick="AEH._tab=Object.assign(AEH._tab||{},{fees:\'receipts\'});AEH.showAdminView(\'fees\')">🧾 Payment slips</button></div></div>'
       + '<div class="dash-cards">'
-      + [['This month — Due', this.money(cur.payable)], ['This month — Collected', this.money(cur.collected)], ['This month — Outstanding', this.money(cur.due)], ['Students due this month', cur.students.length], ['Total collected till now', this.money(totalCollected)], ['Total due (all students)', this.money(t.due)], ['Total charged till now', this.money(t.payable)], ['Students with any due', dueStudents]].map(c=>'<div class="dash-card"><div class="num" style="font-size:22px">'+this.esc(c[1])+'</div><div class="lbl">'+this.esc(c[0])+'</div></div>').join('') + '</div>'
+      + [['This month — Due', this.money(cur.payable)], ['This month — Collected', this.money(cur.collected)], ['This month — Outstanding', this.money(cur.due)], ['Students due this month', cur.students.length], ['Total collected till now', this.money(totalCollected)], ['Total due (all students)', this.money(t.due)], ['Total charged till now', this.money(t.payable)], ['Students with any due', dueStudents], ['Fee reminders to send', reminders.length]].map(c=>'<div class="dash-card"><div class="num" style="font-size:22px">'+this.esc(c[1])+'</div><div class="lbl">'+this.esc(c[0])+'</div></div>').join('') + '</div>'
       + '<div class="card no-print" style="margin-top:12px"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><div><label>Dues for which month?</label><input type="month" id="feeMonthSel" value="'+selMonth+'" onchange="AEH._feeMonth=this.value; if(document.getElementById(\'adm-dashboard\').classList.contains(\'active\')) AEH.renderDashboard(); else AEH.renderFees();"></div><button class="btn sm outline" onclick="AEH._feeMonth=AEH.monthKey();AEH.renderDashboard()">This month</button><button class="btn sm outline" onclick="AEH.showAdminView(\'fees\')">Open Fees Management →</button></div>'
       + '<h4 style="margin:14px 0 6px">Due in '+this.esc(this.monthLabel(selMonth))+' — '+this.money(sm.due)+' from '+sm.students.length+' student(s) · Collected that month: '+this.money(sm.collected)+'</h4>'
-      + this.tbl(['Student','Class','Month due','Paid','Due',''], sm.students.map(r=>[this.esc(r.s.name)+'<br><span style="font-size:11px;color:var(--muted)">'+this.esc(r.s.admissionNo)+'</span>', this.esc(r.s.cls), this.esc(this.monthLabel(selMonth)), this.money(r.paid), '<b style="color:var(--danger)">'+this.money(r.due)+'</b>', '<button class="btn sm gold" onclick="AEH.openFeesFor('+this.jsq(r.s.id)+')">Collect</button>']), 'No dues in this month. Use Fees → Generate Dues first.') + '</div>'
-      + '<div class="card" style="margin-top:12px"><h4 style="margin-top:0">Last 6 months — due vs collected</h4>' + this.tbl(['Month','Due generated','Collected','Outstanding (that month)','Students due'], months.map(m=>[this.esc(m.label), this.money(m.due), this.money(m.collected), '<b>'+this.money(m.outstanding)+'</b>', m.students]), 'No fee data yet.') + '</div></div>';
+      + this.tbl(['Student','Class','Month due','Issued','Due by','Paid','Due',''], sm.students.map(r=>[this.esc(r.s.name)+'<br><span style="font-size:11px;color:var(--muted)">'+this.esc(r.s.admissionNo)+'</span>', this.esc(r.s.cls), this.esc(this.monthLabel(selMonth)), r.issueDate?this.esc(this.fmtDate(r.issueDate)):'-', r.dueDate?this.esc(this.fmtDate(r.dueDate)):'-', this.money(r.paid), '<b style="color:var(--danger)">'+this.money(r.due)+'</b>', '<button class="btn sm gold" onclick="AEH.openFeesFor('+this.jsq(r.s.id)+')">Collect</button>']), 'No dues issued in this month.') + '</div>'
+      + '<div class="card" style="margin-top:12px"><div class="section-title"><h4 style="margin:0">Fee reminders &amp; upcoming fees</h4><button class="btn sm gold" onclick="AEH._tab=Object.assign(AEH._tab||{},{fees:\'reminders\'});AEH.showAdminView(\'fees\')">Open fee reminders ('+reminders.length+')</button></div>'
+      + (upcoming.length ? this.tbl(['Student','Class','Next fee month','Issued on','Due by','Amount'], upcoming.slice(0,8).map(x=>[this.esc(x.s.name), this.esc(x.s.cls), this.esc(this.monthLabel(x.nx.month)), this.esc(this.fmtDate(x.nx.issueDate)), this.esc(this.fmtDate(x.nx.dueDate)), this.money(x.nx.amount)])) + (upcoming.length>8?'<div class="muted-s" style="margin-top:6px">Showing the next 8 of '+upcoming.length+' upcoming fees.</div>':'') : '<div class="empty">No upcoming fees.</div>')
+      + '</div>'
+      + '<div class="card" style="margin-top:12px"><h4 style="margin-top:0">Last 6 months — due vs collected</h4>' + this.tbl(['Month','Due issued','Collected','Outstanding (that month)','Students due'], months.map(m=>[this.esc(m.label), this.money(m.due), this.money(m.collected), '<b>'+this.money(m.outstanding)+'</b>', m.students]), 'No fee data yet.') + '</div></div>';
   },
   renderDashboard(){
     const d = this.db; const active = this.activeStudents(); const today = this.today(); const year = today.slice(0,4); const month = today.slice(0,7);
@@ -7365,7 +7481,10 @@ const AEH = {
   /* ---------- Student portal pages ---------- */
   stuFees(s){
     const f = this.studentFee(s.id); const pays = this.db.payments.filter(p=>p.studentId===s.id && !p.void).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
-    return '<h2>My Fees</h2><div class="card" style="border-left:4px solid var(--gold)"><b>💳 Pay / Payment Slip</b><div class="muted-s">See dues below — for the payment slip / receipt, print from Receipts, or pay at the office।</div>'+(this.db.settings.paymentQR&&this.safeSrc(this.db.settings.paymentQR)?'<div style="margin-top:8px">Scan to pay:<br><img src="'+this.safeSrc(this.db.settings.paymentQR)+'" style="height:90px"></div>':'')+'<div style="margin-top:8px"><button class="btn gold" onclick="AEH.printMyDemand()">🧾 My payment / demand slip</button></div></div><div class="dash-cards">'+[['Total payable',this.money(f.payable)],['Paid',this.money(f.paid)],['Due',this.money(f.due)]].map(c=>'<div class="dash-card"><div class="num" style="font-size:20px;color:'+(c[0]==='Due'&&f.due>0?'var(--danger)':'var(--navy)')+'">'+c[1]+'</div><div class="lbl">'+c[0]+'</div></div>').join('')+'</div><div class="card">'+this.tbl(['Fee','Month','Amount','Paid','Due'],f.rows.map(r=>[this.esc(r.c.headName),r.c.month?this.esc(this.monthLabel(r.c.month)):'-',this.money(r.net),this.money(r.paid),r.due>0?'<b style="color:var(--danger)">'+this.money(r.due)+'</b>':'<span class="badge green">Paid</span>']),'No fee charges yet.')+'</div><div class="card"><h4 style="margin-top:0">Receipts</h4>'+this.tbl(['Receipt','Date','Amount','Mode',''],pays.map(p=>[this.esc(p.receiptNo),this.esc(this.fmtDate(p.date)),this.money(p.amount),this.esc(p.mode),'<button class="btn sm outline" onclick="AEH.printReceipt('+this.jsq(p.id)+')">View / print</button>']),'No payments yet.')+'</div>';
+    const info = this.feeReminderInfo(s); const nx = this.nextFee(s);
+    const banner = info ? '<div class="card" style="border-left:4px solid var(--danger);background:#FDECEA"><b>🔔 Fee reminder:</b> '+this.money(info.amount)+' is due'+(info.months.length?' for '+this.esc(info.months.map(m=>this.monthLabel(m)).join(', ')):'')+(info.issueDate?' (issued '+this.esc(this.fmtDate(info.issueDate))+')':'')+'. Please pay by <b>'+this.esc(this.fmtDate(info.dueDate))+'</b>'+(info.overdueDays?' — <b>'+info.overdueDays+' day(s) overdue</b>':'')+'.</div>' : '';
+    const status = '<div class="card"><b>Fee status</b><div class="muted-s" style="margin-top:4px">'+(info?'Current fee: <b>'+this.money(info.amount)+'</b>'+(info.issueDate?', issued '+this.esc(this.fmtDate(info.issueDate)):'')+', due by <b>'+this.esc(this.fmtDate(info.dueDate))+'</b>'+(info.overdueDays?', '+info.overdueDays+' day(s) overdue':'')+'.':'No fee is due right now.')+(nx?' Next fee: <b>'+this.money(nx.amount)+'</b> for '+this.esc(this.monthLabel(nx.month))+', issued '+this.esc(this.fmtDate(nx.issueDate))+', due by '+this.esc(this.fmtDate(nx.dueDate))+'.':'')+'</div></div>';
+    return '<h2>My Fees</h2>'+banner+status+'<div class="card" style="border-left:4px solid var(--gold)"><b>💳 Pay / Payment Slip</b><div class="muted-s">See dues below — for the payment slip / receipt, print from Receipts, or pay at the office।</div>'+(this.db.settings.paymentQR&&this.safeSrc(this.db.settings.paymentQR)?'<div style="margin-top:8px">Scan to pay:<br><img src="'+this.safeSrc(this.db.settings.paymentQR)+'" style="height:90px"></div>':'')+'<div style="margin-top:8px"><button class="btn gold" onclick="AEH.printMyDemand()">🧾 My payment / demand slip</button></div></div><div class="dash-cards">'+[['Total payable',this.money(f.payable)],['Paid',this.money(f.paid)],['Due',this.money(f.due)]].map(c=>'<div class="dash-card"><div class="num" style="font-size:20px;color:'+(c[0]==='Due'&&f.due>0?'var(--danger)':'var(--navy)')+'">'+c[1]+'</div><div class="lbl">'+c[0]+'</div></div>').join('')+'</div><div class="card">'+this.tbl(['Fee','Month','Issued','Due by','Amount','Paid','Due'],f.rows.map(r=>[this.esc(r.c.headName),r.c.month?this.esc(this.monthLabel(r.c.month)):'-',r.issued?this.esc(this.fmtDate(r.issued)):'-',r.dueDate?this.esc(this.fmtDate(r.dueDate)):'-',this.money(r.net),this.money(r.paid),!r.counts?'<span class="badge gold">Not issued yet</span>':(r.due>0?'<b style="color:var(--danger)">'+this.money(r.due)+'</b>':'<span class="badge green">Paid</span>')]),'No fees yet. Your first monthly fee will appear here once it is issued.')+'</div><div class="card"><h4 style="margin-top:0">Receipts</h4>'+this.tbl(['Receipt','Date','Amount','Mode',''],pays.map(p=>[this.esc(p.receiptNo),this.esc(this.fmtDate(p.date)),this.money(p.amount),this.esc(p.mode),'<button class="btn sm outline" onclick="AEH.printReceipt('+this.jsq(p.id)+')">View / print</button>']),'No payments yet.')+'</div>';
   },
   printMyDemand(){
     const s = this.currentStudent(); if(!s) return; const f = this.studentFee(s.id);
