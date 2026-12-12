@@ -265,8 +265,22 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/PF1H5e5vnao (unlisted, app students only)
   Class X Mathematics is now complete: all 26 chapters have embedded
   videos.
-  That is 44 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 42 unlisted app-only videos.
+  - Class X History, **Ideas of History** —
+    https://youtu.be/7t28jga0wow (unlisted, app students only)
+  - Class X History, **Reform: Characteristics and Observations** —
+    https://youtu.be/smOWAuHUIEQ (unlisted, app students only)
+  - Class X History, **Resistance and Rebellion: Characteristics and Analyses** —
+    https://youtu.be/i7eGfaO6XeQ (unlisted, app students only)
+  - Class X History, **Early Stages of Collective Action: Characteristics and Analyses** —
+    https://youtu.be/QzP_wABxIjI (unlisted, app students only)
+  - Class X History, **Alternative Ideas and Initiatives** —
+    https://youtu.be/4gDYlPBcRsc (unlisted, app students only)
+  - Class X History, **Peasant, Working Class and Left Movements in 20th Century India** —
+    https://youtu.be/XLbOHY4H2_0 (unlisted, app students only)
+  Class X History chapters 1–6 now have embedded videos in WBBSE
+  chapter order (chapters 7–8 pending).
+  That is 50 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 48 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
