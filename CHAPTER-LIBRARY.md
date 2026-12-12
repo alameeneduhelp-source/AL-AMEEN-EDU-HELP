@@ -329,7 +329,15 @@ the feature works offline inside the single `index.html`.
   - Class X Bengali, **Drama and Supplementary Reader: How to Answer** —
     https://youtu.be/PQdhdJIt3yU (public on YouTube, embedded in the app)
   Class X Bengali is now complete: all 12 chapters have embedded videos
-  in WBBSE chapter order. That is 71 embedded chapter videos in total.
+  in WBBSE chapter order.
+  - Class X English, **Tense and Verb Forms: Madhyamik Practice** —
+    https://youtu.be/N6RFEEkBr94 (public on YouTube, embedded in the app)
+  - Class X English, **Articles, Prepositions and Phrasal Verbs** —
+    https://youtu.be/MBn4yFAz5ig (public on YouTube, embedded in the app)
+  - Class X English, **Voice Change: Advanced** —
+    https://youtu.be/xcQdOTZuFL8 (public on YouTube, embedded in the app)
+  Class X English chapters 1–3 are embedded; chapters 4–12 remain.
+  That is 74 embedded chapter videos in total.
   Chapter videos are published public on YouTube and embedded inside the
   app; only one sample video plus its 3D interactive note shows outside
   the app. As more chapter videos are made, upload public, add their
