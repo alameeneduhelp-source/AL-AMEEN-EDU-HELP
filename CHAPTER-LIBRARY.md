@@ -302,8 +302,16 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/S2f9QaBQqQ8 (unlisted, app students only)
   Class X Geography is now complete: all 7 chapters have embedded videos
   in WBBSE chapter order.
-  That is 59 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 57 unlisted app-only videos.
+  - Class X Bengali, **Karak and Akarak Samparka (কারক ও অকারক
+    সম্পর্ক)** — https://youtu.be/cjyvCaXiOdY (public on YouTube,
+    embedded in the app)
+  - Class X Bengali, **Samas (সমাস)** — https://youtu.be/XYN6DLSjxF4
+    (public on YouTube, embedded in the app)
+  - Class X Bengali, **Bakya: Types and Transformation (বাক্য)** —
+    https://youtu.be/X9EKQETroEg (public on YouTube, embedded in the
+    app)
+  Class X Bengali chapters 1–3 are embedded; chapters 4–12 remain.
+  That is 62 embedded chapter videos in total.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
