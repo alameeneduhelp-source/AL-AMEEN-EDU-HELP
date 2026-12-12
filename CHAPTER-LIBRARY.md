@@ -348,8 +348,15 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/3VaZkXJdZI4 (public on YouTube, embedded in the app)
   - Class X English, **Notice and Newspaper Report Writing** —
     https://youtu.be/BXNqOtIb3zs (public on YouTube, embedded in the app)
-  Class X English chapters 1–9 are embedded; chapters 10–12 remain.
-  That is 80 embedded chapter videos in total.
+  - Class X English, **Story, Dialogue and Diary Writing** —
+    https://youtu.be/j3AZcxEe-B0 (public on YouTube, embedded in the app)
+  - Class X English, **Summary and Precis Writing** —
+    https://youtu.be/pGyldE-b0uE (public on YouTube, embedded in the app)
+  - Class X English, **Unseen Comprehension: How to Answer** —
+    https://youtu.be/hMpLkc__IW0 (public on YouTube, embedded in the app)
+  Class X English chapters 1–12 are embedded; English is complete and
+  Class X chapter videos are complete.
+  That is 83 embedded chapter videos in total.
   Chapter videos are published public on YouTube and embedded inside the
   app; only one sample video plus its 3D interactive note shows outside
   the app. As more chapter videos are made, upload public, add their
