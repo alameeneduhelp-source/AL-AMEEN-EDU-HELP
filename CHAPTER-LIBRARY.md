@@ -316,11 +316,23 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/s-gZDPAJeFI (public on YouTube, embedded in the app)
   - Class X Bengali, **Prabandha Rachana (প্রবন্ধ রচনা)** —
     https://youtu.be/ViCN1_GXqv4 (public on YouTube, embedded in the app)
-  Class X Bengali chapters 1–6 are embedded; chapters 7–12 remain.
-  That is 65 embedded chapter videos in total.
-  Only 1–2 high-quality sample videos stay public on YouTube; other
-  chapter videos are unlisted and embedded inside the app for enrolled
-  students. As more chapter videos are made, upload unlisted, add their
+  - Class X Bengali, **Pratibedan Rachana (প্রতিবেদন)** —
+    https://youtu.be/zK5eQke0hzQ (public on YouTube, embedded in the app)
+  - Class X Bengali, **Kalpanik Sanglap (কাল্পনিক সংলাপ)** —
+    https://youtu.be/ohHqDp9A-v4 (public on YouTube, embedded in the app)
+  - Class X Bengali, **Anubad (অনুবাদ)** —
+    https://youtu.be/41nFgQs4P6I (public on YouTube, embedded in the app)
+  - Class X Bengali, **Answering Prose and Story Questions** —
+    https://youtu.be/3r2-59dQcQk (public on YouTube, embedded in the app)
+  - Class X Bengali, **Answering Poetry Questions** —
+    https://youtu.be/VkhK3GIH0H0 (public on YouTube, embedded in the app)
+  - Class X Bengali, **Drama and Supplementary Reader: How to Answer** —
+    https://youtu.be/PQdhdJIt3yU (public on YouTube, embedded in the app)
+  Class X Bengali is now complete: all 12 chapters have embedded videos
+  in WBBSE chapter order. That is 71 embedded chapter videos in total.
+  Chapter videos are published public on YouTube and embedded inside the
+  app; only one sample video plus its 3D interactive note shows outside
+  the app. As more chapter videos are made, upload public, add their
   `videoId` to the matching chapter entry in `chapterLibraryData()`, and
   list them here. (The earlier Light video containing a religious
   greeting was deleted and replaced by the neutral jeshIKLS5ho.)
