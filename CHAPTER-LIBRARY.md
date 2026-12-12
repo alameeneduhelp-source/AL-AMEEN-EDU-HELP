@@ -207,8 +207,15 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/Bu9lDzzuj1g (unlisted, app students only)
   - Class X Mathematics, **Theorems Related to Circle** —
     https://youtu.be/5bt-t24TReM (unlisted, app students only)
-  That is 21 embedded chapter videos in total: 2 public samples (Light,
-  Current Electricity) and 19 unlisted app-only videos.
+  - Class X Mathematics, **Rectangular Parallelopiped or Cuboid** —
+    https://youtu.be/jWqqlcHCZoI (unlisted, app students only)
+  - Class X Mathematics, **Ratio and Proportion** —
+    https://youtu.be/M0zgq3RHHuE (unlisted, app students only)
+  - Class X Mathematics, **Compound Interest and Uniform Rate of
+    Increase or Decrease** — https://youtu.be/w1PV-uvokiA (unlisted,
+    app students only)
+  That is 24 embedded chapter videos in total: 2 public samples (Light,
+  Current Electricity) and 22 unlisted app-only videos.
   Only 1–2 high-quality sample videos stay public on YouTube; other
   chapter videos are unlisted and embedded inside the app for enrolled
   students. As more chapter videos are made, upload unlisted, add their
