@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v74 (Study Center)</title>
+<title>AL AMEEN EDU HELP — v75</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1028,6 +1028,57 @@ body.printing .install-bar{display:none!important}
 .clib-steps li{margin-bottom:4px}
 .study-material-btn{box-shadow:0 8px 22px rgba(201,162,39,.45)}
 #learn3d,#chapterLibrary,#onlineExams{scroll-margin-top:96px}
+</style>
+<style id="v75design">
+/* ===== v75: outside = old simple design; inside = professional Classplus-style panel. CSS only, no function/data change. ===== */
+body{background:#F4F6F9;font-family:'Segoe UI',system-ui,Arial,'Noto Sans Bengali',sans-serif}
+/* --- PUBLIC / OUTSIDE: simple, minimal --- */
+#view-site .hero-3d,#view-site #marqueeBand{display:none!important}
+#view-site header.site-header{background:#0B2545;padding:12px 20px;box-shadow:none}
+#view-site .hero{background:#0B2545;padding:44px 20px 40px}
+#view-site .hero h1{font-size:30px}
+#view-site .container{padding:30px 20px}
+#view-site .card{background:#fff;border:1px solid #E5EAF1;border-radius:10px;box-shadow:0 1px 4px rgba(11,37,69,.07)}
+#view-site .stat-bar{background:#123B6D;padding:16px 10px}
+#view-site .btn{border-radius:8px;box-shadow:none!important}
+#pubBottomNav{background:#0B2545!important;backdrop-filter:none!important}
+/* --- INSIDE PANELS: clean professional --- */
+#view-admin,#view-student{background:#F6F7FB;min-height:100vh}
+#view-admin .sidebar,#view-student .sidebar{background:#fff!important;border-right:1px solid #E6EAF2;box-shadow:none}
+#view-admin .sidebar .brand,#view-student .sidebar .brand{color:#0B2545;border-bottom:1px solid #EEF1F7}
+#view-admin .side-link,#view-student .side-link{color:#3B4A63;margin:2px 12px;border-radius:10px;padding:10px 12px;font-weight:500;transform:none!important;box-shadow:none!important}
+#view-admin .side-link:hover,#view-student .side-link:hover{background:#F1F5FC;color:#0B2545}
+#view-admin .side-link.active,#view-student .side-link.active{background:#E8F0FE;color:#1450B4;font-weight:700;box-shadow:none}
+#view-admin .side-link .ic,#view-student .side-link .ic{background:#EEF3FB;border-radius:9px}
+#view-admin .side-link.active .ic,#view-student .side-link.active .ic{background:#D6E4FC}
+#view-admin .side-link .cnt,#view-student .side-link .cnt{background:#E8F0FE;color:#1450B4}
+#view-admin .side-sublink,#view-student .side-sublink{color:#5B6B82;transform:none!important;box-shadow:none!important}
+#view-admin .side-sublink:hover,#view-student .side-sublink:hover{background:#F1F5FC;color:#0B2545}
+#view-admin .topbar,#view-student .topbar{background:#fff;backdrop-filter:none;border-bottom:1px solid #E6EAF2;box-shadow:none;padding:12px 22px}
+#view-admin .content,#view-student .content{padding:22px;max-width:1240px;margin:0 auto;width:100%}
+#view-admin .card,#view-student .card{background:#fff;border:1px solid #E6EAF2;border-radius:14px;box-shadow:0 1px 3px rgba(15,35,70,.05);padding:18px}
+#view-admin .card.ask-hero,#view-student .card.ask-hero{background:linear-gradient(135deg,#0B2545,#1450B4);border:none;color:#fff}
+#view-admin .dash-card,#view-student .dash-card,#view-admin .tile,#view-student .tile,#view-admin .course-card,#view-student .course-card{background:#fff;border:1px solid #E6EAF2;border-radius:14px;box-shadow:0 1px 3px rgba(15,35,70,.05)}
+#view-admin .dash-card:hover,#view-student .dash-card:hover,#view-admin .tile:hover,#view-student .tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,35,70,.10);border-color:#C9DBF8}
+#view-admin .btn,#view-student .btn{border-radius:10px;box-shadow:none!important;font-weight:600}
+#view-admin .btn.blue,#view-student .btn.blue{background:#1450B4}
+#view-admin input,#view-student input,#view-admin select,#view-student select,#view-admin textarea,#view-student textarea{border:1px solid #D8E0EC;border-radius:10px;padding:10px 12px;background:#fff}
+#view-admin input:focus,#view-student input:focus,#view-admin select:focus,#view-student select:focus,#view-admin textarea:focus,#view-student textarea:focus{border-color:#1450B4;box-shadow:0 0 0 3px rgba(20,80,180,.15)}
+#view-admin table,#view-student table{font-size:13.5px}
+#view-admin th,#view-student th{background:#F6F8FC;color:#5B6B82;padding:10px}
+#studQuickTiles .btn{background:#fff!important;color:#0B2545!important;border:1px solid #E6EAF2!important;border-radius:14px!important;font-weight:600}
+#studQuickTiles .btn:hover{border-color:#1450B4!important;background:#F1F5FC!important}
+#appBottomNav{background:#fff!important;backdrop-filter:none!important;border-top:1px solid #E6EAF2;box-shadow:0 -2px 12px rgba(15,35,70,.08)}
+#appBottomNav button{color:#5B6B82}
+#appBottomNav button.active,#appBottomNav button.on{color:#1450B4;font-weight:700}
+@media(max-width:640px){
+  #view-site .hero{padding:32px 16px}
+  #view-site .hero h1{font-size:24px}
+  #view-admin .content,#view-student .content{padding:14px 12px 84px}
+  #view-admin .card,#view-student .card{padding:14px;border-radius:12px}
+  #studQuickTiles{grid-template-columns:repeat(3,1fr)!important;gap:10px}
+  #studQuickTiles .btn{min-height:78px;font-size:13px!important;padding:12px 4px!important}
+}
 </style>
 </head>
 <body>
