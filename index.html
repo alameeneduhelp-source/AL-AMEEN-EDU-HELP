@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v77</title>
+<title>AL AMEEN EDU HELP — v78</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -2263,7 +2263,7 @@ const CloudSync = {
       Object.keys(data).forEach(k=>{ const s=JSON.stringify(data[k]); if(s===this.last[k]) return;
         if(AEH.db[k]!==undefined && JSON.stringify(AEH.db[k])!==this.last[k]) return;   // local unsent edit wins
         AEH.db[k]=data[k]; this.last[k]=s; changed=true; });
-      if(changed){ storageService.write(DB_KEY, JSON.stringify(AEH.db)); AEH.migrate(AEH.db); if(AEH._instPhoneFixed) AEH.fixInstPhoneOnce(); if(AEH._instAddrFixed) AEH.fixInstAddressOnce(); if(AEH._schoolSizeFixed) AEH.fixSchoolSizeOnce(); AEH.applyConfigLists(); AEH.checkSession(); this._pend=true; this.refresh(); }
+      if(changed){ storageService.write(DB_KEY, JSON.stringify(AEH.db)); AEH.migrate(AEH.db); if(AEH._instPhoneFixed) AEH.fixInstPhoneOnce(); if(AEH._instAddrFixed) AEH.fixInstAddressOnce(); if(AEH._schoolSizeFixed) AEH.fixSchoolSizeOnce(); if(AEH._founderNameFixed) AEH.fixFounderNameOnce(); AEH.applyConfigLists(); AEH.checkSession(); this._pend=true; this.refresh(); }
     }, err=>console.error('Cloud listen',err));
     setInterval(()=>this.refresh(),3000);
   },
@@ -6888,7 +6888,7 @@ const AEH = {
     const el = this.box('director'); const st = this.db.settings;
     el.innerHTML = this.head('Director Message','Shown on the public website under “About Us”.','')+'<div class="card"><div class="grid c2"><div><div class="field"><label>Name</label><input id="dr_name" maxlength="60" value="'+this.esc(st.dirName)+'"></div><div class="field"><label>Designation</label><input id="dr_desg" maxlength="60" value="'+this.esc(st.dirDesg)+'"></div><div class="field"><label>Message</label><textarea id="dr_msg" rows="6" maxlength="800">'+this.esc(st.dirMsg)+'</textarea></div></div><div><label>Photo</label><div class="dir-photo">'+(this.safeSrc(st.dirPhoto)?'<img src="'+this.safeSrc(st.dirPhoto)+'" alt="Director">':'<span>👤</span>')+'</div><input type="file" accept="image/png,image/jpeg,image/webp" onchange="AEH.directorPhoto(this)"> '+(st.dirPhoto?'<button class="btn sm danger" style="margin-top:6px" onclick="AEH.directorPhotoRemove()">Remove photo</button>':'')+'</div></div><button class="btn gold" onclick="AEH.directorSave()">Save director message</button></div>';
   },
-  directorSave(){ const n = this.val('dr_name').trim(); if(!n){ this.toast('Name is required','err'); return; } Object.assign(this.db.settings,{dirName:n, dirDesg:this.val('dr_desg'), dirMsg:this.val('dr_msg')}); if(this.persist('Director message saved')) this.applySettingsToPublicSite(); this.renderBrandAll(); this.applyMenu(); },
+  directorSave(){ const n = this.normalizeFounderName(this.val('dr_name').trim()); if(!n){ this.toast('Name is required','err'); return; } Object.assign(this.db.settings,{dirName:n, dirDesg:this.val('dr_desg'), dirMsg:this.normalizeFounderName(this.val('dr_msg'))}); if(this.persist('Director message saved')) this.applySettingsToPublicSite(); this.renderBrandAll(); this.applyMenu(); },
   async directorPhoto(inp){ const f = inp.files[0]; if(!f) return; if(!/^image\/(png|jpe?g|webp)$/.test(f.type)){ this.toast('Use a PNG, JPG or WEBP image','err'); return; } const d = await this.shrinkImage(f, 420, 40*1024); if(!d){ this.toast('Could not process this image','err'); return; } this.db.settings.dirPhoto = d; this.persist('Photo saved'); this.applySettingsToPublicSite(); this.renderBrandAll(); this.applyMenu(); this.renderDirector(); },
   directorPhotoRemove(){ this.db.settings.dirPhoto = ''; this.persist('Photo removed'); this.applySettingsToPublicSite(); this.renderBrandAll(); this.applyMenu(); this.renderDirector(); },
   /* ----- admin: campus gallery ----- */
@@ -9653,6 +9653,40 @@ const AEH = {
     if(!this._schoolSizeFixed) return false;
     this._schoolSizeFixed = false; this.saveDB(); CloudSync.pushNow(); return true;
   },
+  // v78: founder name is Mahamudul Hasan Asif. Saved/cloud settings still
+  // carry Shaik/Ashik, which render over the corrected defaults, so
+  // normalize founder-related settings text at runtime (settings only —
+  // student/staff names are never touched).
+  normalizeFounderName(v){
+    return String(v==null?'':v)
+      .replace(/Mahamudul\s+Hasan\s+(?:Shaik|Ashik)/gi,'Mahamudul Hasan Asif')
+      .replace(/\b(?:Shaik|Ashik)\b/g,'Asif')
+      .replace(/মহামুদুল\s+হাসান\s+(?:শাইক|আশিক)/g,'মহামুদুল হাসান আসিফ')
+      .replace(/(?:শাইক|আশিক)/g,'আসিফ');
+  },
+  fixFounderName(db){
+    const st = db && db.settings; if(!st) return false;
+    let changed=false;
+    const walk=(o)=>{
+      if(!o || typeof o!=='object') return;
+      Object.keys(o).forEach(k=>{
+        if(/photo|logo|signature|qr|password|email|url|link|color/i.test(k)) return;
+        const val=o[k];
+        if(typeof val==='string'){
+          if(val.length>2000 || val.indexOf('data:')===0) return;
+          const fixed=this.normalizeFounderName(val);
+          if(fixed!==val){ o[k]=fixed; changed=true; }
+        } else if(val && typeof val==='object') walk(val);
+      });
+    };
+    walk(st);
+    if(changed) this._founderNameFixed=true;
+    return changed;
+  },
+  fixFounderNameOnce(){
+    if(!this._founderNameFixed) return false;
+    this._founderNameFixed=false; this.saveDB(); CloudSync.pushNow(); return true;
+  },
   /* Bring any stored database up to the current schema. Never drops existing fields. */
   migrate(db){
     db = this.normalizeDB(db);
@@ -9663,7 +9697,7 @@ const AEH = {
     // v36 addition: strip a stored leading zero from the institution phone
     // (live value was "09062340275"); in-memory only here — fixInstPhoneOnce
     // (after cloud boot, and on cloud updates) saves it and pushes it.
-    this.fixInstPhone(db); this.fixInstAddress(db); this.fixSchoolSize(db);
+    this.fixInstPhone(db); this.fixInstAddress(db); this.fixSchoolSize(db); this.fixFounderName(db);
     // v33: the single front entry is "Register as a Student" — migrate a saved banner button that still points at the old inquiry form.
     if(st.banner && st.banner.b1Text === 'Apply for Admission →'){ st.banner.b1Text = 'Register as a Student →'; if(st.banner.b1Link === 'apply') st.banner.b1Link = 'register'; }
     const slot6 = (arr)=>{ const out=[]; for(let i=0;i<6;i++){ const it=(arr&&arr[i])||{}; out.push({photo:it.photo||'', name:it.name||'', role:it.role||''}); } return out; };
@@ -10600,6 +10634,7 @@ const AEH = {
   /* ---------- Settings ---------- */
   /* ---------- Settings add-ons: lists, help number, passwords, storage, activity ---------- */
   applySettingsToPublicSite(){
+    this.fixFounderName(this.db);
     const st = this.db.settings;
     document.getElementById('siteTag').textContent = st.tagline;
     document.getElementById('heroHeading').textContent = st.heroHeading;
@@ -10725,7 +10760,7 @@ const AEH = {
     window.addEventListener('beforeprint', ()=>{ if(document.body.classList.contains('printing')) return; this._printSetup(); const done=()=>{ this.printClear(); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done); });
     setInterval(()=>{ if(!this._takingActive) this.finalizeExpired(); }, 30000);
     // Cloud sync boots in the background — the app never waits for it.
-    CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); try{ const ses=this.db.session; if(ses && ses.role==='student' && !document.querySelector('#view-student.active')){ const stu=(this.db.students||[]).find(x=>String(x.id)===String(ses.id)); if(stu) this.enterStudent(stu); } this.applyStudyGate(); }catch(_){} } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } this.fixInstPhoneOnce(); this.fixInstAddressOnce(); this.fixSchoolSizeOnce(); }).catch(()=>{});
+    CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); try{ const ses=this.db.session; if(ses && ses.role==='student' && !document.querySelector('#view-student.active')){ const stu=(this.db.students||[]).find(x=>String(x.id)===String(ses.id)); if(stu) this.enterStudent(stu); } this.applyStudyGate(); }catch(_){} } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } this.fixInstPhoneOnce(); this.fixInstAddressOnce(); this.fixSchoolSizeOnce(); this.fixFounderNameOnce(); }).catch(()=>{});
   }
 };
 /* ---------- Installable app (PWA) ---------- */
