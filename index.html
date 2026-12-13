@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v71 (Study Center)</title>
+<title>AL AMEEN EDU HELP — v72 (Study Center)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -4420,12 +4420,13 @@ const AEH = {
     if(!this.studyAccess()){ this.applyStudyGate(); return; }
     const s = this.currentStudent(); if(!s) return;
     const st = this.stuHubState(s);
-    if(field==='subject'){ st.subject = value; st.index = 0; this._chExam=null; if(this._chExamTimer) clearInterval(this._chExamTimer); }
-    else if(field==='index'){ st.index = Number(value)||0; this._chExam=null; if(this._chExamTimer) clearInterval(this._chExamTimer); }
+    if(field==='subject'){ st.subject = value; st.index = 0; this._stuHubView='chapters'; this._stuHubTab='video'; this._chExam=null; if(this._chExamTimer) clearInterval(this._chExamTimer); }
+    else if(field==='index'){ st.index = Number(value)||0; this._stuHubView='chapter'; this._stuHubTab='video'; this._chExam=null; if(this._chExamTimer) clearInterval(this._chExamTimer); }
+    else if(field==='view'){ this._stuHubView = value; }
     else if(field==='tab'){ this._stuHubTab = value; }
     this.stuHubState(s);
     const el = document.getElementById('stu-library');
-    if(el){ el.innerHTML = this.stuStudyHub(s); this.stuHubAfterRender(); }
+    if(el){ el.innerHTML = this.stuStudyHub(s); this.stuHubAfterRender(); if(field!=='tab' && el.scrollIntoView) el.scrollIntoView({block:'start'}); }
   },
   stuHubAfterRender(){
     if(this._stuHubTab !== '3d') return;
@@ -4526,7 +4527,8 @@ const AEH = {
     const data = this.chapterQuestions(st.cls, st.subject, st.index, c);
     const typeLabel={mcq:'MCQ',fill:'শূন্যস্থান',tf:'সত্য / মিথ্যা'};
     const discussTopics = (c && Array.isArray(c.topics) && c.topics.length) ? c.topics : [c?c.t:''];
-    const discuss = '<h4 style="margin:0 0 6px">🗣️ বড় প্রশ্ন আলোচনা (Summative / Madhyamik ধাঁচ)</h4><p class="muted-s" style="margin-top:0">আগে নিজের ভাষায় উত্তর বলো/লেখো, তারপর খুলে মূল পয়েন্ট মেলাও।</p>' +
+    const discuss = '<div class="card" style="margin:0 0 12px;background:#EEF4FF"><b>🎯 Exam-oriented উত্তর লেখার কাঠামো</b><ul style="margin:8px 0 0;padding-left:20px"><li><b>MCQ (1 mark):</b> আগে প্রশ্নের keyword দাগাও, ভুল option বাদ দাও, তারপর A/B/C/D বেছে নাও।</li><li><b>Short answer (2 marks):</b> সংজ্ঞা/কারণ ১ লাইনে + একটি example।</li><li><b>Broad answer (3–5 marks):</b> ভূমিকা → পয়েন্ট আকারে মূল উত্তর (example/diagram সহ) → উপসংহার।</li><li><b>Common mistake:</b> শুধু মুখস্থ লাইন নয় — প্রশ্নে যা চেয়েছে ঠিক সেটার উত্তর দাও, keyword underline করো।</li></ul></div>' +
+      '<h4 style="margin:0 0 6px">🗣️ বড় প্রশ্ন আলোচনা (Summative / Madhyamik ধাঁচ)</h4><p class="muted-s" style="margin-top:0">আগে নিজের ভাষায় উত্তর বলো/লেখো, তারপর খুলে মূল পয়েন্ট মেলাও। প্রতিটি আলোচনায় নম্বর অনুযায়ী পয়েন্ট সাজানো শেখো।</p>' +
       discussTopics.map((tp,i)=>'<details style="margin:8px 0;border:1px solid #E3E9F2;border-radius:10px;padding:10px 12px;background:#FFFBEB"><summary style="cursor:pointer;font-weight:700">আলোচনা '+(i+1)+': '+this.esc(tp)+' — ব্যাখ্যা করো / আলোচনা করো</summary><p style="margin:8px 0 4px"><b>উত্তরে যে পয়েন্টগুলো থাকবে:</b></p><ul style="margin:2px 0;padding-left:20px">' +
         (c.n||[]).filter(n=>String(n).toLowerCase().includes(String(tp).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3)[0]||'~~~')).slice(0,4).concat((c.n||[]).slice(i*2,i*2+2)).filter((v,ix,a)=>a.indexOf(v)===ix).slice(0,4).map(n=>'<li>'+this.esc(n)+'</li>').join('') +
         '</ul><p class="muted-s" style="margin:6px 0 0">ভূমিকা → মূল পয়েন্ট উদাহরণসহ → উপসংহার, এই ক্রমে লিখবে।</p></details>').join('') +
@@ -4534,8 +4536,8 @@ const AEH = {
     return discuss + '<p class="muted-s" style="margin-top:0">এই অধ্যায়ের <b>'+data.qs.length+'টি most important প্রশ্ন</b> উত্তরসহ। আগে নিজে উত্তর ভাবো, তারপর খুলে মেলাও।'+(data.practice?' <b>(Practice set — অধ্যায়ের নোট থেকে তৈরি)</b>':'')+'</p>' +
       data.qs.map((q,i)=>'<details style="margin:8px 0;border:1px solid #E3E9F2;border-radius:10px;padding:10px 12px;background:#fff">' +
         '<summary style="cursor:pointer;font-weight:700">প্রশ্ন '+(i+1)+' <span class="badge gold">'+this.esc(typeLabel[q.type]||'MCQ')+'</span> '+this.esc(q.q)+'</summary>' +
-        '<ol style="margin:10px 0 6px;padding-left:22px">'+q.options.map((o,j)=>'<li'+(j===q.ans?' style="font-weight:800;color:#137333"':'')+'>'+this.esc(o)+(j===q.ans?' ✅':'')+'</li>').join('')+'</ol>' +
-        '<p style="margin:6px 0 0"><b>উত্তর:</b> '+this.esc(q.options[q.ans])+'</p>' +
+        '<div style="margin:10px 0 6px">'+q.options.map((o,j)=>'<div style="margin:6px 0;'+(j===q.ans?'font-weight:800;color:#137333':'')+'"><span class="badge '+(j===q.ans?'green':'blue')+'">'+'ABCD'[j]+'</span> '+this.esc(o)+(j===q.ans?' ✅':'')+'</div>').join('')+'</div>' +
+        '<p style="margin:6px 0 0"><b>উত্তর: '+'ABCD'[q.ans]+'.</b> '+this.esc(q.options[q.ans])+'</p>' +
         (q.expl?'<p class="muted-s" style="margin:4px 0 0"><b>ব্যাখ্যা:</b> '+this.esc(q.expl)+'</p>':'') +
         '</details>').join('');
   },
@@ -4604,7 +4606,7 @@ const AEH = {
       return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><b id="chExamTimer">⏱ বাকি সময়: '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</b>' +
         '<span class="muted-s">'+ex.qs.length+'টি প্রশ্ন · সব উত্তর দিয়ে Submit চাপো</span></div>' +
         ex.qs.map((q,i)=>'<div class="card" style="margin:8px 0"><b>প্রশ্ন '+(i+1)+'. '+this.esc(q.q)+'</b>' +
-          q.options.map((o,j)=>'<label style="display:block;margin:7px 0;cursor:pointer"><input type="radio" name="chq'+i+'" value="'+j+'"'+(ex.answers[i]===j?' checked':'')+' onchange="AEH.chapterExamAnswer('+i+','+j+')"> '+this.esc(o)+'</label>').join('') +
+          q.options.map((o,j)=>'<label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer;border:1px solid #E3E9F2;border-radius:10px;padding:10px 12px"><input type="radio" name="chq'+i+'" value="'+j+'" style="margin-top:3px"'+(ex.answers[i]===j?' checked':'')+' onchange="AEH.chapterExamAnswer('+i+','+j+')"><span><b>'+'ABCD'[j]+'.</b> '+this.esc(o)+'</span></label>').join('') +
           '</div>').join('') +
         '<button type="button" class="btn gold" onclick="AEH.chapterExamSubmit()">✅ Submit / জমা দাও</button>';
     }
@@ -4617,8 +4619,8 @@ const AEH = {
       ex.qs.map((q,i)=>{
         const mine=ex.answers[i]; const ok=mine===q.ans;
         return '<div class="card" style="margin:8px 0;border-left:5px solid '+(ok?'#137333':'#B3261E')+'"><b>'+(ok?'✅':'❌')+' প্রশ্ন '+(i+1)+'. '+this.esc(q.q)+'</b>' +
-          '<p style="margin:8px 0 2px">তোমার উত্তর: <b>'+this.esc(mine==null?'দাওনি':q.options[mine])+'</b></p>' +
-          '<p style="margin:2px 0">সঠিক উত্তর: <b>'+this.esc(q.options[q.ans])+'</b></p>' +
+          '<p style="margin:8px 0 2px">তোমার উত্তর: <b>'+this.esc(mine==null?'দাওনি':'ABCD'[mine]+'. '+q.options[mine])+'</b></p>' +
+          '<p style="margin:2px 0">সঠিক উত্তর: <b>'+'ABCD'[q.ans]+'. '+this.esc(q.options[q.ans])+'</b></p>' +
           (q.expl?'<p class="muted-s" style="margin:4px 0 0"><b>ব্যাখ্যা:</b> '+this.esc(q.expl)+'</p>':'') + '</div>';
       }).join('');
   },
@@ -4658,6 +4660,26 @@ const AEH = {
     return '<p class="muted-s" style="margin-top:0">অধ্যায় পড়া শেষ হলে এখানেই online exam দাও। Chapter-wise 30–40 প্রশ্নের exam ধাপে ধাপে যোগ হচ্ছে; এখন নিজের class-এর practice exam আর নিজে-যাচাই এখানেই আছে।</p>' +
       (cards || '<div class="clib-empty">তোমার class-এর online exam শীঘ্রই আসছে।</div>') + selfCheck;
   },
+  stuHubPrepositionHtml(st, c){
+    const txt = (st.subject+' '+c.t+' '+((c.n||[]).join(' '))).toLowerCase();
+    if(!/english|preposition|grammar/.test(txt)) return '';
+    const pos = ['in','on','under','beside','behind'].includes(this._prepPos) ? this._prepPos : 'on';
+    const ball = {on:[320,132],in:[320,205],under:[320,292],beside:[492,252],behind:[320,150]}[pos];
+    const sent = {on:'The ball is <b>on</b> the table. — বলটি টেবিলের <b>উপরে</b> (পৃষ্ঠ ছুঁয়ে) আছে।',in:'The ball is <b>in</b> the box under the table. — বলটি টেবিলের নিচের বাক্সের <b>ভিতরে</b> আছে।',under:'The ball is <b>under</b> the table. — বলটি টেবিলের <b>নিচে</b> আছে।',beside:'The ball is <b>beside</b> the table. — বলটি টেবিলের <b>পাশে</b> আছে।',behind:'The ball is <b>behind</b> the table. — বলটি টেবিলের <b>পিছনে</b> আছে (আংশিক ঢাকা)।'}[pos];
+    const btns = [['in','IN — ভিতরে'],['on','ON — উপরে'],['under','UNDER — নিচে'],['beside','BESIDE — পাশে'],['behind','BEHIND — পিছনে']].map(x=>'<button type="button" class="clib-ch'+(pos===x[0]?' on':'')+'" onclick="AEH.stuHubPreposition(\''+x[0]+'\')">'+x[1]+'</button>').join('');
+    return '<div class="card" style="margin:0 0 14px"><h4 style="margin:0 0 4px">⚽ Preposition Simulation — Table ও Ball</h4><p class="muted-s" style="margin:0 0 10px">Button চাপলেই বলটা সরে যাবে। জায়গা দেখে preposition শেখো — মুখস্থ নয়, চোখে দেখে।</p>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">'+btns+'</div>' +
+      '<svg viewBox="0 0 640 340" role="img" aria-label="Ball '+pos+' the table" style="width:100%;height:auto;background:#F7FAFF;border-radius:12px">' +
+      (pos==='behind' ? '<circle cx="'+ball[0]+'" cy="'+ball[1]+'" r="34" fill="#E4572E" stroke="#0B2545" stroke-width="3"/><circle cx="'+(ball[0]-11)+'" cy="'+(ball[1]-11)+'" r="10" fill="rgba(255,255,255,.65)"/>' : '') +
+      '<rect x="170" y="166" width="300" height="22" rx="6" fill="#8B5E34" stroke="#0B2545" stroke-width="3"/>' +
+      '<rect x="196" y="188" width="20" height="112" fill="#A9743F" stroke="#0B2545" stroke-width="3"/><rect x="424" y="188" width="20" height="112" fill="#A9743F" stroke="#0B2545" stroke-width="3"/>' +
+      (pos==='in' ? '<path d="M252 300 L252 218 L388 218 L388 300 Z" fill="rgba(56,189,248,.25)" stroke="#0B2545" stroke-width="3"/><text x="320" y="326" text-anchor="middle" font-size="17" font-weight="700">box (বাক্স)</text>' : '') +
+      (pos!=='behind' ? '<circle cx="'+ball[0]+'" cy="'+ball[1]+'" r="34" fill="#E4572E" stroke="#0B2545" stroke-width="3"/><circle cx="'+(ball[0]-11)+'" cy="'+(ball[1]-11)+'" r="10" fill="rgba(255,255,255,.65)"/>' : '') +
+      '<text x="320" y="52" text-anchor="middle" font-size="24" font-weight="800" fill="#0B2545">'+pos.toUpperCase()+'</text></svg>' +
+      '<p style="margin:10px 0 0;font-size:16px">'+sent+'</p>' +
+      '<p class="muted-s" style="margin:6px 0 0"><b>Exam tip:</b> in = ভিতরে/মধ্যে, on = উপরে ছুঁয়ে, at = নির্দিষ্ট জায়গায়/সময়ে। Example: in the bag, on the table, at school, at 5 o’clock.</p></div>';
+  },
+  stuHubPreposition(pos){ this._prepPos = pos; this.stuHubRender(); },
   stuStudyHub(s){
     if(!this.studyAccess()) return '';
     const st = this.stuHubState(s);
@@ -4689,7 +4711,8 @@ const AEH = {
         '<div class="card" style="margin:14px 0;background:#FFFBEB"><b>✍️ পড়া শেষে:</b> ❓ Question-Answer Discuss-এ বড় প্রশ্ন আলোচনা করো, তারপর 📝 MCQ Exam দিয়ে leaderboard-এ rank দেখো।</div>' +
         this.clibDiagramHtml(c, st.subject);
     } else if(tab==='3d'){
-      body = '<div class="clib-stage" id="clibStage"><canvas id="clibCanvas" width="520" height="300" aria-label="Interactive 3D model for '+this.esc(c.t)+'"></canvas><span class="clib-hint">Drag to rotate · '+this.esc(this.clibModelLabel(c.m))+'</span></div>' +
+      body = this.stuHubPrepositionHtml(st, c) +
+        '<div class="clib-stage" id="clibStage"><canvas id="clibCanvas" width="520" height="300" aria-label="Interactive 3D model for '+this.esc(c.t)+'"></canvas><span class="clib-hint">Drag to rotate · '+this.esc(this.clibModelLabel(c.m))+'</span></div>' +
         this.stuHub3dExplainHtml(st, c) + this.clibDiagramHtml(c, st.subject);
     } else if(tab==='questions'){
       body = this.stuHubQuestionsHtml(st, c);
@@ -4711,14 +4734,19 @@ const AEH = {
           '<div style="font-size:26px">'+(subjIcons[sub]||'📚')+'</div><b style="font-size:16px">'+this.esc(sub)+'</b>' +
           '<div class="muted-s">'+chs.length+'টি অধ্যায় · 🎬 '+vids+'টি video</div>' + (on?'<span class="badge gold">✓ বেছে নিয়েছ</span>':'') + '</button>';
       }).join('') + '</div>';
-    return '<h2>🎓 Study Center / Video Library</h2>' +
-      '<p class="muted-s" style="margin-top:0">Class <span class="badge blue">'+this.esc(st.cls)+'</span> → Subject → Chapter</p>' +
-      '<h3 style="margin:14px 0 4px">Subject বেছে নাও</h3>' + subjectCards +
-      '<h3 style="margin:16px 0 4px">'+this.esc(st.subject)+' — Chapter বেছে নাও</h3>' +
-      chapters +
-      (c ? '<div class="clib-detail"><h3 style="margin:0 0 6px">অধ্যায় '+(st.index+1)+': '+this.esc(c.t)+'</h3><span class="badge blue">WBBSE · Class '+this.esc(st.cls)+'</span> <span class="badge gold">'+this.esc(st.subject)+'</span>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">'+tabs+'</div>' + body + '</div>' : body) +
-      '<div style="margin-top:16px">'+this.stuLibrary(s)+'</div>';
+    const view = ['subjects','chapters','chapter'].includes(this._stuHubView) ? this._stuHubView : 'subjects';
+    const head = '<h2>🎓 Study Center / Video Library</h2><p class="muted-s" style="margin-top:0">Class <span class="badge blue">'+this.esc(st.cls)+'</span>'+(view!=='subjects'?' → '+this.esc(st.subject):'')+(view==='chapter'&&c?' → অধ্যায় '+(st.index+1):'')+'</p>';
+    if(view==='subjects'){
+      return head + '<h3 style="margin:14px 0 4px">Subject বেছে নাও — এক click-এ ভিতরে ঢুকবে</h3>' + subjectCards +
+        '<div style="margin-top:16px">'+this.stuLibrary(s)+'</div>';
+    }
+    if(view==='chapters'){
+      return head + '<button type="button" class="btn outline" onclick="AEH.stuHubSet(\'view\',\'subjects\')">← সব Subject</button>' +
+        '<h3 style="margin:16px 0 4px">'+this.esc(st.subject)+' — Chapter বেছে নাও</h3>' + (chapters || body);
+    }
+    return head + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn outline" onclick="AEH.stuHubSet(\'view\',\'chapters\')">← সব Chapter</button><button type="button" class="btn outline" onclick="AEH.stuHubSet(\'view\',\'subjects\')">Subject বদলাও</button></div>' +
+      (c ? '<div class="clib-detail" style="margin-top:14px"><h3 style="margin:0 0 6px">অধ্যায় '+(st.index+1)+': '+this.esc(c.t)+'</h3><span class="badge blue">WBBSE · Class '+this.esc(st.cls)+'</span> <span class="badge gold">'+this.esc(st.subject)+'</span>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">'+tabs+'</div>' + body + '</div>' : body);
   },
   stuVideoLibrary(s){
     if(!this.studyAccess()) return '';
@@ -8502,7 +8530,7 @@ const AEH = {
     cls = locked || this.pexNormCls(cls) || this._cls3d || 'X';
     const subjects = (this.wbbseSubjects()[cls]||[]).map(x=>x[1]);
     if(!subjects.includes(subject)) subject = subjects[0] || subject;
-    this._cls3d = cls; this._clibCls = cls; this._clibSubject = subject; this._clibIndex = 0;
+    this._cls3d = cls; this._clibCls = cls; this._clibSubject = subject; this._clibIndex = 0; this._clibView='chapters';
     try{ this.clibStopVideo(); }catch(err){}
     this.set3dClass(cls);
     this.renderChapterLibrary();
@@ -8769,8 +8797,8 @@ const AEH = {
     this._clibInit = true;
     this.clibRenderChapters();
   },
-  clibSetClass(cls){ this._clibCls = this.lockedStudentClass() || this.pexNormCls(cls) || this._clibCls || 'X'; this._cls3d = this._clibCls; this._clibIndex = 0; this.clibStopVideo(); this.set3dClass(this._clibCls); this.renderChapterLibrary(); },
-  clibSetSubject(subject){ this._clibSubject = subject; this._clibIndex = 0; this.clibStopVideo(); this.renderChapterLibrary(); },
+  clibSetClass(cls){ this._clibCls = this.lockedStudentClass() || this.pexNormCls(cls) || this._clibCls || 'X'; this._cls3d = this._clibCls; this._clibIndex = 0; this._clibView='chapters'; this.clibStopVideo(); this.set3dClass(this._clibCls); this.renderChapterLibrary(); },
+  clibSetSubject(subject){ this._clibSubject = subject; this._clibIndex = 0; this._clibView='chapters'; this.clibStopVideo(); this.renderChapterLibrary(); },
   clibRenderChapters(){
     const box = document.getElementById('clibChapters'); const det = document.getElementById('clibDetail');
     if(!box || !det) return;
@@ -8781,10 +8809,17 @@ const AEH = {
       return;
     }
     if(this._clibIndex == null || this._clibIndex >= list.length) this._clibIndex = 0;
-    box.innerHTML = list.map((c,i)=>'<button type="button" class="clib-ch'+(i===this._clibIndex?' on':'')+'" onclick="AEH.clibOpenChapter('+i+')">'+(i+1)+'. '+this.esc(c.t)+'</button>').join('');
-    this.clibRenderDetail();
+    if(this._clibView==='chapter'){
+      box.innerHTML = '<button type="button" class="btn outline" onclick="AEH.clibBackToChapters()">← সব Chapter</button>';
+      this.clibRenderDetail();
+    } else {
+      this._clibView='chapters';
+      box.innerHTML = list.map((c,i)=>'<button type="button" class="clib-ch" style="display:block;width:100%;text-align:left;margin:8px 0" onclick="AEH.clibOpenChapter('+i+')">অধ্যায় '+(i+1)+': '+this.esc(c.t)+' →</button>').join('');
+      det.innerHTML = '';
+    }
   },
-  clibOpenChapter(i){ this._clibIndex = i; this.clibStopVideo(); this.clibRenderChapters(); },
+  clibOpenChapter(i){ this._clibIndex = i; this._clibView='chapter'; this.clibStopVideo(); this.clibRenderChapters(); const d=document.getElementById('chapterLibrary'); if(d&&d.scrollIntoView) d.scrollIntoView({block:'start'}); },
+  clibBackToChapters(){ this._clibView='chapters'; this.clibStopVideo(); this.clibRenderChapters(); },
   clibCurrent(){
     const list = this.clibChapters(this._clibCls, this._clibSubject);
     return list[this._clibIndex||0] || null;
@@ -8854,7 +8889,7 @@ const AEH = {
   },
   clibOpenSearchResult(cls, subject, i){
     cls = this.lockedStudentClass() || cls;
-    this._clibCls = cls; this._cls3d = cls; this._clibSubject = subject; this._clibIndex = i;
+    this._clibCls = cls; this._cls3d = cls; this._clibSubject = subject; this._clibIndex = i; this._clibView='chapter';
     this.set3dClass(cls);
     this.clibStopVideo(); this.renderChapterLibrary();
     const det = document.getElementById('clibDetail');
@@ -8867,7 +8902,8 @@ const AEH = {
     const checks = [
       [/heart|cardiac|circulation|blood vessel|হৃদ/, 'heart'],
       [/neuron|neurone|nerve|nervous|reflex|synapse|স্নায়ু/, 'neuron'],
-      [/nephron|kidney|excretion|urinary|বৃক্ক|রেচন/, 'nephron'],
+      [/kidney|বৃক্ক/, 'kidney'],
+      [/nephron|excretion|urinary|রেচন/, 'nephron'],
       [/eye|vision|retina|চোখ/, 'eye'],
       [/brain|hormone|endocrine|coordination|মস্তিষ্ক|হরমোন/, 'brain'],
       [/digest|alimentary|nutrition|human food|পরিপাক|খাদ্য/, 'digestive'],
@@ -8932,6 +8968,15 @@ const AEH = {
     const C=(cx,cy,r,fill,stroke)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'#0B2545')+'" stroke-width="2.5"/>';
     const E=(cx,cy,rx,ry,fill,stroke)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+(fill||'none')+'" stroke="'+(stroke||'#0B2545')+'" stroke-width="2.5"/>';
     return {
+    kidney:{title:'Human Kidney (internal structure)',bn:'মানুষের বৃক্ক',steps:['Draw a bean shape with a dent (hilum) on the inner side.','Show the outer cortex and inner medulla with pyramid shapes.','Draw the pelvis in the middle joining the ureter going down.','Draw renal artery (in, red) and renal vein (out, blue) at the hilum.','Label cortex, medulla, pelvis, ureter, renal artery and renal vein with straight lines.'],
+      svg:'<path d="M300 55 C205 55 150 135 150 205 C150 285 215 345 300 345 C350 345 385 315 392 268 C396 238 382 222 360 205 C382 188 396 172 392 142 C385 92 350 55 300 55 Z" fill="#FDECEA" stroke="#0B2545" stroke-width="3"/>' +
+      '<path d="M300 88 C228 88 184 142 184 205 C184 272 232 312 300 312 C332 312 356 292 362 262 C340 248 330 228 330 205 C330 182 340 162 362 148 C356 116 332 88 300 88 Z" fill="#FFF3E0" stroke="#C0392B" stroke-width="2.5"/>' +
+      '<path d="M300 150 L252 205 L300 260 L348 205 Z" fill="#FDE68A" stroke="#0B2545" stroke-width="2.5"/>' +
+      '<path d="M348 205 L430 205 L430 345" fill="none" stroke="#B7791F" stroke-width="11"/>' +
+      '<path d="M360 178 L455 150" stroke="#C0392B" stroke-width="10"/><path d="M360 232 L455 262" stroke="#2F6FE4" stroke-width="10"/>' +
+      T(150,105,'Cortex (বহিঃস্তর)','end')+L(158,110,205,125)+T(150,300,'Medulla (অন্তঃস্তর)','end')+L(158,295,220,278)+
+      T(300,210,'Pelvis')+T(520,145,'Renal artery','start')+L(512,150,455,152)+T(520,268,'Renal vein','start')+L(512,262,455,262)+
+      T(470,330,'Ureter (মূত্রনালী)','start')+L(462,325,438,320)+T(470,205,'Hilum','start')+L(462,205,395,205)},
     heart:{title:'Human Heart (longitudinal section)',bn:'মানুষের হৃদপিণ্ড',steps:['Draw a big cone shape, pointed slightly to the left at the bottom.','Draw the aorta as an arch at the top and the vena cava and pulmonary artery beside it.','Divide the inside into four chambers with a thick middle wall (septum).','Show valves between the upper and lower chambers.','Use blue arrows for deoxygenated blood (right side) and red arrows for oxygenated blood (left side).','Label every part with straight lines outside the diagram.'],
       svg:'<path d="M250 92 C215 130 205 205 240 285 C258 325 300 355 330 345 C375 330 420 255 418 180 C417 128 392 96 350 88 L350 60 L300 60 L300 88 Z" fill="#FDECEA" stroke="#0B2545" stroke-width="3"/>'+
       '<path d="M300 60 C300 30 360 25 385 52 C400 68 398 92 385 105" fill="none" stroke="#C0392B" stroke-width="13"/>'+
