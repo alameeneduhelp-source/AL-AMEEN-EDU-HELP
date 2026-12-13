@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v76</title>
+<title>AL AMEEN EDU HELP — v77</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1029,8 +1029,8 @@ body.printing .install-bar{display:none!important}
 .study-material-btn{box-shadow:0 8px 22px rgba(201,162,39,.45)}
 #learn3d,#chapterLibrary,#onlineExams{scroll-margin-top:96px}
 </style>
-<style id="v76design">
-/* ===== v76: outside = old simple design; inside = professional Classplus-style panel. CSS only, no function/data change. ===== */
+<style id="v77design">
+/* ===== v77: outside = old simple design; inside = professional Classplus-style panel. CSS only, no function/data change. ===== */
 body{background:#F4F6F9;font-family:'Segoe UI',system-ui,Arial,'Noto Sans Bengali',sans-serif}
 /* --- PUBLIC / OUTSIDE: simple, minimal --- */
 #view-site .hero-3d,#view-site #marqueeBand{display:none!important}
@@ -1181,7 +1181,7 @@ body{background:#F4F6F9;font-family:'Segoe UI',system-ui,Arial,'Noto Sans Bengal
     <div class="card director">
       <div class="photo" id="dirPhoto">👤</div>
       <div>
-        <h3 id="dirName">Mahamudul Hasan Shaik</h3>
+        <h3 id="dirName">Mahamudul Hasan Asif</h3>
         <div class="badge blue" id="dirDesg">Founder &amp; Director</div>
         <p id="dirMsg" style="margin-top:10px;color:var(--muted)">Welcome to AL AMEEN EDU HELP. Since 2019 we have worked to give every student access to structured, caring and modern education.</p>
       </div>
@@ -1319,7 +1319,7 @@ body{background:#F4F6F9;font-family:'Segoe UI',system-ui,Arial,'Noto Sans Bengal
   </div>
 
   <footer class="site-footer">
-    <div id="footInfo">AL AMEEN EDU HELP · ESTD-2019 · Founder &amp; Director: Mahamudul Hasan Shaik</div>
+    <div id="footInfo">AL AMEEN EDU HELP · ESTD-2019 · Founder &amp; Director: Mahamudul Hasan Asif</div>
     <div style="margin-top:6px;opacity:.8">© <span id="footYear"></span> AL AMEEN EDU HELP. All rights reserved.</div>
   </footer>
 </div>
@@ -6250,7 +6250,7 @@ const AEH = {
     // (Director Message section); the signature image is the Principal
     // Signature upload. With no image uploaded, a signature line is shown
     // instead so the footer is never empty.
-    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
+    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Asif';
     const signImg = '<span class="idc-signwrap">'+(st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '<span class="idc-signline" aria-hidden="true"></span>')+'<span class="idc-signcap">Director Sign</span></span>';
     const fText = (c.footerText||'').trim() ? '<span class="idc-ftext idc-fbox fb-'+c.footerBox+'">'+this.esc(c.footerText)+'</span>' : '';
     const foot = '<div class="idc-f">'+fText+'<div class="idc-dir"><div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director Name</div></div>'+signImg+'</div></div>';
@@ -6387,7 +6387,7 @@ const AEH = {
       : '';
     const addr = [s.village||s.parentAddress, s.district, s.state].filter(Boolean).join(', ');
     const drow = (label, val, cls)=>'<div class="fc-drow"><label>'+label+'</label><span class="fc-colon">:</span><span class="fc-val'+(cls?' '+cls:'')+'">'+this.esc(val||'')+'</span></div>';
-    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
+    const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Asif';
     const instAddrRaw = String(st.address||'Khasmallik Jogibattala, Baruipur');
     const stuPhoto = (s.photo && this.safeSrc(s.photo))
       ? '<img class="fc-stuphoto" src="'+this.safeSrc(s.photo)+'" alt="Student photo">'
@@ -9908,7 +9908,7 @@ const AEH = {
         primaryColor:'#0B2545', secondaryColor:'#C9A227', logo:'', signature:'', paymentQR:'', youtubePrivacyMode:true,
         heroHeading:'Quality education, guided with care',
         heroDesc:'Admissions, attendance, fees, notices and student records — all managed in one place for AL AMEEN EDU HELP students, staff and parents.',
-        dirName:'Mahamudul Hasan Shaik', dirDesg:'Founder & Director',
+        dirName:'Mahamudul Hasan Asif', dirDesg:'Founder & Director',
         dirMsg:'Welcome to AL AMEEN EDU HELP. Since 2019 we have worked to give every student access to structured, caring and modern education.'
       },
       students:[
