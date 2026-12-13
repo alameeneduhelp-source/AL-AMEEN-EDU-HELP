@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v72 (Study Center)</title>
+<title>AL AMEEN EDU HELP — v73 (Study Center)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -4597,7 +4597,7 @@ const AEH = {
     const ex=this._chExam;
     const data=this.chapterQuestions(st.cls,st.subject,st.index,c);
     if(!ex || ex.key!==key){
-      return '<p class="muted-s" style="margin-top:0">এই অধ্যায়ের <b>'+data.qs.length+'টি প্রশ্নের</b> MCQ exam — MCQ, শূন্যস্থান আর সত্য/মিথ্যা মিক্সড। প্রশ্ন ও option এলোমেলো (shuffled) আসবে, সময় <b>'+data.qs.length+' মিনিট</b>, Submit করলেই score, সময়, teacher analysis আর leaderboard-এ তোমার rank দেখাবে।'+(data.practice?' <b>(Practice set)</b>':'')+'</p>' +
+      return '<h4 style="margin:0 0 6px">✍️ Practice Area / অনুশীলনের জায়গা</h4><p class="muted-s" style="margin-top:0">এই অধ্যায়ের <b>'+data.qs.length+'টি প্রশ্নের</b> MCQ exam — MCQ, শূন্যস্থান আর সত্য/মিথ্যা মিক্সড। প্রশ্ন ও option এলোমেলো (shuffled) আসবে, সময় <b>'+data.qs.length+' মিনিট</b>, Submit করলেই score, সময়, teacher analysis আর leaderboard-এ তোমার rank দেখাবে।'+(data.practice?' <b>(Practice set)</b>':'')+'</p>' +
         '<button type="button" class="btn gold" onclick="AEH.chapterExamStart()">▶ MCQ Exam শুরু করো ('+data.qs.length+' প্রশ্ন)</button>' +
         this.chapterLeaderboardHtml({cls:st.cls,subject:st.subject,index:st.index},'এই অধ্যায়ের Leaderboard');
     }
@@ -4612,10 +4612,11 @@ const AEH = {
     }
     const pct=Math.round(ex.score*100/ex.qs.length);
     return '<div class="card" style="margin:8px 0;text-align:center"><div style="font-size:30px;font-weight:800">'+ex.score+' / '+ex.qs.length+'</div>' +
-      '<div class="muted-s">Score '+pct+'% · '+(pct>=80?'খুব ভালো! 🌟':pct>=50?'ভালো, ভুলগুলো দেখে নাও।':'আরেকবার পড়ে আবার exam দাও।')+'</div>' +
+      '<div class="muted-s">Score '+pct+'% · সময় লেগেছে '+Math.floor((ex.timeTakenSec||0)/60)+'m '+String((ex.timeTakenSec||0)%60).padStart(2,'0')+'s · Exam দিয়েছ: '+this.esc(new Date(ex.submittedAt).toLocaleString('en-IN'))+'<br>' +(pct>=80?'খুব ভালো! 🌟':pct>=50?'ভালো, ভুলগুলো দেখে নাও।':'আরেকবার পড়ে আবার exam দাও।')+'</div>' +
       '<button type="button" class="btn gold" style="margin-top:10px" onclick="AEH.chapterExamStart()">↻ আবার exam দাও</button></div>' +
       this.chapterExamAnalysisHtml(ex, st, c) +
       this.chapterLeaderboardHtml({cls:st.cls,subject:st.subject,index:st.index},'এই অধ্যায়ের Leaderboard') +
+      '<h4 style="margin:18px 0 6px">🗣️ Discussion / উত্তর আলোচনা — প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা</h4>' +
       ex.qs.map((q,i)=>{
         const mine=ex.answers[i]; const ok=mine===q.ans;
         return '<div class="card" style="margin:8px 0;border-left:5px solid '+(ok?'#137333':'#B3261E')+'"><b>'+(ok?'✅':'❌')+' প্রশ্ন '+(i+1)+'. '+this.esc(q.q)+'</b>' +
@@ -4705,7 +4706,7 @@ const AEH = {
       const notes = c.n||[];
       const topicsHtml = (Array.isArray(c.topics)&&c.topics.length)
         ? '<div class="card" style="margin:0 0 12px;background:#EEF4FF"><b>📌 এই অধ্যায়ে যা যা আছে (Syllabus coverage):</b><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">'+c.topics.map(t=>'<span class="badge blue">'+this.esc(t)+'</span>').join('')+'</div></div>' : '';
-      body = '<div style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" onclick="AEH.stuDownloadChapterPdf('+st.index+')">⬇ Download PDF / PDF ডাউনলোড করো</button></div>' + topicsHtml +
+      body = '<div style="margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" onclick="AEH.stuDownloadChapterPdf('+st.index+')">⬇ Chapter Note PDF (20–30 পাতা) ডাউনলোড করো</button></div>' + topicsHtml +
         '<h4 style="margin:0 0 4px">📝 Study Note — মূল ধারণা</h4><ol class="clib-notes" style="padding-left:22px">'+notes.slice(0,5).map(n=>'<li style="margin:6px 0">'+this.esc(n)+'</li>').join('')+'</ol>' +
         (notes.length>5 ? '<h4 style="margin:16px 0 4px">📚 বিস্তারিত Note — পুরো Syllabus, Formula, Example ও Exam Point</h4><ol class="clib-notes" start="6" style="padding-left:22px">'+notes.slice(5).map(n=>'<li style="margin:6px 0">'+this.esc(n)+'</li>').join('')+'</ol>' : '') +
         '<div class="card" style="margin:14px 0;background:#FFFBEB"><b>✍️ পড়া শেষে:</b> ❓ Question-Answer Discuss-এ বড় প্রশ্ন আলোচনা করো, তারপর 📝 MCQ Exam দিয়ে leaderboard-এ rank দেখো।</div>' +
@@ -4784,7 +4785,7 @@ const AEH = {
       detail = '<div class="clib-detail"><h3 style="margin:0 0 6px">অধ্যায় '+(st.index+1)+': '+this.esc(c.t)+'</h3>' +
         '<span class="badge blue">WBBSE · Class '+this.esc(st.cls)+'</span> <span class="badge gold">'+this.esc(st.subject)+'</span>' +
         '<div style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap">' +
-          '<button type="button" class="btn gold" onclick="AEH.stuDownloadChapterPdf('+st.index+')">⬇ Download PDF / PDF ডাউনলোড করো</button>' +
+          '<button type="button" class="btn gold" onclick="AEH.stuDownloadChapterPdf('+st.index+')">⬇ Chapter Note PDF (20–30 পাতা) ডাউনলোড করো</button>' +
           '<button type="button" class="btn outline" onclick="AEH.showStudentView(\'videolib\')">🎬 Video Class দেখো</button></div>' +
         '<h4 style="margin:14px 0 4px">📝 Chapter Notes / অধ্যায়ের নোট</h4>' +
         '<ul class="clib-notes">'+(c.n||[]).map(n=>'<li>'+this.esc(n)+'</li>').join('')+'</ul>' +
@@ -4800,28 +4801,60 @@ const AEH = {
     const keys = this.clibDiagramsFor(c, st.subject).filter(k=>lib[k]);
     const diagrams = keys.map(k=>{
       const d = lib[k];
-      return '<h2>Diagram: '+this.esc(d.title)+(d.bn?' ('+this.esc(d.bn)+')':'')+'</h2>' +
+      return '<section class="page"><h2>Diagram: '+this.esc(d.title)+(d.bn?' ('+this.esc(d.bn)+')':'')+'</h2>' +
         '<svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img">'+d.svg+'</svg>' +
-        '<h3>How to draw / কীভাবে আঁকবে:</h3><ol>'+d.steps.map(x=>'<li>'+this.esc(x)+'</li>').join('')+'</ol>';
+        '<h3>How to draw / কীভাবে আঁকবে:</h3><ol>'+d.steps.map(x=>'<li>'+this.esc(x)+'</li>').join('')+'</ol>' +
+        '<p class="tip">Exam tip: diagram বড়, পরিষ্কার করে এঁকে প্রতিটি অংশের পাশে নাম লিখবে।</p></section>';
     }).join('');
+    const notes = (c.n||[]).slice();
+    const topics = (Array.isArray(c.topics)&&c.topics.length)?c.topics:[c.t];
+    let qs=[]; try{ qs=this.chapterQuestions(st.cls, st.subject, index, c).qs||[]; }catch(e){}
+    const mcq=qs.filter(q=>q.type==='mcq'), fill=qs.filter(q=>q.type==='fill'), tf=qs.filter(q=>q.type==='tf');
+    const qHtml=(arr,showOpts)=>arr.map((q,i)=>'<div class="q"><b>'+(i+1)+'. '+this.esc(q.q)+'</b>'+(showOpts?'<div class="opts">'+q.options.map((o,j)=>'<span><b>'+'ABCD'[j]+'.</b> '+this.esc(o)+'</span>').join('')+'</div>':'')+'<p class="ans">উত্তর: <b>'+'ABCD'[q.ans]+'. '+this.esc(q.options[q.ans])+'</b>'+(q.expl?' — '+this.esc(q.expl):'')+'</p></div>').join('');
+    const model=(tp,n)=>{ const pts=notes.filter(x=>String(x).toLowerCase().includes(String(tp).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3)[0]||'~~~')).concat(notes).filter((v,i,a)=>a.indexOf(v)===i).slice(0,n);
+      return '<p class="ans"><b>Model points:</b></p><ul>'+pts.map(x=>'<li>'+this.esc(x)+'</li>').join('')+'</ul>'; };
+    const broad=(marks,count,per)=>topics.slice(0,count).map((tp,i)=>'<div class="q"><b>'+(i+1)+'. '+this.esc(tp)+' — '+(marks>=5?'বিস্তারিত আলোচনা করো।':'ব্যাখ্যা করো।')+' ('+marks+' marks)</b>'+model(tp,per)+'<p class="tip">লেখার কাঠামো: ভূমিকা → পয়েন্ট আকারে মূল উত্তর (example/diagram সহ) → উপসংহার। Keyword underline করবে।</p></div>').join('');
+    const saq=topics.map((tp,i)=>'<div class="q"><b>'+(i+1)+'. '+this.esc(tp)+' বলতে কী বোঝো? সংক্ষেপে লেখো। (SAQ)</b>'+model(tp,2)+'</div>').join('');
+    const oneMark=tf.concat(fill.slice(0,6));
+    const detailNotes=notes.map((n,i)=>'<div class="note"><h3>'+(i+1)+'. '+this.esc(topics[i%topics.length])+'</h3><p>'+this.esc(n)+'</p><p class="tip">মনে রাখো: এই পয়েন্ট থেকে MCQ, শূন্যস্থান ও SAQ আসতে পারে — keyword দাগিয়ে পড়ো, নিজের ভাষায় একবার লিখে দেখো।</p></div>').join('');
+    const revision=notes.map((n,i)=>'<li><b>'+(i+1)+'.</b> '+this.esc(n)+'</li>').join('');
     return '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">' +
-      '<title>Class '+this.esc(st.cls)+' '+this.esc(st.subject)+' — '+this.esc(c.t)+'</title>' +
-      '<style>body{font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#0B2545;max-width:820px;margin:24px auto;padding:0 18px;line-height:1.65}' +
-      'h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:22px 0 6px}h3{font-size:16px;margin:14px 0 4px}' +
-      '.meta{color:#5A6B82;margin-bottom:14px}ul,ol{padding-left:22px}li{margin-bottom:6px}' +
-      'svg{width:100%;height:auto;border:1px solid #E3E9F2;border-radius:12px;background:#FBFCFD}' +
-      '.dg-t{font-size:17px;font-weight:700;fill:#0B2545}.dg-s{font-size:14px;fill:#5A6B82}' +
-      '.foot{margin-top:26px;color:#5A6B82;font-size:13px;border-top:1px solid #E3E9F2;padding-top:10px}' +
-      '@media print{body{margin:0}.noprint{display:none}}</style></head><body>' +
-      '<div class="noprint" style="background:#FFF7D6;border:1px solid #C9A227;border-radius:12px;padding:12px 14px;margin-bottom:16px">' +
-      '<b>PDF বানাতে:</b> print window-তে <b>Save as PDF</b> বেছে নাও। Window না খুললে browser menu থেকে Print চাপো। ' +
-      '<button onclick="window.print()" style="padding:8px 14px;border-radius:8px;border:0;background:#0B2545;color:#fff;font-weight:700;cursor:pointer">Print / Save PDF</button></div>' +
-      '<h1>অধ্যায় '+(index+1)+': '+this.esc(c.t)+'</h1>' +
-      '<div class="meta">AL AMEEN EDU HELP · WBBSE · Class '+this.esc(st.cls)+' · '+this.esc(st.subject)+'</div>' +
-      '<h2>Chapter Notes / অধ্যায়ের নোট</h2><ul>'+(c.n||[]).map(n=>'<li>'+this.esc(n)+'</li>').join('')+'</ul>' +
+      '<title>Class '+this.esc(st.cls)+' '+this.esc(st.subject)+' — '+this.esc(c.t)+' | AL AMEEN EDU HELP</title>' +
+      '<style>@page{margin:16mm 14mm}body{font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#0B2545;max-width:820px;margin:0 auto;padding:0 18px;line-height:1.65}' +
+      'h1{font-size:28px;margin:8px 0}h2{font-size:21px;margin:0 0 10px;border-bottom:3px solid #C9A227;padding-bottom:6px}h3{font-size:16px;margin:14px 0 4px}' +
+      '.cover{background:#0B2545;color:#fff;border-radius:16px;padding:34px 26px;text-align:center}.cover .brand{font-size:15px;letter-spacing:.18em;color:#F5C542;font-weight:800}' +
+      '.cover h1{color:#fff}.cover p{margin:6px 0}.ad{background:#FFF7D6;border:2px solid #C9A227;border-radius:12px;padding:14px;margin:18px 0;text-align:center}' +
+      '.page{page-break-before:always;padding-top:8px}.q{border:1px solid #E3E9F2;border-radius:10px;padding:12px 14px;margin:10px 0;page-break-inside:avoid}' +
+      '.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.ans{color:#137333}.tip{background:#EEF4FF;border-radius:8px;padding:8px 10px}' +
+      '.note{border-left:4px solid #C9A227;padding:4px 12px;margin:12px 0}ul,ol{padding-left:22px}li{margin-bottom:6px}' +
+      'svg{width:100%;height:auto;border:1px solid #E3E9F2;border-radius:12px;background:#FBFCFD}.dg-t{font-size:17px;font-weight:700;fill:#0B2545}.dg-s{font-size:14px;fill:#5A6B82}' +
+      '.foot{margin-top:26px;color:#5A6B82;font-size:13px;border-top:1px solid #E3E9F2;padding-top:10px;text-align:center}' +
+      '@media print{.noprint{display:none}body{padding:0}}</style></head><body>' +
+      '<div class="noprint" style="background:#FFF7D6;border:1px solid #C9A227;border-radius:12px;padding:12px 14px;margin:16px 0">' +
+      '<b>PDF বানাতে:</b> print window-তে <b>Save as PDF</b> বেছে নাও। <button onclick="window.print()" style="padding:8px 14px;border-radius:8px;border:0;background:#0B2545;color:#fff;font-weight:700;cursor:pointer">Print / Save PDF</button></div>' +
+      '<div class="cover"><div class="brand">AL AMEEN EDU HELP</div><p>3D Interactive Learning · Modern Education System</p>' +
+      '<h1>অধ্যায় '+(index+1)+': '+this.esc(c.t)+'</h1><p>Class '+this.esc(st.cls)+' · '+this.esc(st.subject)+' · WBBSE</p>' +
+      '<p><b>Complete Chapter Note + Exam Questions with Answers</b></p><p>Baruipur, South 24 Parganas, West Bengal</p>' +
+      '<p>Founder &amp; Director: <b>Mahamudul Hasan Ashik (মহামুদুল হাসান আশিক)</b></p></div>' +
+      '<div class="ad"><b>📣 ADMISSION OPEN · ভর্তি চলছে</b><br>AL AMEEN EDU HELP — Video Class, Study Note, 3D Simulation, Question-Answer Discuss ও MCQ Exam এক জায়গায়।<br>App: alameeneduhelp-source.github.io/AL-AMEEN-EDU-HELP</div>' +
+      '<section class="page"><h2>সূচিপত্র / এই নোটে যা আছে</h2><ol><li>বিস্তারিত Chapter Note</li><li>Diagram ও আঁকার ধাপ</li><li>MCQ (উত্তরসহ)</li><li>শূন্যস্থান পূরণ</li><li>1-mark প্রশ্ন (সত্য/মিথ্যা সহ)</li><li>SAQ</li><li>2, 3, 4, 5 ও 10 marks-এর প্রশ্ন — model points সহ</li><li>Exam tips ও শেষ মুহূর্তের revision</li></ol>' +
+      '<h3>এই অধ্যায়ের topic</h3><ul>'+topics.map(t=>'<li>'+this.esc(t)+'</li>').join('')+'</ul></section>' +
+      '<section class="page"><h2>📚 বিস্তারিত Chapter Note</h2>'+detailNotes+'</section>' +
       diagrams +
-      '<div class="foot">Exam tip: diagram বড় করে, পরিষ্কার করে এঁকে পাশে নাম লিখবে। · AL AMEEN EDU HELP — student materials</div>' +
-      '<script>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},350);});<\/script>' +
+      '<section class="page"><h2>MCQ — Most Important (উত্তরসহ)</h2>'+qHtml(mcq,true)+'</section>' +
+      '<section class="page"><h2>শূন্যস্থান পূরণ করো (উত্তরসহ)</h2>'+qHtml(fill,true)+'</section>' +
+      '<section class="page"><h2>1-mark প্রশ্ন (উত্তরসহ)</h2>'+qHtml(oneMark,true)+'</section>' +
+      '<section class="page"><h2>SAQ — সংক্ষিপ্ত প্রশ্ন (model points সহ)</h2>'+saq+'</section>' +
+      '<section class="page"><h2>2 marks-এর প্রশ্ন</h2>'+broad(2,Math.min(6,topics.length),2)+'</section>' +
+      '<section class="page"><h2>3 marks-এর প্রশ্ন</h2>'+broad(3,Math.min(6,topics.length),3)+'</section>' +
+      '<section class="page"><h2>4 marks-এর প্রশ্ন</h2>'+broad(4,Math.min(5,topics.length),4)+'</section>' +
+      '<section class="page"><h2>5 marks-এর প্রশ্ন</h2>'+broad(5,Math.min(5,topics.length),5)+'</section>' +
+      '<section class="page"><h2>10 marks-এর বড় প্রশ্ন</h2>'+broad(10,Math.min(3,topics.length),8)+'</section>' +
+      '<section class="page"><h2>🎯 Exam Tips</h2><ul><li>MCQ-তে আগে keyword দাগাও, ভুল option বাদ দাও।</li><li>SAQ-তে সংজ্ঞা/কারণ + একটি example দাও।</li><li>বড় প্রশ্নে ভূমিকা → পয়েন্ট → example/diagram → উপসংহার।</li><li>Diagram পরিষ্কার করে এঁকে label দাও।</li><li>সময় ভাগ করে লেখো, শেষে ৫ মিনিট revision-এর জন্য রাখো।</li></ul>' +
+      '<h2>শেষ মুহূর্তের Revision</h2><ul>'+revision+'</ul></section>' +
+      '<div class="ad"><b>📣 ADMISSION OPEN · ভর্তি চলছে</b><br>AL AMEEN EDU HELP, Baruipur — 3D Interactive Learning<br>Founder &amp; Director: Mahamudul Hasan Ashik</div>' +
+      '<div class="foot">AL AMEEN EDU HELP · Class '+this.esc(st.cls)+' '+this.esc(st.subject)+' · অধ্যায় '+(index+1)+': '+this.esc(c.t)+'</div>' +
+      '<script>window.addEventListener("load",function(){setTimeout(function(){try{window.print();}catch(e){}},350);});<\\/script>' +
       '</body></html>';
   },
   stuDownloadChapterPdf(index){
