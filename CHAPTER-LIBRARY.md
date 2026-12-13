@@ -377,8 +377,14 @@ the feature works offline inside the single `index.html`.
   - Class IX Bengali chapter 10 — https://youtu.be/pfYy2-YcqRg (public, embedded)
   - Class IX Bengali chapter 11 — https://youtu.be/-nTsd1nwv4k (public, embedded)
   - Class IX Bengali chapter 12 — https://youtu.be/YCMZO1AVThI (public, embedded)
-  Class IX Bengali chapters 1–12 are embedded; chapter 13 remains.
-  That is 95 embedded chapter videos in total.
+  - Class IX Bengali chapter 13, **Supplementary Reader: How to Answer** —
+    https://youtu.be/vfSJzO5shYU (public, embedded)
+  Class IX Bengali is now complete: all 13 chapters have embedded videos.
+  - Class IX English chapter 1, **Nouns: Kinds, Number and Gender** — https://youtu.be/d0PwAtbCD94 (public, embedded)
+  - Class IX English chapter 2, **Pronouns and Adjectives** — https://youtu.be/TFnDMEsapNs (public, embedded)
+  - Class IX English chapter 3, **Tense and Verb Forms** — https://youtu.be/TGVZwFp8t0E (public, embedded)
+  Class IX English chapters 1–3 are embedded; chapters 4–13 remain.
+  That is 99 embedded chapter videos in total.
   Chapter videos are published public on YouTube and embedded inside the
   app; only one sample video plus its 3D interactive note shows outside
   the app. As more chapter videos are made, upload public, add their
