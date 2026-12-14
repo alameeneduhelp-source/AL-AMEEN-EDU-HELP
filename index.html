@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v101 (AI QR Scanner)</title>
+<title>AL AMEEN EDU HELP — v102 (Mobile Bug Fix)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1104,7 +1104,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
 @media(max-width:640px){.map-hero-text b{font-size:19px}.map-hero-arrow{padding:8px 10px;font-size:13px}#studQuickTiles{grid-template-columns:repeat(3,1fr)!important}}
 </style>
 
-<link rel=stylesheet href=app-v82.css><link rel=stylesheet href=app-v83.css><link rel=stylesheet href=app-v84.css><link rel=stylesheet href=app-v85.css><link rel=stylesheet href=app-v86.css><link rel=stylesheet href=app-v87.css><link rel=stylesheet href=app-v88.css><link rel=stylesheet href=app-v89.css><link rel=stylesheet href=app-v90.css><link rel=stylesheet href=app-v91.css><link rel=stylesheet href=app-v92.css><link rel=stylesheet href=app-v93.css><link rel=stylesheet href=app-v94.css><link rel=stylesheet href=app-v95.css><link rel=stylesheet href=app-v96.css><link rel=stylesheet href=app-v97.css><link rel=stylesheet href=app-v98.css><link rel=stylesheet href=app-v99.css><link rel=stylesheet href=app-v100.css><link rel=stylesheet href=app-v101.css></head>
+<link rel=stylesheet href=app-v82.css><link rel=stylesheet href=app-v83.css><link rel=stylesheet href=app-v84.css><link rel=stylesheet href=app-v85.css><link rel=stylesheet href=app-v86.css><link rel=stylesheet href=app-v87.css><link rel=stylesheet href=app-v88.css><link rel=stylesheet href=app-v89.css><link rel=stylesheet href=app-v90.css><link rel=stylesheet href=app-v91.css><link rel=stylesheet href=app-v92.css><link rel=stylesheet href=app-v93.css><link rel=stylesheet href=app-v94.css><link rel=stylesheet href=app-v95.css><link rel=stylesheet href=app-v96.css><link rel=stylesheet href=app-v97.css><link rel=stylesheet href=app-v98.css><link rel=stylesheet href=app-v99.css><link rel=stylesheet href=app-v100.css></head>
 <body>
 <div class="toast-wrap" id="toastWrap"></div>
 <nav id="appBottomNav" aria-label="App navigation">
@@ -3570,7 +3570,7 @@ const AEH = {
     const e2 = this.db.exams.find(x=>x.id===attempt.examId);
     return e2 ? this.buildSnap(e2) : {examId:attempt.examId, name:'(removed exam)', subject:'', board:'', cls:'', language:'English', duration:0, passingMarks:0, negativeMarking:false, negativeMarks:0, showAnswers:false, questions:[]};
   },
-  snapTotal(snap){ return snap.questions.reduce((s,q)=>s+Number(q.marks||0),0); },
+  snapTotal(snap){ return ((snap&&snap.questions)||[]).reduce((s,q)=>s+Number(q.marks||0),0); },
   deadlineMs(a){ const t = a.deadlineAt ? new Date(a.deadlineAt).getTime() : NaN; return isNaN(t) ? null : t; },
 
   finalizeAttempt(attempt, auto, atISO){
@@ -3847,7 +3847,7 @@ const AEH = {
   },
   topicStats(snap, answers){
     const out = {};
-    snap.questions.forEach(q=>{ const t = q.topic || 'Untagged'; const o = out[t] = out[t] || {topic:t, total:0, correct:0, wrong:0, unanswered:0};
+    ((snap&&snap.questions)||[]).forEach(q=>{ const t = q.topic || 'Untagged'; const o = out[t] = out[t] || {topic:t, total:0, correct:0, wrong:0, unanswered:0};
       const a = answers[q.id]; o.total++; if(!a) o.unanswered++; else if(a===q.correct) o.correct++; else o.wrong++; });
     return Object.values(out).map(o=>Object.assign(o, {pct: o.total? Math.round(o.correct/o.total*100) : 0}));
   },
@@ -3862,7 +3862,7 @@ const AEH = {
     hero.className = 'exam-result-hero '+(attempt.passed?'pass':'fail');
     hero.innerHTML = '<div style="font-size:30px;font-weight:800">'+attempt.score+' / '+attempt.totalMarks+'</div><div>'+attempt.percentage+'% · Grade '+this.examGrade(attempt.percentage)+' · '+(attempt.passed?'PASS':'FAIL')+'</div>';
     const taken = attempt.timeTakenSec!=null ? attempt.timeTakenSec : (new Date(attempt.submittedAt)-new Date(attempt.startedAt))/1000;
-    const nq = snap.questions.length || ((attempt.correct||0)+(attempt.incorrect||0)+(attempt.unanswered||0));
+    const nq = ((snap&&snap.questions)||[]).length || ((attempt.correct||0)+(attempt.incorrect||0)+(attempt.unanswered||0));
     const pc = n=> nq ? (Math.round(n/nq*1000)/10)+'%' : '-';
     let rankTxt = '-';
     if(this.db.settings.leaderboard.enabled){
@@ -3881,7 +3881,7 @@ const AEH = {
     ];
     document.getElementById('resultDetails').innerHTML = rows.map(r=>'<div class="row"><span>'+this.esc(r[0])+'</span><span>'+this.esc(r[1])+'</span></div>').join('');
     // topic-wise performance (factual; based only on this attempt's answers)
-    const topics = snap.questions.length ? this.topicStats(snap, attempt.answers) : [];
+    const topics = ((snap&&snap.questions)||[]).length ? this.topicStats(snap, attempt.answers) : [];
     let th = '';
     if(topics.length){
       th = '<h4 style="margin:14px 0 6px">Topic-wise performance</h4>'+topics.map(t=>'<div style="font-size:13px;padding:5px 0;border-bottom:1px solid #EDF0F5"><div style="display:flex;justify-content:space-between"><span>'+this.esc(t.topic)+'</span><span>'+t.correct+'/'+t.total+' correct ('+t.pct+'%)</span></div><div class="progress-bar" style="margin-top:4px"><div class="fill" style="width:'+t.pct+'%"></div></div></div>').join('');
@@ -6730,7 +6730,7 @@ const AEH = {
         if(!cw || !sw) return;
         if(sw<=cw){ w.style.width=sw+'px'; w.style.margin='0 auto'; return; }
         const sc = cw/sw;
-        w.style.width = sw+'px'; w.style.margin='0 auto';
+        w.style.width = cw+'px'; w.style.margin='0 auto';
         card.style.transform = 'scale('+sc+')'; card.style.transformOrigin = 'top left';
         w.style.height = (sh*sc)+'px';
       });
@@ -10413,8 +10413,9 @@ const AEH = {
     document.getElementById('loginStepForm').style.display='none';
   },
   showView(id){
-    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>{ v.classList.remove('active'); v.style.display='none'; });
     const el=document.getElementById(id); if(el){ el.classList.add('active'); el.style.display='block'; }
+    try{ window.scrollTo(0,0); }catch(e){}
     this.safe('bottomNav', ()=>this.updateBottomNav());
   },
   /* v28: bottom navigation bar on phones */
@@ -11166,5 +11167,115 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
   else start();
 })();
 </script>
-<script src=app-v83.js defer></script><script src=app-v84.js defer></script><script src=app-v85.js defer></script><script src=app-v86.js defer></script><script src=app-v87.js defer></script><script src=app-v88.js defer></script><script src=app-v89.js defer></script><script src=app-v90.js defer></script><script src=app-v91.js defer></script><script src=app-v92.js defer></script><script src=app-v93.js defer></script><script src=app-v94.js defer></script><script src=app-v95.js defer></script><script src=app-v96.js defer></script><script src=app-v97.js defer></script><script src=app-v98.js defer></script><script src=app-v99.js defer></script><script src=app-v100.js defer></script><script src=app-v101.js defer></script></body>
+<script src=app-v83.js defer></script><script src=app-v84.js defer></script><script src=app-v85.js defer></script><script src=app-v86.js defer></script><script src=app-v87.js defer></script><script src=app-v88.js defer></script><script src=app-v89.js defer></script><script src=app-v90.js defer></script><script src=app-v91.js defer></script><script src=app-v92.js defer></script><script src=app-v93.js defer></script><script src=app-v94.js defer></script><script src=app-v95.js defer></script><script src=app-v96.js defer></script><script src=app-v97.js defer></script><script src=app-v98.js defer></script><script src=app-v99.js defer></script><script src=app-v100.js defer></script>
+<style id="v102-front-clean">
+  /* AL 2026-12-14: front/login page extra sections removed completely.
+     Keep only header (logo/name/tagline) + Login + Register button. */
+  #marqueeBand,#admissionBanner,#announceBand,#statBar,#about,#programs,
+  #sampleClass,#learn3d,#chapterLibrary,#onlineExams,#campus,#gallery,
+  #apply,#contact,.hero-3d,#heroBadge,#heroHeading,#heroDesc,#heroBtn2,
+  #view-site footer,.site-nav,#installBar{display:none!important}
+  #headerLoginBtn{display:inline-flex!important}
+  #register{display:none!important}
+  body.show-register #register{display:block!important}
+  #home.hero{min-height:38vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .fc-table td,.fc-table th{padding:.65mm 1.2mm!important;line-height:1.2!important;font-size:8px}
+  .fc-panel{padding:1.8mm 2.6mm 1.4mm!important}
+</style>
+<style id="v102-mobile-fix">
+@media (max-width:640px){
+  html,body{overflow-x:clip!important;max-width:100vw}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  img,video,canvas,iframe,svg{max-width:100%!important}
+  img{height:auto}
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .card,.panel,.modal-box,.tile{box-shadow:0 2px 10px rgba(0,0,0,.12)!important}
+  [class*="float"],[class*="pulse"],[class*="marquee"]{animation-duration:0s!important}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important}
+  .grid.c3,.grid.c4{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))!important}
+  .tablewrap,.table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
+  table{max-width:100%}
+  td,th{word-break:break-word}
+  .modal-box,.modal-content,[class*="modal"] .box{max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 24px);overflow-y:auto}
+  input,select,textarea{font-size:16px!important;max-width:100%}
+  button,.btn{min-height:40px}
+  h1{font-size:clamp(22px,7vw,34px)!important}
+  h2{font-size:clamp(18px,5.5vw,26px)!important}
+  .fc-fit{max-width:100%;overflow:hidden}
+  pre,code{white-space:pre-wrap;word-break:break-word}
+  .row,.flex,.toolbar,.actions{flex-wrap:wrap!important}
+}
+</style>
+<script id="v102-mobile-fix-js">
+(function(){
+  // Guard: saveGallerySet must not throw when gallery fields are absent
+  // (settings re-render / theme switch race on mobile).
+  function guard(){
+    try{
+      var A = null; try{ A = eval('AEH'); }catch(e){} if(!A || A.__v102) return; A.__v102 = true;
+      if(typeof A.saveGallerySet === 'function'){
+        var origSave = A.saveGallerySet.bind(A);
+        A.saveGallerySet = function(ev, kind){
+          try{ return origSave(ev, kind); }
+          catch(e){ try{ if(ev && ev.preventDefault) ev.preventDefault(); }catch(_){} return false; }
+        };
+      }
+      // Fees card must fit full screen width, never clipped
+      if(typeof A.fitFeesCards === 'function'){
+        A.fitFeesCards = function(){
+          try{
+            if(document.body.classList.contains('printing')) return;
+            document.querySelectorAll('.fc-fit').forEach(function(w){
+              var card = w.querySelector('.fc-card'); if(!card) return;
+              card.style.transform=''; card.style.zoom=''; w.style.height=''; w.style.width='';
+              var sw = card.offsetWidth, sh = card.offsetHeight; if(!sw) return;
+              var avail = Math.min(window.innerWidth - 24, (w.parentElement ? w.parentElement.clientWidth : 0) || window.innerWidth - 24);
+              if(avail < window.innerWidth * 0.8) avail = window.innerWidth - 24;
+              var sc = Math.min(1, avail / sw);
+              w.style.width = (sw * sc) + 'px'; w.style.margin = '0 auto'; w.style.overflow = 'visible';
+              card.style.transform = 'none'; card.style.zoom = sc;
+              w.style.height = 'auto';
+            });
+          }catch(e){}
+        };
+        setTimeout(function(){ try{ A.fitFeesCards(); }catch(e){} }, 300);
+      }
+      ['closeModal','printNow','closeViewer','openPaper','showExamResult','finalizeAttempt'].forEach(function(fn){
+        if(typeof A[fn] === 'function' && !A[fn].__v102){
+          var orig = A[fn].bind(A);
+          A[fn] = function(){ try{ return orig.apply(null, arguments); }catch(e){
+            try{ document.querySelectorAll('.modal-bg.open,.modal.open').forEach(function(m){ m.classList.remove('open'); }); }catch(_){}
+            return false; } };
+          A[fn].__v102 = true;
+        }
+      });
+      // Register button reveals the self-registration form (not dumped on front page)
+      document.addEventListener('click', function(ev){
+        var t = ev.target.closest ? ev.target.closest('button,a') : null;
+        if(!t) return;
+        var oc = t.getAttribute && (t.getAttribute('onclick') || '');
+        if(oc.indexOf("scrollTo('register')") >= 0 || t.id === 'heroBtn1'){
+          document.body.classList.add('show-register');
+          setTimeout(function(){ var r=document.getElementById('register'); if(r) r.scrollIntoView({behavior:'smooth'}); }, 60);
+        }
+      }, true);
+      // Lazy-load images for smoother mobile scrolling
+      document.querySelectorAll('img:not([loading])').forEach(function(im){ im.loading='lazy'; im.decoding='async'; });
+      new MutationObserver(function(muts){
+        muts.forEach(function(m){ m.addedNodes.forEach(function(n){
+          if(n && n.querySelectorAll) n.querySelectorAll('img:not([loading])').forEach(function(im){ im.loading='lazy'; im.decoding='async'; });
+        });});
+      }).observe(document.body, {childList:true, subtree:true});
+      // Re-fit fees cards on rotate/resize so they never stay cut off
+      var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt=setTimeout(function(){
+        try{ if(A.fitFeesCards) A.fitFeesCards(); }catch(e){}
+      }, 180); });
+    }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guard);
+  else guard();
+  setTimeout(guard, 1500);
+})();
+</script>
+</body>
 </html>
