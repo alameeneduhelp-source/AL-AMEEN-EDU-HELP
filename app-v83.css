@@ -1,0 +1,93 @@
+/* AL AMEEN EDU HELP v83 — professional edtech overlay (CSS only, no function change) */
+:root{--v83-navy:#071a3d;--v83-blue:#155eef;--v83-gold:#f5b301;--v83-bg:#f4f7fc;--v83-line:#e3e9f2}
+body{background:var(--v83-bg)}
+.card{border:1px solid var(--v83-line);border-radius:16px;box-shadow:0 4px 18px rgba(7,26,61,.06)}
+.btn{border-radius:999px;min-height:44px}
+.side-link{border-radius:12px;margin:2px 8px}
+.side-link.active{background:linear-gradient(90deg,var(--v83-blue),#0b3b8f);color:#fff!important}
+/* Front dashboard: no big tiles, one compact box */
+#studQuickTiles,#stuFallbackDash,#admFallbackDash{display:none!important}
+#stu-dash>h2{margin:4px 0 10px;font-size:22px}
+#studDashCards{display:grid!important;grid-template-columns:repeat(6,1fr);gap:0;background:#fff;border:1px solid var(--v83-line);border-radius:16px;padding:6px;margin-bottom:12px;box-shadow:0 4px 18px rgba(7,26,61,.06)}
+#studDashCards .dash-card{box-shadow:none;border:0;border-right:1px solid var(--v83-line);border-radius:0;padding:8px 6px;text-align:center;background:transparent}
+#studDashCards .dash-card:last-child{border-right:0}
+#studDashCards .num{font-size:16px!important;font-weight:800;color:var(--v83-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#studDashCards .lbl{font-size:11px;color:#667085}
+#studAskHero,#studExamCards,#studRecentActivity{margin-bottom:12px}
+@media(max-width:700px){#studDashCards{grid-template-columns:repeat(3,1fr)}#studDashCards .dash-card:nth-child(3){border-right:0}}
+/* Study Center: subject choose at top, sticky, no extra scroll hunt */
+#stu-library h2{margin:4px 0 6px}
+#stu-library .v83-subject-bar{position:sticky;top:0;z-index:20;background:rgba(244,247,252,.96);backdrop-filter:blur(8px);padding:8px 0;border-bottom:1px solid var(--v83-line)}
+#stu-library .v83-subject-bar button{min-height:44px}
+#stu-library .clib-ch{border-radius:999px;min-height:44px}
+#stu-library iframe{border-radius:14px}
+/* Fees card: MONTH | DATE | SIGNATURE separate clear boxes, student view alignment */
+#studFeesCardWrap,#studProfileIdCard{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.fc-table{table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+.fc-table th.fc-th-month{width:34%!important}.fc-table th.fc-th-date{width:28%!important}.fc-table th.fc-th-sign{width:38%!important}
+.fc-table th,.fc-table td{border-right:.45mm solid #2B5AA6!important;border-bottom:.35mm solid #7FA3D9!important;vertical-align:middle!important;box-sizing:border-box}
+.fc-table th:last-child,.fc-table td:last-child{border-right:0!important}
+.fc-table td{height:5.2mm;padding:.6mm 1.4mm!important}
+.fc-table td.fc-date,.fc-table td.fc-sign{text-align:center}
+.fc-card{margin:0 auto}
+@media print{#studQuickTiles{display:none!important}.fc-card{margin:0}}
+
+/* v83 mobile one-screen fix: phone first, no sideways scroll, no tiny shrink.
+   View/download fills the phone width; print/PDF keeps original card size. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{min-height:100dvh}
+img,video,iframe,canvas,svg{max-width:100%}
+.container,.main,.content,.card{min-width:0;max-width:100%}
+input,select,textarea{font-size:16px}/* stops phone auto-zoom shrinking the page */
+.content{padding:14px}
+@media(max-width:700px){
+  .container{padding-left:12px;padding-right:12px}
+  .content{padding:10px}
+  .card{padding:14px}
+  .topbar{padding:10px 12px}
+  .grid.c2,.grid.c3,.grid.c4{grid-template-columns:1fr!important}
+  .vid-grid{grid-template-columns:1fr!important}
+  .fc-table,.idc table,#printArea table{display:table;overflow:visible}
+}
+/* Video: full phone width, true 16:9, never taller than screen */
+.clib-yt,.live-player,.video-embed{width:100%;max-width:100%;aspect-ratio:16/9;padding-top:0!important;padding-bottom:0!important;height:auto;max-height:calc(100dvh - 170px);margin-left:auto;margin-right:auto}
+.clib-yt iframe,.live-player iframe,.video-embed iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+#viewerBody video{width:100%!important;max-height:calc(100dvh - 170px)}
+/* Notes/materials: full width, one screen tall, scroll inside the note */
+#matSlot iframe,#stu-library iframe:not(.clib-yt iframe){width:100%!important;max-width:100%}
+#matSlot iframe{height:calc(100dvh - 220px)!important;min-height:320px}
+.clib-stage{width:100%;min-height:0;aspect-ratio:16/10;max-height:calc(100dvh - 220px)}
+.clib-stage canvas{width:100%!important;height:100%!important;object-fit:contain}
+#noteViewerOverlay{width:100dvw!important;height:100dvh!important;max-width:none!important}
+/* Modals/viewer/doc: one full phone screen, not a small box */
+.modal-bg{padding:8px}
+.modal{width:100%;max-width:min(720px,calc(100dvw - 16px))!important;max-height:calc(100dvh - 16px);overflow:auto;-webkit-overflow-scrolling:touch}
+#modalViewer .modal,#modalDoc .modal,#modalIdCard .modal{max-width:calc(100dvw - 16px)!important}
+#viewerBody iframe{width:100%!important;height:calc(100dvh - 180px)!important;min-height:300px}
+#docContent{max-width:100%;overflow-x:clip}
+@media(max-width:700px){
+  .modal{padding:14px 12px;border-radius:16px}
+  #modalDoc .modal{width:calc(100dvw - 16px)!important}
+  #docContent{padding:10px!important}
+}
+/* Fees/ID cards: JS scales card to EXACTLY the available width (up or down).
+   Old fit code left wrapper at natural width -> card cut off sideways. */
+#studFeesCardWrap,#studProfileIdCard,#studIdCardWrap{overflow:visible!important;width:100%;max-width:100%}
+.fc-fit{width:100%!important;height:auto!important;overflow:visible!important}
+#studIdCardWrap .idc-pair,#studProfileIdCard .idc-pair,#modalIdCard .idc-pair{width:100%!important;height:auto!important;transform:none!important;margin:0 auto!important}
+.v83-fit{position:relative;margin:0 auto;overflow:hidden;max-width:100%}
+.v83-fit>.fc-card,.v83-fit>.idc{transform-origin:top left;margin:0!important;zoom:1!important;flex:none}
+@media(max-width:900px){
+  /* Download preview sheet: one card per row, full width, not A4-shrunk */
+  #docContent .fc-page{width:100%!important;height:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:14px}
+  #docContent .fc-sheet,#docContent .id-sheet{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+}
+@media print{
+  .v83-fit{width:auto!important;height:auto!important;overflow:visible!important}
+  .v83-fit>.fc-card,.v83-fit>.idc{transform:none!important;zoom:1!important}
+  #docContent .fc-page{width:287mm!important;height:199mm!important;display:grid!important;grid-template-columns:142mm 142mm;grid-template-rows:98mm 98mm;gap:3mm}
+  .modal{max-width:none!important;max-height:none!important;overflow:visible!important}
+  #viewerBody iframe{height:auto!important}
+}
