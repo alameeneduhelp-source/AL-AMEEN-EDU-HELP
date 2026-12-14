@@ -1,0 +1,16 @@
+/* v96 colourful 3D sidebars: admin + student, distinct sections, not faded */
+#adminSidebar,#studentSidebar,.sidebar{background:linear-gradient(165deg,#071633 0%,#0b2a5e 42%,#123a7d 72%,#1b1f6e 100%)!important;color:#fff!important;box-shadow:10px 0 34px rgba(3,15,45,.45),inset -1px 0 0 rgba(255,255,255,.18)!important;perspective:900px}
+#adminSidebar .brand,#studentSidebar .brand{color:#fff!important;border-bottom:1px solid rgba(255,255,255,.22)!important;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+#adminSidebar .side-link,#studentSidebar .side-link,#adminSidebar .side-sublink,#studentSidebar .side-sublink{position:relative;color:#fff!important;font-weight:700!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:14px!important;margin:5px 10px!important;padding:11px 12px!important;transform:translateZ(0);transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+#adminSidebar .side-sublink,#studentSidebar .side-sublink{margin-left:22px!important;padding:9px 11px!important;font-size:12.5px!important}
+#adminSidebar .side-link:hover,#studentSidebar .side-link:hover,#adminSidebar .side-sublink:hover,#studentSidebar .side-sublink:hover{transform:translateX(5px) rotateY(-5deg) translateZ(8px);filter:brightness(1.14) saturate(1.15)}
+#adminSidebar .side-link.active,#studentSidebar .side-link.active,#adminSidebar .side-sublink.active,#studentSidebar .side-sublink.active{outline:2px solid #fff;outline-offset:1px;filter:brightness(1.18) saturate(1.25);transform:translateX(4px) translateZ(10px)}
+#adminSidebar .ic,#studentSidebar .ic{background:rgba(255,255,255,.24)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 2px 3px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.22),0 4px 8px rgba(0,0,0,.28);border-radius:10px!important}
+#adminSidebar .cnt,#studentSidebar .cnt,#adminSidebar .grp-cnt{background:#fff!important;color:#10265c!important;font-weight:900!important;box-shadow:0 3px 7px rgba(0,0,0,.3)}
+#adminSidebar .chev,#studentSidebar .chev{color:#fff!important}
+#adminSidebar .menu-label,#studentSidebar .menu-label{color:#ffe082!important;font-weight:900!important;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 5px rgba(0,0,0,.4)}
+/* JS assigns --a/--b per section; fallback vivid blue */
+#adminSidebar .side-link,#studentSidebar .side-link,#adminSidebar .side-sublink,#studentSidebar .side-sublink{background:linear-gradient(135deg,var(--a,#1565c0),var(--b,#283593))!important;box-shadow:0 7px 0 rgba(0,0,0,.28),0 13px 22px rgba(0,0,0,.34),inset 0 2px 2px rgba(255,255,255,.45),inset 0 -4px 7px rgba(0,0,0,.24)!important}
+#adminSidebar .side-link:active,#studentSidebar .side-link:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.3),0 7px 14px rgba(0,0,0,.3),inset 0 2px 5px rgba(0,0,0,.25)!important}
+@media(max-width:860px){#adminSidebar,#studentSidebar{width:min(86vw,292px)!important}}
+@media(prefers-reduced-motion:reduce){#adminSidebar .side-link,#studentSidebar .side-link{transition:none}}

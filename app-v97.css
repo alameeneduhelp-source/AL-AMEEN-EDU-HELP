@@ -1,0 +1,10 @@
+/* v97 QR ultimate robust scanner */
+.qr97-diag{font-size:12px;line-height:1.5;color:#334155;background:#F1F5F9;
+  border:1px solid #CBD5E1;border-radius:8px;padding:7px 9px;margin:6px 0;word-break:break-word}
+.qr97-fail{background:#FDECEA;color:#C0392B}
+.qr97-guide{position:absolute;inset:9% 12%;border:3px solid rgba(255,255,255,.9);
+  border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.28),inset 0 0 0 2px rgba(18,161,80,.85);
+  pointer-events:none}
+.qr97-manual-item{min-height:52px;font-size:15px;text-align:left;width:100%}
+#qrCamBox{max-width:520px!important}
+#qrVideo{min-height:220px;object-fit:cover}

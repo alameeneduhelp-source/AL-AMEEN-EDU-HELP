@@ -1,0 +1,21 @@
+/* v94 admin dashboard */
+#adm-dashboard #dashCards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+#adm-dashboard #dashCards .dash-card{min-height:118px;padding:16px!important;color:#fff!important;border:0!important;border-radius:16px!important}
+#adm-dashboard #dashCards .dash-card::before{display:none}
+#adm-dashboard #dashCards .g1{background:linear-gradient(135deg,#123b6d,#2f6fe4)!important}
+#adm-dashboard #dashCards .g2{background:linear-gradient(135deg,#5b2a86,#8b5cf6)!important}
+#adm-dashboard #dashCards .g3{background:linear-gradient(135deg,#087f5b,#20c997)!important}
+#adm-dashboard #dashCards .g4{background:linear-gradient(135deg,#c2255c,#f06595)!important}
+#adm-dashboard #dashCards .g5{background:linear-gradient(135deg,#0b7285,#22b8cf)!important}
+#adm-dashboard #dashCards .g6{background:linear-gradient(135deg,#1971c2,#4dabf7)!important}
+#adm-dashboard #dashCards .g7{background:linear-gradient(135deg,#e8590c,#ffa94d)!important}
+#adm-dashboard #dashCards .g8{background:linear-gradient(135deg,#2b8a3e,#69db7c)!important}
+#adm-dashboard #dashCards .g9{background:linear-gradient(135deg,#c92a2a,#ff8787)!important}
+#adm-dashboard #dashCards .ic{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:8px}
+#adm-dashboard #dashCards .num{color:#fff!important;font-weight:800}
+#adm-dashboard #dashCards .lbl{color:#fff!important;opacity:.92;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#adm-dashboard .fee-summary .dash-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#adm-dashboard .fee-summary .dash-card{background:#f6f8fc!important;min-height:86px;padding:14px!important;border:1px solid #e3e9f2!important}
+#adm-dashboard .fee-summary .dash-card .num{color:#123b6d!important;font-weight:800}
+#adm-dashboard .fee-summary .dash-card .lbl{color:#5b6b82!important;font-weight:700}
+@media(max-width:900px){#adm-dashboard #dashCards,#adm-dashboard .fee-summary .dash-cards{grid-template-columns:repeat(2,1fr)}}

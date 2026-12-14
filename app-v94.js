@@ -1,0 +1,1 @@
+(function(){function fix(){try{if(window.AEH&&AEH.db&&AEH.db.session&&AEH.db.session.role!=='student'&&document.getElementById('adm-dashboard'))AEH.renderDashboard();}catch(e){}}document.addEventListener('DOMContentLoaded',function(){setTimeout(fix,800)});window.AEH=window.AEH||{};AEH._v94=true;})();
