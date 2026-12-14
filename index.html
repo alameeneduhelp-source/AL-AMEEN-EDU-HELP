@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v116 (Bengali Medium Exam)</title>
+<title>AL AMEEN EDU HELP — v117 (ID Card Designer)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -573,6 +573,36 @@ footer.site-footer #footInfo{letter-spacing:.06em}
 .idc-signcap{font-size:5.5px;line-height:1;letter-spacing:.06em;text-transform:uppercase;opacity:.85;white-space:nowrap}
 .idc-signwrap .idc-sign{height:5.2mm;margin-left:0}
 .idc-signwrap .idc-signline{margin-left:0}
+/* v117: zone style options — top / student name / details / footer.
+   Font, size scale and weight come from CSS vars set per card; boxes grow
+   with their text (wrap, never cut), so long text lengthens its box. */
+.idc-h{font-family:var(--zTopFont,Arial,Helvetica,sans-serif)}
+.idc-school{font-weight:var(--zTopW,900);overflow-wrap:break-word}
+.idc-tag{font-size:calc(6.5px*var(--zTopS,1));white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.idc-coach{font-size:calc(6px*var(--zTopS,1));overflow-wrap:break-word}
+.idc-addr,.idc-hinst,.idc-hmeta{font-size:calc(6.5px*var(--zTopS,1))}
+.idc-hphone{font-size:calc(8px*var(--zTopS,1));white-space:normal;overflow-wrap:break-word}
+.idc-name{font-family:var(--zNameFont,Arial,Helvetica,sans-serif);font-weight:var(--zNameW,800);max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
+.idc-detblk{box-sizing:border-box;overflow-wrap:break-word}
+.idc-row{font-family:var(--zDetFont,Arial,Helvetica,sans-serif);font-weight:var(--zDetW,700)}
+.idc-f{font-family:var(--zFootFont,Arial,Helvetica,sans-serif)}
+.idc-ftext{font-size:calc(7px*var(--zFootS,1));white-space:normal;overflow-wrap:break-word;max-width:100%;box-sizing:border-box}
+.idc-dirname{font-weight:var(--zFootW,800);font-size:calc(8.5px*var(--zFootS,1));white-space:normal;overflow-wrap:break-word}
+.idc-dirrole{font-size:calc(6.5px*var(--zFootS,1))}
+.idc-signcap{font-size:calc(5.5px*var(--zFootS,1))}
+.idc-zone{border:1px solid #D0D7E2;border-radius:10px;padding:10px;margin-bottom:10px;background:#F8FAFC}
+.idc-zone h5{margin:0 0 8px;font-size:13px}
+.idc-zone .idc-col-row{margin-bottom:6px}
+.idc-zone select{max-width:170px}
+.idc-zone input[type=range]{width:110px}
+/* v117 routine builder */
+.rt-builder{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.rt-builder .field{margin:0}
+.rt-design-grid{display:flex;flex-wrap:wrap;gap:8px}
+.rt-design-btn{display:flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid #D0D7E2;border-radius:10px;background:#fff;cursor:pointer;font-weight:700;font-size:12.5px}
+.rt-design-btn.on{border-color:var(--navy);box-shadow:0 2px 8px rgba(10,37,64,.25)}
+.rt-sw{width:26px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--dc) 60%,var(--da) 60%);flex:none;border:1px solid rgba(0,0,0,.15)}
+.rt-step{font-weight:800;color:var(--navy);margin:14px 0 8px}
 /* v53: DIRECTOR label centred under the (left) director name */
 .idc-dirrole{text-align:center;margin-top:1px}
 .idc-dirmeta{line-height:1.25}
@@ -6250,7 +6280,7 @@ const AEH = {
       schoolSize:12, nameSize:13, detailSize:8, hLogo:true, hName:true, hType:true, hCoach:true, hAddress:true, hUdise:false, hPhone:true, showSession:false,
       photo:true, photoShape:'rounded', qrShow:true,
       fName:true, fAdm:true, fClass:true, fRoll:false, fBatch:false, fFather:true, fMother:false, fGuardian:false, fDob:true, fBlood:true, fMobile:true, fStudentMobile:false, fGender:false, fReligion:false, fAddress:false, fEmail:false, fFee:false, lineStyle:{},
-      footerText:'Scan QR for attendance', footerBox:'pill', custom:[], customInst:[], qrSize:0, colours:{},
+      footerText:'Scan QR for attendance', footerBox:'pill', custom:[], customInst:[], qrSize:0, colours:{}, zoneStyle:{},
       pos:{}, align:{name:'center', details:'left'}};
   },  idPresets(){ return {cr80l:['Standard card — landscape (85.6 × 54 mm)',85.6,54], cr80p:['Standard ID — portrait (55 × 85 mm)',55,85], lgl:['Large — landscape (100 × 65 mm)',100,65], lgp:['Large — portrait (65 × 100 mm)',65,100], custom:['Custom size',0,0]}; },
   idMigrate(st){
@@ -6278,10 +6308,101 @@ const AEH = {
   },
   idLineCap(){ return 18; },
   idEnabledLineCount(c){ return this.idLineKeys(c).length; },
+  // v117: per-zone style — top header / student name / details / footer.
+  // Same options for every zone: text colour, fill colour, font, size
+  // scale, bold/normal, box style, corner radius, border width, padding.
+  // Empty value = the design's own default, so old cards look unchanged.
+  idFonts(){
+    return [['default','Design default'],['arial','Arial'],['georgia','Georgia (serif)'],['times','Times New Roman'],['verdana','Verdana'],['trebuchet','Trebuchet MS'],['palatino','Palatino'],['courier','Courier New'],['impact','Impact'],['bengali','Bengali (Noto Sans)']];
+  },
+  idFontStack(key){
+    const bn = "'Noto Sans Bengali','Hind Siliguri',";
+    return {arial:"Arial,"+bn+"Helvetica,sans-serif", georgia:"Georgia,"+bn+"'Times New Roman',serif",
+      times:"'Times New Roman',"+bn+"Times,serif", verdana:"Verdana,"+bn+"Geneva,sans-serif",
+      trebuchet:"'Trebuchet MS',"+bn+"Verdana,sans-serif", palatino:"'Palatino Linotype',Palatino,"+bn+"Georgia,serif",
+      courier:"'Courier New',"+bn+"Courier,monospace", impact:"Impact,"+bn+"'Arial Narrow Bold',sans-serif",
+      bengali:"'Noto Sans Bengali','Hind Siliguri',Arial,sans-serif"}[key] || "Arial,"+bn+"Helvetica,sans-serif";
+  },
+  idZoneClean(v){
+    const out = {}; const src = (v && typeof v==='object' && !Array.isArray(v)) ? v : {};
+    const fonts = this.idFonts().map(f=>f[0]);
+    ['top','name','details','footer'].forEach(z=>{
+      const r = (src[z] && typeof src[z]==='object') ? src[z] : {}; const o = {};
+      const tx = this.safeColor(r.text,''); if(tx) o.text = tx;
+      const fl = this.safeColor(r.fill,''); if(fl) o.fill = fl;
+      if(fonts.includes(r.font) && r.font!=='default') o.font = r.font;
+      const sc = Number(r.scale); if(sc>=70 && sc<=150 && sc!==100) o.scale = Math.round(sc);
+      if(['bold','normal'].includes(r.bold)) o.bold = r.bold;
+      if(['none','outline','rounded','pill','square','shadow'].includes(r.box)) o.box = r.box;
+      const rd = Number(r.radius); if(r.radius!=null && rd>=0 && rd<=16) o.radius = rd;
+      const bw = Number(r.border); if(r.border!=null && bw>=0 && bw<=4) o.border = bw;
+      const pd = Number(r.pad); if(r.pad!=null && pd>=0 && pd<=10) o.pad = pd;
+      if(Object.keys(o).length) out[z] = o;
+    });
+    return out;
+  },
+  idZone(c,z){ return ((c && c.zoneStyle) || {})[z] || {}; },
+  // v117 auto-fit: long text / big size / big padding lengthens its box, and
+  // the whole card still fits 55x85mm with no overlap — header/footer text
+  // shrinks a little past a height budget, and the middle (name, photo, QR,
+  // details) shrinks to the space that is left. Middle space is used first.
+  idZoneFit(c){
+    const st = this.db.settings || {}; const d = this.idDesigns()[c.design] || this.idDesigns().d1;
+    const zt = this.idZone(c,'top'), zf = this.idZone(c,'footer');
+    const ts = (zt.scale||100)/100, fs = (zf.scale||100)/100;
+    const lines = (txt,cpl)=>Math.max(1, Math.ceil(String(txt||'').length/Math.max(8,cpl)));
+    const schoolPx = d.schoolSize*ts;
+    const stackedHead = ['minimal','badge','center','rule','side'].includes(d.header);
+    let headPx = (stackedHead ? (d.header==='badge'?40:d.header==='rule'?38:31) : 0)
+      + Math.max(stackedHead?0:21, lines(st.instName, (stackedHead?190:150)/(schoolPx*.62))*schoolPx*1.1
+      + (c.hType&&st.tagline ? lines(st.tagline, 52/ts)*6.5*ts*1.2 : 0));
+    if(c.hCoach) headPx += lines('Renowned Coaching Center for Class V to XII', 54/ts)*6*ts*1.2 + 1;
+    if(c.hAddress&&st.address) headPx += lines(st.address, 52/ts)*6.5*ts*1.15 + 1;
+    if(c.hPhone&&st.phone) headPx += 8*ts*1.25 + 1;
+    (c.customInst||[]).forEach(x=>{ if(x&&x.on) headPx += lines(x.text, 52/ts)*6.5*ts*1.25 + 1; });
+    headPx += zt.pad!=null ? zt.pad*2 : 4;
+    let footPx = 20 + 6.5*fs + 4;
+    if((c.footerText||'').trim()) footPx += lines(c.footerText, 38/fs)*7*fs*1.2 + 8;
+    footPx += lines((st.dirName||'Mahamudul Hasan Shaik'), 24/fs)*8.5*fs*1.15;
+    footPx += zf.pad!=null ? zf.pad*2 : 6;
+    let headMm = headPx*25.4/96, footMm = footPx*25.4/96;
+    const top = headMm>23 ? Math.max(.45, 23/headMm) : 1;
+    const foot = footMm>13 ? Math.max(.5, 13/footMm) : 1;
+    headMm *= top; footMm *= foot;
+    let mid = Math.min(1, Math.max(.6, 1-(Math.max(0,headMm-22)+Math.max(0,footMm-10.5))/36));
+    const rows = Math.max(c._estRows||0, this.idLineKeys(c).length);
+    if((c._nameLen||0)>20) mid = Math.min(mid, Math.max(.5, 20/c._nameLen + .25));
+    if(rows>8){ const avail = 85-headMm-footMm;
+      const need = 7*((this.idZone(c,'name').scale||100)/100) + 15 + rows*2.1*((this.idZone(c,'details').scale||100)/100);
+      if(need>avail) mid = Math.min(mid, Math.max(.45, avail/need)); }
+    return {top:top, foot:foot, mid:mid, headMm:headMm, footMm:footMm};
+  },
+  // inline box CSS for a zone (border / radius / shadow / padding / fill)
+  idBoxCss(z, accent){
+    if(!z || !Object.keys(z).length) return '';
+    let css = '';
+    const bw = z.border!=null ? z.border : 1;
+    const col = accent || '#C9A227';
+    if(z.box==='none') css += 'border:none;box-shadow:none;';
+    else if(z.box==='outline') css += 'border:'+bw+'px solid '+col+';box-shadow:none;';
+    else if(z.box==='rounded') css += 'border:'+bw+'px solid '+col+';border-radius:'+(z.radius!=null?z.radius:8)+'px;box-shadow:none;';
+    else if(z.box==='pill') css += 'border:'+bw+'px solid '+col+';border-radius:999px;box-shadow:none;';
+    else if(z.box==='square') css += 'border:'+bw+'px solid '+col+';border-radius:0;box-shadow:none;';
+    else if(z.box==='shadow') css += 'border:'+bw+'px solid '+col+';border-radius:'+(z.radius!=null?z.radius:8)+'px;box-shadow:0 2px 6px rgba(10,37,64,.35);';
+    else {
+      if(z.border!=null) css += 'border-width:'+bw+'px;';
+      if(z.radius!=null) css += 'border-radius:'+z.radius+'px;';
+    }
+    if(z.pad!=null) css += 'padding:'+z.pad+'px '+(z.pad+2)+'px;';
+    if(z.fill) css += 'background:'+z.fill+';';
+    if(z.text) css += 'color:'+z.text+';';
+    return css;
+  },
   idClean(c){
     const d = this.idDefaults(); const out = {}; const num = (v,lo,hi,fb)=>{ const n = Number(v); return isNaN(n) ? fb : Math.min(hi,Math.max(lo,n)); };
     Object.keys(d).forEach(k=>{ const dv = d[k], v = c[k];
-      if(k==='custom') out[k] = Array.isArray(v) ? v.slice(0,4).map(x=>({label:String(x&&x.label||'').slice(0,24), src:String(x&&x.src||'text').slice(0,20), text:String(x&&x.text||'').slice(0,60), on:!(x&&x.on===false)})) : [];
+      if(k==='zoneStyle') out[k] = this.idZoneClean(v);
+      else if(k==='custom') out[k] = Array.isArray(v) ? v.slice(0,4).map(x=>({label:String(x&&x.label||'').slice(0,24), src:String(x&&x.src||'text').slice(0,20), text:String(x&&x.text||'').slice(0,60), on:!(x&&x.on===false)})) : [];
       else if(k==='customInst') out[k] = Array.isArray(v) ? v.slice(0,3).map(x=>({text:String(x&&x.text||'').slice(0,60), align:['left','center','right'].includes(x&&x.align)?x.align:'center', color:this.safeColor(x&&x.color,''), on:!(x&&x.on===false)})) : [];
       else if(k==='pos') out[k] = (v && typeof v==='object' && !Array.isArray(v)) ? v : {};
       else if(k==='align') out[k] = (v && typeof v==='object' && !Array.isArray(v)) ? v : dv;
@@ -6356,7 +6477,7 @@ const AEH = {
   // one-column details below it always fit above the footer.
   idPhotoDims(c, nLines){
     const d = this.idDesigns()[c.design] || this.idDesigns().d1;
-    const scale = [1, .92, .85, .78, .70][this.idCrowdLevel(c, nLines)];
+    const scale = [1, .92, .85, .78, .70][this.idCrowdLevel(c, nLines)] * this.idZoneFit(c).mid;
     return {w: Math.round(d.photo.w*scale*10)/10, h: Math.round(d.photo.h*scale*10)/10};
   },
   idNamePx(c, nLines){
@@ -6391,8 +6512,9 @@ const AEH = {
     // does not depend on the estimated middle height). Admin position
     // buttons (c.pos) are still respected.
     const many = nAll > 8;
-    if(many && (blk === 'photo' || blk === 'qr' || blk === 'name') && !p.v) v = 'top';
-    if(many && blk === 'qr' && !p.h){ const ph = d.anchor.photo[0]; if(ph === 'left') h = 'right'; else if(ph === 'right') h = 'left'; }
+    const styled = c.zoneStyle && Object.keys(c.zoneStyle).length;
+    if((many || styled) && (blk === 'photo' || blk === 'qr' || blk === 'name') && !p.v) v = 'top';
+    if((many || styled) && blk === 'qr' && !p.h){ const ph = d.anchor.photo[0]; if(ph === 'left') h = 'right'; else if(ph === 'right') h = 'left'; }
     const pd = this.idPhotoDims(c, nAll);
     const nameHmm = (c._nameHmm != null) ? c._nameHmm : (c.fName ? 5.6 : 0);
     const photoTopMm = Math.round((0.5 + nameHmm + 0.7)*10)/10;
@@ -6400,14 +6522,14 @@ const AEH = {
     let wPct, hPct;
     if(blk === 'photo'){ wPct = pd.w/MW*100; hPct = pd.h/MIDH*100; }
     else if(blk === 'qr'){ const mm = this.idQrPx(c, nAll)*25.4/96; wPct = mm/MW*100; hPct = mm/MIDH*100; }
-    else if(blk === 'name'){ wPct = (many && !p.h) ? 92 : d.nameW; hPct = 9.4; }
+    else if(blk === 'name'){ wPct = ((many || styled) && !p.h) ? 92 : d.nameW; hPct = 9.4; }
     else {
       // v53: ONE column, serial order, full width, starting right below the
       // photo/QR/name so the gap above is used (AL's screenshot feedback).
       // A wrapping address counts as an extra row in the height estimate.
       const ks = this.idLineKeys(c); const sizes = ks.map(k=>this.idLineSize(c, k.key, nAll));
       while(sizes.length < nAll) sizes.push(this.idEffDetail(c, nAll));
-      let sumPx = sizes.reduce((a,b)=>a+b,0);
+      let sumPx = sizes.reduce((a,b)=>a+b,0) * ((this.idZone(c,'details').scale||100)/100) * this.idZoneFit(c).mid + ((this.idZone(c,'details').pad||0)*2);
       if(c._estRows) sumPx += Math.max(0, c._estRows - nAll) * this.idEffDetail(c, nAll);
       else if(c.fAddress) sumPx += this.idLineSize(c, 'address', nAll);
       hPct = sumPx*1.1*25.4/96/MIDH*100;
@@ -6418,7 +6540,7 @@ const AEH = {
         const y = v === 'top' ? (shortMid ? 20 : 15) : v === 'bottom' ? Math.max(0, 100-hPct-(shortMid?4:2)-(d.padB||0)) : Math.max(0, (100-hPct)/2);
         return {x:Math.round(x*10)/10, y:Math.round(y*10)/10, w:92, h:Math.round(hPct*10)/10, align:h};
       }
-      if(many){
+      if(many || (c.zoneStyle && Object.keys(c.zoneStyle).length)){
         const bots = [0.5 + nameHmm];
         if(c.photo) bots.push(photoTopMm + pd.h);
         if(c.qrShow) bots.push(photoTopMm + this.idQrPx(c, nAll)*25.4/96);
@@ -6428,9 +6550,10 @@ const AEH = {
       // Estimate the real middle height (mm) so the details start just
       // below the photo/QR/name instead of leaving a big gap: header height
       // varies by design, institution lines grow it, footer is ~10mm.
-      const headMm = ({minimal:22.5,badge:25,side:23,center:23,rule:23,frame:18,split:17.5}[d.header] || 17)
-        + (c.customInst||[]).filter(x=>x&&x.on).length*2.2;
-      const midMm = Math.max(38, 85 - headMm - 10.2);
+      const _zfit = this.idZoneFit(c);
+      const headMm = Math.max(({minimal:22.5,badge:25,side:23,center:23,rule:23,frame:18,split:17.5}[d.header] || 17)
+        + (c.customInst||[]).filter(x=>x&&x.on).length*2.2, _zfit.headMm);
+      const midMm = Math.max(34, 85 - headMm - Math.max(10.2, _zfit.footMm));
       const botMm = Math.max(gP.y/100*midMm + pd.h, gQ.y/100*midMm + this.idQrPx(c, nAll)*25.4/96, gN.y/100*midMm + 6.4);
       const belowTopMm = botMm + 1.6;
       const detHmm = sumPx*1.1*25.4/96;
@@ -6446,8 +6569,8 @@ const AEH = {
       return {x:Math.round(x*10)/10, y:Math.round(y*10)/10, w:Math.round(wPct*10)/10, h:Math.round(hPct*10)/10, align:h};
     }
     const m = (blk === 'photo' || blk === 'qr') ? 3 : 4;
-    const x = (many && blk === 'name' && !p.h) ? 4 : h === 'left' ? m : h === 'right' ? Math.max(0, 100-wPct-m) : Math.max(0, (100-wPct)/2);
-    if(many && !p.v){
+    const x = ((many || styled) && blk === 'name' && !p.h) ? 4 : h === 'left' ? m : h === 'right' ? Math.max(0, 100-wPct-m) : Math.max(0, (100-wPct)/2);
+    if((many || styled) && !p.v){
       return {x:Math.round(x*10)/10, y:0, yMm:(blk === 'name' ? 0.5 : photoTopMm), w:Math.round(wPct*10)/10, h:Math.round(hPct*10)/10, align:(blk === 'name' && !p.h) ? 'center' : h};
     }
     const _np = (c.pos && c.pos.name && typeof c.pos.name === 'object') ? c.pos.name : {};
@@ -6465,7 +6588,7 @@ const AEH = {
     if((c.customInst||[]).some(x=>x&&x.on)) px = Math.min(px, 40);
     // v54: many detail lines — cap the QR so the details below it fit.
     px = Math.min(px, [80, 64, 56, 48, 44][this.idCrowdLevel(c, nLines)]);
-    return px;
+    return Math.max(40, Math.round(px * this.idZoneFit(c).mid));
   },  // v48: effective colours — saved colour overrides win, else the saved design palette.
   idEffColours(c){
     const d = this.idDesigns()[c.design] || this.idDesigns().d1;
@@ -6575,7 +6698,13 @@ const AEH = {
     // v55: footer box colour + readable text colour on it (luminance pick)
     const _fb = ec.footerBox; const _r = parseInt(_fb.slice(1,3),16), _g = parseInt(_fb.slice(3,5),16), _b = parseInt(_fb.slice(5,7),16);
     const _fbt = (0.299*_r + 0.587*_g + 0.114*_b) > 150 ? '#0B2545' : '#FFFFFF';
-    const sty = 'border:1.5px solid var(--hc);--hc:'+ec.head+';--mc:'+ec.body+';--fc:'+ec.foot+';--ht:'+ec.headText+';--mt:'+c.midText+';--ft:'+ec.footText+';--ac:'+ec.accent+';--nc:'+ec.name+';--fbc:'+_fb+';--fbt:'+_fbt+';width:'+w+'mm;height:'+h+'mm;';
+    const zt = this.idZone(c,'top'), zn = this.idZone(c,'name'), zd = this.idZone(c,'details'), zf = this.idZone(c,'footer'); const zfit = this.idZoneFit(c);
+    const _zw = (z,fb)=> z.bold==='bold' ? 800 : z.bold==='normal' ? 400 : fb;
+    const sty = 'border:1.5px solid var(--hc);--hc:'+ec.head+';--mc:'+ec.body+';--fc:'+ec.foot+';--ht:'+ec.headText+';--mt:'+c.midText+';--ft:'+ec.footText+';--ac:'+ec.accent+';--nc:'+(zn.text||ec.name)+';--fbc:'+_fb+';--fbt:'+_fbt
+      +';--zTopFont:'+this.idFontStack(zt.font)+';--zNameFont:'+this.idFontStack(zn.font)+';--zDetFont:'+this.idFontStack(zd.font)+';--zFootFont:'+this.idFontStack(zf.font)
+      +';--zTopS:'+(((zt.scale||100)/100)*zfit.top)+';--zFootS:'+(((zf.scale||100)/100)*zfit.foot)
+      +';--zTopW:'+_zw(zt,900)+';--zNameW:'+_zw(zn,800)+';--zDetW:'+_zw(zd,700)+';--zFootW:'+_zw(zf,800)
+      +';width:'+w+'mm;height:'+h+'mm;';
     const logo = '<img src="'+this.logoSrc()+'" alt="">';
     // v46: header rebuilt — flat, per-design styles (band / white / minimal /
     // split / stripe / dark / side / center / rule / panel). The old glossy
@@ -6583,12 +6712,13 @@ const AEH = {
     const hMeta = [];
     if(c.hUdise && (st.udise||st.regNo)) hMeta.push('<span class="idc-hmeta-i">'+(st.udise?'UDISE: '+this.esc(st.udise):'')+(st.udise&&st.regNo?' \u00b7 ':'')+(st.regNo?'Reg: '+this.esc(st.regNo):'')+'</span>');
     if(c.hPhone && st.phone) hMeta.push('<span class="idc-hphone">Ph: '+this.esc(st.phone)+'</span>');
-    const hTop = (c.hLogo || c.hName || (c.hType && st.tagline)) ? '<div class="idc-htop">'+(c.hLogo?'<div class="idc-logo">'+logo+'</div>':'')+'<div class="idc-hname">'+(c.hName?'<div class="idc-school" style="font-size:'+d.schoolSize+'px">'+this.esc(st.instName)+'</div>':'')+(c.hType && st.tagline?'<div class="idc-tag">'+this.esc(st.tagline)+'</div>':'')+'</div></div>' : '';
-    const hCoach = c.hCoach ? '<div class="idc-coach">Renowned Coaching Center for Class V to XII</div>' : '';
-    const hAddr = (c.hAddress && st.address) ? '<div class="idc-addr">'+this.esc(st.address)+'</div>' : '';
-    const hMetaRow = hMeta.length ? '<div class="idc-hmeta">'+hMeta.join('<span class="idc-hsep">\u00b7</span>')+'</div>' : '';
+    const _htc = zt.text ? 'color:'+zt.text+';' : '';
+    const hTop = (c.hLogo || c.hName || (c.hType && st.tagline)) ? '<div class="idc-htop">'+(c.hLogo?'<div class="idc-logo">'+logo+'</div>':'')+'<div class="idc-hname">'+(c.hName?'<div class="idc-school" style="font-size:'+Math.min(19, Math.round(d.schoolSize*((zt.scale||100)/100)*zfit.top*10)/10)+'px;'+_htc+'">'+this.esc(st.instName)+'</div>':'')+(c.hType && st.tagline?'<div class="idc-tag"'+(_htc?' style="'+_htc+'"':'')+'>'+this.esc(st.tagline)+'</div>':'')+'</div></div>' : '';
+    const hCoach = c.hCoach ? '<div class="idc-coach"'+(_htc?' style="'+_htc+'"':'')+'>Renowned Coaching Center for Class V to XII</div>' : '';
+    const hAddr = (c.hAddress && st.address) ? '<div class="idc-addr"'+(_htc?' style="'+_htc+'"':'')+'>'+this.esc(st.address)+'</div>' : '';
+    const hMetaRow = hMeta.length ? '<div class="idc-hmeta"'+(_htc?' style="'+_htc+'"':'')+'>'+hMeta.join('<span class="idc-hsep">\u00b7</span>')+'</div>' : '';
     const hInst = (c.customInst||[]).filter(x=>x&&x.on&&String(x.text||'').trim()).map(x=>'<div class="idc-hinst" style="text-align:'+(['left','center','right'].includes(x.align)?x.align:'center')+(x.color?(';color:'+this.safeColor(x.color, c.headText||'#FFFFFF')):'')+'">'+this.esc(x.text)+'</div>').join('');
-    const hdr = (hTop||hCoach||hAddr||hMetaRow||hInst) ? '<div class="idc-h h-'+d.header+'">'+hTop+hCoach+hAddr+hMetaRow+hInst+'</div>' : '';
+    const hdr = (hTop||hCoach||hAddr||hMetaRow||hInst) ? '<div class="idc-h h-'+d.header+'" style="'+this.idBoxCss(zt, ec.accent)+'">'+hTop+hCoach+hAddr+hMetaRow+hInst+'</div>' : '';
     const lineItems = []; const row = (key,l,v,nw)=>{ if(v!=null && String(v).trim()!=='') lineItems.push({key:key, len:(l+' '+v).length, html:'<span class="idc-lbl">'+l+'</span> '+(nw===false?'<span>':'<span class="idc-val">')+this.esc(v)+'</span>'}); };
     if(c.fAdm) row('adm','Adm No:', s.admissionNo); if(c.fClass) row('class','Class:', s.cls+(s.section?' '+s.section:'')); if(c.fRoll) row('roll','Roll:', s.roll); if(c.fBatch) row('batch','Batch:', s.batch); if(c.fFather) row('father','Father:', s.father, false);
     if(c.fMother) row('mother','Mother:', s.mother, false); if(c.fGuardian) row('guardian','Guardian:', s.guardian||s.father, false);
@@ -6606,24 +6736,29 @@ const AEH = {
     c._nameLen = String(s.name||'').length;
     const _namePx = this.idNamePx(c, lineItems.length);
     const _nameLines = Math.max(1, Math.ceil(String(s.name||'').length / Math.max(18, Math.floor(170/(_namePx*0.62)))));
-    c._nameHmm = c.fName ? Math.round((_nameLines*_namePx*1.15*25.4/96 + 1.5)*10)/10 : 0;
+    c._nameHmm = c.fName ? Math.round((_nameLines*_namePx*((zn.scale||100)/100)*zfit.mid*1.15*25.4/96 + 1.5 + ((zn.pad||0)*2*25.4/96))*10)/10 : 0;
     // v46: blocks are placed by the design's own layout + the button-set
     // anchors in c.pos (Left/Centre/Right + Up/Middle/Down). No dragging:
     // positions are % of the middle area, computed from each block's size.
     const gPhoto = this.idBlockGeom(c,'photo', lineItems.length), gQr = this.idBlockGeom(c,'qr', lineItems.length), gName = this.idBlockGeom(c,'name', lineItems.length), gDet = this.idBlockGeom(c,'details', lineItems.length);
     const _pd = this.idPhotoDims(c, lineItems.length);
-    const photo = c.photo ? '<div class="idc-photo ph-'+d.photoShape+' idc-blk" style="left:'+gPhoto.x+'%;top:'+(gPhoto.yMm!=null?gPhoto.yMm+'mm':gPhoto.y+'%')+';width:'+_pd.w+'mm;height:'+_pd.h+'mm">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div>' : '';
-    const qrPx = this.idQrPx(c, lineItems.length); const qr = c.qrShow ? '<div class="idc-qr idc-blk" id="'+this.esc(hid)+'" style="left:'+gQr.x+'%;top:'+(gQr.yMm!=null?gQr.yMm+'mm':gQr.y+'%')+';width:'+qrPx+'px;height:'+qrPx+'px">'+this.qrSvgHtml(s.admissionNo+'|'+s.id, qrPx)+'</div>' : '';
-    const nameBlk = c.fName ? '<div class="idc-det idc-blk" style="left:'+gName.x+'%;top:'+(gName.yMm!=null?gName.yMm+'mm':gName.y+'%')+';width:'+gName.w+'%;text-align:'+gName.align+'"><div class="idc-name" style="font-size:'+this.idNamePx(c, lineItems.length)+'px">'+this.esc(s.name)+'</div></div>' : '';
+    const _phCss = (zd.border!=null?'border-width:'+zd.border+'px!important;':'') + (zd.radius!=null?'border-radius:'+zd.radius+'px;':'') + (zd.box==='shadow'?'box-shadow:0 2px 6px rgba(10,37,64,.35)!important;':zd.box==='none'?'border:none!important;':'');
+    const photo = c.photo ? '<div class="idc-photo ph-'+d.photoShape+' idc-blk" style="left:'+gPhoto.x+'%;top:'+(gPhoto.yMm!=null?gPhoto.yMm+'mm':gPhoto.y+'%')+';width:'+_pd.w+'mm;height:'+_pd.h+'mm;'+_phCss+'">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div>' : '';
+    const qrPx = this.idQrPx(c, lineItems.length);
+    const _qrCss = (zd.box==='shadow'?'box-shadow:0 0 0 '+(zd.border!=null?zd.border:1)+'px '+ec.accent+',0 2px 6px rgba(10,37,64,.35)!important;':(zd.border!=null && zd.border>0)?'box-shadow:0 0 0 '+zd.border+'px '+ec.accent+'!important;':'');
+    const qr = c.qrShow ? '<div class="idc-qr idc-blk" id="'+this.esc(hid)+'" style="left:'+gQr.x+'%;top:'+(gQr.yMm!=null?gQr.yMm+'mm':gQr.y+'%')+';width:'+qrPx+'px;height:'+qrPx+'px;'+_qrCss+'">'+this.qrSvgHtml(s.admissionNo+'|'+s.id, qrPx)+'</div>' : '';
+    const _nameScale = (lineItems.length>8 ? Math.min(1.1,(zn.scale||100)/100) : (zn.scale||100)/100) * zfit.mid;
+    const nameBlk = c.fName ? '<div class="idc-det idc-blk" style="left:'+gName.x+'%;top:'+(gName.yMm!=null?gName.yMm+'mm':gName.y+'%')+';width:'+gName.w+'%;text-align:'+gName.align+'"><div class="idc-name" style="font-size:'+Math.min(22, Math.round(this.idNamePx(c, lineItems.length)*_nameScale*10)/10)+'px;'+this.idBoxCss(zn, ec.accent)+'">'+this.esc(s.name)+'</div></div>' : '';
     // v46: detail lines are one group block again (per-line alignment still
     // applies inside it); a 2-column design splits the lines side by side.
     const la = this.idLineAlign(c);
     const detAlign = this.idAlign(c).details;
-    const lineDiv = it=>{ const ls = (c.lineStyle||{})[it.key] || {}; const legacy = (ec.lines||{})[it.key]; const okCol = v=>(typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : ''; const lcol = okCol(ls.labelColor) || okCol(legacy); const vcol = okCol(ls.valueColor) || okCol(legacy); const col = (lcol?';--llc:'+lcol:'') + (vcol?';--lvc:'+vcol+';color:'+vcol:''); return '<div class="idc-row" style="font-size:'+this.idLineSize(c, it.key, lineItems.length)+'px;text-align:'+(la[it.key]||detAlign)+col+'">'+it.html+'</div>'; };
+    const _detScale = (lineItems.length>8 ? Math.min(1.15,(zd.scale||100)/100) : (zd.scale||100)/100) * zfit.mid;
+    const lineDiv = it=>{ const ls = (c.lineStyle||{})[it.key] || {}; const legacy = (ec.lines||{})[it.key]; const okCol = v=>(typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : ''; const lcol = okCol(ls.labelColor) || okCol(legacy) || okCol(zd.text); const vcol = okCol(ls.valueColor) || okCol(legacy) || okCol(zd.text); const col = (lcol?';--llc:'+lcol:'') + (vcol?';--lvc:'+vcol+';color:'+vcol:''); return '<div class="idc-row" style="font-size:'+Math.round(this.idLineSize(c, it.key, lineItems.length)*_detScale*10)/10+'px;text-align:'+(la[it.key]||detAlign)+col+'">'+it.html+'</div>'; };
     let detBlk = '';
     if(lineItems.length){
       // v53: one column, serial order (no side-by-side columns)
-      detBlk = '<div class="idc-detblk idc-blk" style="left:'+gDet.x+'%;top:'+(gDet.yMm!=null?gDet.yMm+'mm':gDet.y+'%')+';width:'+gDet.w+'%">'+lineItems.map(lineDiv).join('')+'</div>';
+      detBlk = '<div class="idc-detblk idc-blk" style="left:'+gDet.x+'%;top:'+(gDet.yMm!=null?gDet.yMm+'mm':gDet.y+'%')+';width:'+gDet.w+'%;'+this.idBoxCss(zd, ec.accent)+'">'+lineItems.map(lineDiv).join('')+'</div>';
     }
     const mid = '<div class="idc-m idc-free">'+photo+qr+nameBlk+detBlk+'</div>';
     // v35: director name + signature sit at the very bottom of the front,
@@ -6634,7 +6769,7 @@ const AEH = {
     const dirName = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
     const signImg = '<span class="idc-signwrap">'+(st.signature && this.safeSrc(st.signature) ? '<img src="'+this.safeSrc(st.signature)+'" class="idc-sign" alt="">' : '<span class="idc-signline" aria-hidden="true"></span>')+'<span class="idc-signcap">Director Sign</span></span>';
     const fText = (c.footerText||'').trim() ? '<span class="idc-ftext idc-fbox fb-'+c.footerBox+'">'+this.esc(c.footerText)+'</span>' : '';
-    const foot = '<div class="idc-f">'+fText+'<div class="idc-dir"><div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director Name</div></div>'+signImg+'</div></div>';
+    const foot = '<div class="idc-f" style="'+this.idBoxCss(zf, ec.accent)+'">'+fText+'<div class="idc-dir"><div class="idc-dirmeta"><div class="idc-dirname">'+this.esc(dirName)+'</div><div class="idc-dirrole">Director Name</div></div>'+signImg+'</div></div>';
     return '<div class="idc d-'+design+(portrait?' portrait':'')+(lineItems.length>8?' idc-many':'')+'" style="'+sty+'">'+hdr+mid+foot+'</div>';
   },  fitIdc(){
     try{
@@ -6871,9 +7006,10 @@ const AEH = {
       '<h4>2 · Student details — click to choose what shows on the card</h4><div id="idcFieldCtl">'+this.idcFieldHtml()+'</div>'+
       '<h4>3 · Detail lines — position, label colour, value colour, size</h4><div id="idcLineAlignList">'+this.idcLineAlignHtml()+'</div>'+
       '<h4>4 · Colours — card colours</h4><div id="idcColourCtl">'+this.idcColourHtml()+'</div>'+
-      '<h4>5 · QR size — bigger is easier to scan</h4><div id="idcQrCtl">'+this.idcQrHtml()+'</div>'+
-      '<h4>6 · Add your own lines</h4><div id="idcAddLines">'+this.idcAddLinesHtml()+'</div>'+
-      '<h4>7 · Footer box — the scan text box above the director name</h4><div id="idcFooterBoxCtl">'+this.idcFooterBoxHtml()+'</div>'+
+      '<h4>5 · Style — colour, font, size, bold and box for every part</h4><div id="idcZoneCtl">'+this.idcZoneHtml()+'</div>'+
+      '<h4>6 · QR size — bigger is easier to scan</h4><div id="idcQrCtl">'+this.idcQrHtml()+'</div>'+
+      '<h4>7 · Add your own lines</h4><div id="idcAddLines">'+this.idcAddLinesHtml()+'</div>'+
+      '<h4>8 · Footer box — the scan text box above the director name</h4><div id="idcFooterBoxCtl">'+this.idcFooterBoxHtml()+'</div>'+
       '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.idcPosReset()">↺ Reset positions</button><button class="btn outline" onclick="AEH.idcResetColours()">Reset colours</button><button class="btn gold" onclick="AEH.idcClassPrint()">🖨 Print / download class-wise</button><button class="btn outline" onclick="AEH.idcReset()">Reset to default design</button></div>';
   },
   // v46: per-block position buttons (Left / Centre / Right + Up / Middle /
@@ -7007,6 +7143,7 @@ const AEH = {
   idcResetColours(){
     const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
     c.colours = {}; c.footerBox = 'pill';
+    Object.keys(c.zoneStyle || {}).forEach(z=>{ delete c.zoneStyle[z].text; delete c.zoneStyle[z].fill; });
     Object.keys(c.lineStyle || {}).forEach(k=>{ delete c.lineStyle[k].labelColor; delete c.lineStyle[k].valueColor; });
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
@@ -7043,6 +7180,63 @@ const AEH = {
     c.footerBox = style;
     this.db.settings.idCard = this.idClean(c); this.saveDB();
     this.renderIdDesigner(document.getElementById('adminTools'));
+  },
+  // v117: zone style controls — the SAME options for top, student name,
+  // details and footer. Everything saves automatically (cloud settings)
+  // and applies to all 20 designs, preview, student card and print.
+  idcZoneHtml(){
+    const c = this.db.settings.idCard; const ec = this.idEffColours(c);
+    const zones = [['top','🔝 Top — institution name, tagline, address, phone', ec.headText, ec.head],
+      ['name','🪪 Middle — student name box', ec.name, '#FFFFFF'],
+      ['details','📋 Middle — detail lines (+ photo / QR frame)', c.midText || '#1B2A41', ec.body],
+      ['footer','🔻 Footer — scan box, director name and sign', ec.footText, ec.foot]];
+    const colRow = (z,key,label,val)=>'<div class="idc-col-row"><span class="idc-line-lbl">'+label+'</span>'
+      +'<input type="color" value="'+val+'" oninput="AEH.idcZoneSet(\''+z+'\',\''+key+'\',this.value)" title="'+label+'" style="width:34px;height:28px;padding:0;border:1px solid #D0D7E2;border-radius:6px;cursor:pointer">'
+      +'<span class="muted-s">'+val+'</span><button type="button" class="idc-posbtn" onclick="AEH.idcZoneSet(\''+z+'\',\''+key+'\',\'\')">Default</button></div>';
+    const slider = (z,key,label,min,max,step,val,unit)=>'<div class="idc-col-row"><span class="idc-line-lbl">'+label+'</span>'
+      +'<input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" oninput="AEH.idcZoneSet(\''+z+'\',\''+key+'\',this.value)" title="'+label+'">'
+      +'<b id="idcZoneVal-'+z+'-'+key+'">'+val+unit+'</b></div>';
+    return zones.map(zn=>{
+      const z = zn[0], v = this.idZone(c,z);
+      const fontOpts = this.idFonts().map(f=>'<option value="'+f[0]+'"'+((v.font||'default')===f[0]?' selected':'')+' style="font-family:'+this.idFontStack(f[0])+'">'+f[1]+'</option>').join('');
+      const boldOpts = [['default','Design default'],['bold','Bold'],['normal','Normal (not bold)']].map(o=>'<option value="'+o[0]+'"'+((v.bold||'default')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+      const boxOpts = [['default','Design default'],['none','No box'],['outline','Outline box'],['rounded','Rounded box'],['pill','Pill box'],['square','Square box'],['shadow','Box with shadow']].map(o=>'<option value="'+o[0]+'"'+((v.box||'default')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('');
+      return '<div class="idc-zone"><h5>'+zn[1]+'</h5>'
+        + colRow(z,'text','Text colour', v.text || zn[2])
+        + colRow(z,'fill','Box fill colour (inside)', v.fill || zn[3])
+        + '<div class="idc-col-row"><span class="idc-line-lbl">Font</span><select onchange="AEH.idcZoneSet(\''+z+'\',\'font\',this.value)" title="Font">'+fontOpts+'</select></div>'
+        + slider(z,'scale','Text size',70,150,5,v.scale||100,'%')
+        + '<div class="idc-col-row"><span class="idc-line-lbl">Bold</span><select onchange="AEH.idcZoneSet(\''+z+'\',\'bold\',this.value)" title="Bold or normal">'+boldOpts+'</select></div>'
+        + '<div class="idc-col-row"><span class="idc-line-lbl">Box style</span><select onchange="AEH.idcZoneSet(\''+z+'\',\'box\',this.value)" title="Box style">'+boxOpts+'</select></div>'
+        + slider(z,'radius','Corner roundness',0,16,1,v.radius!=null?v.radius:4,' px')
+        + slider(z,'border','Box border thickness',0,4,0.5,v.border!=null?v.border:1,' px')
+        + slider(z,'pad','Box padding (inside space)',0,10,1,v.pad!=null?v.pad:2,' px')
+        + '<button type="button" class="idc-posbtn" onclick="AEH.idcZoneReset(\''+z+'\')">↺ Reset this part</button></div>';
+    }).join('')+'<div class="muted-s">Boxes grow longer as the text grows — nothing overlaps and the card stays exactly 55 × 85 mm. With many detail lines the card keeps text small enough to fit. The logo never changes; the QR code itself is never covered, so it always scans.</div>';
+  },
+  idcZoneSet(zone, key, val){
+    if(!['top','name','details','footer'].includes(zone)) return;
+    if(!['text','fill','font','scale','bold','box','radius','border','pad'].includes(key)) return;
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    c.zoneStyle = c.zoneStyle || {}; const z = Object.assign({}, c.zoneStyle[zone]);
+    if(val==='' || val==='default') delete z[key];
+    else if(['scale','radius','border','pad'].includes(key)) z[key] = Number(val);
+    else z[key] = String(val);
+    if(Object.keys(z).length) c.zoneStyle[zone] = z; else delete c.zoneStyle[zone];
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    const lbl = document.getElementById('idcZoneVal-'+zone+'-'+key);
+    if(lbl) lbl.textContent = val + (key==='scale' ? '%' : ' px');
+    if(['font','bold','box','text','fill'].includes(key)){
+      const box = document.getElementById('idcZoneCtl'); if(box && key!=='text' && key!=='fill') box.innerHTML = this.idcZoneHtml();
+    }
+    this.idPreview();
+  },
+  idcZoneReset(zone){
+    const c = this.db.settings.idCard = this.idClean(this.db.settings.idCard||{});
+    if(c.zoneStyle) delete c.zoneStyle[zone];
+    this.db.settings.idCard = this.idClean(c); this.saveDB();
+    const box = document.getElementById('idcZoneCtl'); if(box) box.innerHTML = this.idcZoneHtml();
+    this.idPreview(); this.toast('Style reset for this part','ok');
   },
   // v48: QR size slider (40-80px). Saves and applies everywhere the card renders.
   idcQrHtml(){
@@ -7787,6 +7981,7 @@ const AEH = {
     st.receiptSeq = Number(st.receiptSeq)>0 ? Number(st.receiptSeq) : 1;
     st.weeklyOff = Array.isArray(st.weeklyOff) ? st.weeklyOff : [0];
     st.lateAfter = st.lateAfter || '10:00';
+    if(!['navy','emerald','maroon','sky','violet','minimal'].includes(st.routineDesign)) st.routineDesign = 'navy'; // v117 routine sheet design
     if(!/^\d{2}:\d{2}$/.test(String(st.classStart||''))) st.classStart = '10:00'; // v109 class timing (AL fixes in Settings)
     if(!/^\d{2}:\d{2}$/.test(String(st.classEnd||''))) st.classEnd = '13:00';
     st.libraryFinePerDay = st.libraryFinePerDay!=null ? Number(st.libraryFinePerDay)||0 : 1;
@@ -8804,11 +8999,11 @@ const AEH = {
       return '<div class="rt-session"><div class="rt-session-head '+clsName+'"><span><b>'+icon+' '+session+' Session</b> <span style="opacity:.85;font-size:12px;white-space:nowrap">'+ps.length+' period(s)</span></span><button class="btn sm gold" onclick="AEH.editPeriod(null,\''+session+'\')">+ Add period</button></div>'+
         '<div class="card print-area"><div class="routine-grid">'+days.map(d=>{
           const dp = ps.filter(r=>r.day===d).sort((a,b)=>a.start.localeCompare(b.start));
-          return '<div class="routine-col"><div class="routine-day">'+this.DAYS[d]+'</div>'+(dp.length?dp.map(p=>'<div class="period"><b>'+this.esc(this.t12(p.start)+' – '+this.t12(p.end))+'</b><div class="muted-s">'+this.esc(this.routineDur(p))+'</div><div>'+this.esc(p.subject)+'</div><div class="muted-s">'+this.esc(this.staffName(p.teacherId)||'')+(p.room?' · Room '+this.esc(p.room):'')+'</div><div class="no-print"><a href="#" onclick="AEH.editPeriod('+this.jsq(p.id)+');return false">Edit</a> · <a href="#" onclick="AEH.deletePeriod('+this.jsq(p.id)+');return false" style="color:var(--danger)">Delete</a></div></div>').join(''):'<div class="muted-s" style="padding:8px">No periods</div>')+'</div>';
+          return '<div class="routine-col"><div class="routine-day">'+this.DAYS[d]+'</div>'+(dp.length?dp.map(p=>'<div class="period"><b>'+this.esc(this.t12(p.start)+' – '+this.t12(p.end))+'</b><div class="muted-s">'+this.esc(this.routineDur(p))+'</div><div>'+this.esc(p.subject)+'</div><div class="muted-s">'+this.esc(p.teacherName||this.staffName(p.teacherId)||'')+(p.room?' · Room '+this.esc(p.room):'')+'</div><div class="no-print"><a href="#" onclick="AEH.editPeriod('+this.jsq(p.id)+');return false">Edit</a> · <a href="#" onclick="AEH.deletePeriod('+this.jsq(p.id)+');return false" style="color:var(--danger)">Delete</a></div></div>').join(''):'<div class="muted-s" style="padding:8px">No periods</div>')+'</div>';
         }).join('')+'</div></div></div>';
     };
     el.innerHTML = this.head('Class Routine','Weekly period schedule for each class — Morning and Afternoon sessions.','<button class="btn gold" onclick="AEH.editPeriod()">+ Add period</button><button class="btn outline" onclick="AEH.downloadRoutine()">⬇ Download Routine</button><button class="btn outline" onclick="AEH.downloadAllRoutines()">⬇ All Classes</button>')+
-      '<div class="card no-print" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><div><label>Class</label>'+this.sel('rtCls',CLASSES,cls,null,'onchange="AEH._rtCls=this.value;AEH.renderRoutine()"')+'</div></div>'+
+      this.rtBuilderHtml(cls)+
       '<h4 style="margin:4px 0 12px">Class '+this.esc(cls)+' routine</h4>'+
       sessBlock('Morning','☀️','rt-morning')+sessBlock('Afternoon','🌇','rt-afternoon');
   },
@@ -8817,7 +9012,7 @@ const AEH = {
     const out = new Set();
     const m = this.db.classMeta[cls]||{}; (m.subjects||[]).forEach(s=>out.add(s));
     (this.db.subjects||[]).forEach(s=>{ if(s.cls===cls && s.name) out.add(s.name); });
-    if(!out.size) ['Bengali','English','Mathematics','Physical Science','Life Science','History','Geography'].forEach(s=>out.add(s));
+    ['Bengali','English','Mathematics','Physical Science','Life Science','History','Geography','Science','Computer Science'].forEach(s=>out.add(s));
     return [...out].sort();
   },
   editPeriod(id, presetSession){
@@ -8825,8 +9020,12 @@ const AEH = {
     const session = p ? (p.session||'Morning') : (presetSession||'Morning');
     this.openForm({title:p?'Edit period':'Add period', values:p||{cls, session, day:1}, fields:[
       {k:'cls',label:'Class',type:'select',opts:CLASSES,req:true},{k:'session',label:'Session',type:'select',opts:['Morning','Afternoon'],req:true},{k:'day',label:'Day',type:'select',opts:[1,2,3,4,5,6].map(d=>[d,this.DAYS[d]])},{k:'subject',label:'Subject',type:'select',opts:this.routineSubjects(cls),req:true},
-      {k:'start',label:'Start',type:'time',req:true},{k:'end',label:'End',type:'time',req:true},{k:'teacherId',label:'Teacher',type:'select',blank:'—',opts:this.activeStaff().map(s=>[s.id,s.name])},{k:'room',label:'Room',max:20}],
+      {k:'subjectManual',label:'Or type subject name manually',max:60,ph:'e.g. Computer Science'},
+      {k:'start',label:'Start',type:'time',req:true},{k:'end',label:'End',type:'time',req:true},{k:'teacherId',label:'Teacher',type:'select',blank:'—',opts:this.activeStaff().map(s=>[s.id,s.name])},
+      {k:'teacherName',label:'Or type teacher name',max:60,ph:'Teacher name'},{k:'room',label:'Room',max:20}],
       onSubmit:v=>{
+        if(v.subjectManual) v.subject = v.subjectManual; delete v.subjectManual;
+        v.teacherName = String(v.teacherName||'').trim().slice(0,60); if(v.teacherName) v.teacherId = '';
         v.day = Number(v.day); if(v.end<=v.start) return 'End time must be after the start time';
         const clash = this.db.routine.find(r=>r.id!==(p&&p.id) && r.day===v.day && r.cls===v.cls && r.session===v.session && this.timeOverlap(v.start,v.end,r.start,r.end));
         if(clash) return 'This overlaps with “'+clash.subject+'” ('+this.t12(clash.start)+' – '+this.t12(clash.end)+') in the '+v.session+' session';
@@ -10347,16 +10546,89 @@ const AEH = {
   routineMins(t){ const m = String(t||'').match(/^(\d{1,2}):(\d{2})/); return m ? Number(m[1])*60+Number(m[2]) : null; },
   routineDur(p){ const a = this.routineMins(p.start), b = this.routineMins(p.end); return (a==null||b==null||b<=a) ? '-' : this.fmtDur(b-a); },
   routineRows(cls){ return (this.db.routine||[]).filter(r=>r.cls===cls).slice().sort((a,b)=>(Number(a.day)-Number(b.day))||String(a.start).localeCompare(String(b.start))); },
+  // v117: routine design templates — branding on top, routine below.
+  routineDesigns(){
+    return {
+      navy:{label:'Executive Navy + Gold', head:'#0B2545', headText:'#FFFFFF', accent:'#C9A227', th:'#0B2545', zebra:'#F1F5FB', font:"Georgia,'Times New Roman',serif"},
+      emerald:{label:'Emerald Green', head:'#0B6B4A', headText:'#FFFFFF', accent:'#F5C542', th:'#0B6B4A', zebra:'#E8F5E9', font:"'Trebuchet MS',Verdana,sans-serif"},
+      maroon:{label:'Maroon + Gold', head:'#7B1E2B', headText:'#FFFFFF', accent:'#C9A227', th:'#7B1E2B', zebra:'#FDF0F2', font:"Georgia,serif"},
+      sky:{label:'Sky Blue', head:'#146EB4', headText:'#FFFFFF', accent:'#F5C542', th:'#146EB4', zebra:'#EAF4FC', font:"Verdana,Geneva,sans-serif"},
+      violet:{label:'Royal Violet', head:'#4A148C', headText:'#FFFFFF', accent:'#FF8F00', th:'#4A148C', zebra:'#F3E5F5', font:"'Palatino Linotype',Palatino,Georgia,serif"},
+      minimal:{label:'Minimal White', head:'#FFFFFF', headText:'#0B2545', accent:'#0B2545', th:'#0B2545', zebra:'#F7F9FD', font:"Arial,Helvetica,sans-serif"}
+    };
+  },
+  routineDesign(){ const ds = this.routineDesigns(); return ds[this.db.settings.routineDesign] || ds.navy; },
+  setRoutineDesign(key){
+    if(!this.routineDesigns()[key]) return;
+    this.db.settings.routineDesign = key; this.saveDB(); this.renderRoutine();
+    this.toast('Routine design: '+this.routineDesigns()[key].label,'ok');
+  },
+  // v117 builder: class -> design -> day -> session -> time -> subject -> teacher
+  rtBuilderHtml(cls){
+    const ds = this.routineDesigns(); const cur = this.db.settings.routineDesign || 'navy';
+    const b = this._rtB = this._rtB || {day:1, session:'Morning', start:'08:00', end:'09:00'};
+    const fld = (label, inner)=>'<div class="field"><label>'+label+'</label>'+inner+'</div>';
+    return '<div class="card no-print"><h4 style="margin-top:0">🛠️ Routine Builder</h4>'
+      +'<div class="rt-step">Step 1 · Choose class</div><div class="rt-builder">'
+      + fld('Class', this.sel('rtCls',CLASSES,cls,null,'onchange="AEH._rtCls=this.value;AEH.renderRoutine()"'))
+      +'</div><div class="rt-step">Step 2 · Choose routine design</div><div class="rt-design-grid">'
+      + Object.keys(ds).map(k=>'<button type="button" class="rt-design-btn'+(cur===k?' on':'')+'" style="--dc:'+ds[k].head+';--da:'+ds[k].accent+'" onclick="AEH.setRoutineDesign(\''+k+'\')"><span class="rt-sw"></span>'+ds[k].label+'</button>').join('')
+      +'</div><div class="rt-step">Step 3 · Day, session and timing</div><div class="rt-builder">'
+      + fld('Day', '<select id="rtBDay">'+[1,2,3,4,5,6].map(d=>'<option value="'+d+'"'+(Number(b.day)===d?' selected':'')+'>'+this.DAYS[d]+'</option>').join('')+'</select>')
+      + fld('Session', '<select id="rtBSession">'+['Morning','Afternoon'].map(x=>'<option'+(b.session===x?' selected':'')+'>'+x+'</option>').join('')+'</select>')
+      + fld('Time from', '<input id="rtBStart" type="time" value="'+this.esc(b.start)+'">')
+      + fld('Time to', '<input id="rtBEnd" type="time" value="'+this.esc(b.end)+'">')
+      +'</div><div class="rt-step">Step 4 · Subject and teacher</div><div class="rt-builder">'
+      + fld('Subject', '<select id="rtBSubject">'+this.routineSubjects(cls).map(x=>'<option>'+this.esc(x)+'</option>').join('')+'</select>')
+      + fld('Or type subject manually', '<input id="rtBSubjectManual" type="text" maxlength="60" placeholder="e.g. Computer Science">')
+      + fld('Teacher', '<select id="rtBTeacher"><option value="">—</option>'+this.activeStaff().map(s=>'<option value="'+this.esc(s.id)+'">'+this.esc(s.name)+'</option>').join('')+'</select>')
+      + fld('Or type teacher name', '<input id="rtBTeacherName" type="text" maxlength="60" placeholder="Teacher name">')
+      + fld('Room (optional)', '<input id="rtBRoom" type="text" maxlength="20" placeholder="Room">')
+      +'</div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.rtBuilderAdd()">➕ Add period to Class '+this.esc(cls)+'</button>'
+      +'<button class="btn outline" onclick="AEH.downloadRoutine()">⬇ Download Routine</button></div>'
+      +'<div class="muted-s" style="margin-top:8px">Some classes study in the Morning, some in the Afternoon — pick the session for each period (e.g. Mathematics in the Afternoon). The downloaded routine carries the AL AMEEN EDU HELP logo and institution details on top, in the design you choose.</div></div>';
+  },
+  rtBuilderAdd(){
+    const val = id=>{ const e = document.getElementById(id); return e ? String(e.value||'').trim() : ''; };
+    const cls = this._rtCls || CLASSES[0];
+    const v = { cls:cls, day:Number(val('rtBDay'))||1, session:val('rtBSession')||'Morning',
+      start:val('rtBStart'), end:val('rtBEnd'),
+      subject: val('rtBSubjectManual') || val('rtBSubject'),
+      teacherId: val('rtBTeacher'), teacherName: val('rtBTeacherName').slice(0,60), room: val('rtBRoom').slice(0,20) };
+    if(v.teacherName) v.teacherId = '';
+    if(!v.subject){ this.toast('Choose or type a subject','err'); return; }
+    if(!v.start || !v.end || v.end<=v.start){ this.toast('End time must be after the start time','err'); return; }
+    const clash = this.db.routine.find(r=>r.day===v.day && r.cls===v.cls && r.session===v.session && this.timeOverlap(v.start,v.end,r.start,r.end));
+    if(clash){ this.toast('This overlaps with “'+clash.subject+'” ('+this.t12(clash.start)+' – '+this.t12(clash.end)+') in the '+v.session+' session','err'); return; }
+    if(v.teacherId){ const tc = this.db.routine.find(r=>r.day===v.day && r.teacherId===v.teacherId && this.timeOverlap(v.start,v.end,r.start,r.end));
+      if(tc){ this.toast(this.staffName(v.teacherId)+' is already teaching Class '+tc.cls+' at that time','err'); return; } }
+    this._rtB = {day:v.day, session:v.session, start:v.start, end:v.end};
+    this.db.routine.push(Object.assign({id:this.uid('RT')}, v));
+    this.persist('Period added — Class '+cls+', '+this.DAYS[v.day]+' '+v.session); this.renderRoutine();
+  },
   routineSheetHtml(cls){
-    const st = this.db.settings; const rows = this.routineRows(cls);
+    const st = this.db.settings; const rows = this.routineRows(cls); const dz = this.routineDesign();
     const dir = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
-    const td = 'border:1px solid #999;padding:6px 8px';
-    const body = rows.length ? rows.map((p,i)=>'<tr'+(i%2?' style="background:#F7F9FD"':'')+'><td style="'+td+'">'+this.esc(this.DAYS[p.day]||'')+'</td><td style="'+td+'">'+this.esc(this.t12(p.start)+' – '+this.t12(p.end))+'</td><td style="'+td+'">'+this.esc(this.routineDur(p))+'</td><td style="'+td+'"><b>'+this.esc(p.subject)+'</b>'+(p.session?' <span style="color:#555">('+this.esc(p.session)+')</span>':'')+'</td><td style="'+td+'">'+this.esc(this.staffName(p.teacherId)||'-')+'</td></tr>').join('')
-      : '<tr><td colspan="5" style="'+td+';text-align:center">No routine added yet for this class.</td></tr>';
-    return '<div class="rt-sheet">'+this.docHeader('CLASS ROUTINE')+
-      '<div style="text-align:center;font-size:15px;font-weight:800;color:#0B2545;margin-bottom:10px">Class '+this.esc(cls)+'</div>'+
-      '<table style="width:100%;border-collapse:collapse;font-size:11.5px"><thead><tr style="background:#0B2545;color:#fff">'+['Day','Time','Duration','Subject','Teacher'].map(h=>'<th style="border:1px solid #999;padding:6px 8px;text-align:left">'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'+
-      '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;font-size:12px"><div>Founder &amp; Director: <b>'+this.esc(dir)+'</b></div><div style="text-align:center"><div style="border-top:1px solid #333;padding-top:3px;min-width:160px">Director Sign</div></div></div></div>';
+    const td = 'border:1px solid #B9C4D2;padding:6px 8px';
+    const sessTable = session=>{
+      const ps = rows.filter(p=>(p.session||'Morning')===session);
+      if(!ps.length) return '';
+      const body = ps.map((p,i)=>'<tr'+(i%2?' style="background:'+dz.zebra+'"':'')+'><td style="'+td+'">'+this.esc(this.DAYS[p.day]||'')+'</td><td style="'+td+'">'+this.esc(this.t12(p.start)+' – '+this.t12(p.end))+'</td><td style="'+td+'">'+this.esc(this.routineDur(p))+'</td><td style="'+td+'"><b>'+this.esc(p.subject)+'</b></td><td style="'+td+'">'+this.esc(p.teacherName||this.staffName(p.teacherId)||'-')+(p.room?' · Room '+this.esc(p.room):'')+'</td></tr>').join('');
+      return '<div style="font-weight:800;color:'+dz.head+';margin:12px 0 6px">'+(session==='Morning'?'☀️':'🌇')+' '+session+' Session</div>'
+         +'<table style="width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed"><colgroup><col style="width:14%"><col style="width:25%"><col style="width:15%"><col style="width:23%"><col style="width:23%"></colgroup><thead><tr style="background:'+dz.th+';color:#fff">'+['Day','Time','Duration','Subject','Teacher'].map(h=>'<th style="border:1px solid #B9C4D2;padding:6px 8px;text-align:left;overflow-wrap:break-word">'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+    };
+    const tables = rows.length ? sessTable('Morning')+sessTable('Afternoon')
+      : '<div style="text-align:center;padding:14px">No routine added yet for this class.</div>';
+    return '<div class="rt-sheet" style="font-family:'+dz.font+'">'
+      +'<div style="background:'+dz.head+';color:'+dz.headText+';border-bottom:3px solid '+dz.accent+';border-radius:10px 10px 0 0;padding:14px 16px;display:flex;gap:14px;align-items:center">'
+      +'<img src="'+this.logoSrc()+'" alt="" style="width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:none">'
+      +'<div style="min-width:0"><div style="font-size:21px;font-weight:900;letter-spacing:.02em">'+this.esc(st.instName||'AL AMEEN EDU HELP')+'</div>'
+      +(st.tagline?'<div style="font-style:italic;font-size:12px;opacity:.92">'+this.esc(st.tagline)+'</div>':'')
+      +'<div style="font-size:11.5px;opacity:.94">ESTD-2019'+(st.address?' · '+this.esc(st.address):'')+(st.phone?' · Ph: '+this.esc(st.phone):'')+'</div>'
+      +'<div style="font-size:11.5px;opacity:.94">Founder &amp; Director: <b>'+this.esc(dir)+'</b></div></div></div>'
+      +'<div style="text-align:center;font-size:16px;font-weight:900;color:'+dz.head+';letter-spacing:.06em;margin:12px 0 2px">CLASS ROUTINE — CLASS '+this.esc(cls)+'</div>'
+      + tables
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;font-size:12px"><div>Founder &amp; Director: <b>'+this.esc(dir)+'</b></div><div style="text-align:center"><div style="border-top:1px solid #333;padding-top:3px;min-width:160px">Director Sign</div></div></div></div>';
   },
   downloadRoutine(cls){ cls = cls || this._rtCls || CLASSES[0] || ''; this.showDoc(this.routineSheetHtml(cls), {paper:'A4', wide:true, title:'Class '+cls+' Routine — '+(this.db.settings.instName||'AL AMEEN EDU HELP')}); },
   downloadAllRoutines(){ const html = CLASSES.map((c,i)=>'<div'+(i?' style="page-break-before:always"':'')+'>'+this.routineSheetHtml(c)+'</div>').join(''); this.showDoc(html, {paper:'A4', wide:true, title:'All Class Routines — '+(this.db.settings.instName||'AL AMEEN EDU HELP')}); },
@@ -10364,7 +10636,7 @@ const AEH = {
     const rows = this.routineRows(s.cls);
     const head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">My Class Routine — Class '+this.esc(s.cls)+'</h2>'+(rows.length?'<button class="btn gold no-print" onclick="AEH.downloadRoutine('+this.jsq(s.cls)+')">⬇ Download / Print Routine</button>':'')+'</div>';
     if(!rows.length) return head+'<div class="card" style="margin-top:12px"><div class="empty">The routine for your class has not been added yet.</div></div>';
-    return head+'<div class="card" style="margin-top:12px">'+this.tbl(['Day','Time','Duration','Subject','Teacher'], rows.map(p=>[this.esc(this.DAYS[p.day]||''), this.esc(this.t12(p.start)+' – '+this.t12(p.end)), this.esc(this.routineDur(p)), '<b>'+this.esc(p.subject)+'</b>'+(p.session?' <span class="muted-s">('+this.esc(p.session)+')</span>':''), this.esc(this.staffName(p.teacherId)||'-')]))+'</div>';
+    return head+'<div class="card" style="margin-top:12px">'+this.tbl(['Day','Time','Duration','Subject','Teacher'], rows.map(p=>[this.esc(this.DAYS[p.day]||''), this.esc(this.t12(p.start)+' – '+this.t12(p.end)), this.esc(this.routineDur(p)), '<b>'+this.esc(p.subject)+'</b>'+(p.session?' <span class="muted-s">('+this.esc(p.session)+')</span>':''), this.esc(p.teacherName||this.staffName(p.teacherId)||'-')]))+'</div>';
   },
   stuLibrary(s){
     const _lib=(this.db && this.db.library) || {}; const _issues=Array.isArray(_lib.issues)?_lib.issues:[]; const _books=Array.isArray(_lib.books)?_lib.books:[];
