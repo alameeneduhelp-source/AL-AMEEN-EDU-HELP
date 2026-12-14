@@ -1,0 +1,264 @@
+/* ============================================================
+   AL AMEEN EDU HELP - app v82
+   Professional edtech CSS layer
+   Merged on top of v81 main commit 5c1ed4e.
+   Presentation only: this file changes no content, data, login,
+   owner/Founder details, settings or application logic.
+   ============================================================ */
+
+:root{
+  --v82-navy:#0a2342;
+  --v82-navy-2:#123b6d;
+  --v82-teal:#0f766e;
+  --v82-teal-2:#14b8a6;
+  --v82-gold:#c9a227;
+  --v82-gold-2:#e9c46a;
+  --v82-ink:#16283f;
+  --v82-muted:#5b6b7f;
+  --v82-line:#dbe4ef;
+  --v82-surface:#ffffff;
+  --v82-surface-2:#f4f7fb;
+  --v82-radius:16px;
+  --v82-radius-sm:10px;
+  --v82-shadow:0 10px 30px rgba(10,35,66,.10),0 2px 6px rgba(10,35,66,.06);
+  --v82-shadow-lg:0 20px 45px rgba(10,35,66,.16),0 4px 12px rgba(10,35,66,.08);
+  --v82-focus:0 0 0 3px rgba(20,184,166,.35);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  color:var(--v82-ink);
+  background:linear-gradient(180deg,#eaf1f8 0,#f6f8fb 320px,#f6f8fb 100%);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(201,162,39,.35)}
+:focus-visible{outline:3px solid rgba(20,184,166,.65);outline-offset:2px}
+img{max-width:100%}
+
+/* ---------- Public site: header and navigation ---------- */
+#view-site .site-header{
+  background:linear-gradient(90deg,var(--v82-navy),var(--v82-navy-2) 62%,#0d4f4a);
+  border-bottom:3px solid var(--v82-gold);
+  box-shadow:0 8px 24px rgba(10,35,66,.28);
+}
+#view-site .brand h1{letter-spacing:.02em}
+#view-site .brand p{color:#c7d6e8}
+#view-site .site-header nav a{
+  border-radius:999px;
+  padding:8px 13px;
+  font-weight:700;
+  letter-spacing:.04em;
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+#view-site .site-header nav a:hover,
+#view-site .site-header nav a:focus-visible{background:rgba(255,255,255,.14);color:#fff}
+#view-site .site-header nav a.btn-login{
+  background:linear-gradient(180deg,var(--v82-gold-2),var(--v82-gold));
+  color:var(--v82-navy);
+  box-shadow:0 6px 16px rgba(201,162,39,.35);
+}
+
+/* ---------- Public site: hero and sections ---------- */
+#view-site .hero{
+  background:linear-gradient(120deg,rgba(10,35,66,.94),rgba(18,59,109,.88) 55%,rgba(15,118,110,.82)),
+             radial-gradient(circle at 85% 15%,rgba(233,196,106,.45),transparent 42%);
+  border:1px solid rgba(233,196,106,.45);
+  border-radius:22px;
+  box-shadow:var(--v82-shadow-lg);
+  overflow:hidden;
+}
+#view-site .hero h2{
+  font-size:clamp(30px,4.6vw,52px);
+  line-height:1.12;
+  letter-spacing:-.02em;
+  max-width:18ch;
+}
+#view-site .hero .sub{color:#dbe7f5;font-size:clamp(15px,1.6vw,18px);max-width:62ch}
+#view-site .hero .badge{
+  background:rgba(233,196,106,.16);
+  border:1px solid rgba(233,196,106,.65);
+  color:#ffe9a8;
+  border-radius:999px;
+  font-weight:800;
+  letter-spacing:.05em;
+}
+#view-site .section{padding-top:34px;padding-bottom:34px}
+#view-site .section>h2,
+#view-site .section .sec-title{
+  color:var(--v82-navy);
+  letter-spacing:-.01em;
+  position:relative;
+  padding-bottom:10px;
+}
+#view-site .section>h2::after,
+#view-site .section .sec-title::after{
+  content:"";position:absolute;left:0;bottom:0;width:64px;height:4px;
+  border-radius:999px;background:linear-gradient(90deg,var(--v82-gold),var(--v82-teal-2));
+}
+#view-site .muted,#view-site .muted-s{color:var(--v82-muted)}
+
+/* ---------- Cards, tiles and programmes ---------- */
+.card,
+#view-site .tile,
+#view-site .program-card,
+#view-site .teacher-card,
+#view-site .achiever-card,
+#view-site .gallery-card,
+.dash-card,.course-card{
+  background:var(--v82-surface);
+  border:1px solid var(--v82-line);
+  border-radius:var(--v82-radius);
+  box-shadow:var(--v82-shadow);
+}
+#view-site .tile,
+#view-site .program-card,
+#view-site .teacher-card,
+#view-site .achiever-card,
+#view-site .gallery-card,
+.dash-card,.course-card{
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+#view-site .tile:hover,
+#view-site .program-card:hover,
+#view-site .teacher-card:hover,
+#view-site .achiever-card:hover,
+#view-site .gallery-card:hover,
+.dash-card:hover,.course-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(15,118,110,.45);
+  box-shadow:var(--v82-shadow-lg);
+}
+#view-site .tile .ic{
+  background:linear-gradient(145deg,#e6f4f1,#fdf3d7);
+  border:1px solid var(--v82-line);
+  border-radius:14px;
+}
+#view-site .stat-band{
+  background:linear-gradient(90deg,var(--v82-navy),var(--v82-navy-2),#0d4f4a);
+  border-radius:var(--v82-radius);
+  box-shadow:var(--v82-shadow);
+}
+#view-site .stat-band b{color:var(--v82-gold-2)}
+#view-site .notice-bar{border-radius:var(--v82-radius-sm);box-shadow:var(--v82-shadow)}
+
+/* ---------- Buttons and forms ---------- */
+.btn{
+  border-radius:var(--v82-radius-sm);
+  font-weight:700;
+  min-height:42px;
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+#view-site .btn-primary,.btn.blue{
+  background:linear-gradient(180deg,#1d6fd1,#1558a8);
+  box-shadow:0 8px 18px rgba(21,88,168,.28);
+}
+.btn.gold{
+  background:linear-gradient(180deg,var(--v82-gold-2),var(--v82-gold));
+  color:var(--v82-navy);
+  box-shadow:0 8px 18px rgba(201,162,39,.30);
+}
+.btn.outline{border:1.5px solid var(--v82-navy-2);color:var(--v82-navy-2);background:#fff}
+input,select,textarea{
+  border:1.5px solid #cbd8e6;
+  border-radius:var(--v82-radius-sm);
+  min-height:44px;
+  background:#fff;
+  color:var(--v82-ink);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+textarea{min-height:96px}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--v82-teal);box-shadow:var(--v82-focus);
+}
+label{color:#33475f;font-weight:700;letter-spacing:.01em}
+
+/* ---------- Tables, badges and dashboards ---------- */
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{
+  background:var(--v82-navy);color:#fff;text-align:left;
+  padding:11px 12px;font-size:13px;letter-spacing:.03em;
+}
+th:first-child{border-top-left-radius:10px}
+th:last-child{border-top-right-radius:10px}
+td{padding:10px 12px;border-bottom:1px solid var(--v82-line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--v82-surface-2)}
+tbody tr:hover td{background:#eef6f4}
+.badge,.chip,.tag{border-radius:999px;font-weight:800;letter-spacing:.02em}
+#view-admin .topbar,#view-student .topbar{
+  background:linear-gradient(90deg,var(--v82-navy),var(--v82-navy-2));
+  border-bottom:3px solid var(--v82-gold);
+  box-shadow:0 8px 22px rgba(10,35,66,.25);
+}
+.side-nav{background:linear-gradient(180deg,var(--v82-navy),#0d2f57)}
+.side-nav a,.side-nav button{border-radius:10px}
+.side-nav a:hover,.side-nav button:hover{background:rgba(255,255,255,.12)}
+.side-nav a.active,.side-nav button.active{
+  background:linear-gradient(90deg,rgba(201,162,39,.28),rgba(20,184,166,.22));
+  box-shadow:inset 3px 0 0 var(--v82-gold);
+}
+.progress{border-radius:999px;background:#e2eaf3;overflow:hidden}
+.progress>*{background:linear-gradient(90deg,var(--v82-teal),var(--v82-teal-2))}
+
+/* ---------- Login and modals ---------- */
+.modal-backdrop,.modal-overlay{background:rgba(7,24,45,.62);backdrop-filter:blur(6px)}
+.modal,.modal-card,.login-card{
+  border-radius:20px;
+  border:1px solid rgba(219,228,239,.9);
+  box-shadow:0 28px 70px rgba(7,24,45,.35);
+}
+.portal-btn,.login-choice{
+  border:1.5px solid var(--v82-line);
+  border-radius:14px;
+  background:#fff;
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+.portal-btn:hover,.login-choice:hover{
+  border-color:rgba(15,118,110,.55);
+  box-shadow:var(--v82-shadow);
+  transform:translateY(-1px);
+}
+
+/* ---------- Footer ---------- */
+#view-site footer,.site-footer{
+  background:linear-gradient(180deg,var(--v82-navy),#07182d);
+  color:#c7d6e8;
+  border-top:3px solid var(--v82-gold);
+}
+#view-site footer a,.site-footer a{color:#ffe9a8}
+
+/* ---------- Dark mode: respect the app's existing toggle ---------- */
+html.dark body{background:linear-gradient(180deg,#081426,#0b1d33 320px,#0b1d33);color:#e6eef8}
+html.dark .card,html.dark #view-site .tile,html.dark .dash-card,html.dark .course-card,
+html.dark .modal,html.dark .modal-card,html.dark .login-card{
+  background:#10263f;border-color:#24425f;color:#e6eef8;
+}
+html.dark input,html.dark select,html.dark textarea{background:#0d2138;border-color:#2a4a6b;color:#e6eef8}
+html.dark td{border-bottom-color:#24425f}
+html.dark tbody tr:nth-child(even) td{background:#0d2138}
+html.dark tbody tr:hover td{background:#12304d}
+html.dark label{color:#c7d6e8}
+
+/* ---------- Small screens ---------- */
+@media (max-width:720px){
+  #view-site .hero{border-radius:16px}
+  #view-site .hero h2{font-size:clamp(26px,8vw,36px)}
+  #view-site .section{padding-top:24px;padding-bottom:24px}
+  .btn{min-height:46px}
+  th,td{padding:9px 10px}
+}
+
+/* ---------- Accessibility and print ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{
+  #view-site .site-header,.btn{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none}
+}
