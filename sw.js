@@ -2,8 +2,8 @@
    installed app opens fast and works offline for the shell; the app data
    itself still syncs through Firebase when online.
    v31: home-screen icons changed to the institution logo (AL's photo logo). */
-const CACHE = 'aeh-v82';
-const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'app-v82.css'];
+const CACHE = 'aeh-v83';
+const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'app-v82.css', 'app-v83.css', 'app-v83.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
