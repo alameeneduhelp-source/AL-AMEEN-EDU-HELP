@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v105 (Login Session Fix)</title>
+<title>AL AMEEN EDU HELP — v106 (Front Intro)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -11566,6 +11566,76 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',guard);
   else guard();
   setTimeout(guard,800);
+})();
+</script>
+
+<style id="v106-front-intro">
+  #view-site > #frontIntro:not(.site-header):not(#home):not(#register){display:block!important}
+  #frontIntro{background:#F4F7FC;padding:34px 20px 44px}
+  #frontIntro .fi-wrap{max-width:980px;margin:0 auto}
+  #frontIntro h2{color:#0B2545;text-align:center;margin:0 0 6px;font-size:clamp(20px,4.5vw,28px)}
+  #frontIntro .fi-sub{text-align:center;color:#4A5B73;max-width:720px;margin:0 auto 22px;line-height:1.6}
+  #frontIntro .fi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}
+  #frontIntro .fi-card{background:#fff;border:1px solid #E6EBF3;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(15,35,70,.06)}
+  #frontIntro .fi-card .fi-ico{font-size:26px;line-height:1}
+  #frontIntro .fi-card h3{color:#0B2545;margin:10px 0 4px;font-size:16px}
+  #frontIntro .fi-card p{color:#4A5B73;margin:0;font-size:13.5px;line-height:1.55}
+  #frontIntro .fi-contact{margin-top:18px;background:linear-gradient(135deg,#0B2545,#123B6D);color:#fff;border-radius:16px;padding:22px;text-align:center}
+  #frontIntro .fi-contact .fi-phone{font-size:clamp(20px,5vw,28px);font-weight:800;color:#F5D061;text-decoration:none}
+  #frontIntro .fi-contact p{margin:6px 0 14px;color:#E7EEF8;line-height:1.6}
+  #frontIntro .fi-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  #frontIntro .fi-btns a{text-decoration:none}
+  @media(max-width:640px){#frontIntro{padding:26px 14px 36px}}
+</style>
+<script id="v106-front-intro-js">
+(function(){
+  function build(){
+    var site=document.getElementById('view-site'); if(!site) return;
+    if(document.getElementById('frontIntro')) return;
+    var phone='9062340275';
+    var addr='Village Khasmallik Jogibattala, P.O. Dakshin Gobindapur, Kolkata \u2013 700145, West Bengal';
+    try{
+      var A=eval('AEH'); var st=(A&&A.db&&A.db.settings)||{};
+      if(st.phone && /^[0-9]{10}$/.test(String(st.phone).replace(/\D/g,'').slice(-10))) phone=String(st.phone).replace(/\D/g,'').slice(-10);
+      if(st.address && String(st.address).trim().length>10) addr=String(st.address).trim();
+    }catch(e){}
+    var fac=[
+      ['\uD83E\uDDCA','3D Interactive Learning','Chapter-wise 3D models, labelled diagrams and how-to-draw notes for every class.'],
+      ['\uD83D\uDCDD','Online Exam','MCQ and written exams with auto-checking, results and practice tests.'],
+      ['\uD83D\uDD34','Live Class','Live online classes for students who cannot attend in person.'],
+      ['\uD83C\uDFA5','Video Library','Class-wise and subject-wise video lessons inside the student panel.'],
+      ['\uD83D\uDCDA','Notes & Study Material','Short notes, broad notes and solved question-answers in one place.'],
+      ['\uD83E\uDEAA','ID Card & Attendance','QR ID card with daily attendance and late/present record.'],
+      ['\uD83D\uDCB3','Fees Card & Reminders','Monthly fees card, due reminders and full payment history.'],
+      ['\uD83E\uDD16','Ask AI Teacher','AI teacher answers doubts in Bengali, any time.']
+    ];
+    var cards=fac.map(function(f){
+      return '<div class="fi-card"><div class="fi-ico">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>';
+    }).join('');
+    var sec=document.createElement('section');
+    sec.id='frontIntro';
+    sec.innerHTML='<div class="fi-wrap">'
+      +'<h2>AL AMEEN EDU HELP</h2>'
+      +'<p class="fi-sub">WBBSE Board \u00B7 Classes V\u2013XII \u00B7 ESTD-2019<br>'
+      +'For the education, the education for all. Quality education, guided with care \u2014 '
+      +'admissions, attendance, fees, exams and study material, all managed in one place '
+      +'for our students, staff and parents.</p>'
+      +'<div class="fi-grid">'+cards+'</div>'
+      +'<div class="fi-contact">'
+      +'<div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#F5D061">\uD83D\uDCDE CONTACT US</div>'
+      +'<a class="fi-phone" href="tel:+91'+phone+'">'+phone+'</a>'
+      +'<p>\uD83D\uDCCD '+addr+'</p>'
+      +'<div class="fi-btns">'
+      +'<a class="btn gold" href="tel:+91'+phone+'">\uD83D\uDCDE Call Now</a>'
+      +'<a class="btn" style="background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/91'+phone+'">\uD83D\uDCAC WhatsApp</a>'
+      +'</div></div></div>';
+    var hero=document.getElementById('home');
+    if(hero && hero.parentNode===site) site.insertBefore(sec, hero.nextSibling);
+    else site.appendChild(sec);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build);
+  else build();
+  setTimeout(build,800);
 })();
 </script>
 </body>
