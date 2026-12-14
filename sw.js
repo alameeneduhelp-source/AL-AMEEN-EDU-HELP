@@ -2,8 +2,8 @@
    installed app opens fast and works offline for the shell; the app data
    itself still syncs through Firebase when online.
    v31: home-screen icons changed to the institution logo (AL's photo logo). */
-const CACHE = 'aeh-v93';
-const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'app-v82.css', 'app-v83.css', 'app-v83.js', 'app-v84.css', 'app-v84.js', 'app-v85.css', 'app-v85.js', 'app-v86.css', 'app-v86.js', 'app-v87.css', 'app-v87.js', 'app-v88.css', 'app-v88.js', 'app-v89.css', 'app-v89.js', 'app-v90.css', 'app-v90.js', 'app-v91.css', 'app-v91.js', 'app-v92.css', 'app-v92.js', 'app-v93.css', 'app-v93.js'];
+const CACHE = 'aeh-v97';
+const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'app-v82.css', 'app-v83.css', 'app-v83.js', 'app-v84.css', 'app-v84.js', 'app-v85.css', 'app-v85.js', 'app-v86.css', 'app-v86.js', 'app-v87.css', 'app-v87.js', 'app-v88.css', 'app-v88.js', 'app-v89.css', 'app-v89.js', 'app-v90.css', 'app-v90.js', 'app-v91.css', 'app-v91.js', 'app-v92.css', 'app-v92.js', 'app-v93.css', 'app-v93.js', 'app-v94.css', 'app-v94.js', 'app-v95.css', 'app-v95.js', 'app-v96.css', 'app-v96.js', 'app-v97.css', 'app-v97.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
