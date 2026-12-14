@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v111 (Exam Subject Chapter)</title>
+<title>AL AMEEN EDU HELP — v112 (Class Attendance)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -3016,18 +3016,26 @@ const AEH = {
     const cls = this._attDayCls||'';
     const rows = this.activeStudents(cls).slice().sort((a,b2)=>a.name.localeCompare(b2.name));
     const rec = {}; this.db.attendance.filter(a=>a.date===date).forEach(a=>{ rec[a.studentId]=a; });
-    let onTime=0, late=0, absent=0, leave=0, out=0;
+    let onTime=0, late=0, absent=0, leave=0, out=0, inNow=0, notIn=0;
     const body = rows.map(s=>{ const a = rec[s.id]; let st;
       if(!a || a.status==='Absent'){ st='Absent'; absent++; }
       else if(a.status==='Late'){ st='Late'; late++; }
       else if(a.status==='Leave'){ st='Leave'; leave++; }
       else { st='On time'; onTime++; }
       if(a && this.attOut(a)) out++;
+      if(a && this.attIn(a) && !this.attOut(a)) inNow++;
+      if(!(a && this.attIn(a)) && st!=='Leave') notIn++;
       const badge = st==='On time' ? '<span class="badge green" style="font-size:14px;padding:4px 10px">✅ On time</span>' : (st==='Late' ? '<span class="badge" style="background:#C0392B;color:#fff;font-size:14px;padding:4px 10px">⏰ Late'+(a&&this.qrLateMins(a)?' · '+this.qrLateMins(a)+' min':'')+'</span>' : (st==='Leave' ? '<span class="badge">Leave</span>' : '<span class="badge red">Absent</span>'));
-      const outBtn = (date===this.today() && a && this.attIn(a) && !this.attOut(a)) ? ' <button class="btn gold no-print" style="min-height:48px;padding:10px 22px;font-size:17px;font-weight:800;border-radius:10px" onclick="AEH.markAttOut('+this.jsq(s.id)+')">🚪 OUT</button>' : '';
-      const mode = a ? (a.source||'') : '';
-      return [this.esc(s.admissionNo),this.esc(s.name)+outBtn,this.esc(s.cls)+(s.section?' '+this.esc(s.section):''),badge,this.esc(this.attIn(a)?this.t12(this.attIn(a)):'-'),this.esc(this.attOut(a)?this.t12(this.attOut(a)):'-'),a?this.fmtDur(this.attTiming(a).dur):'-',a?this.esc(this.attTimingText(a)):'-',mode==='QR'?'<span class="badge blue">QR Scan</span>':(mode?this.esc(mode):'-')]; });
-    b.innerHTML = '<div class="card no-print"><div class="grid c3"><div class="field"><label>Date</label><input type="date" id="attDayDate" value="'+date+'" max="'+this.today()+'" onchange="AEH._attDayDate=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"></div><div class="field"><label>Class</label>'+this.sel('attDayCls',CLASSES,cls,'All classes','onchange="AEH._attDayCls=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"')+'</div><div class="field"><label>&nbsp;</label><button class="btn" onclick="AEH._attDayDate=AEH.val(\'attDayDate\');AEH._attDayCls=AEH.val(\'attDayCls\');AEH.attDayList(document.getElementById(\'attBody\'))">Show</button></div></div><div class="muted-s">Class timing: '+this.esc(this.db.settings.classStart?this.t12(this.db.settings.classStart):'-')+' – '+this.esc(this.db.settings.classEnd?this.t12(this.db.settings.classEnd):'-')+' (Settings → Academic → Attendance rules). First scan = IN, second scan = OUT, or tap OUT beside the name.</div></div>'+
+      const isToday = date===this.today();
+      const outBtn = (isToday && a && this.attIn(a) && !this.attOut(a)) ? ' <button class="btn gold no-print" style="min-height:48px;padding:10px 22px;font-size:17px;font-weight:800;border-radius:10px" onclick="AEH.markAttOut('+this.jsq(s.id)+')">🚪 OUT</button>' : '';
+      const inBtn = (isToday && !(a && this.attIn(a)) && st!=='Leave') ? ' <button class="btn no-print" style="min-height:48px;padding:10px 22px;font-size:17px;font-weight:800;border-radius:10px;background:linear-gradient(180deg,#0E9F5A,#0A7A44);color:#fff" onclick="AEH.markAttIn('+this.jsq(s.id)+')">✅ IN</button>' : '';
+      const ml = m => m==='QR' ? 'QR Scan' : (m||'');
+      const mode = a ? [ml(a.source), ml(a.outSource)].filter(Boolean).join(' / ') : '';
+      return [this.esc(s.admissionNo),this.esc(s.name)+inBtn+outBtn,this.esc(s.cls)+(s.section?' '+this.esc(s.section):''),badge,this.esc(this.attIn(a)?this.t12(this.attIn(a)):'-'),this.esc(this.attOut(a)?this.t12(this.attOut(a)):'-'),a?this.fmtDur(this.attTiming(a).dur):'-',a?this.esc(this.attTimingText(a)):'-',mode?this.esc(mode):'-']; });
+    const isToday2 = date===this.today();
+    const chips = [''].concat(CLASSES).map(c=>'<button class="btn '+(c===cls?'':'outline ')+'no-print" style="min-height:48px;padding:10px 18px;font-size:16px;font-weight:800;border-radius:12px" onclick="AEH._attDayCls='+this.jsq(c)+';AEH.attDayList(document.getElementById(\'attBody\'))">'+(c?('Class '+this.esc(c)):'All classes')+'</button>').join(' ');
+    const allBtns = isToday2 ? '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn gold no-print" style="min-height:56px;padding:12px 28px;font-size:19px;font-weight:900;border-radius:12px" '+(inNow?'':'disabled style="min-height:56px;padding:12px 28px;font-size:19px;font-weight:900;border-radius:12px;opacity:.45" ')+'onclick="AEH.markAllAttOut()">🚪 All OUT ('+inNow+')</button><button class="btn outline no-print" style="min-height:56px;padding:12px 24px;font-size:17px;font-weight:800;border-radius:12px" '+(notIn?'':'disabled ')+'onclick="AEH.markAllAttIn()">✅ All IN ('+notIn+')</button></div>' : '';
+    b.innerHTML = '<div class="card no-print"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'+chips+'</div><div class="grid c3"><div class="field"><label>Date</label><input type="date" id="attDayDate" value="'+date+'" max="'+this.today()+'" onchange="AEH._attDayDate=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"></div><div class="field"><label>Class</label>'+this.sel('attDayCls',CLASSES,cls,'All classes','onchange="AEH._attDayCls=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"')+'</div><div class="field"><label>&nbsp;</label><button class="btn" onclick="AEH._attDayDate=AEH.val(\'attDayDate\');AEH._attDayCls=AEH.val(\'attDayCls\');AEH.attDayList(document.getElementById(\'attBody\'))">Show</button></div></div><div class="muted-s">Class timing: '+this.esc(this.db.settings.classStart?this.t12(this.db.settings.classStart):'-')+' – '+this.esc(this.db.settings.classEnd?this.t12(this.db.settings.classEnd):'-')+' (Settings → Academic → Attendance rules). Manual: tap ✅ IN / 🚪 OUT beside the name — time is recorded automatically. 🚪 All OUT sends everyone still IN out at the same time. QR scan also works: first scan = IN, second scan = OUT.</div>'+allBtns+'</div>'+
       '<div class="dash-cards">'+[['Present (on time)',onTime],['Late',late],['Absent',absent],['Out',out],['Total students',rows.length]].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+this.esc(x[0])+'</div></div>').join('')+'</div>'+
       '<div class="card print-area"><h4 style="margin-top:0">Attendance &mdash; '+this.esc(this.fmtDate(date))+(cls?' &middot; Class '+this.esc(cls):'')+'</h4>'+this.attDayTable(['Adm. No','Name','Class','Status','IN','OUT','Duration','Timing','Mode'],body)+'<div style="margin-top:10px" class="no-print"><button class="btn outline" onclick="AEH.printNow()">Print</button></div></div>';
   },
@@ -3196,7 +3204,7 @@ const AEH = {
     const out = document.getElementById('qrResult'); const raw = String(text||'').trim(); if(!raw) return false; const s = this.qrFind(raw);
     if(!s){ if(out) out.innerHTML = '<div class="demo-note" style="background:#FDECEA;color:#C0392B;font-size:16px;padding:14px">No student matches “'+this.esc(raw.slice(0,60))+'”.</div>'; this.beep(false); return false; }
     const date = this.today(), time = this.nowTimeIST(); const ex = this.db.attendance.find(a=>a.date===date && a.studentId===s.id);
-    const done = (html)=>{ this.beep(true); try{ navigator.vibrate && navigator.vibrate(80); }catch(err){} this.qrRefreshList(); if(out) out.innerHTML = html; return true; };
+    const done = (html)=>{ this.beep(true); try{ navigator.vibrate && navigator.vibrate(80); }catch(err){} this.qrRefreshList(); if(this.attRefreshManual) this.attRefreshManual(); if(out) out.innerHTML = html; return true; };
     if(ex && this.attOut(ex)){ return done('<div class="demo-note" style="font-size:16px;padding:14px"><b>'+this.esc(s.name)+'</b> already IN at '+this.esc(this.t12(this.attIn(ex)))+' and OUT at '+this.esc(this.t12(this.attOut(ex)))+' today. '+this.qrStatusBadge(ex)+'</div>'); }
     if(ex && this.attIn(ex)){
       ex.outTime = time; ex.outSource = 'QR'; ex.name = s.name; ex.cls = s.cls;
@@ -8191,11 +8199,54 @@ const AEH = {
     if(!a || !this.attIn(a) || this.attOut(a)) return;
     a.outTime = this.nowTimeIST(); a.outSource = 'Manual';
     this.activity('attendance_out', studentId, (a.name||'')+' OUT '+a.outTime);
-    this.persist((a.name||'Student')+' — OUT at '+a.outTime+' · Duration '+this.fmtDur(this.attTiming(a).dur));
+    this.persist((a.name||'Student')+' — OUT at '+this.t12(a.outTime)+' · Duration '+this.fmtDur(this.attTiming(a).dur));
     const adm = document.getElementById('adm-attendance');
     if(adm && adm.classList.contains('active')) this.renderAttendance();
     this.qrRefreshList();
-    const qr = document.getElementById('qrResult'); if(qr) qr.innerHTML = '<div class="demo-note" style="background:#FFF4E0;color:#8A5A00;font-size:17px;padding:16px;border:2px solid #F0B429;border-radius:12px">🚪 <b>'+this.esc(a.name||'Student')+'</b> — <b>OUT</b> at '+this.esc(a.outTime)+' · Duration '+this.fmtDur(this.attTiming(a).dur)+' '+this.qrStatusBadge(a)+'</div>';
+    const qr = document.getElementById('qrResult'); if(qr) qr.innerHTML = '<div class="demo-note" style="background:#FFF4E0;color:#8A5A00;font-size:17px;padding:16px;border:2px solid #F0B429;border-radius:12px">🚪 <b>'+this.esc(a.name||'Student')+'</b> — <b>OUT</b> at '+this.esc(this.t12(a.outTime))+' · Duration '+this.fmtDur(this.attTiming(a).dur)+' '+this.qrStatusBadge(a)+'</div>';
+  },
+  attRefreshManual(){
+    const adm = document.getElementById('adm-attendance');
+    if(adm && adm.classList.contains('active')) this.renderAttendance();
+    if(this.qrRefreshList) this.qrRefreshList();
+  },
+  markAttIn(studentId){
+    const date = this.today(); const stu = this.db.students.find(x=>x.id===studentId); if(!stu) return;
+    let a = this.db.attendance.find(x=>x.date===date && x.studentId===studentId);
+    if(a && this.attIn(a)) return;
+    const time = this.nowTimeIST(); const status = this.isLate(time) ? 'Late' : 'Present';
+    if(a){ a.status = status; a.time = time; a.inTime = time; a.outTime = ''; a.source = 'Manual'; a.name = stu.name; a.cls = stu.cls; }
+    else { a = {id:this.uid('ATT'), date, studentId, name:stu.name, cls:stu.cls, status, time, inTime:time, outTime:'', source:'Manual'}; this.db.attendance.push(a); }
+    this.activity('attendance_in', studentId, stu.name+' IN '+time+' (Manual)');
+    this.persist(stu.name+' — IN at '+this.t12(time)+(status==='Late'?' · ⏰ Late':' · ✅ On time'));
+    this.attRefreshManual();
+  },
+  markAllAttOut(){
+    const date = this.today(), cls = this._attDayCls||'';
+    const ids = new Set(this.activeStudents(cls).map(s=>s.id));
+    const targets = this.db.attendance.filter(a=>a.date===date && ids.has(a.studentId) && this.attIn(a) && !this.attOut(a));
+    if(!targets.length){ this.toast('No student is IN right now','err'); return; }
+    if(!confirm('All OUT: '+targets.length+' student(s)'+(cls?(' of Class '+cls):'')+' will be marked OUT at the same time now. Continue?')) return;
+    const time = this.nowTimeIST();
+    targets.forEach(a=>{ a.outTime = time; a.outSource = 'Manual'; });
+    this.activity('attendance_all_out', cls||'all', targets.length+' students OUT '+time);
+    this.persist('🚪 All OUT — '+targets.length+' student(s) OUT at '+this.t12(time));
+    this.attRefreshManual();
+  },
+  markAllAttIn(){
+    const date = this.today(), cls = this._attDayCls||'';
+    const students = this.activeStudents(cls);
+    const rec = {}; this.db.attendance.filter(a=>a.date===date).forEach(a=>{ rec[a.studentId]=a; });
+    const targets = students.filter(s=>{ const a = rec[s.id]; return !(a && this.attIn(a)) && !(a && a.status==='Leave'); });
+    if(!targets.length){ this.toast('Everyone is already IN','err'); return; }
+    if(!confirm('All IN: '+targets.length+' student(s)'+(cls?(' of Class '+cls):'')+' will be marked IN at the same time now. Continue?')) return;
+    const time = this.nowTimeIST(); const status = this.isLate(time) ? 'Late' : 'Present';
+    targets.forEach(stu=>{ const a = rec[stu.id];
+      if(a){ a.status = status; a.time = time; a.inTime = time; a.outTime = ''; a.source = 'Manual'; a.name = stu.name; a.cls = stu.cls; }
+      else this.db.attendance.push({id:this.uid('ATT'), date, studentId:stu.id, name:stu.name, cls:stu.cls, status, time, inTime:time, outTime:'', source:'Manual'}); });
+    this.activity('attendance_all_in', cls||'all', targets.length+' students IN '+time);
+    this.persist('✅ All IN — '+targets.length+' student(s) IN at '+this.t12(time));
+    this.attRefreshManual();
   },
   setStudentAtt(stu, date, status, time, source){
     let a = this.db.attendance.find(x=>x.date===date && x.studentId===stu.id);
@@ -8203,8 +8254,8 @@ const AEH = {
     else this.db.attendance.push({id:this.uid('ATT'), date, studentId:stu.id, name:stu.name, cls:stu.cls, status, time:time||'', inTime:time||'', outTime:'', source:source||'Manual'});
   },
   renderAttendance(){
-    const el = this.box('attendance'); const tab = this.tab('attendance','mark');
-    el.innerHTML = this.head('Student Attendance','Mark daily attendance and view monthly reports.','<button class="btn outline" onclick="AEH.showAdminView(\'attqr\')">QR Attendance</button>')+this.tabsHtml('attendance',[['mark','Mark attendance'],['day','Day list'],['report','Monthly report']])+'<div id="attBody"></div>';
+    const el = this.box('attendance'); const tab = this.tab('attendance','day');
+    el.innerHTML = this.head('Student Attendance','Class-wise attendance — manual IN/OUT beside each name, All OUT for the whole class, or QR scan.','<button class="btn outline" onclick="AEH.showAdminView(\'attqr\')">🔳 QR Attendance</button>')+this.tabsHtml('attendance',[['day','Class Attendance (IN / OUT)'],['mark','Mark attendance'],['report','Monthly report']])+'<div id="attBody"></div>';
     const b = document.getElementById('attBody'); if(tab==='report') this.attReport(b); else if(tab==='day') this.attDayList(b); else this.attMark(b);
   },
   sectionsOf(cls){ const m = this.db.classMeta[cls]; return (m && m.sections) || []; },
