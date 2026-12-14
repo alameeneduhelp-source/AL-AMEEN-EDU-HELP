@@ -1,0 +1,30 @@
+/* AL AMEEN EDU HELP v86 — QR AI camera controls (2026-12-14).
+   Large tap targets for gate/attendance use on phones. */
+#qrCamBox { max-width: 520px !important; }
+#qrVideo { width: 100%; min-height: 240px; object-fit: cover; cursor: pointer; }
+.qr86-controls {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  margin-top: 10px;
+}
+.qr86-controls .btn { min-height: 48px; padding: 10px 14px; font-size: 15px; }
+.qr86-zoom { font-weight: 800; min-width: 74px; text-align: center; }
+.qr86-note {
+  background: #eef4ff; border: 1px solid #c9dcff; color: #12315e;
+  border-radius: 12px; padding: 10px 12px; margin: 10px 0; line-height: 1.5;
+}
+#qr86Manual {
+  width: 100%; min-height: 48px; font-size: 16px; /* 16px: no iOS zoom */
+  padding: 10px 12px; border-radius: 10px; box-sizing: border-box;
+}
+.qr86-manual-list { display: grid; gap: 8px; margin-top: 8px; }
+.qr86-manual-item {
+  text-align: left; min-height: 52px; padding: 10px 12px;
+  border: 1px solid #d5deeb; border-radius: 12px; background: #fff;
+  font-size: 15px; cursor: pointer; width: 100%;
+}
+.qr86-manual-item:active { background: #eef4ff; }
+.qr86-mark {
+  float: right; font-weight: 800; color: #0b6b3a;
+  background: #e2f5e9; border-radius: 999px; padding: 2px 10px;
+}
+#qrCamStatus { font-size: 14px; line-height: 1.5; margin-top: 8px; }
