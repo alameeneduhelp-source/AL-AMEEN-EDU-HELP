@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v112 (Class Attendance)</title>
+<title>AL AMEEN EDU HELP — v113 (Routine Download)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -951,11 +951,11 @@ body.printing .install-bar{display:none!important}
   /* tables become stacked cards: no sideways drag, every column visible */
   .tablewrap{overflow-x:visible}
   table{display:block;width:100%}
-  #printArea table,.fc-card table,.idc table,.doc-page table,#modalAdmission table{display:table;width:100%}
-  #printArea thead,.fc-card thead,.idc thead,.doc-page thead,#modalAdmission thead{display:table-header-group}
-  #printArea tbody,.fc-card tbody,.idc tbody,.doc-page tbody,#modalAdmission tbody{display:table-row-group}
-  #printArea tr,.fc-card tr,.idc tr,.doc-page tr,#modalAdmission tr{display:table-row}
-  #printArea td,.fc-card td,.idc td,.doc-page td,#modalAdmission td{display:table-cell}
+  #printArea table,.fc-card table,.idc table,.doc-page table,#modalAdmission table,.rt-sheet table{display:table;width:100%}
+  #printArea thead,.fc-card thead,.idc thead,.doc-page thead,#modalAdmission thead,.rt-sheet thead{display:table-header-group}
+  #printArea tbody,.fc-card tbody,.idc tbody,.doc-page tbody,#modalAdmission tbody,.rt-sheet tbody{display:table-row-group}
+  #printArea tr,.fc-card tr,.idc tr,.doc-page tr,#modalAdmission tr,.rt-sheet tr{display:table-row}
+  #printArea td,.fc-card td,.idc td,.doc-page td,#modalAdmission td,.rt-sheet td{display:table-cell}
   table.v59stack{display:block;width:100%}
   thead{display:none}
   tbody,tfoot{display:block}
@@ -965,7 +965,7 @@ body.printing .install-bar{display:none!important}
   td::before{content:attr(data-label);font-weight:700;color:#5B6B82;font-size:11px;letter-spacing:.04em;text-transform:uppercase;text-align:left;flex:0 0 auto;max-width:42%}
   td[data-label=""]::before,td:not([data-label])::before{content:none}
   td input[type=number],td input[type=text]{width:120px;max-width:55%}
-  #printArea td::before,.fc-card td::before,.idc td::before,.doc-page td::before,#modalAdmission td::before{content:none}
+  #printArea td::before,.fc-card td::before,.idc td::before,.doc-page td::before,#modalAdmission td::before,.rt-sheet td::before{content:none}
   table.v59stack thead{display:none}
   table.v59stack tbody,table.v59stack tfoot{display:block}
   table.v59stack tr{display:block;background:#fff;border:1px solid #E2E8F2;border-radius:12px;margin:0 0 10px;padding:8px 12px;box-shadow:0 1px 4px rgba(11,37,69,.06);content-visibility:auto;contain-intrinsic-size:auto 150px}
@@ -8749,10 +8749,10 @@ const AEH = {
       return '<div class="rt-session"><div class="rt-session-head '+clsName+'"><span><b>'+icon+' '+session+' Session</b> <span style="opacity:.85;font-size:12px;white-space:nowrap">'+ps.length+' period(s)</span></span><button class="btn sm gold" onclick="AEH.editPeriod(null,\''+session+'\')">+ Add period</button></div>'+
         '<div class="card print-area"><div class="routine-grid">'+days.map(d=>{
           const dp = ps.filter(r=>r.day===d).sort((a,b)=>a.start.localeCompare(b.start));
-          return '<div class="routine-col"><div class="routine-day">'+this.DAYS[d]+'</div>'+(dp.length?dp.map(p=>'<div class="period"><b>'+this.esc(p.start)+'–'+this.esc(p.end)+'</b><div>'+this.esc(p.subject)+'</div><div class="muted-s">'+this.esc(this.staffName(p.teacherId)||'')+(p.room?' · Room '+this.esc(p.room):'')+'</div><div class="no-print"><a href="#" onclick="AEH.editPeriod('+this.jsq(p.id)+');return false">Edit</a> · <a href="#" onclick="AEH.deletePeriod('+this.jsq(p.id)+');return false" style="color:var(--danger)">Delete</a></div></div>').join(''):'<div class="muted-s" style="padding:8px">No periods</div>')+'</div>';
+          return '<div class="routine-col"><div class="routine-day">'+this.DAYS[d]+'</div>'+(dp.length?dp.map(p=>'<div class="period"><b>'+this.esc(this.t12(p.start)+' – '+this.t12(p.end))+'</b><div class="muted-s">'+this.esc(this.routineDur(p))+'</div><div>'+this.esc(p.subject)+'</div><div class="muted-s">'+this.esc(this.staffName(p.teacherId)||'')+(p.room?' · Room '+this.esc(p.room):'')+'</div><div class="no-print"><a href="#" onclick="AEH.editPeriod('+this.jsq(p.id)+');return false">Edit</a> · <a href="#" onclick="AEH.deletePeriod('+this.jsq(p.id)+');return false" style="color:var(--danger)">Delete</a></div></div>').join(''):'<div class="muted-s" style="padding:8px">No periods</div>')+'</div>';
         }).join('')+'</div></div></div>';
     };
-    el.innerHTML = this.head('Class Routine','Weekly period schedule for each class — Morning and Afternoon sessions.','<button class="btn gold" onclick="AEH.editPeriod()">+ Add period</button><button class="btn outline" onclick="AEH.printNow()">Print</button>')+
+    el.innerHTML = this.head('Class Routine','Weekly period schedule for each class — Morning and Afternoon sessions.','<button class="btn gold" onclick="AEH.editPeriod()">+ Add period</button><button class="btn outline" onclick="AEH.downloadRoutine()">⬇ Download Routine</button><button class="btn outline" onclick="AEH.downloadAllRoutines()">⬇ All Classes</button>')+
       '<div class="card no-print" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><div><label>Class</label>'+this.sel('rtCls',CLASSES,cls,null,'onchange="AEH._rtCls=this.value;AEH.renderRoutine()"')+'</div></div>'+
       '<h4 style="margin:4px 0 12px">Class '+this.esc(cls)+' routine</h4>'+
       sessBlock('Morning','☀️','rt-morning')+sessBlock('Afternoon','🌇','rt-afternoon');
@@ -8774,7 +8774,7 @@ const AEH = {
       onSubmit:v=>{
         v.day = Number(v.day); if(v.end<=v.start) return 'End time must be after the start time';
         const clash = this.db.routine.find(r=>r.id!==(p&&p.id) && r.day===v.day && r.cls===v.cls && r.session===v.session && this.timeOverlap(v.start,v.end,r.start,r.end));
-        if(clash) return 'This overlaps with “'+clash.subject+'” ('+clash.start+'–'+clash.end+') in the '+v.session+' session';
+        if(clash) return 'This overlaps with “'+clash.subject+'” ('+this.t12(clash.start)+' – '+this.t12(clash.end)+') in the '+v.session+' session';
         if(v.teacherId){ const tc = this.db.routine.find(r=>r.id!==(p&&p.id) && r.day===v.day && r.teacherId===v.teacherId && this.timeOverlap(v.start,v.end,r.start,r.end)); if(tc) return this.staffName(v.teacherId)+' is already teaching Class '+tc.cls+' at that time ('+tc.start+'–'+tc.end+')'; }
         if(p) Object.assign(p,v); else this.db.routine.push(Object.assign({id:this.uid('RT')},v));
         this._rtCls = v.cls; this.persist('Period saved'); this.renderRoutine(); }});
@@ -10111,14 +10111,27 @@ const AEH = {
     if(i>=0) this.db.homeworkDone.splice(i,1); else this.db.homeworkDone.push({id:this.uid('HWD'), homeworkId:id, studentId:s.id, doneAt:new Date().toISOString()});
     this.saveDB(); this.renderStudentPage('homework', s);
   },
+  routineMins(t){ const m = String(t||'').match(/^(\d{1,2}):(\d{2})/); return m ? Number(m[1])*60+Number(m[2]) : null; },
+  routineDur(p){ const a = this.routineMins(p.start), b = this.routineMins(p.end); return (a==null||b==null||b<=a) ? '-' : this.fmtDur(b-a); },
+  routineRows(cls){ return (this.db.routine||[]).filter(r=>r.cls===cls).slice().sort((a,b)=>(Number(a.day)-Number(b.day))||String(a.start).localeCompare(String(b.start))); },
+  routineSheetHtml(cls){
+    const st = this.db.settings; const rows = this.routineRows(cls);
+    const dir = (st.dirName||'').trim() || 'Mahamudul Hasan Shaik';
+    const td = 'border:1px solid #999;padding:6px 8px';
+    const body = rows.length ? rows.map((p,i)=>'<tr'+(i%2?' style="background:#F7F9FD"':'')+'><td style="'+td+'">'+this.esc(this.DAYS[p.day]||'')+'</td><td style="'+td+'">'+this.esc(this.t12(p.start)+' – '+this.t12(p.end))+'</td><td style="'+td+'">'+this.esc(this.routineDur(p))+'</td><td style="'+td+'"><b>'+this.esc(p.subject)+'</b>'+(p.session?' <span style="color:#555">('+this.esc(p.session)+')</span>':'')+'</td><td style="'+td+'">'+this.esc(this.staffName(p.teacherId)||'-')+'</td></tr>').join('')
+      : '<tr><td colspan="5" style="'+td+';text-align:center">No routine added yet for this class.</td></tr>';
+    return '<div class="rt-sheet">'+this.docHeader('CLASS ROUTINE')+
+      '<div style="text-align:center;font-size:15px;font-weight:800;color:#0B2545;margin-bottom:10px">Class '+this.esc(cls)+'</div>'+
+      '<table style="width:100%;border-collapse:collapse;font-size:11.5px"><thead><tr style="background:#0B2545;color:#fff">'+['Day','Time','Duration','Subject','Teacher'].map(h=>'<th style="border:1px solid #999;padding:6px 8px;text-align:left">'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'+
+      '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;font-size:12px"><div>Founder &amp; Director: <b>'+this.esc(dir)+'</b></div><div style="text-align:center"><div style="border-top:1px solid #333;padding-top:3px;min-width:160px">Director Sign</div></div></div></div>';
+  },
+  downloadRoutine(cls){ cls = cls || this._rtCls || CLASSES[0] || ''; this.showDoc(this.routineSheetHtml(cls), {paper:'A4', wide:true, title:'Class '+cls+' Routine — '+(this.db.settings.instName||'AL AMEEN EDU HELP')}); },
+  downloadAllRoutines(){ const html = CLASSES.map((c,i)=>'<div'+(i?' style="page-break-before:always"':'')+'>'+this.routineSheetHtml(c)+'</div>').join(''); this.showDoc(html, {paper:'A4', wide:true, title:'All Class Routines — '+(this.db.settings.instName||'AL AMEEN EDU HELP')}); },
   stuRoutine(s){
-    const list = this.db.routine.filter(r=>r.cls===s.cls);
-    const sessBlock = (session, icon)=>{
-      const ps = list.filter(r=>(r.session||'Morning')===session);
-      return '<div class="rt-session"><div class="rt-session-head '+(session==='Morning'?'rt-morning':'rt-afternoon')+'"><span><b>'+icon+' '+session+' Session</b> <span style="opacity:.85;font-size:12px;white-space:nowrap">'+ps.length+' period(s)</span></span></div>'+
-        '<div class="card"><div class="routine-grid">'+[1,2,3,4,5,6].map(d=>'<div class="routine-col"><div class="routine-day">'+this.DAYS[d]+'</div>'+(ps.filter(r=>r.day===d).sort((a,b)=>a.start.localeCompare(b.start)).map(p=>'<div class="period"><b>'+this.esc(p.start)+'–'+this.esc(p.end)+'</b><div>'+this.esc(p.subject)+'</div><div class="muted-s">'+this.esc(this.staffName(p.teacherId)||'')+(p.room?' · Room '+this.esc(p.room):'')+'</div></div>').join('')||'<div class="muted-s" style="padding:8px">—</div>')+'</div>').join('')+'</div></div></div>';
-    };
-    return '<h2>Class Routine</h2>'+(list.length?sessBlock('Morning','☀️')+sessBlock('Afternoon','🌇'):'<div class="card"><div class="empty">The routine for your class has not been added yet.</div></div>');
+    const rows = this.routineRows(s.cls);
+    const head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">My Class Routine — Class '+this.esc(s.cls)+'</h2>'+(rows.length?'<button class="btn gold no-print" onclick="AEH.downloadRoutine('+this.jsq(s.cls)+')">⬇ Download / Print Routine</button>':'')+'</div>';
+    if(!rows.length) return head+'<div class="card" style="margin-top:12px"><div class="empty">The routine for your class has not been added yet.</div></div>';
+    return head+'<div class="card" style="margin-top:12px">'+this.tbl(['Day','Time','Duration','Subject','Teacher'], rows.map(p=>[this.esc(this.DAYS[p.day]||''), this.esc(this.t12(p.start)+' – '+this.t12(p.end)), this.esc(this.routineDur(p)), '<b>'+this.esc(p.subject)+'</b>'+(p.session?' <span class="muted-s">('+this.esc(p.session)+')</span>':''), this.esc(this.staffName(p.teacherId)||'-')]))+'</div>';
   },
   stuLibrary(s){
     const _lib=(this.db && this.db.library) || {}; const _issues=Array.isArray(_lib.issues)?_lib.issues:[]; const _books=Array.isArray(_lib.books)?_lib.books:[];
@@ -11408,7 +11421,7 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
     try{
       var tables=(root||document).querySelectorAll('table');
       tables.forEach(function(t){
-        if(t.closest('#printArea,.fc-card,.idc,.doc-page,#modalAdmission'))return;
+        if(t.closest('#printArea,.fc-card,.idc,.doc-page,#modalAdmission,.rt-sheet'))return;
         if(!t.classList.contains('v59stack'))t.classList.add('v59stack');
         var heads=[];
         var ths=t.querySelectorAll('thead th');
