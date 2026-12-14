@@ -1,0 +1,95 @@
+/* AL AMEEN EDU HELP v87 — final audit overlay CSS (2026-12-14).
+   Load after app-v83..v86.css. Fixes:
+   - Fees card MONTH|DATE|SIGNATURE: v83 set row height 5.2mm;
+     12 rows overflowed the fixed 142x98mm card and pushed the
+     rules/footer out. Restored to the original card geometry
+     (3.5mm rows, 34/33/33 columns) keeping clear separate boxes.
+   - Removed sections' subviews hidden too (v85 hid only sidebars).
+   - Study Center subject grid was made sticky by v83 (whole tall
+     grid stuck to the top on phones); back to normal flow, compact.
+   - Bottom nav with Study button, topbar Logout, tap targets,
+     table scroll, compact dashboard borders. Print unchanged. */
+
+/* Removed for now: subviews as well as sidebar entries */
+#stu-courses, #stu-liveclass, #stu-answercheck, #stu-askai,
+#adm-courses, #adm-liveclass, #adm-anscheck { display: none !important; }
+
+/* Fees card: original geometry, clear MONTH | DATE | SIGNATURE boxes */
+.fc-table th.fc-th-month { width: 34% !important; }
+.fc-table th.fc-th-date { width: 33% !important; }
+.fc-table th.fc-th-sign { width: 33% !important; }
+.fc-table td {
+  height: 3.5mm !important;
+  padding: 0 1.4mm !important;
+  line-height: 1.15;
+}
+.fc-table td.fc-month { white-space: nowrap; }
+.fc-table td.fc-date { white-space: nowrap; text-align: center; }
+.fc-table td.fc-sign { text-align: center; }
+.fc-sign-img { max-height: 3.1mm !important; height: auto !important; max-width: 22mm; }
+
+/* Study Center: subject chooser in normal flow (not a sticky wall) */
+#stu-library .v83-subject-bar {
+  position: static !important;
+  backdrop-filter: none;
+  padding: 0;
+  border-bottom: 0;
+  background: transparent;
+}
+@media (max-width: 700px) {
+  #stu-library .v83-subject-bar {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  #stu-library .v83-subject-bar button { padding: 10px !important; min-height: 44px; }
+  #stu-library .clib-ch { min-height: 44px; }
+}
+
+/* Compact dashboard: clean dividers on phones, nothing cut off */
+@media (max-width: 700px) {
+  #studDashCards .dash-card:nth-child(3n) { border-right: 0; }
+  #studDashCards .dash-card:nth-child(-n+3) { border-bottom: 1px solid #e3e9f2; }
+  #studDashCards .num { font-size: 14px !important; }
+  #studDashCards .lbl { font-size: 10.5px; line-height: 1.25; }
+  #studExamCards { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  #studExamCards .dash-card { padding: 12px 8px !important; }
+  #studRecentActivity { max-height: 240px; overflow-y: auto; }
+  #dashCards { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  #dashCards .dash-card { padding: 14px 10px !important; }
+}
+/* Safety fallback dashboard: only when the compact box is empty */
+#stuFallbackDash.v87-fallback-on,
+#admFallbackDash.v87-fallback-on { display: block !important; }
+
+/* Bottom nav: Home | Study | Map | Fees | Attendance | ID | Menu */
+#appBottomNav button { min-width: 0 !important; flex: 1 1 0; min-height: 52px; }
+#appBottomNav button span { font-size: 9.5px; white-space: nowrap; }
+@media (max-width: 760px) {
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* Topbar Logout always reachable on phones */
+.v87-logout { margin-left: auto; min-height: 40px; white-space: nowrap; }
+#view-student .topbar, #view-admin .topbar { flex-wrap: wrap; }
+#studWelcome { max-width: 38vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Sidebar + tables on phones */
+@media (max-width: 900px) {
+  .sidebar { width: min(84vw, 284px) !important; }
+}
+.side-link, .side-sublink { min-height: 44px; }
+.tablewrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+/* QR: visible status bar + scan detail date/status */
+.v87-qr-status {
+  background: #eef4ff; border: 1px solid #c9dcff; color: #12315e;
+  border-radius: 10px; padding: 9px 11px; margin: 10px 0 0;
+  font-size: 14px; line-height: 1.45;
+}
+.qr87-meta { margin-top: 6px; font-weight: 700; color: #12315e; }
+.qr-mode button[aria-pressed="true"] { outline: 3px solid rgba(21, 94, 239, .35); }
+
+@media print {
+  .v87-logout, .v87-qr-status { display: none !important; }
+  .fc-table td { height: 3.5mm !important; }
+}
