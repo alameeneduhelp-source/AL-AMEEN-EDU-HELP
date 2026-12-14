@@ -1,0 +1,3 @@
+/* v98 — AM/PM time: keep IN/OUT and time cells on one line, no wrap cut */
+.qr-times span,.qr-detail{white-space:normal}
+td,th{overflow-wrap:anywhere}
