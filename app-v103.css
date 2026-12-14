@@ -1,0 +1,3 @@
+/* v103 detailed notes embed — view only buttons in Study Note tab */
+.v103-notes .btn{min-height:44px}
+@media(max-width:560px){.v103-notes{display:flex!important;width:100%}.v103-notes .btn{flex:1}}
