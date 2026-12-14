@@ -1,0 +1,23 @@
+/* AL AMEEN EDU HELP v85 — student panel cleanup (owner instruction
+   2026-12-14): My Courses, Live Class, Answer Checker and Ask AI
+   Teacher are removed for now. Study Center / Video Library stays.
+   Data and functions are preserved; this only hides the entry points,
+   so removing this file restores them. */
+/* Student sidebar + subviews */
+#studSidebar .side-link[data-sv="courses"],
+#studSidebar .side-link[data-sv="liveclass"],
+#studSidebar .side-link[data-sv="answercheck"],
+#studSidebar .side-link[data-sv="askai"],
+#stu-courses, #stu-liveclass, #stu-answercheck { display: none !important; }
+/* Dashboard AI ask hero */
+#studAskHero { display: none !important; }
+/* Admin sidebar entries for the same removed sections */
+#adminSidebar .side-sublink[data-v="courses"],
+#adminSidebar .side-sublink[data-v="liveclass"],
+#adminSidebar .side-sublink[data-v="anscheck"] { display: none !important; }
+/* Logout link: always clearly tappable on phones */
+#studSidebar a[onclick*="AEH.logout"],
+#adminSidebar a[onclick*="AEH.logout"] {
+  min-height: 48px; display: flex; align-items: center;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
