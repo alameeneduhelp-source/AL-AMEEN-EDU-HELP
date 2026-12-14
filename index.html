@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v103 (Admission Photo Fix)</title>
+<title>AL AMEEN EDU HELP — v104 (Mobile Smooth)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -2294,7 +2294,7 @@ const CloudSync = {
     }, err=>console.error('Cloud listen',err));
     setInterval(()=>this.refresh(),3000);
   },
-  refresh(){ if(!this._pend || AEH._takingActive) return; const ae=document.activeElement;
+  refresh(){ if(!this._pend || AEH._takingActive || document.hidden) return; const ae=document.activeElement;
     if(document.querySelector('.modal-bg.active') || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return;
     this._pend=false;
     try{ const a=document.querySelector('#view-admin.active .subview.active'), s=document.querySelector('#view-student.active .subview.active');
@@ -11193,16 +11193,30 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
       });
     }catch(e){}
   }
-  var pending=false;
-  function refresh(){
+  var pending=false,queue=[];
+  function refresh(roots){
+    if(roots)for(var i=0;i<roots.length;i++)queue.push(roots[i]);
     if(pending)return; pending=true;
-    requestAnimationFrame(function(){pending=false;labelTables();fitDocs();lazyImgs();});
+    requestAnimationFrame(function(){pending=false;var q=queue;queue=[];
+      if(!q.length){labelTables();fitDocs();lazyImgs();return;}
+      var needFit=false;
+      q.forEach(function(r){
+        if(!r||r.nodeType!==1)return;
+        if(r.tagName==='TABLE'||r.querySelector&&r.querySelector('table'))labelTables(r.parentElement||r);
+        if(r.classList&&(r.classList.contains('fc-card')||r.classList.contains('doc-page')))needFit=true;
+        else if(r.querySelector&&r.querySelector('.fc-card,.doc-page'))needFit=true;
+        lazyImgs(r);
+      });
+      if(needFit)fitDocs();
+    });
   }
   function start(){
     refresh();
     try{
       var mo=new MutationObserver(function(muts){
-        for(var i=0;i<muts.length;i++){if(muts[i].addedNodes.length){refresh();return;}}
+        var roots=[];
+        for(var i=0;i<muts.length;i++)for(var j=0;j<muts[i].addedNodes.length;j++)roots.push(muts[i].addedNodes[j]);
+        if(roots.length)refresh(roots);
       });
       mo.observe(document.body,{childList:true,subtree:true});
     }catch(e){}
@@ -11212,7 +11226,7 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
   else start();
 })();
 </script>
-<script src=app-v83.js defer></script><script src=app-v84.js defer></script><script src=app-v85.js defer></script><script src=app-v86.js defer></script><script src=app-v87.js defer></script><script src=app-v88.js defer></script><script src=app-v89.js defer></script><script src=app-v90.js defer></script><script src=app-v91.js defer></script><script src=app-v92.js defer></script><script src=app-v93.js defer></script><script src=app-v94.js defer></script><script src=app-v95.js defer></script><script src=app-v96.js defer></script><script src=app-v97.js defer></script><script src=app-v98.js defer></script><script src=app-v99.js defer></script><script src=app-v100.js defer></script>
+
 <style id="v102-front-clean">
   /* AL 2026-12-14: front/login page extra sections removed completely.
      Keep only header (logo/name/tagline) + Login + Register button. */
@@ -11320,6 +11334,76 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guard);
   else guard();
   setTimeout(guard, 1500);
+})();
+</script>
+
+<style>
+@media (max-width:640px){
+  .floaty,.floatcube,.fcube,.cube,.cube3d,.hero-3d,.spin3d,.marquee-track{animation:none!important}
+  .card,.tile,.stat-card,.panel{content-visibility:auto;contain-intrinsic-size:auto 120px}
+  html{scroll-behavior:auto!important}
+  *{-webkit-tap-highlight-color:transparent}
+  button,a,input,select,textarea,label{touch-action:manipulation}
+}
+</style>
+<script>
+/* v104 mobile smooth: memoize hot pure helpers (fee/date math was recomputed
+   tens of thousands of times per render) + cached Intl formatters. */
+(function(){
+  function guard(){
+    try{
+      var A=window.AEH; if(!A||A.__v104)return; A.__v104=true;
+      function memo(fn,keyFn,cap){
+        var cache=new Map();
+        return function(){
+          var k=keyFn.apply(null,arguments);
+          if(cache.has(k))return cache.get(k);
+          var v=fn.apply(this,arguments);
+          if(cache.size>(cap||4000))cache.clear();
+          cache.set(k,v); return v;
+        };
+      }
+      var dayFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'});
+      A.istDay=memo(function(v){var d=new Date(v);return isNaN(d)?'':dayFmt.format(d);},
+        function(v){var t=(v instanceof Date)?v.getTime():Number(v);return isNaN(t)?String(v):Math.floor(t/60000);});
+      var dFmt=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'});
+      var dtFmt=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+      var tFmt=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+      A.fmtDate=memo(function(v){var d=new Date(v);return isNaN(d)?'-':dFmt.format(d);},function(v){return String(v);});
+      A.fmtDateTime=memo(function(v){var d=new Date(v);return isNaN(d)?'-':dtFmt.format(d);},function(v){return String(v);});
+      A.fmtTime=memo(function(v){var d=new Date(v);return isNaN(d)?'-':tFmt.format(d);},function(v){return String(v);});
+      if(A.validDate)A.validDate=memo(A.validDate,function(v){return String(v);});
+      if(A.daysInMonth)A.daysInMonth=memo(A.daysInMonth,function(k){return String(k);});
+      if(A.addMonths)A.addMonths=memo(A.addMonths,function(mk,n){return mk+'|'+n;});
+      if(A.addDays)A.addDays=memo(A.addDays,function(iso,n){return iso+'|'+n;});
+      if(A.feeCycle)A.feeCycle=memo(A.feeCycle,function(s){return s?String(s.admDate||''):'';});
+      if(A.feeIssueDate)A.feeIssueDate=memo(A.feeIssueDate,function(s,m){return (s?String(s.admDate||''):'')+'|'+m;});
+      if(A.feeDueDate)A.feeDueDate=memo(A.feeDueDate,function(s,m){return (s?String(s.admDate||''):'')+'|'+m;});
+      /* paidMap: rebuild only when payments fingerprint changes */
+      if(A.paidMap){
+        var origPaid=A.paidMap,lastKey=null,lastVal=null;
+        A.paidMap=function(){
+          var p=(A.db&&A.db.payments)||[];
+          var key=p.length+'|'+(p.length?(p[p.length-1].id||'')+'|'+(p[p.length-1].amount||''):'');
+          if(key===lastKey&&lastVal)return lastVal;
+          lastKey=key; lastVal=origPaid.call(A); return lastVal;
+        };
+      }
+      /* monthDue: short-TTL cache (dashboard asks 7 months x all students) */
+      if(A.monthDue){
+        var origMD=A.monthDue,mdCache={};
+        A.monthDue=function(month){
+          var now=Date.now(),c=mdCache[month];
+          var fp=((A.db.students||[]).length)+'|'+((A.db.charges||[]).length)+'|'+((A.db.payments||[]).length);
+          if(c&&c.fp===fp&&now-c.t<2500)return c.v;
+          var v=origMD.call(A,month); mdCache[month]={t:now,fp:fp,v:v}; return v;
+        };
+      }
+    }catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',guard);
+  else guard();
+  setTimeout(guard,800);
 })();
 </script>
 </body>
