@@ -1,0 +1,17 @@
+/* AL AMEEN EDU HELP v91 — Map Pointing removed (2026-12-14).
+   Load after app-v83..v90.css. Admin + student sidebars, bottom
+   nav, quick tiles and fallback buttons lose every Map entry;
+   JS also redirects old Map links to Study Center and stops the
+   synthetic Map chapter being added to Geography/History.
+   Map data itself is preserved in the app, just not offered. */
+
+#adminSidebar a[onclick*="openMapPointing"],
+#studSidebar .side-link[data-sv="map"],
+#studSidebar a[onclick*="openMapPointing"],
+#appBottomNav [data-bn="map"],
+#appBottomNav button[onclick*="'map'"],
+#studQuickTiles button[onclick*="'map'"],
+#stuFallbackDash button[onclick*="openMapPointing"],
+#admFallbackDash button[onclick*="openMapPointing"] {
+  display: none !important;
+}

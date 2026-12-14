@@ -1,0 +1,48 @@
+/* AL AMEEN EDU HELP v90 — Fees Card inside My Fees (2026-12-14).
+   Load after app-v83..v89.css. The separate Fees Card option is
+   removed; the card itself (design, MONTH|DATE|SIGNATURE boxes,
+   142x98mm print size, download) is unchanged. */
+
+/* Separate entry points: gone (JS also hides/removes them) */
+#studSidebar .side-link[data-sv="feescard"],
+#appBottomNav [data-bn="feescard"],
+#stu-feescard {
+  display: none !important;
+}
+
+/* Card section inside My Fees */
+.v90-feescard {
+  margin-top: 14px;
+  overflow: hidden;
+}
+.v90-feescard-title {
+  margin: 0 0 10px;
+}
+.v90-feescard-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.v90-feescard-bar select {
+  min-height: 44px;
+  font-size: 16px; /* no iOS focus zoom */
+}
+.v90-feescard-bar .btn {
+  min-height: 44px;
+}
+#v90FeesCard #studFeesCardWrap {
+  overflow: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .v90-feescard-bar .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media print {
+  .v90-feescard-bar { display: none !important; }
+}

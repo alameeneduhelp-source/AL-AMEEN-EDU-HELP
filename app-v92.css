@@ -1,0 +1,35 @@
+/* AL AMEEN EDU HELP v92 — no front/login page inside the panel
+   (owner instruction 2026-12-14). Load after app-v83..v91.css.
+   JS (app-v92.js) sets body.aeh-logged-in + body.aeh-role-* from
+   the session; these rules are the hard guarantee behind it. */
+
+/* Logged in (admin / staff / student): the public front page, the
+   login modal and the public bottom nav can never show. */
+body.aeh-logged-in #view-site,
+body.aeh-logged-in #modalLogin,
+body.aeh-logged-in #pubBottomNav {
+  display: none !important;
+}
+
+/* Exactly one panel per role. */
+body.aeh-role-student #view-admin {
+  display: none !important;
+}
+body.aeh-role-admin #view-student,
+body.aeh-role-staff #view-student {
+  display: none !important;
+}
+
+/* Admin Study Center now lives inside the admin panel
+   (#adm-studycenter, created by app-v92.js); the chapter library
+   and online-exam sections mount there instead of on the public
+   front page. */
+#adm-studycenter #learn3d,
+#adm-studycenter #onlineExams {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+#adm-studycenter .v92-study-head {
+  margin: 0 0 12px;
+}
