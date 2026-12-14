@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v108 (Director Name)</title>
+<title>AL AMEEN EDU HELP — v109 (Attendance In Out)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -3012,19 +3012,21 @@ const AEH = {
     const cls = this._attDayCls||'';
     const rows = this.activeStudents(cls).slice().sort((a,b2)=>a.name.localeCompare(b2.name));
     const rec = {}; this.db.attendance.filter(a=>a.date===date).forEach(a=>{ rec[a.studentId]=a; });
-    let onTime=0, late=0, absent=0, leave=0;
-    const body = rows.map(s=>{ const a = rec[s.id]; let st, time='', mode='';
-      if(!a){ st='Absent'; absent++; }
-      else if(a.status==='Late'){ st='Late'; late++; time=a.time||''; mode=a.source||''; }
-      else if(a.status==='Leave'){ st='Leave'; leave++; time=a.time||''; mode=a.source||''; }
-      else { st='On time'; onTime++; time=a.time||''; mode=a.source||''; }
+    let onTime=0, late=0, absent=0, leave=0, out=0;
+    const body = rows.map(s=>{ const a = rec[s.id]; let st;
+      if(!a || a.status==='Absent'){ st='Absent'; absent++; }
+      else if(a.status==='Late'){ st='Late'; late++; }
+      else if(a.status==='Leave'){ st='Leave'; leave++; }
+      else { st='On time'; onTime++; }
+      if(a && this.attOut(a)) out++;
       const badge = st==='On time' ? '<span class="badge green">On time</span>' : (st==='Late' ? '<span class="badge gold">Late</span>' : (st==='Leave' ? '<span class="badge">Leave</span>' : '<span class="badge red">Absent</span>'));
-      return [this.esc(s.admissionNo),this.esc(s.name),this.esc(s.cls)+(s.section?' '+this.esc(s.section):''),badge,this.esc(time),mode==='QR'?'<span class="badge blue">QR Scan</span>':(mode?this.esc(mode):'-')]; });
-    b.innerHTML = '<div class="card no-print"><div class="grid c3"><div class="field"><label>Date</label><input type="date" id="attDayDate" value="'+date+'" max="'+this.today()+'" onchange="AEH._attDayDate=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"></div><div class="field"><label>Class</label>'+this.sel('attDayCls',CLASSES,cls,'All classes','onchange="AEH._attDayCls=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"')+'</div><div class="field"><label>&nbsp;</label><button class="btn" onclick="AEH._attDayDate=AEH.val(\'attDayDate\');AEH._attDayCls=AEH.val(\'attDayCls\');AEH.attDayList(document.getElementById(\'attBody\'))">Show</button></div></div></div>'+
-      '<div class="dash-cards">'+[['Present (on time)',onTime],['Late',late],['Absent',absent],['Total students',rows.length]].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+this.esc(x[0])+'</div></div>').join('')+'</div>'+
-      '<div class="card print-area"><h4 style="margin-top:0">Attendance &mdash; '+this.esc(this.fmtDate(date))+(cls?' &middot; Class '+this.esc(cls):'')+'</h4>'+this.attDayTable(['Adm. No','Name','Class','Status','Time in','Mode'],body)+'<div style="margin-top:10px" class="no-print"><button class="btn outline" onclick="AEH.printNow()">Print</button></div></div>';
+      const outBtn = (date===this.today() && a && this.attIn(a) && !this.attOut(a)) ? ' <button class="btn sm gold no-print" onclick="AEH.markAttOut('+this.jsq(s.id)+')">OUT</button>' : '';
+      const mode = a ? (a.source||'') : '';
+      return [this.esc(s.admissionNo),this.esc(s.name)+outBtn,this.esc(s.cls)+(s.section?' '+this.esc(s.section):''),badge,this.esc(this.attIn(a)||'-'),this.esc(this.attOut(a)||'-'),a?this.fmtDur(this.attTiming(a).dur):'-',a?this.esc(this.attTimingText(a)):'-',mode==='QR'?'<span class="badge blue">QR Scan</span>':(mode?this.esc(mode):'-')]; });
+    b.innerHTML = '<div class="card no-print"><div class="grid c3"><div class="field"><label>Date</label><input type="date" id="attDayDate" value="'+date+'" max="'+this.today()+'" onchange="AEH._attDayDate=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"></div><div class="field"><label>Class</label>'+this.sel('attDayCls',CLASSES,cls,'All classes','onchange="AEH._attDayCls=this.value;AEH.attDayList(document.getElementById(\'attBody\'))"')+'</div><div class="field"><label>&nbsp;</label><button class="btn" onclick="AEH._attDayDate=AEH.val(\'attDayDate\');AEH._attDayCls=AEH.val(\'attDayCls\');AEH.attDayList(document.getElementById(\'attBody\'))">Show</button></div></div><div class="muted-s">Class timing: '+this.esc(this.db.settings.classStart||'-')+' – '+this.esc(this.db.settings.classEnd||'-')+' (Settings → Academic → Attendance rules). First scan = IN, second scan = OUT, or tap OUT beside the name.</div></div>'+
+      '<div class="dash-cards">'+[['Present (on time)',onTime],['Late',late],['Absent',absent],['Out',out],['Total students',rows.length]].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+this.esc(x[0])+'</div></div>').join('')+'</div>'+
+      '<div class="card print-area"><h4 style="margin-top:0">Attendance &mdash; '+this.esc(this.fmtDate(date))+(cls?' &middot; Class '+this.esc(cls):'')+'</h4>'+this.attDayTable(['Adm. No','Name','Class','Status','IN','OUT','Duration','Timing','Mode'],body)+'<div style="margin-top:10px" class="no-print"><button class="btn outline" onclick="AEH.printNow()">Print</button></div></div>';
   },
-
   /* ---------- Public self-registration (v27) ---------- */
   async regPhotoUpload(file){
     if(!file) return {url:'', local:''};
@@ -3150,7 +3152,7 @@ const AEH = {
   },
   renderQrAttendance(){
     const el = this.box('attqr'); const secure = window.isSecureContext !== false && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-    el.innerHTML = this.head('QR Attendance','Scan a student ID-card QR code to mark attendance for today ('+this.fmtDate(this.today())+'). Scan time appears instantly in the student\'s My Attendance and in Staff Attendance.','')+
+    el.innerHTML = this.head('QR Attendance','First scan = IN, second scan = OUT for today ('+this.fmtDate(this.today())+'). Class timing '+this.esc(this.db.settings.classStart||'-')+' – '+this.esc(this.db.settings.classEnd||'-')+'. IN/OUT times appear instantly in the student\'s My Attendance.','')+
       '<div class="grid c2"><div class="card"><label for="qrInput">Scan or type admission number / QR text</label><div style="display:flex;gap:8px"><input id="qrInput" autocomplete="off" placeholder="Focus here, then scan with a QR scanner" onkeydown="if(event.key===\'Enter\'){AEH.qrScan(this.value);this.value=\'\'}"><button class="btn gold" onclick="var i=document.getElementById(\'qrInput\');AEH.qrScan(i.value);i.value=\'\';i.focus()">Mark</button></div>'+
       '<div class="muted-s" style="margin:6px 0">USB / Bluetooth QR scanners work like a keyboard — click the box and scan. '+(this.db.settings.lateAfter?'Students scanning after '+this.esc(this.db.settings.lateAfter)+' are marked Late.':'Set a “late after” time in Settings → Academic to mark late arrivals.')+'</div>'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="qrCamBtn" onclick="AEH.qrCamera()">📷 Start camera scan</button><label class="btn outline" style="margin:0;cursor:pointer">🖼 Scan from photo<input type="file" accept="image/*" capture="environment" style="display:none" onchange="AEH.qrScanPhoto(this)"></label></div>'+
@@ -3160,17 +3162,25 @@ const AEH = {
     this.qrRefreshList(); setTimeout(()=>{ const i = document.getElementById('qrInput'); if(i) i.focus(); },50);
   },
   qrRefreshList(){
-    const box = document.getElementById('qrList'); if(!box) return; const rows = this.db.attendance.filter(a=>a.date===this.today() && a.source==='QR').sort((a,b)=>String(b.time).localeCompare(String(a.time)));
-    const onTime = rows.filter(a=>a.status==='Present').length, late = rows.filter(a=>a.status==='Late').length;
-    box.innerHTML = '<div class="muted-s" style="margin-bottom:6px">'+rows.length+' scanned \u00b7 '+onTime+' on time \u00b7 '+late+' late</div>'+this.tbl(['Time','Student','Class','Status'],rows.slice(0,40).map(a=>[this.esc(a.time),this.esc(a.name),this.esc(a.cls),a.status==='Present'?'<span class="badge green">On time</span>':'<span class="badge gold">Late</span>']),'No scans yet today.');
+    const box = document.getElementById('qrList'); if(!box) return; const rows = this.db.attendance.filter(a=>a.date===this.today() && (a.source==='QR'||a.outSource==='QR'||this.attIn(a))).sort((a,b)=>String(this.attIn(b)).localeCompare(String(this.attIn(a))));
+    const onTime = rows.filter(a=>a.status==='Present').length, late = rows.filter(a=>a.status==='Late').length, outN = rows.filter(a=>this.attOut(a)).length;
+    box.innerHTML = '<div class="muted-s" style="margin-bottom:6px">'+rows.length+' IN \u00b7 '+onTime+' on time \u00b7 '+late+' late \u00b7 '+outN+' OUT</div>'+this.attDayTable(['IN','Student','Class','Status','OUT','Duration','Timing'],rows.slice(0,40).map(a=>[this.esc(this.attIn(a)||'-'),this.esc(a.name)+((this.attIn(a)&&!this.attOut(a))?' <button class="btn sm gold no-print" onclick="AEH.markAttOut('+this.jsq(a.studentId)+')">OUT</button>':''),this.esc(a.cls),a.status==='Present'?'<span class="badge green">On time</span>':(a.status==='Late'?'<span class="badge gold">Late</span>':'<span class="badge">'+this.esc(a.status||'')+'</span>'),this.esc(this.attOut(a)||'-'),this.fmtDur(this.attTiming(a).dur),this.esc(this.attTimingText(a))]));
   },
   qrScan(text){
     const out = document.getElementById('qrResult'); const raw = String(text||'').trim(); if(!raw) return false; const s = this.qrFind(raw);
     if(!s){ if(out) out.innerHTML = '<div class="demo-note" style="background:#FDECEA;color:#C0392B">No student matches “'+this.esc(raw.slice(0,60))+'”.</div>'; this.beep(false); return false; }
-    const date = this.today(), time = this.nowTimeIST(); const ex = this.db.attendance.find(a=>a.date===date && a.studentId===s.id && a.source==='QR');
-    if(ex){ if(out) out.innerHTML = '<div class="demo-note">'+this.esc(s.name)+' was already marked '+this.esc(ex.status)+' at '+this.esc(ex.time)+'.</div>'; this.beep(true); return true; }
-    const status = this.isLate(time) ? 'Late' : 'Present'; this.setStudentAtt(s, date, status, time, 'QR'); this.persist(); this.beep(true); try{ navigator.vibrate && navigator.vibrate(80); }catch(err){}
-    this.qrRefreshList(); if(out) out.innerHTML = '<div class="demo-note" style="background:#E8F8EE;color:#12A150"><b>'+this.esc(s.name)+'</b> — '+this.esc(status)+' at '+this.esc(time)+' (Class '+this.esc(s.cls)+')</div>'; return true;
+    const date = this.today(), time = this.nowTimeIST(); const ex = this.db.attendance.find(a=>a.date===date && a.studentId===s.id);
+    const done = (html)=>{ this.beep(true); try{ navigator.vibrate && navigator.vibrate(80); }catch(err){} this.qrRefreshList(); if(out) out.innerHTML = html; return true; };
+    if(ex && this.attOut(ex)){ return done('<div class="demo-note">'+this.esc(s.name)+' already IN at '+this.esc(this.attIn(ex))+' and OUT at '+this.esc(this.attOut(ex))+' today.</div>'); }
+    if(ex && this.attIn(ex)){
+      ex.outTime = time; ex.outSource = 'QR'; ex.name = s.name; ex.cls = s.cls;
+      this.activity('attendance_out', s.id, s.name+' OUT '+time); this.persist();
+      return done('<div class="demo-note" style="background:#FFF4E0;color:#8A5A00"><b>'+this.esc(s.name)+'</b> — OUT at '+this.esc(time)+' (Class '+this.esc(s.cls)+') · Duration '+this.fmtDur(this.attTiming(ex).dur)+' · '+this.esc(this.attTimingText(ex))+'</div>');
+    }
+    const status = this.isLate(time) ? 'Late' : 'Present'; this.setStudentAtt(s, date, status, time, 'QR');
+    const rec = this.db.attendance.find(a=>a.date===date && a.studentId===s.id);
+    this.activity('attendance_in', s.id, s.name+' IN '+time); this.persist();
+    return done('<div class="demo-note" style="background:#E8F8EE;color:#12A150"><b>'+this.esc(s.name)+'</b> — IN · '+this.esc(status)+' at '+this.esc(time)+' (Class '+this.esc(s.cls)+')'+(rec?' · '+this.esc(this.attTimingText(rec)):'')+'</div>');
   },
   qrDecodeImage(img){ try{ const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').putImageData(img,0,0); return QRScanAI.decodeCanvas(c, null); }catch(err){ return null; } },
   qrScanPhoto(inp){
@@ -7658,6 +7668,8 @@ const AEH = {
     st.receiptSeq = Number(st.receiptSeq)>0 ? Number(st.receiptSeq) : 1;
     st.weeklyOff = Array.isArray(st.weeklyOff) ? st.weeklyOff : [0];
     st.lateAfter = st.lateAfter || '10:00';
+    if(!/^\d{2}:\d{2}$/.test(String(st.classStart||''))) st.classStart = '10:00'; // v109 class timing (AL fixes in Settings)
+    if(!/^\d{2}:\d{2}$/.test(String(st.classEnd||''))) st.classEnd = '13:00';
     st.libraryFinePerDay = st.libraryFinePerDay!=null ? Number(st.libraryFinePerDay)||0 : 1;
     st.docs = Object.assign({receiptNote:'This is a computer generated receipt.', footerNote:'', paper:'A4'}, st.docs);
     if(!Array.isArray(st.slider)) st.slider = [];
@@ -8104,10 +8116,34 @@ const AEH = {
      ===================================================================== */
   nowTimeIST(){ return new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false}); },
   isLate(time){ const la = this.db.settings.lateAfter; return !!(la && /^\d{2}:\d{2}$/.test(la) && /^\d{2}:\d{2}/.test(time||'') && String(time).slice(0,5) > la); },
+  /* v109 attendance IN/OUT: record {studentId, date, inTime, outTime} (old in-only records keep time) */
+  attIn(a){ return a ? (a.inTime||a.time||'') : ''; },
+  attOut(a){ return a ? (a.outTime||'') : ''; },
+  attMins(t){ const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(String(t||'')); return m ? (+m[1])*60+(+m[2])+(m[3]?(+m[3])/60:0) : null; },
+  fmtDur(mins){ if(mins==null || !(mins>=0)) return '-'; const t = Math.round(mins), h = Math.floor(t/60), m = t%60; return h ? (h+'h'+(m?' '+m+'m':'')) : (m+'m'); },
+  attTiming(a){
+    const st = this.db.settings, inM = this.attMins(this.attIn(a)), outM = this.attMins(this.attOut(a));
+    const startM = this.attMins(st.classStart), endM = this.attMins(st.classEnd);
+    const r = {dur:(inM!=null&&outM!=null&&outM>=inM)?outM-inM:null, arrive:'', leave:''};
+    if(inM!=null && startM!=null){ const d = Math.round(inM-startM); r.arrive = d<0 ? (-d)+' min early' : (d>0 ? d+' min late' : 'On time'); }
+    if(outM!=null && endM!=null){ const d = Math.round(outM-endM); r.leave = d<0 ? 'Left '+(-d)+' min early' : (d>0 ? 'Left '+d+' min late' : 'Left on time'); }
+    return r;
+  },
+  attTimingText(a){ const t = this.attTiming(a); return [t.arrive,t.leave].filter(Boolean).join(' · ')||'-'; },
+  markAttOut(studentId){
+    const date = this.today(); const a = this.db.attendance.find(x=>x.date===date && x.studentId===studentId);
+    if(!a || !this.attIn(a) || this.attOut(a)) return;
+    a.outTime = this.nowTimeIST(); a.outSource = 'Manual';
+    this.activity('attendance_out', studentId, (a.name||'')+' OUT '+a.outTime);
+    this.persist((a.name||'Student')+' — OUT at '+a.outTime+' · Duration '+this.fmtDur(this.attTiming(a).dur));
+    const adm = document.getElementById('adm-attendance');
+    if(adm && adm.classList.contains('active')) this.renderAttendance();
+    this.qrRefreshList();
+  },
   setStudentAtt(stu, date, status, time, source){
     let a = this.db.attendance.find(x=>x.date===date && x.studentId===stu.id);
-    if(a){ a.status = status; if(time) a.time = time; if(source) a.source = source; a.name = stu.name; a.cls = stu.cls; }
-    else this.db.attendance.push({id:this.uid('ATT'), date, studentId:stu.id, name:stu.name, cls:stu.cls, status, time:time||'', source:source||'Manual'});
+    if(a){ a.status = status; if(time){ a.time = time; if(!a.inTime) a.inTime = time; } if(source) a.source = source; a.name = stu.name; a.cls = stu.cls; }
+    else this.db.attendance.push({id:this.uid('ATT'), date, studentId:stu.id, name:stu.name, cls:stu.cls, status, time:time||'', inTime:time||'', outTime:'', source:source||'Manual'});
   },
   renderAttendance(){
     const el = this.box('attendance'); const tab = this.tab('attendance','mark');
@@ -8144,7 +8180,7 @@ const AEH = {
   },
   lastAttendanceExport(){
     const c = this._attCtx; if(!c) return [];
-    return c.students.map(id=>{ const s = this.db.students.find(x=>x.id===id); const a = this.db.attendance.find(x=>x.date===c.date && x.studentId===id); return {Date:c.date, AdmissionNo:s?s.admissionNo:'', Name:s?s.name:'', Class:s?s.cls:'', Section:s?s.section||'':'', Status:a?a.status:'', Time:a?a.time||'':''}; });
+    return c.students.map(id=>{ const s = this.db.students.find(x=>x.id===id); const a = this.db.attendance.find(x=>x.date===c.date && x.studentId===id); return {Date:c.date, AdmissionNo:s?s.admissionNo:'', Name:s?s.name:'', Class:s?s.cls:'', Section:s?s.section||'':'', Status:a?a.status:'', IN:a?this.attIn(a):'', OUT:a?this.attOut(a):'', Duration:a?this.fmtDur(this.attTiming(a).dur):'', Timing:a?this.attTimingText(a):''}; });
   },
   attReport(b){
     const month = this._attMonth||this.monthKey(), cls = this._attRepCls||'';
@@ -8904,7 +8940,7 @@ const AEH = {
     if(tab==='academic'){
       h = '<div class="grid c2"><div class="card"><h4 style="margin-top:0">Boards</h4><textarea id="setBoards" rows="5">'+this.esc(st.boards.join('\n'))+'</textarea><div class="muted-s" style="margin:4px 0">One per line. Names you define — not official curriculum claims.</div><button class="btn gold" onclick="AEH.saveList(\'boards\')">Save boards</button></div>'+
         '<div class="card"><h4 style="margin-top:0">Classes</h4><textarea id="setClasses" rows="5">'+this.esc(st.classes.join('\n'))+'</textarea><div class="muted-s" style="margin:4px 0">One per line. Sections and teachers are set in Class Management.</div><button class="btn gold" onclick="AEH.saveList(\'classes\')">Save classes</button></div></div>'+
-        '<div class="card"><h4 style="margin-top:0">Attendance rules</h4><div class="grid c3"><div class="field"><label>Late after (time)</label><input type="time" id="setLate" value="'+this.esc(st.lateAfter||'')+'"></div><div class="field"><label>Weekly off days</label><div style="display:flex;gap:8px;flex-wrap:wrap">'+this.DAYS.map((d,i)=>'<label style="font-weight:400;display:flex;gap:4px;align-items:center"><input type="checkbox" class="wo" style="width:auto" value="'+i+'" '+((st.weeklyOff||[]).includes(i)?'checked':'')+'>'+d.slice(0,3)+'</label>').join('')+'</div></div><div class="field"><label>Library fine per late day (₹)</label><input type="number" min="0" step="0.5" id="setLibFine" value="'+this.esc(st.libraryFinePerDay)+'"></div></div><button class="btn gold" onclick="AEH.saveAcademicRules()">Save</button></div>'+
+        '<div class="card"><h4 style="margin-top:0">Attendance rules</h4><div class="grid c3"><div class="field"><label>Class start time</label><input type="time" id="setClassStart" value="'+this.esc(st.classStart||'')+'"></div><div class="field"><label>Class end time</label><input type="time" id="setClassEnd" value="'+this.esc(st.classEnd||'')+'"></div><div class="field"><label>Late after (time)</label><input type="time" id="setLate" value="'+this.esc(st.lateAfter||'')+'"></div><div class="field"><label>Weekly off days</label><div style="display:flex;gap:8px;flex-wrap:wrap">'+this.DAYS.map((d,i)=>'<label style="font-weight:400;display:flex;gap:4px;align-items:center"><input type="checkbox" class="wo" style="width:auto" value="'+i+'" '+((st.weeklyOff||[]).includes(i)?'checked':'')+'>'+d.slice(0,3)+'</label>').join('')+'</div></div><div class="field"><label>Library fine per late day (₹)</label><input type="number" min="0" step="0.5" id="setLibFine" value="'+this.esc(st.libraryFinePerDay)+'"></div></div><button class="btn gold" onclick="AEH.saveAcademicRules()">Save</button></div>'+
         '<div class="grid c2"><div class="card"><h4 style="margin-top:0">Academic sessions</h4><textarea id="setSessions" rows="4">'+this.esc(this.sessionList().join('\n'))+'</textarea><div class="muted-s" style="margin:4px 0">One per line, for example 2026-27. The current session is set in Institution profile.</div><button class="btn gold" onclick="AEH.saveSessions()">Save sessions</button></div>'+
         '<div class="card"><h4 style="margin-top:0">Grading system</h4><div class="field" style="max-width:200px"><label>Pass mark (% per subject)</label><input type="number" min="1" max="100" id="setPass" value="'+this.esc(st.passPercent)+'"></div>'+this.tbl(['Grade','Min %','Max %','Remarks'],st.grades.map((g,i)=>['<input id="gr_g'+i+'" value="'+this.esc(g.grade)+'" maxlength="4" style="width:60px">','<input type="number" id="gr_a'+i+'" min="0" max="100" step="0.01" value="'+this.esc(g.min)+'" style="width:80px">','<input type="number" id="gr_b'+i+'" min="0" max="100" step="0.01" value="'+this.esc(g.max)+'" style="width:80px">','<input id="gr_r'+i+'" value="'+this.esc(g.remark)+'" maxlength="30">']))+'<div style="margin-top:8px;display:flex;gap:8px"><button class="btn gold" onclick="AEH.saveGrades()">Save grading system</button><button class="btn outline" onclick="AEH.resetGrades()">Reset</button></div></div></div>';
     } else if(tab==='fees'){
@@ -8924,8 +8960,11 @@ const AEH = {
   },
   saveAcademicRules(){
     const late = this.val('setLate'); if(late && !/^\d{2}:\d{2}$/.test(late)){ this.toast('Enter a valid time','err'); return; }
+    const cs = this.val('setClassStart'), ce = this.val('setClassEnd');
+    if(!/^\d{2}:\d{2}$/.test(cs||'') || !/^\d{2}:\d{2}$/.test(ce||'')){ this.toast('Set class start and end time','err'); return; }
+    if(ce<=cs){ this.toast('Class end time must be after start time','err'); return; }
     const off = [...document.querySelectorAll('.wo:checked')].map(e=>Number(e.value)); const fine = Number(this.val('setLibFine')); if(!(fine>=0)){ this.toast('Fine cannot be negative','err'); return; }
-    Object.assign(this.db.settings,{lateAfter:late, weeklyOff:off, libraryFinePerDay:fine}); this.persist('Saved');
+    Object.assign(this.db.settings,{lateAfter:late, classStart:cs, classEnd:ce, weeklyOff:off, libraryFinePerDay:fine}); this.persist('Saved');
   },
   saveFeeSettings(){
     const seq = Number(this.val('setRcptSeq')), dd = Number(this.val('setDueDay'));
@@ -9844,7 +9883,7 @@ const AEH = {
   stuAttendance(s){
     const month = this._stuAttMonth||this.monthKey(); const rows = this.db.attendance.filter(a=>a.studentId===s.id && a.date.slice(0,7)===month).sort((a,b)=>b.date.localeCompare(a.date));
     const c = st=>rows.filter(a=>a.status===st).length; const present = c('Present')+c('Late');
-    return '<h2>My Attendance</h2><div class="card no-print"><label>Month</label><input type="month" value="'+month+'" style="max-width:200px" onchange="AEH._stuAttMonth=this.value;AEH.renderStudentPage(\'attendance\',AEH.currentStudent())"></div><div class="dash-cards">'+[['Present',c('Present')],['Late',c('Late')],['Absent',c('Absent')],['Attendance',rows.length?Math.round(present/rows.length*100)+'%':'-']].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+x[0]+'</div></div>').join('')+'</div><div class="card">'+this.tbl(['Date','Day','Status','Time','Mode'],rows.map(a=>[this.esc(this.fmtDate(a.date)),this.DAYS[new Date(a.date+'T00:00:00Z').getUTCDay()],'<span class="badge '+(a.status==='Absent'?'red':(a.status==='Present'?'green':'gold'))+'">'+(a.status==='Present'?'On time':this.esc(a.status))+'</span>',this.esc(a.time||''),a.source==='QR'?'<span class="badge blue">📷 QR Scan</span>':'<span class="badge">Manual</span>']),'No attendance recorded for this month.')+'</div>';
+    return '<h2>My Attendance</h2><div class="card no-print"><label>Month</label><input type="month" value="'+month+'" style="max-width:200px" onchange="AEH._stuAttMonth=this.value;AEH.renderStudentPage(\'attendance\',AEH.currentStudent())"><div class="muted-s" style="margin-top:6px">Class timing: '+this.esc(this.db.settings.classStart||'-')+' – '+this.esc(this.db.settings.classEnd||'-')+'. Scan your ID card entering class (IN) and leaving class (OUT).</div></div><div class="dash-cards">'+[['Present',c('Present')],['Late',c('Late')],['Absent',c('Absent')],['Attendance',rows.length?Math.round(present/rows.length*100)+'%':'-']].map(x=>'<div class="dash-card"><div class="num" style="font-size:22px">'+x[1]+'</div><div class="lbl">'+x[0]+'</div></div>').join('')+'</div><div class="card">'+this.attDayTable(['Date','Day','Status','IN','OUT','Duration','Timing','Mode'],rows.map(a=>[this.esc(this.fmtDate(a.date)),this.DAYS[new Date(a.date+'T00:00:00Z').getUTCDay()],'<span class="badge '+(a.status==='Absent'?'red':(a.status==='Present'?'green':'gold'))+'">'+(a.status==='Present'?'On time':this.esc(a.status))+'</span>',this.esc(this.attIn(a)||'-'),this.esc(this.attOut(a)||'-'),this.fmtDur(this.attTiming(a).dur),this.esc(this.attTimingText(a)),a.source==='QR'?'<span class="badge blue">📷 QR Scan</span>':'<span class="badge">Manual</span>']))+'</div>';
   },
   stuHomework(s){
     const list = this.hwFor(s).sort((a,b)=>String(a.dueDate).localeCompare(String(b.dueDate))); const done = id=>this.db.homeworkDone.some(d=>d.homeworkId===id && d.studentId===s.id);
