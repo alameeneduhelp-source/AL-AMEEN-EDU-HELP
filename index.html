@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v120 (Admission Form)</title>
+<title>AL AMEEN EDU HELP — v121 (Notes Cleanup)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -12608,6 +12608,199 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
       +'</div>';
   };
  });
+})();
+</script>
+
+<script id="v121-notes-cleanup">
+/* v121: study notes / diagrams / 3D strictly class+subject+chapter.
+   Root cause of mixing: clibDiagramsFor keyword-matched the chapter title
+   AND all note text with no subject gate (Bengali notes mentioning
+   light/flower/food got prism/flower/digestive diagrams; Science notes
+   mentioning graph/angle got Math diagrams), and 3D model types (c.m)
+   were assigned generically (Bengali=wave/globe, Math=molecule/cell).
+   Fix: subject-gated title-only diagram rules, subject-appropriate 3D
+   models, untagged uploaded notes hidden from students, and the
+   all-chapters Detailed Notes bundle button removed from chapter view
+   (exact chapter detailed-note buttons remain). */
+(function(){
+  if(!window.AEH) return;
+  var A = window.AEH;
+
+  var RULES = {
+    'Geography': [
+      [/solar system|planet|universe|sky full|sun and stars/, 'solar'],
+      [/volcano|earthquake|unstable earth|landform|mountain|geomorphic|exogenetic|interior of the earth|rocks|weathering/, 'volcano'],
+      [/water cycle|hydrosphere|ocean|river|rainfall|cloud and rain|climate|atmosphere|weather|pressure belts|winds|air pressure|pollution|soil|forest|vegetation/, 'water'],
+      [/map|scale|direction|compass|topograph|satellite|location of a place|determination of location/, 'map'],
+      [/earth|globe|latitude|longitude|rotation|revolution|season|shape of the earth/, 'globe'],
+      [/west bengal|india|continent|antarctica|oceania|america|asia|africa|europe|resources|settlement|economy|neighbouring/, 'map']
+    ],
+    'Mathematics': [
+      [/triangle|geometry|circle|angle|mensuration|solid|volume|quadrilateral|polygon|construction|theorem|congruence|similarity|pythagoras|trigonometry|coordinate/, 'geometry'],
+      [/graph|statistics|probability|algebra|equation|function|logarithm|set theory/, 'graph']
+    ],
+    'Physical Science': [
+      [/^light$|prism|dispersion|spectrum/, 'prism'],
+      [/lens|mirror|reflection|refraction|optics/, 'lens'],
+      [/electric|circuit|magnet|electrolysis/, 'circuit'],
+      [/periodic/, 'periodic'],
+      [/atom|atomic|nucleus|radioactiv/, 'atom'],
+      [/molecule|bond|compound|chemical|acid|base|salt|solution|mixture|gases|organic|carbon|metal|metallurgy|element|matter|substance|inorganic/, 'molecule'],
+      [/sound|wave|heat|thermal|motion|force|pressure|energy|work|power|phenomena|gravitation|machine|lever|pulley/, 'wave'],
+      [/environment|pollution/, 'water']
+    ],
+    'Life Science': [
+      [/heart|cardiac|circulation/, 'heart'],
+      [/neuron|nerve|nervous|reflex|control and coordination/, 'neuron'],
+      [/kidney/, 'kidney'],
+      [/nephron|excretion/, 'nephron'],
+      [/eye|vision/, 'eye'],
+      [/brain|hormone|endocrine/, 'brain'],
+      [/digest|nutrition|food/, 'digestive'],
+      [/flower|photosynthesis|plant|transpiration|germination|morpholog/, 'flower'],
+      [/dna|heredity|gene|chromosome|evolution|adaptation|continuity of life/, 'dna'],
+      [/environment|ecosystem|biodiversity|pollution|conservation/, 'water'],
+      [/cell|tissue|organelle|microbe|diversity|organisation|organization|animal|habitat|life and its|levels of/, 'cell']
+    ],
+    'Science': [
+      [/human body/, 'digestive'],
+      [/sky|solar|planet/, 'solar'],
+      [/soil|water|forest|biodiversity|environment|agriculture|fishery/, 'water'],
+      [/west bengal|settlement|transport/, 'map'],
+      [/minerals|energy|resources|production/, 'molecule'],
+      [/human rights|values/, 'book']
+    ]
+  };
+
+  A.clibDiagramsFor = function(c, subjectOverride){
+    var subject = String(subjectOverride || A._clibSubject ||
+      (A._stuHub && A._stuHub.subject) || '').trim();
+    var title = String((c && c.t) || '').toLowerCase();
+    if(c && c.mapPointing) return ['map'];
+    if(subject === 'Bengali' || subject === 'English') return ['book'];
+    if(subject === 'History') return /map pointing/.test(title) ? ['map','book'] : ['book'];
+    var rules = RULES[subject] || [];
+    var keys = [];
+    rules.forEach(function(pair){
+      if(pair[0].test(title) && keys.indexOf(pair[1]) < 0 && keys.length < 2) keys.push(pair[1]);
+    });
+    if(title === 'light' && subject === 'Physical Science') return ['prism','lens'];
+    if(!keys.length && subject === 'Geography') keys.push('globe');
+    if(!keys.length && subject === 'Life Science') keys.push('cell');
+    return keys;
+  };
+
+  /* ---- 3D model per subject+chapter title (no science model in Bengali,
+         no molecule/cell in Mathematics, etc.) ---- */
+  function modelFor(subject, title){
+    var t = String(title || '').toLowerCase();
+    if(subject === 'Bengali' || subject === 'English' || subject === 'Mathematics') return 'cube';
+    if(subject === 'History')
+      return /west bengal|india|world|map|empire|civilization|subcontinent|continent/.test(t) ? 'globe' : 'cube';
+    if(subject === 'Geography'){
+      if(/solar|sky|revolution|rotation|planet|season/.test(t)) return 'orbit';
+      if(/river|water|climate|weather|rain|pressure|wind|atmosphere|hydrosphere/.test(t)) return 'wave';
+      return 'globe';
+    }
+    if(subject === 'Physical Science'){
+      if(/light|prism|lens|mirror|reflection|refraction/.test(t)) return 'prism';
+      if(/electric|circuit|magnet|electrolysis/.test(t)) return 'circuit';
+      if(/atom|nucleus|periodic|radioactiv/.test(t)) return 'atom';
+      if(/molecule|bond|compound|chemical|acid|base|salt|solution|mixture|gases|organic|carbon|metal|metallurgy|element|matter|inorganic/.test(t)) return 'molecule';
+      if(/gravitation|solar|planet|orbit/.test(t)) return 'orbit';
+      if(/measurement|machine|lever|pulley|solid/.test(t)) return 'cube';
+      return 'wave';
+    }
+    if(subject === 'Life Science'){
+      if(/heredity|dna|gene|chromosome|evolution|adaptation|continuity/.test(t)) return 'dna';
+      if(/environment|ecosystem|biodiversity|pollution/.test(t)) return 'globe';
+      if(/nutrition|food|digest|photosynthesis|plant|flower/.test(t)) return 'molecule';
+      return 'cell';
+    }
+    if(subject === 'Science'){
+      if(/human body/.test(t)) return 'cell';
+      if(/sky|solar|planet/.test(t)) return 'orbit';
+      if(/environment|west bengal|settlement|transport|forest|soil|water/.test(t)) return 'globe';
+      if(/energy/.test(t)) return 'wave';
+      return 'cube';
+    }
+    return 'cube';
+  }
+  try{
+    var data = A.chapterLibraryData();
+    Object.keys(data || {}).forEach(function(cls){
+      Object.keys(data[cls] || {}).forEach(function(subject){
+        (data[cls][subject] || []).forEach(function(c){
+          if(c && !c.mapPointing) c.m = modelFor(subject, c.t);
+        });
+      });
+    });
+  }catch(e){}
+  A._v121ModelFor = modelFor;
+
+  var origLabel = A.clibModelLabel;
+  A.clibModelLabel = function(m){
+    var subject = (A._stuHub && A._stuHub.subject) || A._clibSubject || '';
+    if(m === 'cube' && subject !== 'Mathematics') return 'Chapter 3D block model';
+    if(m === 'cube' && subject === 'Mathematics') return '3D solid / block model';
+    return origLabel.call(A, m);
+  };
+
+  var origExplain = A.stuHub3dExplainHtml;
+  A.stuHub3dExplainHtml = function(st, c){
+    var subject = (st && st.subject) || '';
+    if(['Bengali','English','History','Mathematics'].indexOf(subject) >= 0 || (c && c.m === 'cube')){
+      var lib = A.clibDiagramLibrary();
+      var dg = A.clibDiagramsFor(c, subject).filter(function(k){ return lib[k]; })
+        .map(function(k){ return lib[k].title; });
+      return '<div class="card" style="margin:12px 0"><h4 style="margin:0 0 6px">🧊 3D Diagram — ' +
+        A.esc(c.t) + '</h4>' +
+        '<p style="margin:6px 0"><b>What to observe:</b> rotate the model and match each part with the key points of this chapter below.</p>' +
+        (dg.length ? '<p style="margin:6px 0"><b>Diagram:</b> ' + A.esc(dg.join(', ')) + '</p>' : '') +
+        '<h4 style="margin:12px 0 4px">Key Chapter Explanation</h4><ul class="clib-notes">' +
+        (c.n || []).map(function(n){ return '<li>' + A.esc(n) + '</li>'; }).join('') + '</ul></div>';
+    }
+    return origExplain.call(A, st, c);
+  };
+
+  /* ---- Uploaded notes: students see only fully tagged notes
+         (exact class + subject + chapter). Untagged stay admin-only. ---- */
+  function tagged(n){
+    return !!(n && String(n.cls || '').trim() && String(n.subject || '').trim() &&
+              String(n.chapter || '').trim());
+  }
+  if(typeof A.stuNotes === 'function'){
+    var origStuNotes = A.stuNotes;
+    A.stuNotes = function(s){
+      var all = A.db.notes || [];
+      A.db.notes = all.filter(tagged);
+      try{ return origStuNotes.call(A, s); }
+      finally{ A.db.notes = all; }
+    };
+  }
+  if(typeof A.stuViewNote === 'function'){
+    var origViewNote = A.stuViewNote;
+    A.stuViewNote = function(id){
+      var n = (A.db.notes || []).find(function(x){ return x.id === id; });
+      if(!tagged(n)) return;
+      return origViewNote.call(A, id);
+    };
+  }
+
+  /* ---- Detailed Notes: exact chapter note stays; the all-chapters
+         bundle button is removed from inside a chapter. ---- */
+  function hideBundle(){
+    try{
+      document.querySelectorAll('.v119-notes button').forEach(function(b){
+        if(/^👁 All Detailed Notes/.test(b.textContent || '')) b.remove();
+      });
+    }catch(e){}
+  }
+  hideBundle();
+  if(window.MutationObserver){
+    new MutationObserver(hideBundle).observe(document.documentElement,
+      {childList:true, subtree:true});
+  }
 })();
 </script>
 </body>
