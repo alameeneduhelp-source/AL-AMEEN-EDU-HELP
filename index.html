@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v123 (Bengali Sahitya Chapters 1-16 Videos)</title>
+<title>AL AMEEN EDU HELP — v124 (Fees Card Fix)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -12801,6 +12801,145 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
     new MutationObserver(hideBundle).observe(document.documentElement,
       {childList:true, subtree:true});
   }
+})();
+</script>
+
+<style id="v124-style">
+/* v124 fees card: transform scaling (works on every phone browser, no zoom) */
+.fc-scale-wrap{overflow:hidden;margin:0 auto;position:relative}
+.fc-scale-wrap .fc-card{transform-origin:top left;margin:0!important;zoom:1!important}
+#studFeesCardWrap{overflow:visible!important;min-height:120px}
+@media screen{#docContent.fees-doc .fc-page{display:flex!important;flex-direction:column;align-items:center;gap:14px;width:auto!important;height:auto!important}}
+@media print{.fc-scale-wrap{overflow:visible!important;width:auto!important;height:auto!important}.fc-scale-wrap .fc-card{transform:none!important}}
+#fcAdminPreview{margin-top:12px}
+#fcAdminPreview .fc-scale-wrap{box-shadow:0 6px 22px rgba(11,37,69,.25);border-radius:10px}
+/* v124 admission form: watermark, bigger logo/rules, border never cut */
+.adm119{position:relative;border:2.5px solid #0a2a6b;border-radius:10px;overflow:hidden}
+.adm119-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0}
+.adm119-watermark img{width:62%;max-width:420px;opacity:.10;filter:grayscale(20%)}
+.adm119>*:not(.adm119-watermark){position:relative;z-index:1}
+.adm119-logo{height:76px!important;max-width:130px!important}
+.adm119-rules ol{font-size:15px!important;line-height:1.55!important}
+.adm119-rules h3{font-size:19px!important}
+@media print{
+ @page{size:A4;margin:8mm}
+ .adm119{width:100%!important;max-width:100%!important;box-sizing:border-box!important;padding:4mm 5mm!important;border:2.5px solid #0a2a6b!important}
+ .adm119-logo{height:48px!important;max-width:100px!important}
+ .adm119-rules ol{font-size:13.2px!important;line-height:1.38!important}.adm119-rules li{margin-bottom:1px!important}.adm119-head{padding-bottom:3px!important}.adm119-meta-wrap{margin-top:5px!important}.adm119-toprow,.adm119-cols{margin-top:5px!important}.adm119-row .k,.adm119-row .v{padding:2.5px 7px!important;min-height:18px!important}.adm119-rules{margin-top:6px!important;padding:6px 11px 4px!important}.adm119-decl{margin-top:5px!important}.adm119-signspace{height:26px!important}.adm119-dateplace{margin-top:6px!important}
+ .adm119-rules h3{font-size:17px!important}
+ .adm119-watermark img{opacity:.10!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #docContent{padding:0!important;overflow:visible!important}
+}
+</style>
+<script id="v124-js">
+(function(){
+ function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+ ready(function(){
+  var A=null; try{ A=eval('AEH'); }catch(e){}
+  if(!A || A.__v124) return; A.__v124=true;
+  /* --- transform-based fit: card always fully visible on any phone --- */
+  A.fitFeesCards=function(){
+    try{
+      if(document.body.classList.contains('printing')) return;
+      document.querySelectorAll('#studFeesCardWrap .fc-card, #docContent.fees-doc .fc-card, #fcAdminPreview .fc-card').forEach(function(card){
+        var wrap=card.parentElement;
+        if(!wrap || !wrap.classList.contains('fc-scale-wrap')){
+          wrap=document.createElement('div'); wrap.className='fc-scale-wrap';
+          card.parentNode.insertBefore(wrap,card); wrap.appendChild(card);
+        }
+        card.style.zoom=''; card.style.transform='none';
+        var cw=card.offsetWidth||537, ch=card.offsetHeight||370;
+        var host=wrap.closest('#studFeesCardWrap')||wrap.closest('#fcAdminPreview')||document.getElementById('docContent');
+        var avail=host?host.clientWidth:window.innerWidth-24;
+        if(!avail||avail<200) avail=window.innerWidth-24;
+        var sc=Math.min(1,(avail-2)/cw);
+        card.style.transform='scale('+sc+')';
+        wrap.style.width=(cw*sc)+'px'; wrap.style.height=(ch*sc)+'px';
+      });
+    }catch(e){}
+  };
+  function refit(){ [30,150,400,900].forEach(function(t){ setTimeout(function(){ try{A.fitFeesCards();}catch(e){} },t); }); }
+  ['renderStudentFeesCard','printFeesCardsFor','showDoc','showStudentView','showFeesCard'].forEach(function(fn){
+    if(typeof A[fn]==='function' && !A[fn].__v124){
+      var orig=A[fn].bind(A);
+      A[fn]=function(){ var r=orig.apply(null,arguments); refit(); return r; };
+      A[fn].__v124=true;
+    }
+  });
+  var rt; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){try{A.fitFeesCards();}catch(e){}},150); });
+  window.addEventListener('orientationchange',function(){ setTimeout(function(){try{A.fitFeesCards();}catch(e){}},300); });
+  /* student card: never blank — retry render + visible fallback */
+  var origRender=(typeof A.renderStudentFeesCard==='function')?A.renderStudentFeesCard.bind(A):null;
+  if(origRender){
+    A.renderStudentFeesCard=function(year){
+      try{ origRender(year); }catch(e){}
+      var wrap=document.getElementById('studFeesCardWrap');
+      if(wrap && !wrap.querySelector('.fc-card')){
+        var s=null; try{ s=A.currentStudent(); }catch(e){}
+        if(s){ try{ wrap.innerHTML=A.feesCardHTML(s,year||''); }catch(e){} }
+      }
+      if(wrap && !wrap.querySelector('.fc-card')){
+        wrap.innerHTML='<div class="empty">Fees card loading… <button class="btn sm gold" onclick="AEH.renderStudentFeesCard()">Show my Fees Card</button></div>';
+      }
+      refit();
+    };
+  }
+  /* admin Fees Cards tab: inline preview so the card SHOWS without print */
+  if(typeof A.feesCardsTab==='function'){
+    var origTab=A.feesCardsTab.bind(A);
+    A.feesCardsTab=function(b){
+      origTab(b);
+      try{
+        var host=document.createElement('div'); host.id='fcAdminPreview'; b.appendChild(host);
+        var list=[]; try{ list=A.activeStudents(); }catch(e){}
+        if(list.length) A.feesCardPreview(list[0].id);
+        else host.innerHTML='<div class="empty">No student yet — add a student and the fees card will show here.</div>';
+      }catch(e){}
+    };
+  }
+  A.feesCardPreview=function(id){
+    var host=document.getElementById('fcAdminPreview'); if(!host) return;
+    var s=(A.db.students||[]).find(function(x){return x.id===id;}); if(!s) return;
+    var y=''; var yi=document.getElementById('fcYear'); if(yi) y=yi.value;
+    host.innerHTML='<div class="card"><h4 style="margin-top:0">💳 Fees Card — '+A.esc(s.name)+'</h4>'
+      +'<div id="fcAdminCard">'+A.feesCardHTML(s,y)+'</div>'
+      +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" onclick="AEH.showFeesCard(\''+String(s.id).replace(/'/g,"\\'")+'\')">⬇ Download / Print this Fees Card</button></div></div>';
+    refit();
+    try{ host.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+  };
+  if(typeof A.feesCardPick==='function'){
+    A.feesCardPick=function(id){ A.feesCardPreview(id); };
+  }
+  /* admission form watermark: institution logo light behind content */
+  function addWatermark(){
+    document.querySelectorAll('.adm119').forEach(function(f){
+      if(f.querySelector('.adm119-watermark')) return;
+      var src=''; try{ src=A.logoSrc(); }catch(e){}
+      if(!src){ var im=f.querySelector('.adm119-logo'); if(im) src=im.src; }
+      if(!src) return;
+      var d=document.createElement('div'); d.className='adm119-watermark';
+      d.innerHTML='<img src="'+src+'" alt="">';
+      f.insertBefore(d,f.firstChild);
+    });
+  }
+  ['printStudentForm','showDoc','openAdmissionForm'].forEach(function(fn){
+    if(typeof A[fn]==='function' && !A[fn].__v124wm){
+      var orig=A[fn].bind(A);
+      A[fn]=function(){ var r=orig.apply(null,arguments); [30,200].forEach(function(t){setTimeout(addWatermark,t);}); return r; };
+      A[fn].__v124wm=true;
+    }
+  });
+  /* stale-cache guard: when a new service worker takes over, reload once */
+  try{
+    if('serviceWorker' in navigator && navigator.serviceWorker.controller){
+      var reloaded=false;
+      navigator.serviceWorker.addEventListener('controllerchange',function(){
+        if(reloaded) return; reloaded=true;
+        try{ if(!sessionStorage.getItem('aeh_v124_reload')){ sessionStorage.setItem('aeh_v124_reload','1'); location.reload(); } }catch(e){}
+      });
+    }
+  }catch(e){}
+ });
 })();
 </script>
 </body>
