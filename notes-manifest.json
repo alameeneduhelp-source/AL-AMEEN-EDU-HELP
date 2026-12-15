@@ -1,0 +1,1092 @@
+{
+ "generated": "2026-12-15",
+ "live_checked": "v118 (Deep Blue Gradient)",
+ "overlay_candidate": "app-v119.js/css (renumber if taken live)",
+ "note": "83 new detailed notes; Samas + 3 exam packs already live via v107, excluded. Match by class+subject+title regex, never by position. Subject bundle button guarantees reachability for textual notes with no app chapter.",
+ "count": 83,
+ "notes": [
+  {
+   "file": "notes/class-ix-life-science-ch1-jibon-o-tar-boichitro-note-view.html",
+   "note_title": "জীবন ও তার বৈচিত্র্য — Class IX Life Science",
+   "cls": "IX",
+   "subject": "Life Science",
+   "app_chapter": "Life and Its Diversity",
+   "match_regex": "Life and Its Diversity|জীবন ও তার বৈচিত্র্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Life and Its Diversity"
+   ],
+   "size": 52524
+  },
+  {
+   "file": "notes/class-ix-life-science-ch2-jibon-sangathaner-stor-note-view.html",
+   "note_title": "জীবন সংগঠনের স্তর — Class IX Life Science",
+   "cls": "IX",
+   "subject": "Life Science",
+   "app_chapter": "Levels of Organisation of Life",
+   "match_regex": "Levels of Organisation|জীবন সংগঠন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Levels of Organisation of Life"
+   ],
+   "size": 45796
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch1-bastob-sankhya-note-view.html",
+   "note_title": "বাস্তব সংখ্যা — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Real Numbers",
+   "match_regex": "Real Numbers|বাস্তব সংখ্যা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Real Numbers"
+   ],
+   "size": 34049
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch2-suchoker-niyamabali-note-view.html",
+   "note_title": "সূচকের নিয়মাবলি — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Theory of Indices",
+   "match_regex": "Theory of Indices|সূচকের নিয়ম",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Theory of Indices"
+   ],
+   "size": 27510
+  },
+  {
+   "file": "notes/class-ix-physical-science-ch1-porimap-note-view.html",
+   "note_title": "পরিমাপ — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Measurement",
+   "match_regex": "^Measurement$|পরিমাপ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Measurement"
+   ],
+   "size": 41461
+  },
+  {
+   "file": "notes/class-ix-physical-science-ch2-bol-o-goti-note-view.html",
+   "note_title": "বল ও গতি — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Force and Motion",
+   "match_regex": "Force and Motion|বল ও গতি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Force and Motion"
+   ],
+   "size": 43717
+  },
+  {
+   "file": "notes/class-ix-physical-science-ch3-podartho-gothon-o-dhormo-note-view.html",
+   "note_title": "পদার্থঃ গঠন ও ধর্ম — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Matter: Structure and Properties",
+   "match_regex": "Matter: Structure|পদার্থ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Matter: Structure and Properties"
+   ],
+   "size": 45380
+  },
+  {
+   "file": "notes/class-viii-geography-ch1-prithibir-andarmahal-detailed-note-view.html",
+   "note_title": "পৃথিবীর অন্দরমহল — Class VIII Geography Detailed Note",
+   "cls": "VIII",
+   "subject": "Geography",
+   "app_chapter": "Interior of the Earth",
+   "match_regex": "Interior of the Earth|পৃথিবীর অন্দরমহল",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Interior of the Earth"
+   ],
+   "size": 60204
+  },
+  {
+   "file": "notes/class-viii-history-ch1-itihaser-dharana-detailed-note-view.html",
+   "note_title": "ইতিহাসের ধারণা — Class VIII History Detailed Note",
+   "cls": "VIII",
+   "subject": "History",
+   "app_chapter": "Concept of History",
+   "match_regex": "Concept of History|ইতিহাসের ধারণা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Concept of History"
+   ],
+   "size": 66672
+  },
+  {
+   "file": "notes/class-viii-mathematics-mixture-detailed-note-view.html",
+   "note_title": "মিশ্রণ — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Mixture",
+   "match_regex": "^Mixture$|মিশ্রণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Mixture"
+   ],
+   "size": 56721
+  },
+  {
+   "file": "notes/class-viii-mathematics-percentage-detailed-note-view.html",
+   "note_title": "শতকরা — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Percentage",
+   "match_regex": "^Percentage$|শতকরা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Percentage"
+   ],
+   "size": 51699
+  },
+  {
+   "file": "notes/class-viii-mathematics-rational-numbers-detailed-note-view.html",
+   "note_title": "মূলদ সংখ্যার ধারণা — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Concept of Rational Numbers",
+   "match_regex": "Rational Numbers|মূলদ সংখ্যা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Concept of Rational Numbers"
+   ],
+   "size": 50814
+  },
+  {
+   "file": "notes/class-viii-science-ch1-bol-o-chap-detailed-note-view.html",
+   "note_title": "বল ও চাপ — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Physical Science",
+   "app_chapter": "Physical Environment: Force and Pressure",
+   "match_regex": "Force and Pressure|বল ও চাপ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Physical Environment: Force and Pressure"
+   ],
+   "size": 69757
+  },
+  {
+   "file": "notes/class-viii-science-ch1-part2-sparsha-chhara-kriyashil-bol-detailed-note-view.html",
+   "note_title": "স্পর্শ ছাড়া ক্রিয়াশীল বল — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Physical Science",
+   "app_chapter": "Physical Environment: Forces Active Without Contact",
+   "match_regex": "Forces Active Without Contact|স্পর্শ ছাড়া",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Physical Environment: Forces Active Without Contact"
+   ],
+   "size": 64845
+  },
+  {
+   "file": "notes/class-viii-science-padartther-prakriti-detailed-note-view.html",
+   "note_title": "পদার্থের প্রকৃতি — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Physical Science",
+   "app_chapter": "Element, Compound and Chemical Reaction",
+   "match_regex": "Element, Compound|পদার্থের প্রকৃতি",
+   "match_type": "parent",
+   "matched_app_titles_local": [
+    "Element, Compound and Chemical Reaction"
+   ],
+   "size": 66160
+  },
+  {
+   "file": "notes/class-x-bengali-adal-badal-detailed-note-view.html",
+   "note_title": "অদল বদল — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Answering Prose and Story Questions",
+   "match_regex": "অদল বদল|Answering Prose and Story",
+   "match_type": "textual-or-parent",
+   "matched_app_titles_local": [
+    "Answering Prose and Story Questions"
+   ],
+   "size": 35297
+  },
+  {
+   "file": "notes/class-x-bengali-bachya-note-view.html",
+   "note_title": "বাচ্য — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Bachya Paribartan (বাচ্য পরিবর্তন)",
+   "match_regex": "Bachya|বাচ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Bachya Paribartan (বাচ্য পরিবর্তন)"
+   ],
+   "size": 47617
+  },
+  {
+   "file": "notes/class-x-bengali-bahurupi-detailed-note-view.html",
+   "note_title": "বহুরূপী — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Answering Prose and Story Questions",
+   "match_regex": "বহুরূপী|Answering Prose and Story",
+   "match_type": "textual-or-parent",
+   "matched_app_titles_local": [
+    "Answering Prose and Story Questions"
+   ],
+   "size": 37768
+  },
+  {
+   "file": "notes/class-x-bengali-bakya-note-view.html",
+   "note_title": "বাক্য — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Bakya: Types and Transformation (বাক্য)",
+   "match_regex": "Bakya:|বাক্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Bakya: Types and Transformation (বাক্য)"
+   ],
+   "size": 53286
+  },
+  {
+   "file": "notes/class-x-bengali-gyanchakshu-detailed-note-view.html",
+   "note_title": "জ্ঞানচক্ষু — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Answering Prose and Story Questions",
+   "match_regex": "জ্ঞানচক্ষু|Answering Prose and Story",
+   "match_type": "textual-or-parent",
+   "matched_app_titles_local": [
+    "Answering Prose and Story Questions"
+   ],
+   "size": 37553
+  },
+  {
+   "file": "notes/class-x-bengali-karak-akaraka-note-view.html",
+   "note_title": "কারক ও অ-কারক সম্পর্ক — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Karak and Akarak Samparka (কারক ও অকারক সম্পর্ক)",
+   "match_regex": "Karak and Akarak|কারক ও অ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Karak and Akarak Samparka (কারক ও অকারক সম্পর্ক)"
+   ],
+   "size": 53904
+  },
+  {
+   "file": "notes/class-x-bengali-pather-dabi-detailed-note-view.html",
+   "note_title": "পথের দাবী — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Answering Prose and Story Questions",
+   "match_regex": "পথের দাবী|Answering Prose and Story",
+   "match_type": "textual-or-parent",
+   "matched_app_titles_local": [
+    "Answering Prose and Story Questions"
+   ],
+   "size": 38096
+  },
+  {
+   "file": "notes/class-x-bengali-shabda-gathan-dhwani-paribartan-revision-note-view.html",
+   "note_title": "শব্দের গঠন ও ধ্বনি পরিবর্তন — রিভিশন নোট",
+   "cls": "X",
+   "subject": "Bengali",
+   "app_chapter": "Sandhi and Shabda Gathan Revision",
+   "match_regex": "Shabda Gathan Revision|শব্দের গঠন|ধ্বনি পরিবর্তন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Sandhi and Shabda Gathan Revision"
+   ],
+   "size": 45947
+  },
+  {
+   "file": "notes/class-x-english-fable-note-view.html",
+   "note_title": "Fable — Ralph Waldo Emerson",
+   "cls": "X",
+   "subject": "English",
+   "app_chapter": "(Bliss textual — no grammar chapter; subject bundle)",
+   "match_regex": "\\bFable\\b",
+   "match_type": "textual-or-bundle",
+   "matched_app_titles_local": [],
+   "size": 26963
+  },
+  {
+   "file": "notes/class-x-english-my-own-true-family-note-view.html",
+   "note_title": "My Own True Family — Ted Hughes",
+   "cls": "X",
+   "subject": "English",
+   "app_chapter": "(Bliss textual — no grammar chapter; subject bundle)",
+   "match_regex": "My Own True Family",
+   "match_type": "textual-or-bundle",
+   "matched_app_titles_local": [],
+   "size": 26143
+  },
+  {
+   "file": "notes/class-x-english-our-runaway-kite-detailed-note-view.html",
+   "note_title": "Our Runaway Kite — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "English",
+   "app_chapter": "(Bliss textual — no grammar chapter; subject bundle)",
+   "match_regex": "Runaway Kite",
+   "match_type": "textual-or-bundle",
+   "matched_app_titles_local": [],
+   "size": 27042
+  },
+  {
+   "file": "notes/class-x-english-passing-away-of-bapu-note-view.html",
+   "note_title": "The Passing Away of Bapu — Nayantara Sehgal",
+   "cls": "X",
+   "subject": "English",
+   "app_chapter": "(Bliss textual — no grammar chapter; subject bundle)",
+   "match_regex": "Passing Away of Bapu|\\bBapu\\b",
+   "match_type": "textual-or-bundle",
+   "matched_app_titles_local": [],
+   "size": 28473
+  },
+  {
+   "file": "notes/class-x-english-sea-fever-detailed-note-view.html",
+   "note_title": "Sea Fever — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "English",
+   "app_chapter": "(Bliss textual — no grammar chapter; subject bundle)",
+   "match_regex": "Sea Fever",
+   "match_type": "textual-or-bundle",
+   "matched_app_titles_local": [],
+   "size": 22808
+  },
+  {
+   "file": "notes/class-x-english-the-cat-detailed-note-view.html",
+   "note_title": "The Cat — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "English",
+   "app_chapter": "(Bliss textual — no grammar chapter; subject bundle)",
+   "match_regex": "^The Cat\\b|The Cat —",
+   "match_type": "textual-or-bundle",
+   "matched_app_titles_local": [],
+   "size": 24078
+  },
+  {
+   "file": "notes/class-x-english-the-snail-detailed-note-view.html",
+   "note_title": "The Snail — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "English",
+   "app_chapter": "(Bliss textual — no grammar chapter; subject bundle)",
+   "match_regex": "^The Snail\\b|The Snail —",
+   "match_type": "textual-or-bundle",
+   "matched_app_titles_local": [],
+   "size": 21485
+  },
+  {
+   "file": "notes/class-x-geography-ch1-bahirjata-prakriya-note-view.html",
+   "note_title": "বহির্জাত প্রক্রিয়া ও তাদের দ্বারা সৃষ্ট ভূমিরূপ — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Geography",
+   "app_chapter": "Exogenetic Processes and Resultant Landforms",
+   "match_regex": "Exogenetic|বহির্জাত",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Exogenetic Processes and Resultant Landforms"
+   ],
+   "size": 54502
+  },
+  {
+   "file": "notes/class-x-geography-ch2-bayumandal-note-view.html",
+   "note_title": "বায়ুমণ্ডল — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Geography",
+   "app_chapter": "Atmosphere",
+   "match_regex": "^Atmosphere$|বায়ুমণ্ডল",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Atmosphere"
+   ],
+   "size": 57614
+  },
+  {
+   "file": "notes/class-x-geography-ch3-barimandal-note-view.html",
+   "note_title": "বারিমণ্ডল — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Geography",
+   "app_chapter": "Hydrosphere",
+   "match_regex": "^Hydrosphere$|বারিমণ্ডল",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Hydrosphere"
+   ],
+   "size": 65164
+  },
+  {
+   "file": "notes/class-x-geography-ch4-borjya-byabasthapana-note-view.html",
+   "note_title": "বর্জ্য ব্যবস্থাপনা — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Geography",
+   "app_chapter": "Waste Management",
+   "match_regex": "Waste Management|বর্জ্য ব্যবস্থাপনা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Waste Management"
+   ],
+   "size": 63899
+  },
+  {
+   "file": "notes/class-x-geography-ch5-bharat-prakritik-note-view.html",
+   "note_title": "ভারত: প্রাকৃতিক পরিবেশ — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Geography",
+   "app_chapter": "India: Physical and Economic Environment",
+   "match_regex": "India: Physical|ভারত.*প্রাকৃতিক",
+   "match_type": "split-parent",
+   "matched_app_titles_local": [
+    "India: Physical and Economic Environment"
+   ],
+   "size": 63082
+  },
+  {
+   "file": "notes/class-x-geography-ch6-bharat-arthanaitik-note-view.html",
+   "note_title": "ভারত: অর্থনৈতিক পরিবেশ — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Geography",
+   "app_chapter": "India: Physical and Economic Environment",
+   "match_regex": "India: Physical and Economic|ভারত.*অর্থনৈতিক",
+   "match_type": "split-parent",
+   "matched_app_titles_local": [
+    "India: Physical and Economic Environment"
+   ],
+   "size": 61233
+  },
+  {
+   "file": "notes/class-x-geography-ch7-upagraha-chitra-topo-note-view.html",
+   "note_title": "উপগ্রহ চিত্র ও ভূবৈচিত্র্যসূচক মানচিত্র — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "Geography",
+   "app_chapter": "Satellite Imagery and Topographical Map",
+   "match_regex": "Satellite Imagery|উপগ্রহ চিত্র",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Satellite Imagery and Topographical Map"
+   ],
+   "size": 62218
+  },
+  {
+   "file": "notes/class-x-history-ch1-itihaser-dharana-note-view.html",
+   "note_title": "ইতিহাসের ধারণা — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Ideas of History",
+   "match_regex": "Ideas of History|ইতিহাসের ধারণা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Ideas of History"
+   ],
+   "size": 73234
+  },
+  {
+   "file": "notes/class-x-history-ch2-sangskar-note-view.html",
+   "note_title": "সংস্কার: বৈশিষ্ট্য ও পর্যালোচনা — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Reform: Characteristics and Observations",
+   "match_regex": "^Reform:|সংস্কার",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Reform: Characteristics and Observations"
+   ],
+   "size": 71578
+  },
+  {
+   "file": "notes/class-x-history-ch3-pratirodh-bidroho-note-view.html",
+   "note_title": "প্রতিরোধ ও বিদ্রোহ: বৈশিষ্ট্য ও বিশ্লেষণ — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Resistance and Rebellion: Characteristics and Analyses",
+   "match_regex": "Resistance and Rebellion|প্রতিরোধ ও বিদ্রোহ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Resistance and Rebellion: Characteristics and Analyses"
+   ],
+   "size": 67882
+  },
+  {
+   "file": "notes/class-x-history-ch4-sanghabaddhata-note-view.html",
+   "note_title": "সংঘবদ্ধতার গোড়ার কথা: বৈশিষ্ট্য ও বিশ্লেষণ — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Early Stages of Collective Action: Characteristics and Analyses",
+   "match_regex": "Collective Action|সংঘবদ্ধতা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Early Stages of Collective Action: Characteristics and Analyses"
+   ],
+   "size": 68555
+  },
+  {
+   "file": "notes/class-x-history-ch5-bikalpa-chinta-udyog-note-view.html",
+   "note_title": "বিকল্প চিন্তা ও উদ্যোগ: বৈশিষ্ট্য ও পর্যালোচনা — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Alternative Ideas and Initiatives",
+   "match_regex": "Alternative Ideas|বিকল্প চিন্তা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Alternative Ideas and Initiatives"
+   ],
+   "size": 76670
+  },
+  {
+   "file": "notes/class-x-history-ch6-krishak-shramik-bampanthi-note-view.html",
+   "note_title": "বিশ শতকের ভারতে কৃষক, শ্রমিক ও বামপন্থী আন্দোলন: বৈশিষ্ট্য ও পর্যালোচনা — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Peasant, Working Class and Left Movements in 20th Century India",
+   "match_regex": "Peasant, Working Class|কৃষক, শ্রমিক",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Peasant, Working Class and Left Movements in 20th Century India"
+   ],
+   "size": 68748
+  },
+  {
+   "file": "notes/class-x-history-ch7-nari-chhatra-prantik-note-view.html",
+   "note_title": "বিশ শতকের ভারতে নারী, ছাত্র ও প্রান্তিক জনগোষ্ঠীর আন্দোলন: বৈশিষ্ট্য ও বিশ্লেষণ — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Movements Organized by Women, Students and Marginal People in 20th Century India",
+   "match_regex": "Women, Students and Marginal|নারী, ছাত্র",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Movements Organized by Women, Students and Marginal People in 20th Century India"
+   ],
+   "size": 69127
+  },
+  {
+   "file": "notes/class-x-history-ch8-uttar-ouponibeshik-bharat-note-view.html",
+   "note_title": "উত্তর-ঔপনিবেশিক ভারত: বিশ শতকের দ্বিতীয় পর্ব (১৯৪৭–১৯৬৪) — সম্পূর্ণ বিস্তারিত নোট",
+   "cls": "X",
+   "subject": "History",
+   "app_chapter": "Post-Colonial India: Second Half of the 20th Century (1947-1964)",
+   "match_regex": "Post-Colonial India|উত্তর-ঔপনিবেশিক",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Post-Colonial India: Second Half of the 20th Century (1947-1964)"
+   ],
+   "size": 71028
+  },
+  {
+   "file": "notes/class-x-life-science-ch1-jibajagate-niyantran-o-samanway-note-view.html",
+   "note_title": "জীবজগতে নিয়ন্ত্রণ ও সমন্বয় — Class X Life Science",
+   "cls": "X",
+   "subject": "Life Science",
+   "app_chapter": "Control and Coordination in Living Organisms",
+   "match_regex": "Control and Coordination|নিয়ন্ত্রণ ও সমন্বয়",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Control and Coordination in Living Organisms"
+   ],
+   "size": 76100
+  },
+  {
+   "file": "notes/class-x-life-science-ch2-jibaner-prabahamanata-note-view.html",
+   "note_title": "জীবনের প্রবাহমানতা — Class X Life Science",
+   "cls": "X",
+   "subject": "Life Science",
+   "app_chapter": "Continuity of Life",
+   "match_regex": "Continuity of Life|জীবনের প্রবাহমানতা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Continuity of Life"
+   ],
+   "size": 67921
+  },
+  {
+   "file": "notes/class-x-life-science-ch3-bongshogoti-note-view.html",
+   "note_title": "বংশগতি ও কয়েকটি সাধারণ জিনগত রোগ — Class X Life Science",
+   "cls": "X",
+   "subject": "Life Science",
+   "app_chapter": "Heredity and Common Genetic Diseases",
+   "match_regex": "Heredity|বংশগতি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Heredity and Common Genetic Diseases"
+   ],
+   "size": 58667
+  },
+  {
+   "file": "notes/class-x-life-science-ch4-obhibyakti-note-view.html",
+   "note_title": "অভিব্যক্তি ও অভিযোজন — Class X Life Science",
+   "cls": "X",
+   "subject": "Life Science",
+   "app_chapter": "Evolution and Adaptation",
+   "match_regex": "Evolution and Adaptation|অভিব্যক্তি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Evolution and Adaptation"
+   ],
+   "size": 66559
+  },
+  {
+   "file": "notes/class-x-life-science-ch5-poribesh-note-view.html",
+   "note_title": "পরিবেশ, তার সম্পদ ও তাদের সংরক্ষণ — Class X Life Science",
+   "cls": "X",
+   "subject": "Life Science",
+   "app_chapter": "Environment, Its Resources and Their Conservation",
+   "match_regex": "Environment, Its Resources|পরিবেশ, তার সম্পদ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment, Its Resources and Their Conservation"
+   ],
+   "size": 65683
+  },
+  {
+   "file": "notes/class-x-mathematics-ch1-quadratic-equation-note-view.html",
+   "note_title": "একচলবিশিষ্ট দ্বিঘাত সমীকরণ — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Quadratic Equations in One Variable",
+   "match_regex": "Quadratic Equations in One Variable|দ্বিঘাত সমীকরণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Quadratic Equations in One Variable"
+   ],
+   "size": 50849
+  },
+  {
+   "file": "notes/class-x-mathematics-ch10-cyclic-quadrilateral-note-view.html",
+   "note_title": "বৃত্তস্থ চতুর্ভুজ সংক্রান্ত উপপাদ্য — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Theorems Related to Cyclic Quadrilaterals",
+   "match_regex": "Cyclic Quadrilateral|বৃত্তস্থ চতুর্ভুজ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Theorems Related to Cyclic Quadrilaterals"
+   ],
+   "size": 42534
+  },
+  {
+   "file": "notes/class-x-mathematics-ch11-circumcircle-incircle-construction-note-view.html",
+   "note_title": "সম্পাদ্য: ত্রিভুজের পরিবৃত্ত ও অন্তর্বৃত্ত অঙ্কন — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Construction: Circumcircle and Incircle of a Triangle",
+   "match_regex": "Circumcircle and Incircle|পরিবৃত্ত ও অন্তর্বৃত্ত",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Construction: Circumcircle and Incircle of a Triangle"
+   ],
+   "size": 47936
+  },
+  {
+   "file": "notes/class-x-mathematics-ch12-sphere-note-view.html",
+   "note_title": "গোলক — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Sphere",
+   "match_regex": "^Sphere$|গোলক",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Sphere"
+   ],
+   "size": 38596
+  },
+  {
+   "file": "notes/class-x-mathematics-ch13-variation-note-view.html",
+   "note_title": "ভেদ — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Variation",
+   "match_regex": "^Variation$|ভেদ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Variation"
+   ],
+   "size": 35660
+  },
+  {
+   "file": "notes/class-x-mathematics-ch14-partnership-business-note-view.html",
+   "note_title": "অংশীদারি কারবার — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Partnership Business",
+   "match_regex": "Partnership Business|অংশীদারি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Partnership Business"
+   ],
+   "size": 43153
+  },
+  {
+   "file": "notes/class-x-mathematics-ch15-tangent-theorems-note-view.html",
+   "note_title": "বৃত্তের স্পর্শক সম্পর্কিত উপপাদ্য — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Theorems Related to Tangent of a Circle",
+   "match_regex": "Theorems Related to Tangent|স্পর্শক সম্পর্কিত উপপাদ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Theorems Related to Tangent of a Circle"
+   ],
+   "size": 49320
+  },
+  {
+   "file": "notes/class-x-mathematics-ch16-right-circular-cone-note-view.html",
+   "note_title": "লম্ব বৃত্তাকার শঙ্কু — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Right Circular Cone",
+   "match_regex": "Right Circular Cone|বৃত্তাকার শঙ্কু",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Right Circular Cone"
+   ],
+   "size": 40187
+  },
+  {
+   "file": "notes/class-x-mathematics-ch17-tangent-construction-note-view.html",
+   "note_title": "সম্পাদ্য: বৃত্তের স্পর্শক অঙ্কন — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Construction: Tangent to a Circle",
+   "match_regex": "Construction: Tangent|স্পর্শক অঙ্কন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Construction: Tangent to a Circle"
+   ],
+   "size": 49625
+  },
+  {
+   "file": "notes/class-x-mathematics-ch18-similarity-note-view.html",
+   "note_title": "সদৃশতা — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Similarity",
+   "match_regex": "^Similarity$|সদৃশতা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Similarity"
+   ],
+   "size": 46924
+  },
+  {
+   "file": "notes/class-x-mathematics-ch19-solid-objects-real-life-problems-note-view.html",
+   "note_title": "বিভিন্ন ঘনবস্তু সংক্রান্ত বাস্তব সমস্যা — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Problems Related to Different Solid Objects",
+   "match_regex": "Different Solid Objects|ঘনবস্তু সংক্রান্ত",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Problems Related to Different Solid Objects"
+   ],
+   "size": 47385
+  },
+  {
+   "file": "notes/class-x-mathematics-ch2-simple-interest-note-view.html",
+   "note_title": "সরল সুদকষা — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Simple Interest",
+   "match_regex": "Simple Interest|সরল সুদ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Simple Interest"
+   ],
+   "size": 49570
+  },
+  {
+   "file": "notes/class-x-mathematics-ch20-trigonometry-angle-measurement-note-view.html",
+   "note_title": "ত্রিকোণমিতি: কোণ পরিমাপের ধারণা — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Trigonometry: Concept of Measurement of Angle",
+   "match_regex": "Measurement of Angle|কোণ পরিমাপ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Trigonometry: Concept of Measurement of Angle"
+   ],
+   "size": 41161
+  },
+  {
+   "file": "notes/class-x-mathematics-ch3-circle-theorems-note-view.html",
+   "note_title": "বৃত্ত সম্পর্কিত উপপাদ্য — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Theorems Related to Circle",
+   "match_regex": "Theorems Related to Circle$|বৃত্ত সম্পর্কিত উপপাদ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Theorems Related to Circle"
+   ],
+   "size": 57714
+  },
+  {
+   "file": "notes/class-x-mathematics-ch4-cuboid-note-view.html",
+   "note_title": "আয়তঘন — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Rectangular Parallelopiped or Cuboid",
+   "match_regex": "Cuboid|আয়তঘন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Rectangular Parallelopiped or Cuboid"
+   ],
+   "size": 47481
+  },
+  {
+   "file": "notes/class-x-mathematics-ch5-ratio-proportion-note-view.html",
+   "note_title": "অনুপাত ও সমানুপাত — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Ratio and Proportion",
+   "match_regex": "Ratio and Proportion|অনুপাত ও সমানুপাত",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Ratio and Proportion"
+   ],
+   "size": 41886
+  },
+  {
+   "file": "notes/class-x-mathematics-ch6-compound-interest-note-view.html",
+   "note_title": "চক্রবৃদ্ধি সুদ ও সমহার বৃদ্ধি বা হ্রাস — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Compound Interest and Uniform Rate of Increase or Decrease",
+   "match_regex": "Compound Interest|চক্রবৃদ্ধি সুদ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Compound Interest and Uniform Rate of Increase or Decrease"
+   ],
+   "size": 48535
+  },
+  {
+   "file": "notes/class-x-mathematics-ch7-angles-in-circle-note-view.html",
+   "note_title": "বৃত্তস্থ কোণ সম্পর্কিত উপপাদ্য — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Theorems Related to Angles in a Circle",
+   "match_regex": "Angles in a Circle|বৃত্তস্থ কোণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Theorems Related to Angles in a Circle"
+   ],
+   "size": 46887
+  },
+  {
+   "file": "notes/class-x-mathematics-ch8-right-circular-cylinder-note-view.html",
+   "note_title": "লম্ব বৃত্তাকার চোঙ — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Right Circular Cylinder",
+   "match_regex": "Right Circular Cylinder|বৃত্তাকার চোঙ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Right Circular Cylinder"
+   ],
+   "size": 40530
+  },
+  {
+   "file": "notes/class-x-mathematics-ch9-quadratic-surds-note-view.html",
+   "note_title": "দ্বিঘাত করণী — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Quadratic Surds",
+   "match_regex": "Quadratic Surds|দ্বিঘাত করণী",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Quadratic Surds"
+   ],
+   "size": 31517
+  },
+  {
+   "file": "notes/class-x-physical-science-ch1-poribesher-jonno-bhabna-note-view.html",
+   "note_title": "পরিবেশের জন্য ভাবনা — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Concerns About Our Environment",
+   "match_regex": "Concerns About Our Environment|পরিবেশের জন্য ভাবনা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Concerns About Our Environment"
+   ],
+   "size": 67839
+  },
+  {
+   "file": "notes/class-x-physical-science-ch2-gaser-achoron-note-view.html",
+   "note_title": "গ্যাসের আচরণ — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Behaviour of Gases",
+   "match_regex": "Behaviour of Gases|গ্যাসের আচরণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Behaviour of Gases"
+   ],
+   "size": 55871
+  },
+  {
+   "file": "notes/class-x-physical-science-ch3-rasayanik-ganana-note-view.html",
+   "note_title": "রাসায়নিক গণনা — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Chemical Calculations",
+   "match_regex": "Chemical Calculations|রাসায়নিক গণনা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Chemical Calculations"
+   ],
+   "size": 44890
+  },
+  {
+   "file": "notes/class-x-physical-science-ch4-taper-ghatanasamuha-note-view.html",
+   "note_title": "তাপের ঘটনাসমূহ — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Thermal Phenomena",
+   "match_regex": "Thermal Phenomena|তাপের ঘটনা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Thermal Phenomena"
+   ],
+   "size": 52307
+  },
+  {
+   "file": "notes/class-x-physical-science-ch5-alo-note-view.html",
+   "note_title": "আলো — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Light",
+   "match_regex": "^Light$|আলো",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Light"
+   ],
+   "size": 61738
+  },
+  {
+   "file": "notes/class-x-physical-science-ch6-choltorit-note-view.html",
+   "note_title": "চলতড়িৎ — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Current Electricity",
+   "match_regex": "Current Electricity|চলতড়িৎ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Current Electricity"
+   ],
+   "size": 52282
+  },
+  {
+   "file": "notes/class-x-physical-science-ch7-nuclear-note-view.html",
+   "note_title": "পরমাণুর নিউক্লিয়াস — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Atomic Nucleus",
+   "match_regex": "Atomic Nucleus|নিউক্লিয়াস",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Atomic Nucleus"
+   ],
+   "size": 52722
+  },
+  {
+   "file": "notes/class-x-physical-science-ch8-2-ionic-covalent-bond-note-view.html",
+   "note_title": "আয়নীয় ও সমযোজী বন্ধন — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Ionic and Covalent Bonding",
+   "match_regex": "Ionic and Covalent|আয়নীয় ও সমযোজী",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Ionic and Covalent Bonding"
+   ],
+   "size": 51653
+  },
+  {
+   "file": "notes/class-x-physical-science-ch8-3-electrolysis-note-view.html",
+   "note_title": "তড়িৎপ্রবাহ ও রাসায়নিক বিক্রিয়া — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Electricity and Chemical Reactions",
+   "match_regex": "Electricity and Chemical Reactions|তড়িৎপ্রবাহ ও রাসায়নিক",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Electricity and Chemical Reactions"
+   ],
+   "size": 49842
+  },
+  {
+   "file": "notes/class-x-physical-science-ch8-4-inorganic-chemistry-note-view.html",
+   "note_title": "পরীক্ষাগার ও রাসায়নিক শিল্পে অজৈব রসায়ন — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Inorganic Chemistry in Laboratory and Industry",
+   "match_regex": "Inorganic Chemistry|অজৈব রসায়ন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Inorganic Chemistry in Laboratory and Industry"
+   ],
+   "size": 48377
+  },
+  {
+   "file": "notes/class-x-physical-science-ch8-5-metallurgy-note-view.html",
+   "note_title": "ধাতুবিদ্যা — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Metallurgy",
+   "match_regex": "Metallurgy|ধাতুবিদ্যা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Metallurgy"
+   ],
+   "size": 46200
+  },
+  {
+   "file": "notes/class-x-physical-science-ch8-6-organic-chemistry-note-view.html",
+   "note_title": "জৈব রসায়ন — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Organic Chemistry",
+   "match_regex": "^Organic Chemistry|জৈব রসায়ন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Organic Chemistry"
+   ],
+   "size": 47242
+  },
+  {
+   "file": "notes/class-x-physical-science-ch8-periodic-table-note-view.html",
+   "note_title": "পর্যায় সারণি ও মৌলদের ধর্মের পর্যাবৃত্ততা — Class X Physical Science",
+   "cls": "X",
+   "subject": "Physical Science",
+   "app_chapter": "Periodic Table and Periodicity",
+   "match_regex": "Periodic Table|পর্যায় সারণি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Periodic Table and Periodicity"
+   ],
+   "size": 57747
+  }
+ ],
+ "already_live": [
+  {
+   "file": "notes/class-x-bengali-samas-note-view.html",
+   "note_title": "সমাস — Class X Bengali"
+  },
+  {
+   "file": "notes/exam-upgrade-class-ix-important-qa.html",
+   "note_title": "Class IX Exam Upgrade — Important Q&A"
+  },
+  {
+   "file": "notes/exam-upgrade-class-viii-important-qa.html",
+   "note_title": "Class VIII Exam Upgrade — Important Q&A"
+  },
+  {
+   "file": "notes/exam-upgrade-class-x-important-qa.html",
+   "note_title": "Class X Madhyamik Exam Upgrade — Important Q&A"
+  }
+ ]
+}

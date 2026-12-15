@@ -1,0 +1,3 @@
+/* v119 detailed notes buttons: mobile wrap, 44px touch */
+.v119-notes{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.v119-notes .btn{min-height:44px;white-space:normal;text-align:left}
