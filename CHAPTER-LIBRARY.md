@@ -61,7 +61,7 @@ chapterLibraryData(){ return {
    skills, comprehension and literature-answering technique (no
    textbook prose or poetry copied).
 
-## Final coverage (batches 1–5, 455 chapters)
+## Final coverage (batches 1–5, 462 chapters)
 
 - Class X Physical Science — 13 chapters
 - Class X Life Science — 5 chapters
@@ -93,7 +93,7 @@ chapterLibraryData(){ return {
   — 11 chapters (Amader Prithibi)
 - Class IX Bengali — 13 entries and Class X Bengali — 12 entries
   (grammar, writing, literature-answering skills)
-- Class IX English — 13 entries and Class X English — 12 entries
+- Class IX English — 13 entries and Class X English — 19 entries
   (grammar, writing, comprehension skills)
 - Class V Bengali — 10 entries and Class V English — 10 entries
   (Patabahar/Bhasha Path and Butterfly: grammar, vocabulary, writing,
@@ -354,7 +354,14 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/pGyldE-b0uE (public on YouTube, embedded in the app)
   - Class X English, **Unseen Comprehension: How to Answer** —
     https://youtu.be/hMpLkc__IW0 (public on YouTube, embedded in the app)
-  Class X English chapters 1–12 are embedded; English is complete and
+- Class X English, **Fable (Bliss Lesson 2)** — https://youtu.be/7_Aj48F3TF4 (public on YouTube, embedded in the app)
+- Class X English, **The Passing Away of Bapu (Bliss Lesson 3)** — https://youtu.be/nlwq0zj40L0 (public on YouTube, embedded in the app)
+- Class X English, **My Own True Family (Bliss Lesson 4)** — https://youtu.be/BN5iQ_JbKRE (public on YouTube, embedded in the app)
+- Class X English, **Our Runaway Kite (Bliss Lesson 5)** — https://youtu.be/RcjafxjgrE0 (public on YouTube, embedded in the app)
+- Class X English, **Sea Fever (Bliss Lesson 6)** — https://youtu.be/N90bl-axubU (public on YouTube, embedded in the app)
+- Class X English, **The Cat (Bliss Lesson 7)** — https://youtu.be/FM-AQtzI7eA (public on YouTube, embedded in the app)
+- Class X English, **The Snail (Bliss Lesson 8)** — https://youtu.be/lkzZACtS3U0 (public on YouTube, embedded in the app)
+  Class X English chapters 1–12 and Bliss Lessons 2–8 are embedded; English is complete and
   Class X chapter videos are complete.
   - Class IX Bengali, **Dhwani and Dhwani Paribartan (ধ্বনি ও ধ্বনি পরিবর্তন)** —
     https://youtu.be/41yVOaKpglk (public on YouTube, embedded in the app)
