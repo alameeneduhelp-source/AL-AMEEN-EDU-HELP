@@ -61,7 +61,7 @@ chapterLibraryData(){ return {
    skills, comprehension and literature-answering technique (no
    textbook prose or poetry copied).
 
-## Final coverage (batches 1–5, 462 chapters)
+## Final coverage (batches 1–5, 478 chapters)
 
 - Class X Physical Science — 13 chapters
 - Class X Life Science — 5 chapters
@@ -91,8 +91,8 @@ chapterLibraryData(){ return {
   from Amader Paribesh (Science-History-Geography)
 - Class VI History — 9 chapters (Atit O Aitihya); Class VI Geography
   — 11 chapters (Amader Prithibi)
-- Class IX Bengali — 13 entries and Class X Bengali — 12 entries
-  (grammar, writing, literature-answering skills)
+- Class IX Bengali — 13 entries and Class X Bengali — 28 entries
+  (grammar, writing, literature-answering skills; Sahitya Sanchayan Chapters 1-16 with embedded videos)
 - Class IX English — 13 entries and Class X English — 19 entries
   (grammar, writing, comprehension skills)
 - Class V Bengali — 10 entries and Class V English — 10 entries
@@ -328,7 +328,39 @@ the feature works offline inside the single `index.html`.
     https://youtu.be/VkhK3GIH0H0 (public on YouTube, embedded in the app)
   - Class X Bengali, **Drama and Supplementary Reader: How to Answer** —
     https://youtu.be/PQdhdJIt3yU (public on YouTube, embedded in the app)
-  Class X Bengali is now complete: all 12 chapters have embedded videos
+  - Class X Bengali, **জ্ঞানচক্ষু — আশাপূর্ণা দেবী (সাহিত্য সঞ্চয়ন ১)** —
+  https://youtu.be/LmEcnARsAuE (public on YouTube, embedded in the app)
+- Class X Bengali, **বহুরূপী — সুবোধ ঘোষ (সাহিত্য সঞ্চয়ন ২)** —
+  https://youtu.be/Wb0F_dWBoFM (public on YouTube, embedded in the app)
+- Class X Bengali, **পথের দাবী — শরৎচন্দ্র চট্টোপাধ্যায় (সাহিত্য সঞ্চয়ন ৩)** —
+  https://youtu.be/rtW6iYH-O8A (public on YouTube, embedded in the app)
+- Class X Bengali, **অদল বদল — পান্নালাল পটেল (সাহিত্য সঞ্চয়ন ৪)** —
+  https://youtu.be/s3qznGDw8Kc (public on YouTube, embedded in the app)
+- Class X Bengali, **নদীর বিদ্রোহ — মানিক বন্দ্যোপাধ্যায় (সাহিত্য সঞ্চয়ন ৫)** —
+  https://youtu.be/k56g5v4SNOg (public on YouTube, embedded in the app)
+- Class X Bengali, **অসুখী একজন — পাবলো নেরুদা (সাহিত্য সঞ্চয়ন ৬)** —
+  https://youtu.be/CaT5ZhtdR08 (public on YouTube, embedded in the app)
+- Class X Bengali, **আয় আরও বেঁধে বেঁধে থাকি — শঙ্খ ঘোষ (সাহিত্য সঞ্চয়ন ৭)** —
+  https://youtu.be/ABxxmGbilDI (public on YouTube, embedded in the app)
+- Class X Bengali, **আফ্রিকা — রবীন্দ্রনাথ ঠাকুর (সাহিত্য সঞ্চয়ন ৮)** —
+  https://youtu.be/dYnJL9hQ6VU (public on YouTube, embedded in the app)
+- Class X Bengali, **অভিষেক — মাইকেল মধুসূদন দত্ত (সাহিত্য সঞ্চয়ন ৯)** —
+  https://youtu.be/EvFxyEseplE (public on YouTube, embedded in the app)
+- Class X Bengali, **প্রলয়োল্লাস — কাজী নজরুল ইসলাম (সাহিত্য সঞ্চয়ন ১০)** —
+  https://youtu.be/Q7257bB9sxs (public on YouTube, embedded in the app)
+- Class X Bengali, **সিন্ধুতীরে — সৈয়দ আলাওল (সাহিত্য সঞ্চয়ন ১১)** —
+  https://youtu.be/zMhugXvpZn4 (public on YouTube, embedded in the app)
+- Class X Bengali, **অস্ত্রের বিরুদ্ধে গান — জয় গোস্বামী (সাহিত্য সঞ্চয়ন ১২)** —
+  https://youtu.be/XzvN9ivPmS0 (public on YouTube, embedded in the app)
+- Class X Bengali, **হারিয়ে যাওয়া কালি কলম — শ্রীপান্থ (সাহিত্য সঞ্চয়ন ১৩)** —
+  https://youtu.be/diV7RWWL2ow (public on YouTube, embedded in the app)
+- Class X Bengali, **বাংলা ভাষায় বিজ্ঞান — রাজশেখর বসু (সাহিত্য সঞ্চয়ন ১৪)** —
+  https://youtu.be/OGU2TdM0ujI (public on YouTube, embedded in the app)
+- Class X Bengali, **সিরাজউদ্দৌলা — শচীন্দ্রনাথ সেনগুপ্ত (সাহিত্য সঞ্চয়ন ১৫)** —
+  https://youtu.be/wkmxj0fhHgU (public on YouTube, embedded in the app)
+- Class X Bengali, **কোনি — মতি নন্দী (সাহিত্য সঞ্চয়ন ১৬)** —
+  https://youtu.be/qEqtMy6EZ4o (public on YouTube, embedded in the app)
+Class X Bengali is now complete: all 28 chapters have embedded videos
   in WBBSE chapter order.
   - Class X English, **Tense and Verb Forms: Madhyamik Practice** —
     https://youtu.be/N6RFEEkBr94 (public on YouTube, embedded in the app)
@@ -391,7 +423,7 @@ the feature works offline inside the single `index.html`.
   - Class IX English chapter 2, **Pronouns and Adjectives** — https://youtu.be/TFnDMEsapNs (public, embedded)
   - Class IX English chapter 3, **Tense and Verb Forms** — https://youtu.be/TGVZwFp8t0E (public, embedded)
   Class IX English chapters 1–3 are embedded; chapters 4–13 remain.
-  That is 99 embedded chapter videos in total.
+  That is 122 embedded chapter videos in total.
   Chapter videos are published public on YouTube and embedded inside the
   app; only one sample video plus its 3D interactive note shows outside
   the app. As more chapter videos are made, upload public, add their
