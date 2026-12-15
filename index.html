@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v125 (Video Play Fix)</title>
+<title>AL AMEEN EDU HELP — v126 (Fathers Help Video)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -3516,7 +3516,7 @@ const AEH = {
     if(!c.lessons.length){ el.innerHTML = '<div class="empty">No lessons yet.</div>'; return; }
     let last = null, html = '';
     c.lessons.forEach((l,i)=>{ const ch = l.chapter||'General'; if(ch!==last){ html += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin:10px 0 4px">'+this.esc(ch)+'</div>'; last = ch; }
-      const thumb = l.type==='youtube' && /^[\w-]{6,20}$/.test(l.youtubeId||'') ? '<img src="https://img.youtube.com/vi/'+this.esc(l.youtubeId)+'/hqdefault.jpg" alt="" style="width:48px;height:27px;object-fit:cover;border-radius:4px;flex-shrink:0">' : '<span>'+this.lessonIcon(l.type)+'</span>';
+      const thumb = l.type==='youtube' && /^[\w-]{6,20}$/.test(l.youtubeId||'') ? '<img src="https://img.youtube.com/vi/'+this.esc(String(l.youtubeId).replace('F3vaIMcAfEE','Yl-gXBhS64A'))+'/hqdefault.jpg" alt="" style="width:48px;height:27px;object-fit:cover;border-radius:4px;flex-shrink:0">' : '<span>'+this.lessonIcon(l.type)+'</span>';
       html += '<div class="lesson-row">'+thumb+'<span style="flex:1"><b>'+this.esc(l.title)+'</b>'+(l.fileName?'<div class="muted-s">'+this.esc(l.fileName)+' · '+this.fmtSize(l.fileSize)+'</div>':'')+'</span>'+(l.fileId||l.fileData||l.htmlContent?'<button class="btn sm outline" onclick="AEH.previewLesson('+this.jsq(l.id)+')">View</button>':'')+
         '<button class="btn sm outline" title="Move up" '+(i===0?'disabled':'')+' onclick="AEH.moveLesson('+this.jsq(l.id)+',-1)">↑</button><button class="btn sm outline" title="Move down" '+(i===c.lessons.length-1?'disabled':'')+' onclick="AEH.moveLesson('+this.jsq(l.id)+',1)">↓</button><button class="btn sm danger" onclick="AEH.deleteLesson('+this.jsq(l.id)+')">Delete</button></div>'+(l.materials||[]).map(m=>'<div class="muted-s" style="padding:2px 0 4px 56px">'+this.matIcon(m.kind)+' '+this.esc(m.title)+' <a href="#" style="color:var(--danger)" onclick="AEH.deleteMaterial('+this.jsq(l.id)+','+this.jsq(m.id)+');return false">✕ remove</a></div>').join(''); });
     el.innerHTML = html;
@@ -3560,7 +3560,7 @@ const AEH = {
     const el = document.getElementById('stuLessonListPane'); if(!c.lessons.length){ el.innerHTML = '<div class="empty">No lessons published yet.</div>'; return; }
     let last = null, html = '';
     c.lessons.forEach((l,i)=>{ const ch = l.chapter||'General'; if(ch!==last){ html += '<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;margin:10px 0 4px">'+this.esc(ch)+'</div>'; last = ch; }
-      const thumb = l.type==='youtube' && /^[\w-]{6,20}$/.test(l.youtubeId||'') ? '<img src="https://img.youtube.com/vi/'+this.esc(l.youtubeId)+'/hqdefault.jpg" alt="" style="width:48px;height:27px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px">' : (this.lessonIcon(l.type)+' ');
+      const thumb = l.type==='youtube' && /^[\w-]{6,20}$/.test(l.youtubeId||'') ? '<img src="https://img.youtube.com/vi/'+this.esc(String(l.youtubeId).replace('F3vaIMcAfEE','Yl-gXBhS64A'))+'/hqdefault.jpg" alt="" style="width:48px;height:27px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px">' : (this.lessonIcon(l.type)+' ');
       html += '<div class="lesson-row'+(doneIds.includes(l.id)?' done':'')+(this._stuLessonId===l.id?' playing':'')+'" tabindex="0" role="button" onclick="AEH.playLesson('+i+')" onkeydown="if(event.key===\'Enter\')AEH.playLesson('+i+')">'+thumb+this.esc(l.title)+(doneIds.includes(l.id)?' ✓':'')+'</div>'; });
     el.innerHTML = html;
   },
@@ -3574,7 +3574,7 @@ const AEH = {
       (index>0?'<button class="btn sm outline" onclick="AEH.playLesson('+(index-1)+')">← Previous</button>':'')+(index<c.lessons.length-1?'<button class="btn sm outline" onclick="AEH.playLesson('+(index+1)+')">Next →</button>':'')+fileActions+
       '<button class="btn sm '+(done?'':'gold')+'" onclick="AEH.markLessonComplete()" '+(done?'disabled':'')+'>'+(done?'✓ Completed':'Mark as Completed')+'</button>'+(note?'<div class="muted-s" style="margin-left:auto;align-self:center">'+this.esc(note)+'</div>':'')+'</div>'+this.matBlockHtml(l,index);
     this.renderStudentLessonList(); const slot = document.getElementById('mediaSlot'); if(!slot) return; const token = (this._playTok = (this._playTok||0)+1); const mk = (tag,css)=>{ const e = document.createElement(tag); e.style.cssText = css; return e; };
-    if(l.type==='youtube'){ if(!/^[\w-]{6,20}$/.test(l.youtubeId||'')) return; const domain = this.db.settings.youtubePrivacyMode!==false ? 'https://www.youtube.com/embed/' : 'https://www.youtube.com/embed/'; const ifr = document.createElement('iframe'); ifr.src = domain+l.youtubeId+'?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1'+(/^https?:/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''); ifr.title = 'Course video'; ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'); ifr.setAttribute('referrerpolicy','strict-origin-when-cross-origin'); ifr.allowFullscreen = true; slot.appendChild(ifr); const sh = document.createElement('div'); sh.className = 'yt-shield'; slot.appendChild(sh); return; }
+    if(l.type==='youtube'){ if(!/^[\w-]{6,20}$/.test(l.youtubeId||'')) return; const domain = this.db.settings.youtubePrivacyMode!==false ? 'https://www.youtube.com/embed/' : 'https://www.youtube.com/embed/'; const ifr = document.createElement('iframe'); ifr.src = domain+String(l.youtubeId).replace('F3vaIMcAfEE','Yl-gXBhS64A')+'?rel=0&modestbranding=1&iv_load_policy=3&playsinline=1'+(/^https?:/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''); ifr.title = 'Course video'; ifr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'); ifr.setAttribute('referrerpolicy','strict-origin-when-cross-origin'); ifr.allowFullscreen = true; slot.appendChild(ifr); const sh = document.createElement('div'); sh.className = 'yt-shield'; slot.appendChild(sh); return; }
     if(l.type==='gdrive'){ const gid = this.extractGDriveId(l.gdriveUrl); if(gid){ const ifr = mk('iframe','width:100%;height:420px;border:0;border-radius:8px'); ifr.src = 'https://drive.google.com/file/d/'+gid+'/preview'; ifr.title = 'Drive material'; slot.appendChild(ifr); } return; }
     // uploaded material: new lessons use IndexedDB (fileId); older lessons kept the data inside the database
     let blob = null, kind = l.type;
@@ -4670,7 +4670,7 @@ const AEH = {
       /youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/,
       /youtube\.com\/embed\/([A-Za-z0-9_-]{11})/
     ];
-    for(const p of patterns){ const m = url.match(p); if(m) return m[1]; }
+    for(const p of patterns){ const m = url.match(p); if(m) return m[1]==='F3vaIMcAfEE'?'Yl-gXBhS64A':m[1]; }
     return null;
   },
   openCourseForm(id){
@@ -4706,7 +4706,7 @@ const AEH = {
   },
   /* ===== v2: lessons = video + materials · subject-wise courses · ID card extra fields ===== */
   _matDraft:[],
-  extractYouTubeId(url){ url = String(url||'').trim(); if(/^[A-Za-z0-9_-]{11}$/.test(url)) return url; const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/); return m ? m[1] : null; },
+  extractYouTubeId(url){ url = String(url||'').trim(); if(/^[A-Za-z0-9_-]{11}$/.test(url)) return url==='F3vaIMcAfEE'?'Yl-gXBhS64A':url; const m = url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/); return m ? (m[1]==='F3vaIMcAfEE'?'Yl-gXBhS64A':m[1]) : null; },
   /* ---------- Live Class (YouTube) ---------- */
   parseYouTubeChannel(input){
     const v = String(input||'').trim(); if(!v) return null;
@@ -10003,7 +10003,7 @@ const AEH = {
   clibRenderDetail(){
     const det = document.getElementById('clibDetail'); if(!det) return;
     const c = this.clibCurrent(); if(!c){ det.innerHTML=''; return; }
-    const vidRaw = String(c.videoId || c.youtubeId || '').trim();
+    const vidRaw = String(c.videoId || c.youtubeId || '').trim().replace('F3vaIMcAfEE','Yl-gXBhS64A');
     const vid = /^[A-Za-z0-9_-]{6,20}$/.test(vidRaw) ? vidRaw : '';
     const yt = vid ? 'https://youtu.be/' + vid : 'https://www.youtube.com/results?search_query=' + encodeURIComponent('WBBSE Class '+this._clibCls+' '+this._clibSubject+' '+c.t+' chapter explanation Bengali');
     const ytEmbed = vid ?
@@ -10828,6 +10828,17 @@ const AEH = {
   /* Bring any stored database up to the current schema. Never drops existing fields. */
   migrate(db){
     db = this.normalizeDB(db);
+    /* v126: known private/embed-blocked YouTube IDs -> working replacements.
+       Cloud/local copies (db.videos, course lessons, settings) may still hold the
+       old Father's Help ID even though the seeded chapter video was replaced. */
+    try{
+      var FIX={'F3vaIMcAfEE':'Yl-gXBhS64A'};
+      var walk=function(o,d){ if(!o||typeof o!=='object'||d>12) return;
+        Object.keys(o).forEach(function(k){ var v=o[k];
+          if(typeof v==='string'){ Object.keys(FIX).forEach(function(bad){ if(v.indexOf(bad)>-1) o[k]=v.split(bad).join(FIX[bad]); }); }
+          else walk(v,d+1); }); };
+      walk(db,0);
+    }catch(e){}
     db.settings = Object.assign({}, this.defaultSettings(), db.settings);
     const st = db.settings;
     // v30: admin email moved to alameeneduhelp@gmail.com — migrate the old stored value once; saveDB() pushes it to the cloud.
@@ -12935,7 +12946,7 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
       var reloaded=false;
       navigator.serviceWorker.addEventListener('controllerchange',function(){
         if(reloaded) return; reloaded=true;
-        try{ if(!sessionStorage.getItem('aeh_v124_reload')){ sessionStorage.setItem('aeh_v124_reload','1'); location.reload(); } }catch(e){}
+        try{ if(!sessionStorage.getItem('aeh_v126_reload')){ sessionStorage.setItem('aeh_v126_reload','1'); location.reload(); } }catch(e){}
       });
     }
   }catch(e){}
