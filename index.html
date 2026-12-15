@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v119 (Detailed Notes)</title>
+<title>AL AMEEN EDU HELP — v120 (Admission Form)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -12427,5 +12427,188 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
 })();
 </script>
 <script src=app-v107.js defer></script>
-<script src="app-v119.js" defer></script></body>
+<script src="app-v119.js" defer></script>
+<style id="v119-style">
+/* v119: 3D student menu */
+#view-student .side-link{position:relative;margin:5px 10px;padding:11px 12px;border-radius:14px;border:1px solid rgba(20,80,180,.16);background:linear-gradient(145deg,#ffffff 0%,#eaf1fd 55%,#d7e5fb 100%);box-shadow:0 5px 0 #b9cdec,0 10px 18px rgba(11,37,69,.18),inset 0 1px 0 #fff!important;transform:perspective(600px) rotateX(2deg);transition:transform .16s ease,box-shadow .16s ease,background .16s ease;color:#12325e!important;font-weight:700}
+#view-student .side-link:hover{transform:perspective(600px) translateY(-2px) rotateX(0);box-shadow:0 7px 0 #a9c4ec,0 14px 24px rgba(11,37,69,.22),inset 0 1px 0 #fff;background:linear-gradient(145deg,#fff,#eef5ff 50%,#dbeafe)}
+#view-student .side-link:active{transform:translateY(3px);box-shadow:0 2px 0 #a9c4ec,0 6px 12px rgba(11,37,69,.18)}
+#view-student .side-link.active{background:linear-gradient(145deg,#1d6fe0,#0a2a6b);color:#fff!important;border-color:#0a2a6b;box-shadow:0 5px 0 #061e4d,0 12px 22px rgba(10,42,107,.35),inset 0 1px 0 rgba(255,255,255,.45)!important}
+#view-student .side-link .ic{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#fff,#dbeafe)!important;box-shadow:0 3px 0 #b9cdec,0 6px 10px rgba(11,37,69,.2),inset 0 1px 0 #fff;font-size:17px}
+#view-student .side-link.active .ic{background:linear-gradient(145deg,#ffe9a8,#f5c542)!important;box-shadow:0 3px 0 #b8860b,0 6px 10px rgba(0,0,0,.25)}
+#studQuickTiles .btn{border:0!important;border-radius:18px!important;color:#fff!important;font-weight:800!important;box-shadow:0 6px 0 rgba(6,30,77,.55),0 14px 24px rgba(11,37,69,.25),inset 0 1px 0 rgba(255,255,255,.55)!important;transform:perspective(700px) rotateX(3deg);transition:transform .16s ease,box-shadow .16s ease;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+#studQuickTiles .btn:hover{transform:perspective(700px) translateY(-3px) rotateX(0);box-shadow:0 9px 0 rgba(6,30,77,.5),0 18px 28px rgba(11,37,69,.28),inset 0 1px 0 rgba(255,255,255,.6)!important}
+#studQuickTiles .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(6,30,77,.55),0 8px 14px rgba(11,37,69,.22)!important}
+#studQuickTiles .btn:nth-child(6n+1){background:linear-gradient(145deg,#2563eb,#0a2a6b)!important}
+#studQuickTiles .btn:nth-child(6n+2){background:linear-gradient(145deg,#0ea5a4,#065f46)!important}
+#studQuickTiles .btn:nth-child(6n+3){background:linear-gradient(145deg,#f59e0b,#b45309)!important}
+#studQuickTiles .btn:nth-child(6n+4){background:linear-gradient(145deg,#8b5cf6,#4c1d95)!important}
+#studQuickTiles .btn:nth-child(6n+5){background:linear-gradient(145deg,#ec4899,#9d174d)!important}
+#studQuickTiles .btn:nth-child(6n+6){background:linear-gradient(145deg,#0891b2,#164e63)!important}
+/* v119 fees card: screen preview fits container; print sheet unchanged */
+@media screen{
+ #docContent.fees-doc{overflow-x:hidden!important}
+ #docContent.fees-doc .fc-sheet{align-items:center;width:100%}
+ #docContent.fees-doc .fc-page{width:auto!important;height:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:14px}
+ #studFeesCardWrap{overflow:visible!important}
+ .fc-fit{overflow:visible!important}
+}
+@media print{
+ .fc-card{zoom:1!important}
+ #docContent.fees-doc .fc-page{width:287mm!important;height:199mm!important;display:grid!important;grid-template-columns:142mm 142mm;grid-template-rows:98mm 98mm;gap:3mm}
+}
+/* v119 admission form */
+.adm119{font-family:Arial,'Hind Siliguri',sans-serif;color:#102a4d;background:#fff;padding:14px 16px}
+.adm119 *{box-sizing:border-box}
+.adm119-head{text-align:center;border-bottom:3px double #0a2a6b;padding-bottom:7px;position:relative}
+.adm119-logo{height:52px;max-width:90px;object-fit:contain}
+.adm119-inst{font-size:24px;font-weight:900;letter-spacing:.02em;background:linear-gradient(92deg,#061e4d,#0a2a6b 45%,#1450b4 75%,#1d6fe0);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;line-height:1.15}
+.adm119-sub{font-size:11.5px;color:#444;margin-top:2px}
+.adm119-title{display:inline-block;margin-top:7px;background:linear-gradient(90deg,#061e4d,#1450b4);color:#fff;font-weight:900;letter-spacing:.09em;padding:5px 28px;border-radius:20px;font-size:15px}
+.adm119-meta-wrap{display:flex;justify-content:center;align-items:stretch;gap:10px;margin-top:10px}
+.adm119-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:1;min-width:0;margin:0 auto;text-align:center}
+.adm119-meta .cell{border:1.5px solid #1450b4;border-radius:10px;background:linear-gradient(180deg,#eef5ff,#fff);padding:6px 4px}
+.adm119-meta .k{font-size:10px;font-weight:800;color:#1450b4;text-transform:uppercase;letter-spacing:.04em}
+.adm119-meta .v{font-size:14px;font-weight:900;color:#061e4d;margin-top:2px;word-break:break-word}
+.adm119-photo{width:27mm;height:34mm;flex:none;border:1.5px solid #666;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:10px;color:#666;text-align:center;background:#f8fafc}
+.adm119-photo img{width:100%;height:100%;object-fit:cover}
+.adm119-toprow{display:grid;grid-template-columns:2.2fr 1fr;gap:9px;margin-top:9px}
+.adm119-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px;align-items:start}
+.adm119-box{border:1.8px solid #0a2a6b;border-radius:12px;overflow:hidden;background:#fff}
+.adm119-box h3{margin:0;padding:6px 10px;background:linear-gradient(90deg,#061e4d,#1450b4);color:#fff;font-size:13px;letter-spacing:.06em;text-align:center}
+.adm119-row{display:grid;grid-template-columns:38% 62%;border-top:1px solid #cbd8ec;font-size:12.5px}
+.adm119-row:first-of-type{border-top:0}
+.adm119-row .k{padding:5px 8px;background:#eef5ff;font-weight:700;color:#12325e}
+.adm119-row .v{padding:5px 8px;font-weight:800;word-break:break-word;min-height:24px}
+.adm119-addr{padding:8px 10px;font-size:13px;font-weight:700;line-height:1.45;min-height:42px}
+.adm119-fee{padding:8px 10px;text-align:center;font-size:19px;font-weight:900;color:#061e4d}
+.adm119-rules{margin-top:10px;border:2.5px solid #b8860b;border-radius:16px;background:linear-gradient(180deg,#fffdf4,#fff8df);box-shadow:inset 0 0 0 2px #fff,0 3px 10px rgba(11,37,69,.12);padding:10px 14px 8px}
+.adm119-rules h3{margin:0 0 7px;text-align:center;font-size:17px;letter-spacing:.05em;color:#061e4d;border-bottom:2px solid #b8860b;padding-bottom:5px}
+.adm119-rules ol{margin:0;padding-left:22px;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;line-height:1.5;font-weight:600}
+.adm119-rules li{margin-bottom:2.5px}
+.adm119-decl{margin-top:9px;font-size:12.5px;line-height:1.55}
+.adm119-signs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;margin-top:8px;text-align:center;font-size:12px}
+.adm119-signspace{height:38px;display:flex;align-items:flex-end;justify-content:center}
+.adm119-signspace img{max-height:38px;max-width:90%;object-fit:contain}
+.adm119-signline{border-top:1.5px solid #111;padding-top:4px;font-weight:800}
+.adm119-dateplace{display:flex;justify-content:space-between;gap:20px;margin-top:12px;font-size:13px;font-weight:700}
+@media(max-width:640px){
+ .adm119{padding:10px}
+ .adm119-meta{grid-template-columns:repeat(2,1fr)}
+ .adm119-cols,.adm119-toprow{grid-template-columns:1fr}
+ .adm119-signs{gap:18px}
+ .adm119-inst{font-size:20px}
+}
+@media print{
+ .adm119{padding:2mm 3mm!important}
+ .adm119-logo{height:44px}
+ .adm119-inst{font-size:22px}
+ .adm119-meta{grid-template-columns:repeat(4,1fr)!important}
+ .adm119-cols{grid-template-columns:1fr 1fr!important}
+ .adm119-toprow{grid-template-columns:2.2fr 1fr!important}
+ .adm119-rules ol{font-size:12.2px;line-height:1.42}
+ .adm119-rules li{margin-bottom:1.5px}
+ .adm119-rules{padding:7px 12px 5px;margin-top:7px}
+ .adm119-rules h3{font-size:15px;margin-bottom:4px;padding-bottom:3px}
+ .adm119-head{padding-bottom:4px}
+ .adm119-logo{height:36px}
+ .adm119-title{margin-top:4px;padding:3px 22px;font-size:13px}
+ .adm119-meta-wrap{margin-top:6px}
+ .adm119-photo{width:24mm;height:30mm}
+ .adm119-toprow,.adm119-cols{margin-top:6px}
+ .adm119-box h3{padding:4px 8px;font-size:12px}
+ .adm119-row{font-size:11.5px}
+ .adm119-row .k,.adm119-row .v{padding:3.5px 7px;min-height:20px}
+ .adm119-addr{min-height:34px;padding:5px 9px;font-size:12px}
+ .adm119-fee{padding:5px;font-size:17px}
+ .adm119-decl{margin-top:6px;font-size:11.5px}
+ .adm119-signspace{height:30px}
+ .adm119-signspace img{max-height:30px}
+ .adm119-dateplace{margin-top:8px}
+ .adm119-signs{gap:34px}
+}
+</style>
+<script id="v119-js">
+(function(){
+ function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+ ready(function(){
+  var A=null; try{ A=eval('AEH'); }catch(e){}
+  if(!A || A.__v119) return; A.__v119=true;
+  function fixName(html){ return String(html).replace(/Mahamudul Hasan Asif/g,'Mahamudul Hasan Shaik'); }
+  if(typeof A.feesCardHTML==='function'){ var ofc=A.feesCardHTML.bind(A); A.feesCardHTML=function(s,y){ return fixName(ofc(s,y)); }; }
+  A.fitFeesCards=function(){
+    try{
+      if(document.body.classList.contains('printing')) return;
+      document.querySelectorAll('#studFeesCardWrap .fc-card, #docContent.fees-doc .fc-card').forEach(function(card){
+        card.style.zoom=''; card.style.transform='';
+        var host=card.closest('#studFeesCardWrap')||document.getElementById('docContent');
+        var avail=host?host.clientWidth:window.innerWidth-24;
+        if(!avail || avail<200) avail=window.innerWidth-24;
+        var w=card.offsetWidth||537;
+        card.style.zoom=Math.min(1,(avail-4)/w);
+        card.style.margin='0 auto';
+      });
+    }catch(e){}
+  };
+  ['renderStudentFeesCard','printFeesCardsFor','showDoc'].forEach(function(fn){
+    if(typeof A[fn]==='function' && !A[fn].__v119){
+      var orig=A[fn].bind(A);
+      A[fn]=function(){ var r=orig.apply(null,arguments);
+        [30,120,350].forEach(function(t){ setTimeout(function(){ try{A.fitFeesCards();}catch(e){} },t); });
+        return r; };
+      A[fn].__v119=true;
+    }
+  });
+  window.addEventListener('resize',function(){ setTimeout(function(){ try{A.fitFeesCards();}catch(e){} },150); });
+
+  A.studentFormHTML=function(s){
+    var st=this.db.settings||{};
+    var esc=this.esc.bind(this);
+    var v=function(x){ return (x==null||String(x).trim()==='')?'':String(x); };
+    var dirName=String(st.dirName||'Mahamudul Hasan Shaik').replace(/Mahamudul Hasan Asif/g,'Mahamudul Hasan Shaik');
+    var addr=[s.village||s.address,s.district||'South 24 Parganas',s.state||'West Bengal'].filter(Boolean).join(', ');
+    var photo=this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'">':'Passport size<br>photo';
+    var row=function(k,val){ return '<div class="adm119-row"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v(val))+'&nbsp;</div></div>'; };
+    var rules=this.institutionRules().map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('');
+    var sig=this.safeSrc(st.signature)?'<img src="'+this.safeSrc(st.signature)+'">':'';
+    var today=this.fmtDate(new Date());
+    return '<div class="cert-frame adm-form adm119">'
+      +'<div class="adm119-head">'
+      +(this.safeSrc(st.logo)?'<img class="adm119-logo" src="'+this.safeSrc(st.logo)+'"><br>':'')
+      +'<div class="adm119-inst">'+esc(st.instName||'AL AMEEN EDU HELP')+'</div>'
+      +'<div class="adm119-sub">'+esc([st.address,st.phone].filter(Boolean).join(' · '))+'</div>'
+      +'<div class="adm119-title">STUDENT ADMISSION FORM</div>'
+      +(s.session||st.session?'<div class="adm119-sub">Session '+esc(s.session||st.session)+'</div>':'')
+      +'</div>'
+      +'<div class="adm119-meta-wrap"><div class="adm119-meta">'
+      +'<div class="cell"><div class="k">Admission Number</div><div class="v">'+esc(v(s.admissionNo))+'&nbsp;</div></div>'
+      +'<div class="cell"><div class="k">Date of Admission</div><div class="v">'+esc(s.admDate?this.fmtDate(s.admDate):'')+'&nbsp;</div></div>'
+      +'<div class="cell"><div class="k">Class</div><div class="v">'+esc(v(s.cls))+'&nbsp;</div></div>'
+      +'<div class="cell"><div class="k">Board</div><div class="v">'+esc(v(s.board)||'WBBSE')+'</div></div>'
+      +'</div><div class="adm119-photo">'+photo+'</div></div>'
+      +'<div class="adm119-toprow">'
+      +'<div class="adm119-box"><h3>ADDRESS</h3><div class="adm119-addr">'+esc(addr)+'&nbsp;</div></div>'
+      +'<div class="adm119-box"><h3>MONTHLY FEE</h3><div class="adm119-fee">'+esc(this.money(s.monthlyFee))+'</div></div>'
+      +'</div>'
+      +'<div class="adm119-cols">'
+      +'<div class="adm119-box"><h3>STUDENT DETAILS</h3>'
+      +row('Name of student',s.name)+row('Date of birth',s.dob?this.fmtDate(s.dob):'')+row('Gender',s.gender)+row('Blood group',s.blood)+row('Religion',s.religion)+row('Student mobile',s.mobile)+row('Email',s.email)
+      +'</div>'
+      +'<div class="adm119-box"><h3>GUARDIAN DETAILS</h3>'
+      +row("Father's name",s.father)+row("Mother's name",s.mother)+row('Guardian name',s.guardian||s.father)+row('Guardian mobile',s.parentMobile||s.mobile)+row('Relation',s.relation)+row('Occupation',s.occupation)+row('Guardian email',s.guardianEmail)
+      +'</div></div>'
+      +'<div class="adm119-rules"><h3>INSTITUTION RULES &amp; REGULATIONS</h3><ol>'+rules+'</ol></div>'
+      +'<div class="adm119-decl">I declare that the information given above is true, and I have read the rules above and agree to follow them.</div>'
+      +'<div class="adm119-signs">'
+      +'<div><div class="adm119-signspace"></div><div class="adm119-signline">Guardian\'s Signature</div></div>'
+      +'<div><div class="adm119-signspace"></div><div class="adm119-signline">Student\'s Signature</div></div>'
+      +'<div><div class="adm119-signspace">'+sig+'</div><div class="adm119-signline">Director Signature<br><span style="font-size:11px">'+esc(dirName)+'</span></div></div>'
+      +'</div>'
+      +'<div class="adm119-dateplace"><div>Date: <b>'+esc(today)+'</b></div><div>Place: <b>Baruipur</b></div></div>'
+      +'</div>';
+  };
+ });
+})();
+</script>
+</body>
 </html>
