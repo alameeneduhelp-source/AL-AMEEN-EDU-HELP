@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v130 (Fees ID Card Fix)</title>
+<title>AL AMEEN EDU HELP — v131 (Admission Form Two Pages)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -13155,5 +13155,81 @@ img{-webkit-user-drag:none;user-drag:none}
 })();
 </script>
 <script src="app-v130.js" defer></script>
+
+<style id="v131-form-style">
+.adm119-rules ol{list-style:none!important;padding-left:6px!important}
+.adm119-rules li{display:flex;gap:8px;align-items:flex-start}
+.adm119-rules .rn{font-weight:900;color:#0a2a6b;min-width:34px;text-align:right}
+.v131-form-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+@media print{.v131-form-btns{display:none!important}}
+</style>
+<script id="v131-form-js">
+(function(){
+ function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+ ready(function(){
+  var A=null; try{ A=eval('AEH'); }catch(e){}
+  if(!A || A.__v131) return; A.__v131=true;
+  var BN=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  function bn(n){ return String(n).split('').map(function(d){return BN[+d]||d;}).join(''); }
+  /* Corrected Bengali rules wording, same 13 rules, proper spelling */
+  var RULES=[
+   'প্রতিটি ছাত্র-ছাত্রীকে প্রতিষ্ঠানের সকল নিয়ম মেনে চলতে হবে।',
+   'প্রতিদিন নির্দিষ্ট রুটিন অনুযায়ী পড়াশোনা করতে হবে। পড়ার সময়ের ১০ মিনিট আগে পৌঁছাতে হবে এবং প্রথম আধা ঘণ্টায় আগের দিনের পড়া এখানে এসে লিখতে হবে।',
+   'প্রতিষ্ঠানের অনুমতি ছাড়া গ্রুপ থেকে বা ব্যক্তিগতভাবে কেউ কারও ফোন নম্বর আদান-প্রদান করবে না।',
+   'অভিভাবকগণ প্রতিদিন শিক্ষার্থীর ডায়েরি পরীক্ষা করবেন এবং রুটিন অনুযায়ী বাড়ির পড়া করাবেন।',
+   'প্রতিটি অভিভাবককে সপ্তাহে অন্তত একবার প্রতিষ্ঠানে এসে অথবা ফোন কলের মাধ্যমে নিজের সন্তানের পড়াশোনার খোঁজ নিতে হবে।',
+   'প্রতিষ্ঠান মিটিং ডাকলে ছাত্র-ছাত্রী ও অভিভাবকগণকে সেই মিটিংয়ে উপস্থিত থাকতে হবে।',
+   'প্রতিদিন প্রতিষ্ঠানের আইডি কার্ড পরে আসতে হবে, ডায়েরি প্রতিদিন আনতে হবে এবং রুটিন অনুযায়ী বই ও খাতা উভয়ই গুছিয়ে আনতে হবে।',
+   'মোবাইল ফোন এবং অসৎ আচরণ সম্পূর্ণ নিষিদ্ধ। প্রতিষ্ঠানের শৃঙ্খলা বজায় রাখতে হবে।',
+   'মাসে অন্তত ৯০% হাজিরা থাকতে হবে। ছুটি নিলে আগের দিন, অথবা পড়ার কয়েক ঘণ্টা আগে, অথবা পড়ার সময়ের অন্তত ১০–১৫ মিনিট আগে জানাতে হবে।',
+   'প্রতিষ্ঠানে পড়তে গিয়ে স্কুল কামাই করা চলবে না — প্রতিদিন স্কুলে যেতে হবে এবং আমাদের প্রতিষ্ঠানে পড়তেও আসতে হবে। স্কুলের সমস্ত প্রজেক্ট সময়মতো সম্পূর্ণ করতে হবে এবং স্কুলের সঙ্গে প্রতিনিয়ত যোগাযোগ রাখতে হবে।',
+   'উপরোক্ত নিয়মগুলি না মানলে বা ভাঙলে কর্তৃপক্ষ ছাত্র-ছাত্রীকে বহিষ্কার করতে পারবে।',
+   'প্রতি মাসের ৫ তারিখের মধ্যে মাসিক ফি পরিশোধ করতে হবে।',
+   'ক্লাসরুমের ভিতরে কোনো বাইরের কথা আলোচনা করা যাবে না এবং ক্লাসরুমের কথা বাইরে গিয়ে আলোচনা করা যাবে না।'
+  ];
+  A.institutionRules=function(){ return RULES.slice(); };
+  function fixRules(html){
+    var items=RULES.map(function(r,i){ return '<li><span class="rn">'+bn(i+1)+'.</span><span>'+A.esc(r)+'</span></li>'; }).join('');
+    html=html.replace(/<div class="adm119-rules"><h3>INSTITUTION RULES &amp; REGULATIONS<\/h3><ol>[\s\S]*?<\/ol><\/div>/,
+      '<div class="adm119-rules"><h3>প্রতিষ্ঠানের নিয়মাবলি (INSTITUTION RULES &amp; REGULATIONS)</h3><ol>'+items+'</ol></div>');
+    return html;
+  }
+  var origForm=A.studentFormHTML.bind(A);
+  A.studentFormHTML=function(s,opts){
+    var html=fixRules(origForm(s));
+    if(opts && opts.withFee===false){
+      html=html.replace(/<div class="adm119-box"><h3>MONTHLY FEE<\/h3><div class="adm119-fee">[\s\S]*?<\/div><\/div>/,'');
+      html=html.replace('<div class="adm119-toprow">','<div class="adm119-toprow" style="grid-template-columns:1fr!important">');
+    }
+    return html;
+  };
+  A.printStudentForm=function(id,withFee){
+    var ses=A.db.session||{}; if(!ses.role){ A.toast('Please log in first','err'); return; }
+    if(ses.role==='student') id=ses.id;
+    var s=(A.db.students||[]).find(function(x){return x.id===id;});
+    if(!s){ A.toast('Student not found','err'); return; }
+    var fee = withFee!==false;
+    var btns='<div class="v131-form-btns no-print">'
+      +'<button class="btn gold" onclick="AEH.printStudentForm(\''+String(s.id).replace(/'/g,"\\'")+'\',true)">📄 Form with Monthly Fee</button>'
+      +'<button class="btn" onclick="AEH.printStudentForm(\''+String(s.id).replace(/'/g,"\\'")+'\',false)">📄 Form without Monthly Fee</button>'
+      +'<button class="btn outline" onclick="window.print()">🖨 Print / Download PDF</button></div>';
+    A.showDoc(btns+A.studentFormHTML(s,{withFee:fee}),{paper:'A4',title:'Admission Form - '+(s.name||'')+(fee?' (with Monthly Fee)':' (without Monthly Fee)')});
+    setTimeout(function(){
+      document.querySelectorAll('.adm119').forEach(function(f){
+        if(f.querySelector('.adm119-watermark')) return;
+        var src=''; try{ src=A.logoSrc(); }catch(e){}
+        if(!src){ var im=f.querySelector('.adm119-logo'); if(im) src=im.src; }
+        if(!src) return;
+        var d=document.createElement('div'); d.className='adm119-watermark'; d.innerHTML='<img src="'+src+'" alt="">';
+        f.insertBefore(d,f.firstChild);
+      });
+    },60);
+  };
+  /* refresh rules list in admission modal if present */
+  var rl=document.getElementById('admissionRulesList');
+  if(rl) rl.innerHTML=RULES.map(function(r,i){return '<li>'+bn(i+1)+'. '+A.esc(r)+'</li>';}).join('');
+ });
+})();
+</script>
 </body>
 </html>
