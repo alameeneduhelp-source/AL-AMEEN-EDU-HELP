@@ -1,0 +1,308 @@
+{
+ "generated": "2026-12-16",
+ "overlay_candidate": "app-v133.js/css (renumber if v133 taken live; live was v130 Fees/ID at prep time)",
+ "note": "24 new V-IX detailed notes. Extends v119 83-note array (83+24=107 in bundles); does not touch v130 fees/ID. Match by class+subject+title regex, never position. 17 exact app-chapter matches, 7 bundle-only (IX English Bliss 2-3, VII Bengali/English, VI Bengali/Math, V Math) reachable via subject bundle button until textbook chapters are inserted in app.",
+ "count": 24,
+ "exact": 17,
+ "bundle_only": 7,
+ "notes": [
+  {
+   "file": "notes/class-ix-physical-science-ch4-poromanur-gothon-note-view.html",
+   "note_title": "পরমাণুর গঠন — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Atomic Structure",
+   "match_regex": "^Atomic Structure$|পরমাণুর গঠন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Atomic Structure"
+   ],
+   "size": 34745
+  },
+  {
+   "file": "notes/class-ix-physical-science-ch5-karjyo-khomota-shakti-note-view.html",
+   "note_title": "কার্য, ক্ষমতা ও শক্তি — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Work, Power and Energy",
+   "match_regex": "^Work, Power and Energy$|কার্য, ক্ষমতা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Work, Power and Energy"
+   ],
+   "size": 25234
+  },
+  {
+   "file": "notes/class-ix-life-science-ch3-sharirbrittiyo-prakriya-note-view.html",
+   "note_title": "জীবের শারীরবৃত্তীয় প্রক্রিয়া — Class IX Life Science",
+   "cls": "IX",
+   "subject": "Life Science",
+   "app_chapter": "Physiological Processes of Life",
+   "match_regex": "^Physiological Processes of Life$|শারীরবৃত্তীয়",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Physiological Processes of Life"
+   ],
+   "size": 34229
+  },
+  {
+   "file": "notes/class-ix-life-science-ch4-jibbidya-manabkalyan-note-view.html",
+   "note_title": "জীববিদ্যা ও মানবকল্যাণ — Class IX Life Science",
+   "cls": "IX",
+   "subject": "Life Science",
+   "app_chapter": "Biology and Human Welfare",
+   "match_regex": "^Biology and Human Welfare$|জীববিদ্যা ও মানবকল্যাণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Biology and Human Welfare"
+   ],
+   "size": 30671
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch3-lekhachitra-note-view.html",
+   "note_title": "লেখচিত্র — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Two Dimensional Graph",
+   "match_regex": "^Two Dimensional Graph$|লেখচিত্র",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Two Dimensional Graph"
+   ],
+   "size": 22298
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch4-sthananka-jyamiti-durotto-note-view.html",
+   "note_title": "স্থানাঙ্ক জ্যামিতি: দূরত্বের সূত্র — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Formula of Distance Between Points",
+   "match_regex": "^Formula of Distance Between Points$|স্থানাঙ্ক জ্যামিতি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Formula of Distance Between Points"
+   ],
+   "size": 20959
+  },
+  {
+   "file": "notes/class-ix-history-ch1-french-revolution-note-view.html",
+   "note_title": "ফরাসি বিপ্লবের কয়েকটি দিক — Class IX History",
+   "cls": "IX",
+   "subject": "History",
+   "app_chapter": "Some Aspects of the French Revolution",
+   "match_regex": "French Revolution|ফরাসি বিপ্লব",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Some Aspects of the French Revolution"
+   ],
+   "size": 36497
+  },
+  {
+   "file": "notes/class-ix-history-ch2-napoleonic-empire-nationalism-note-view.html",
+   "note_title": "বিপ্লবী আদর্শ, নেপোলিয়নের সাম্রাজ্য ও জাতীয়তাবাদ — Class IX History",
+   "cls": "IX",
+   "subject": "History",
+   "app_chapter": "Revolutionary Ideals, Napoleonic Empire and Nationalism",
+   "match_regex": "Napoleonic Empire and Nationalism|নেপোলিয়ন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Revolutionary Ideals, Napoleonic Empire and Nationalism"
+   ],
+   "size": 33688
+  },
+  {
+   "file": "notes/class-ix-geography-ch1-earth-as-planet-note-view.html",
+   "note_title": "গ্রহরূপে পৃথিবী — Class IX Geography",
+   "cls": "IX",
+   "subject": "Geography",
+   "app_chapter": "Earth as a Planet",
+   "match_regex": "^Earth as a Planet$|গ্রহরূপে পৃথিবী",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Earth as a Planet"
+   ],
+   "size": 28470
+  },
+  {
+   "file": "notes/class-ix-geography-ch2-movements-of-earth-note-view.html",
+   "note_title": "পৃথিবীর গতিসমূহ — Class IX Geography",
+   "cls": "IX",
+   "subject": "Geography",
+   "app_chapter": "Movements of the Earth",
+   "match_regex": "^Movements of the Earth$|পৃথিবীর গতিসমূহ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Movements of the Earth"
+   ],
+   "size": 28230
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson2-all-about-a-dog-note-view.html",
+   "note_title": "All About a Dog — A. G. Gardiner (Bliss Lesson 2)",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "All About a Dog",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when chapter is inserted)",
+   "matched_app_titles_local": [],
+   "size": 26609
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson3-autumn-note-view.html",
+   "note_title": "Autumn — John Clare (Bliss Lesson 3)",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^Autumn\\b|Autumn —",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when chapter is inserted)",
+   "matched_app_titles_local": [],
+   "size": 25399
+  },
+  {
+   "file": "notes/class-viii-science-ch1-part3-tap-detailed-note-view.html",
+   "note_title": "তাপ — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Physical Science",
+   "app_chapter": "Physical Environment: Heat",
+   "match_regex": "Physical Environment: Heat$|^তাপ$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Physical Environment: Heat"
+   ],
+   "size": 55923
+  },
+  {
+   "file": "notes/class-viii-science-ch1-part4-alo-detailed-note-view.html",
+   "note_title": "আলো — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Physical Science",
+   "app_chapter": "Physical Environment: Light",
+   "match_regex": "Physical Environment: Light$|^আলো$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Physical Environment: Light"
+   ],
+   "size": 58776
+  },
+  {
+   "file": "notes/class-viii-mathematics-ch1-purbopath-punarabritti-detailed-note-view.html",
+   "note_title": "পূর্বপাঠের পুনরাবৃত্তি — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Revision of Previous Lessons",
+   "match_regex": "^Revision of Previous Lessons$|পূর্বপাঠের পুনরাবৃত্তি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Revision of Previous Lessons"
+   ],
+   "size": 51817
+  },
+  {
+   "file": "notes/class-viii-mathematics-ch2-brittalekh-detailed-note-view.html",
+   "note_title": "বৃত্তলেখ — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Pie Chart",
+   "match_regex": "^Pie Chart$|বৃত্তলেখ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Pie Chart"
+   ],
+   "size": 48104
+  },
+  {
+   "file": "notes/class-viii-history-ch2-ancholik-shaktir-utthan-detailed-note-view.html",
+   "note_title": "আঞ্চলিক শক্তির উত্থান — Class VIII History Detailed Note",
+   "cls": "VIII",
+   "subject": "History",
+   "app_chapter": "Rise of Regional Powers",
+   "match_regex": "^Rise of Regional Powers$|আঞ্চলিক শক্তির উত্থান",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Rise of Regional Powers"
+   ],
+   "size": 58247
+  },
+  {
+   "file": "notes/class-viii-geography-ch2-asthit-prithibi-detailed-note-view.html",
+   "note_title": "অস্থিত পৃথিবী — Class VIII Geography Detailed Note",
+   "cls": "VIII",
+   "subject": "Geography",
+   "app_chapter": "Unstable Earth",
+   "match_regex": "^Unstable Earth$|অস্থিত পৃথিবী",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Unstable Earth"
+   ],
+   "size": 57170
+  },
+  {
+   "file": "notes/class-vii-bengali-ch1-chhande-shudhu-kan-rakho-note-view.html",
+   "note_title": "ছন্দে শুধু কান রাখো — অজিত দত্ত (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "ছন্দে শুধু কান রাখো",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when chapter is inserted)",
+   "matched_app_titles_local": [],
+   "size": 19211
+  },
+  {
+   "file": "notes/class-vii-english-ch1-the-book-of-nature-note-view.html",
+   "note_title": "The Book of Nature — Class VII English (Blossoms Lesson 1)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "The Book of Nature",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when chapter is inserted)",
+   "matched_app_titles_local": [],
+   "size": 19741
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch1-revision-of-previous-lessons-note-view.html",
+   "note_title": "Revision of Previous Lessons — Class VII Mathematics",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Revision of Previous Lessons",
+   "match_regex": "^Revision of Previous Lessons$|পূর্বপাঠের পুনরালোচনা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Revision of Previous Lessons"
+   ],
+   "size": 16129
+  },
+  {
+   "file": "notes/class-vi-bengali-ch1-bhardupure-note-view.html",
+   "note_title": "ভরদুপুরে — নীরেন্দ্রনাথ চক্রবর্তী (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "ভরদুপুরে",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when chapter is inserted)",
+   "matched_app_titles_local": [],
+   "size": 16979
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch1-purbopather-punoralochona-note-view.html",
+   "note_title": "পূর্বপাঠের পুনরালোচনা — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": null,
+   "match_regex": "পূর্বপাঠের পুনরালোচনা|Revision of Previous",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when chapter is inserted)",
+   "matched_app_titles_local": [],
+   "size": 16255
+  },
+  {
+   "file": "notes/class-v-mathematics-ch1-ager-pora-mone-kori-note-view.html",
+   "note_title": "আগের পড়া মনে করি — Class V Mathematics",
+   "cls": "V",
+   "subject": "Mathematics",
+   "app_chapter": null,
+   "match_regex": "আগের পড়া মনে করি",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when chapter is inserted)",
+   "matched_app_titles_local": [],
+   "size": 15440
+  }
+ ]
+}
