@@ -1,0 +1,153 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class VIII next-12 batch B detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v143.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes, all exact app-chapter matches verified against local index.html Class VIII titles. Science Ch5 maps to Physical Science; Ch6-7 to Life Science (app split). Match class+subject+anchored regex, never position. Appends to window.AEH_DETAILED_NOTES_83.notes dedupe by file; bundle fallback v119. Load AFTER app-v119.js and every earlier notes overlay. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "notes": [
+  {
+   "file": "notes/class-viii-science-ch5-prakritik-ghotona-bishleshan-detailed-note-view.html",
+   "note_title": "প্রাকৃতিক ঘটনার বিশ্লেষণ — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Physical Science",
+   "app_chapter": "Analysis of Natural Phenomenon",
+   "match_regex": "^Analysis of Natural Phenomenon$|প্রাকৃতিক ঘটনার বিশ্লেষণ",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Physical Science 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 43203,
+   "sha256": "ace3f860b084ecd7e5d576f946f847c59e036e149809afd9f36fb74b9ae739de"
+  },
+  {
+   "file": "notes/class-viii-science-ch6-jiber-gathan-detailed-note-view.html",
+   "note_title": "জীবদেহের গঠন — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Life Science",
+   "app_chapter": "Structure of Living Organisms",
+   "match_regex": "^Structure of Living Organisms$|জীবদেহের গঠন",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Life Science 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 39699,
+   "sha256": "860ac99943c2c71bcd19695adf593007c438f300bcf33f8f0e0f1dcc07448d0a"
+  },
+  {
+   "file": "notes/class-viii-science-ch7-anujiber-jagat-detailed-note-view.html",
+   "note_title": "অণুজীবের জগৎ — Class VIII Science Detailed Note",
+   "cls": "VIII",
+   "subject": "Life Science",
+   "app_chapter": "World of Microbes",
+   "match_regex": "^World of Microbes$|অণুজীবের জগৎ",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Life Science 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 40459,
+   "sha256": "b750e41dcf46ce2d60a362ed2847d89c08bb597471b55d7e187f512325b1629d"
+  },
+  {
+   "file": "notes/class-viii-mathematics-ch8-samanantaral-rekha-tirjak-detailed-note-view.html",
+   "note_title": "সমান্তরাল সরলরেখা ও তির্যকের ধর্ম — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Properties of Parallel Lines and Transversals",
+   "match_regex": "^Properties of Parallel Lines and Transversals$|সমান্তরাল সরলরেখা",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Mathematics 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 38869,
+   "sha256": "cf160362ecd75cba39727daa04baa00f67a1a210dd6e0747463f58f147d61ae4"
+  },
+  {
+   "file": "notes/class-viii-mathematics-ch9-tribhuj-bahu-kon-samparka-detailed-note-view.html",
+   "note_title": "ত্রিভুজের বাহু ও বিপরীত কোণের সম্পর্ক — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Relation between Two Sides of a Triangle and their Opposite Angles",
+   "match_regex": "^Relation between Two Sides of a Triangle and their Opposite Angles$|ত্রিভুজের.*বিপরীত কোণ",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Mathematics 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 38234,
+   "sha256": "a935cbcc89c551b640432168dcb1e8c6091b43bd0b1af130c61ae3aa2b1557f6"
+  },
+  {
+   "file": "notes/class-viii-mathematics-ch10-trairashik-detailed-note-view.html",
+   "note_title": "ত্রৈরাশিক — Class VIII Mathematics Detailed Note",
+   "cls": "VIII",
+   "subject": "Mathematics",
+   "app_chapter": "Rule of Three",
+   "match_regex": "^Rule of Three$|ত্রৈরাশিক",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Mathematics 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 35446,
+   "sha256": "934ebcb292e5a2412e522ba2bfa807bd7b78a1541ab97e1e686c4b5c7803f8fc"
+  },
+  {
+   "file": "notes/class-viii-history-ch6-jatiyatabader-prathomik-bikash-detailed-note-view.html",
+   "note_title": "জাতীয়তাবাদের প্রাথমিক বিকাশ — Class VIII History Detailed Note",
+   "cls": "VIII",
+   "subject": "History",
+   "app_chapter": "Early Development of Nationalism",
+   "match_regex": "^Early Development of Nationalism$|জাতীয়তাবাদের প্রাথমিক বিকাশ",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII History 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 38810,
+   "sha256": "cbe0ef233fa349ee67c333d29362f139f248953a1c46fed852084c7c430dea82"
+  },
+  {
+   "file": "notes/class-viii-history-ch7-jatiya-andolan-adarsha-bibartan-detailed-note-view.html",
+   "note_title": "ভারতের জাতীয় আন্দোলন: আদর্শ ও বিবর্তন — Class VIII History Detailed Note",
+   "cls": "VIII",
+   "subject": "History",
+   "app_chapter": "Ideals and Evolution of India's National Movement",
+   "match_regex": "^Ideals and Evolution of India's National Movement$|জাতীয় আন্দোলন",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII History 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 37856,
+   "sha256": "25e3acb64023e99d9fc3c989ad84a2374b5d5c7d73812153b986e86de792bb39"
+  },
+  {
+   "file": "notes/class-viii-history-ch8-sampradayikata-theke-deshbhag-detailed-note-view.html",
+   "note_title": "সাম্প্রদায়িকতা থেকে দেশভাগ — Class VIII History Detailed Note",
+   "cls": "VIII",
+   "subject": "History",
+   "app_chapter": "From Communalism to Partition",
+   "match_regex": "^From Communalism to Partition$|সাম্প্রদায়িকতা থেকে দেশভাগ",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII History 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 49471,
+   "sha256": "a5ac5347b364fae0e5187d602132e46cedf9d554b350be11dd0066110ba2aa49"
+  },
+  {
+   "file": "notes/class-viii-geography-ch5-megh-o-brishti-detailed-note-view.html",
+   "note_title": "মেঘ ও বৃষ্টি — Class VIII Geography Detailed Note",
+   "cls": "VIII",
+   "subject": "Geography",
+   "app_chapter": "Cloud and Rain",
+   "match_regex": "^Cloud and Rain$|মেঘ ও বৃষ্টি",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Geography 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 44661,
+   "sha256": "a00ca097b37005d7695184d21a6ada655c76f547dd36c010a4cf93a12a6d8b9d"
+  },
+  {
+   "file": "notes/class-viii-geography-ch6-jalabayu-anchal-detailed-note-view.html",
+   "note_title": "জলবায়ু অঞ্চল — Class VIII Geography Detailed Note",
+   "cls": "VIII",
+   "subject": "Geography",
+   "app_chapter": "Climatic Regions",
+   "match_regex": "^Climatic Regions$|জলবায়ু অঞ্চল",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Geography 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 45529,
+   "sha256": "9a4170129e3398e5e6ab24760fe250505181b37f0fcaa7dd537c3501944770cb"
+  },
+  {
+   "file": "notes/class-viii-geography-ch7-manabiya-karyakalap-paribesh-abakshay-detailed-note-view.html",
+   "note_title": "মানুষের কার্যকলাপ ও পরিবেশের অবক্ষয় — Class VIII Geography Detailed Note",
+   "cls": "VIII",
+   "subject": "Geography",
+   "app_chapter": "Human Activities and Environmental Degradation",
+   "match_regex": "^Human Activities and Environmental Degradation$|পরিবেশের অবক্ষয়",
+   "match_type": "exact",
+   "bundle_fallback": "Class VIII Geography 'All Detailed Notes' bundle (v119 mechanism)",
+   "size": 43607,
+   "sha256": "7982fbc4b054a1c4bb16f9174471fbed9eb27e5dbbe4237d73014fe277b5897c"
+  }
+ ]
+}
