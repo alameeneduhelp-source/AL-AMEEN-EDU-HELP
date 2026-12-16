@@ -1,0 +1,17 @@
+/* AL AMEEN EDU HELP v158 candidate — Class VIII next-12 batch D detailed notes embed, VIEW ONLY (2026-12-16).
+   VERSION-NEUTRAL: generate with make_overlay.py using NEXT FREE version after checking live title + GitHub main (local up to v150 at prep).
+   Load AFTER app-v119.js and every earlier notes overlay (before app-v148.js strict mapping fix if possible).
+   Only APPENDS 12 entries dedupe by file. STRICT: anchored exact app-title regex + exact class/subject; no fallback chapter. */
+(function(){'use strict';
+var NEW=[["VIII", "Mathematics", "^Verification\\ of\\ the\\ Relation\\ between\\ Angles\\ and\\ Sides\\ of\\ a\\ Triangle$", "ত্রিভুজের কোণ ও বাহুর সম্পর্ক যাচাই — Class VIII Mathematics", "notes/class-viii-mathematics-ch16-tribhuj-kon-bahu-samparka-jachai-detailed-note-view.html"], ["VIII", "Mathematics", "^Time\\ and\\ Work$", "সময় ও কার্য — Class VIII Mathematics", "notes/class-viii-mathematics-ch17-samay-o-karya-detailed-note-view.html"], ["VIII", "Mathematics", "^Graph$", "লেখচিত্র — Class VIII Mathematics", "notes/class-viii-mathematics-ch18-lekhachitra-detailed-note-view.html"], ["VIII", "Mathematics", "^Formation\\ and\\ Solution\\ of\\ Equations$", "সমীকরণ গঠন ও সমাধান — Class VIII Mathematics", "notes/class-viii-mathematics-ch19-samikaran-gathan-o-samadhan-detailed-note-view.html"], ["VIII", "Mathematics", "^Geometric\\ Proofs$", "জ্যামিতিক প্রমাণ — Class VIII Mathematics", "notes/class-viii-mathematics-ch20-jyamitik-praman-detailed-note-view.html"], ["VIII", "Mathematics", "^Construction\\ of\\ Triangles$", "ত্রিভুজ অঙ্কন — Class VIII Mathematics", "notes/class-viii-mathematics-ch21-tribhuj-ankan-detailed-note-view.html"], ["VIII", "Mathematics", "^Construction\\ of\\ Parallel\\ Lines$", "সমান্তরাল সরলরেখা অঙ্কন — Class VIII Mathematics", "notes/class-viii-mathematics-ch22-samanantaral-saralrekha-ankan-detailed-note-view.html"], ["VIII", "Mathematics", "^Division\\ of\\ a\\ Line\\ Segment\\ into\\ Equal\\ Parts$", "সরলরেখাংশকে সমান ভাগে ভাগ — Class VIII Mathematics", "notes/class-viii-mathematics-ch23-saralrekhangsha-saman-bhag-detailed-note-view.html"], ["VIII", "Bengali", "^Dal\\ Bishleshan\\ and\\ Dhwani\\ Paribartan\\ \\(দল\\ বিশ্লেষণ\\)$", "দল বিশ্লেষণ ও ধ্বনি পরিবর্তন — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-dal-bishleshan-dhwani-paribartan-note-view.html"], ["VIII", "Bengali", "^Samas:\\ All\\ Types\\ \\(সমাস\\)$", "সমাস: সব ধরন — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-samas-note-view.html"], ["VIII", "English", "^Tense\\ and\\ Verb\\ Forms:\\ Advanced\\ Practice$", "Tense and Verb Forms: Advanced Practice — Class VIII English", "notes/class-viii-english-tense-verb-forms-advanced-practice-note-view.html"], ["VIII", "English", "^Clauses\\ and\\ Sentence\\ Types$", "Clauses and Sentence Types — Class VIII English", "notes/class-viii-english-clauses-sentence-types-note-view.html"]];
+function apply(){
+ var host=window.AEH_DETAILED_NOTES_83;
+ if(!host||!host.notes)return false;
+ var have={};host.notes.forEach(function(n){have[n[4]]=1;});
+ var added=0;
+ NEW.forEach(function(n){if(!have[n[4]]){host.notes.push(n);added++;}});
+ if(added){var old=document.querySelectorAll('.v119-notes');for(var i=0;i<old.length;i++)old[i].remove();}
+ window.AEH_DETAILED_NOTES_V158={notes:NEW,added:added,total:host.notes.length};
+ return true;}
+if(!apply()){var tries=0;var t=setInterval(function(){if(apply()||++tries>50){clearInterval(t);if(!window.AEH_DETAILED_NOTES_V158&&window.console)console.warn('v158 notes: app-v119.js not found; load after v119.');}},100);}
+})();
