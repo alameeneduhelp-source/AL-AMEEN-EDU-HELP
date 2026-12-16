@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v128 (Father Help Embed + Chapter Order)</title>
+<title>AL AMEEN EDU HELP — v129 (Copy Protection)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -13083,6 +13083,75 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err)
     A.feesCardPreview.__v127=true;
   }
  });
+})();
+</script>
+
+<!-- v129 copy protection -->
+<style id="aehCopyGuardCss">
+body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none;user-drag:none}
+@media print{#aehDevtoolsWarn{display:none!important}}
+</style>
+<script id="aehCopyGuard">
+(function(){
+  function isField(t){return t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""]');}
+  function stop(e){e.preventDefault();e.stopPropagation();return false;}
+  document.addEventListener('contextmenu',function(e){if(!isField(e.target))return stop(e);},true);
+  document.addEventListener('copy',function(e){if(!isField(e.target))return stop(e);},true);
+  document.addEventListener('cut',function(e){if(!isField(e.target))return stop(e);},true);
+  document.addEventListener('dragstart',function(e){return stop(e);},true);
+  document.addEventListener('selectstart',function(e){if(!isField(e.target))return stop(e);},true);
+  function keyGuard(e){
+    var k=(e.key||'').toLowerCase();
+    if(k==='f12'||k==='printscreen'){return stop(e);}
+    var mod=e.ctrlKey||e.metaKey;
+    if(mod&&e.shiftKey&&['i','j','c','k'].indexOf(k)>-1){return stop(e);}
+    if(mod&&['s','u','p','o'].indexOf(k)>-1){return stop(e);}
+    if(mod&&['a','c','x'].indexOf(k)>-1&&!isField(e.target)){return stop(e);}
+  }
+  document.addEventListener('keydown',keyGuard,true);
+  document.addEventListener('keyup',function(e){
+    if((e.key||'').toLowerCase()==='printscreen'){
+      try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('');}catch(err){}
+      return stop(e);
+    }
+  },true);
+  function fixImgs(root){
+    try{
+      var imgs=(root&&root.querySelectorAll)?root.querySelectorAll('img'):[];
+      for(var i=0;i<imgs.length;i++){imgs[i].draggable=false;imgs[i].setAttribute('draggable','false');}
+      if(root&&root.tagName==='IMG'){root.draggable=false;root.setAttribute('draggable','false');}
+    }catch(err){}
+  }
+  function init(){
+    fixImgs(document);
+    try{
+      new MutationObserver(function(muts){
+        for(var i=0;i<muts.length;i++){
+          var added=muts[i].addedNodes;
+          for(var j=0;j<added.length;j++){if(added[j].nodeType===1)fixImgs(added[j]);}
+        }
+      }).observe(document.documentElement,{childList:true,subtree:true});
+    }catch(err){}
+    var warn=document.createElement('div');
+    warn.id='aehDevtoolsWarn';
+    warn.style.cssText='display:none;position:fixed;inset:0;z-index:2147483647;background:rgba(6,24,54,.96);color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:system-ui,"Noto Sans Bengali",sans-serif';
+    warn.innerHTML='<div><div style="font-size:22px;font-weight:800;margin-bottom:10px">AL AMEEN EDU HELP</div><div style="font-size:16px;line-height:1.7">এই অ্যাপের code copy করা নিষেধ।<br>Developer Tools বন্ধ করে আবার চেষ্টা করুন।</div></div>';
+    document.body.appendChild(warn);
+    function checkDevtools(){
+      try{
+        if(window.innerWidth<=900){warn.style.display='none';return;}
+        var open=(window.outerWidth-window.innerWidth>170)||(window.outerHeight-window.innerHeight>170);
+        warn.style.display=open?'flex':'none';
+      }catch(err){}
+    }
+    window.addEventListener('resize',checkDevtools);
+    setInterval(checkDevtools,1000);
+    checkDevtools();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 </body>
