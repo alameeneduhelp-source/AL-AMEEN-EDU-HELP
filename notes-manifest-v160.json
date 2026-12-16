@@ -1,0 +1,198 @@
+{
+ "generated": "2026-12-17",
+ "package": "Class VI next-12 batch D detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v160.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after batch C (Bengali Ch8-9, English L7-8, Math Ch8-9, Science Ch7-8, History Ch7-8, Geography Ch7-8): 8 exact, 4 bundle-only (Bengali/English textbook). Math Ch8-9 exact to app Metric System/Percentage; Science Ch7 Physical Science fluids exact, Ch8 Life Science Human Body exact; History Ch7-8 and Geography Ch7-8 exact app titles. Strict mapping: match class+subject+anchored title regex, never position, never another subject/chapter. Appends v119 array dedupe by file. Load after app-v119.js, every earlier notes overlay and strict mapping fix. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 527351,
+ "notes": [
+  {
+   "file": "notes/class-vi-bengali-ch8-chithi-note-view.html",
+   "note_title": "চিঠি — জসীমউদ্দীন (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^চিঠি(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 44426,
+   "sha256": "ab13e03bdf82520f9ca154db8557cb382b01b3bac3e8e13b43ed435d39af98d3"
+  },
+  {
+   "file": "notes/class-vi-bengali-ch9-marshumer-dine-note-view.html",
+   "note_title": "মরশুমের দিনে — সুভাষ মুখোপাধ্যায় (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^মরশুমের দিনে(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 42888,
+   "sha256": "80ddac3d0d5d92c370a994736d5e7d48c9ab138ac4eeb15283eb9cceeea090aa"
+  },
+  {
+   "file": "notes/class-vi-english-ch7-the-magic-fish-bone-note-view.html",
+   "note_title": "The Magic Fish Bone — Class VI English (Blossoms Lesson 7)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^The Magic Fish Bone(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 36135,
+   "sha256": "fd55e3dd1e44582b12ba427e00a8d21ae99d5a314f776b15f25be02783e797d5"
+  },
+  {
+   "file": "notes/class-vi-english-ch8-goodbye-to-the-moon-note-view.html",
+   "note_title": "Goodbye to the Moon — Class VI English (Blossoms Lesson 8)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Goodbye to the Moon(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 34526,
+   "sha256": "484da19e1e79dd48d72a628a35d015eaeb17dfd9b69cff90933c0474c53170f2"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch8-metric-paddhati-note-view.html",
+   "note_title": "মেট্রিক পদ্ধতি (Metric System) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Metric System",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Metric System$|মেট্রিক পদ্ধতি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Metric System"
+   ],
+   "bundle_fallback": null,
+   "size": 42238,
+   "sha256": "bb7f67b0a48e56953f368ee55fc19be9313ec02908d36b4679abe44c22e48096"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch9-shatakara-note-view.html",
+   "note_title": "শতকরা (Percentage) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Percentage",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Percentage$|শতকরা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Percentage"
+   ],
+   "bundle_fallback": null,
+   "size": 39438,
+   "sha256": "c670fa4279adfe6cc5a9d92887ab4269f41dd55ff471f0bc19ca6f2efd1ade49"
+  },
+  {
+   "file": "notes/class-vi-science-ch7-taral-gasiya-sthiti-gati-note-view.html",
+   "note_title": "তরল ও গ্যাসীয় পদার্থের স্থিতি ও গতি (Statics and Dynamics of Fluids) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Physical Science",
+   "app_chapter": "Statics and Dynamics of Fluids",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Statics and Dynamics of Fluids$|তরল ও গ্যাসীয়",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Statics and Dynamics of Fluids"
+   ],
+   "bundle_fallback": null,
+   "size": 44888,
+   "sha256": "c36c14e624ae6425a927905a3ccc0092754955c8d354365cf440fb7b61bf09f5"
+  },
+  {
+   "file": "notes/class-vi-science-ch8-manusher-sharir-note-view.html",
+   "note_title": "মানুষের শরীর (Human Body) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Life Science",
+   "app_chapter": "Human Body",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Human Body$|মানুষের শরীর",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Human Body"
+   ],
+   "bundle_fallback": null,
+   "size": 45842,
+   "sha256": "d59a59f7a79d19a002931a2a5d4530cc195e5124ea1dca5e07888d596382359f"
+  },
+  {
+   "file": "notes/class-vi-history-ch7-gupta-o-parabarti-gupta-note-view.html",
+   "note_title": "গুপ্ত ও পরবর্তী গুপ্ত যুগ (Gupta and Post-Gupta Age) — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Gupta and Post-Gupta Age",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Gupta and Post-Gupta Age$|গুপ্ত ও পরবর্তী গুপ্ত",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Gupta and Post-Gupta Age"
+   ],
+   "bundle_fallback": null,
+   "size": 53493,
+   "sha256": "91b6fd009f1383fd47a5ed2214df12690e5f9779a9c1684d165f505b0bd11d39"
+  },
+  {
+   "file": "notes/class-vi-history-ch8-prachin-bharat-arthaniti-samaj-note-view.html",
+   "note_title": "প্রাচীন ভারতের অর্থনীতি ও সমাজ (Economy and Society of Ancient India) — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Economy and Society of Ancient India",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Economy and Society of Ancient India$|অর্থনীতি ও সমাজ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Economy and Society of Ancient India"
+   ],
+   "bundle_fallback": null,
+   "size": 47649,
+   "sha256": "3546cf816d273c1aa8155a96179b6f4b802f67fc6ee83beaaecdfc690b5b7738"
+  },
+  {
+   "file": "notes/class-vi-geography-ch7-antarctica-note-view.html",
+   "note_title": "বরফে ঢাকা মহাদেশ: আন্টার্কটিকা (Antarctica) — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Antarctica: The Ice-Covered Continent",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Antarctica: The Ice-Covered Continent$|আন্টার্কটিকা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Antarctica: The Ice-Covered Continent"
+   ],
+   "bundle_fallback": null,
+   "size": 48890,
+   "sha256": "9964106f8d8be4b5204754db790fc936599ed106d7ee443c3d1f47a400ea6da3"
+  },
+  {
+   "file": "notes/class-vi-geography-ch8-bayu-jal-dushan-note-view.html",
+   "note_title": "বায়ু দূষণ ও জল দূষণ (Air Pollution and Water Pollution) — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Air Pollution and Water Pollution",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Air Pollution and Water Pollution$|বায়ু দূষণ ও জল দূষণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Air Pollution and Water Pollution"
+   ],
+   "bundle_fallback": null,
+   "size": 46938,
+   "sha256": "6ae2cd484f5e59b58c7538792ff0fcbb0558bd3cdb1def3c9286cd5500f94063"
+  }
+ ]
+}
