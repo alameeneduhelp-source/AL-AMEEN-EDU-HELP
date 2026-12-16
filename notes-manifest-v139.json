@@ -1,0 +1,212 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class VI next-12 detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v139.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes: 6 exact single app-chapter matches, 6 bundle-only (Bengali সেনাপতি শংকর + পাইন দাঁড়িয়ে আকাশে নয়ন তুলি, English It All Began With Drip-Drip + The Adventurous Clown — app Class VI Bengali/English have grammar/writing chapters only; Mathematics সংখ্যা বিষয়ে আরও তথ্য — no matching app chapter, do not force-map onto Logical Approximation/Roman Numbers; Science Ch1 পরিবেশের সজীব উপাদানের গঠন mapped to Life Science bundle — no exact app Life chapter). Science Ch2 maps to Physical Science exact Phenomena Around Us. Verified against local index.html Class VI chapter titles (local index stale for app code; titles cross-checked with v131/v133 24-note manifest). Match by class+subject+anchored title regex, never position. Appends to window.AEH_DETAILED_NOTES_83.notes (v119 array) dedupe by file path. Load AFTER app-v119.js and after every earlier notes overlay if present. NOT uploaded, NOT app-embedded, NOT login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 6,
+  "bundle-only": 6
+ },
+ "total_note_bytes": 469959,
+ "bundle_counts_after_if_24note_landed": {
+  "VI Bengali": "1 -> 3",
+  "VI English": "0 -> 2",
+  "VI Mathematics": "1 -> 3",
+  "VI Life Science": "0 -> 1",
+  "VI Physical Science": "0 -> 1",
+  "VI History": "0 -> 2",
+  "VI Geography": "0 -> 2"
+ },
+ "bundle_counts_after_if_24note_not_landed": {
+  "VI Bengali": "0 -> 2",
+  "VI English": "0 -> 2",
+  "VI Mathematics": "0 -> 2",
+  "VI Life Science": "0 -> 1",
+  "VI Physical Science": "0 -> 1",
+  "VI History": "0 -> 2",
+  "VI Geography": "0 -> 2"
+ },
+ "notes": [
+  {
+   "file": "notes/class-vi-bengali-ch2-senapati-shankar-note-view.html",
+   "note_title": "সেনাপতি শংকর — শ্যামল গঙ্গোপাধ্যায় (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "সেনাপতি শংকর",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has grammar/writing chapters only, no সাহিত্যমেলা textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Answering Sahitya Mela Questions.",
+   "size": 42664,
+   "sha256": "2d0c5259fb95478b8c52c94f23e44964da11e74509b7c6ebb23d4ad7aa58f03e"
+  },
+  {
+   "file": "notes/class-vi-bengali-ch3-pine-dariye-note-view.html",
+   "note_title": "পাইন দাঁড়িয়ে আকাশে নয়ন তুলি — হাইনরিখ হাইনে (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "পাইন দাঁড়িয়ে আকাশে নয়ন তুলি",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has grammar/writing chapters only, no সাহিত্যমেলা textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Answering Sahitya Mela Questions.",
+   "size": 38697,
+   "sha256": "8c09d60b4b672d51536cf81dba9ff5619f2c09781b1890e0e74813907fd72b03"
+  },
+  {
+   "file": "notes/class-vi-english-ch1-it-all-began-with-drip-drip-note-view.html",
+   "note_title": "It All Began With Drip-Drip — Class VI English (Blossoms Lesson 1)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^It All Began With Drip-Drip(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has grammar/writing chapters only, no Blossoms textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Answering Prose and Poetry Questions.",
+   "size": 34409,
+   "sha256": "37ae9ba62c7961140f991bc1c3e1ee9afebefdb0a9ec8ccc87b7f15d6c537f1d"
+  },
+  {
+   "file": "notes/class-vi-english-ch2-the-adventurous-clown-note-view.html",
+   "note_title": "The Adventurous Clown — Class VI English (Blossoms Lesson 2)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^The Adventurous Clown(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has grammar/writing chapters only, no Blossoms textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Answering Prose and Poetry Questions.",
+   "size": 32992,
+   "sha256": "b17c43b1976e8bf084984e604e5e200b6ef5a0ff50ba80bceb5044382ced3ff9"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch2-7-8-anker-sankhya-note-view.html",
+   "note_title": "৭ ও ৮ অঙ্কের সংখ্যা (7 and 8 Digit Numbers) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Concept of Seven and Eight Digit Numbers",
+   "app_chapter_position_local_info_only": 1,
+   "match_regex": "^Concept of Seven and Eight Digit Numbers$|৭ ও ৮ অঙ্কের সংখ্যা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Concept of Seven and Eight Digit Numbers"
+   ],
+   "bundle_fallback": "Class VI Mathematics 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 41886,
+   "sha256": "dd51165cd66dbb344b950ab5d00153821d56fe019f6271e68f3d22cb271b9dae"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch3-sankhya-bishoye-aro-tathya-note-view.html",
+   "note_title": "সংখ্যা বিষয়ে আরও তথ্য (More about Numbers) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "সংখ্যা বিষয়ে আরও তথ্য|More about Numbers",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Mathematics 'All Detailed Notes' bundle is current route: no app chapter matches this textbook chapter (prime/composite and number properties); do not force-map onto Logical Approximation of Number or Roman Numbers, which are different topics. Regex matches own title once chapter inserted/renamed.",
+   "size": 38387,
+   "sha256": "4d1d69ad8feaba8f071e92e389b9a2a2544e5a2986334c491b8d6a78fb2cbf08"
+  },
+  {
+   "file": "notes/class-vi-science-ch1-sajib-upadaner-gothon-note-view.html",
+   "note_title": "পরিবেশের সজীব উপাদানের গঠন (Structure of Living Components) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Life Science",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "পরিবেশের সজীব উপাদানের গঠন|Structure of Living Components",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Textbook পরিবেশ ও বিজ্ঞান Ch1 is living-components/cell content, so app subject is Life Science. No exact app Life Science chapter matches (Interdependence/Human Body/Biodiversity/Habits/Waste are different), so current route is Class VI Life Science 'All Detailed Notes' bundle; regex matches own title once chapter inserted.",
+   "size": 44785,
+   "sha256": "b6f06fbc9f73abf4df37bd04fe41d2ef68b228b17b65bc260086d6974491a291"
+  },
+  {
+   "file": "notes/class-vi-science-ch2-poriborton-o-ghotona-note-view.html",
+   "note_title": "আমাদের চারপাশের পরিবর্তন ও ঘটনা (Changes and Events Around Us) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Physical Science",
+   "app_chapter": "Phenomena Around Us",
+   "app_chapter_position_local_info_only": 1,
+   "match_regex": "^Phenomena Around Us$|আমাদের চারপাশের পরিবর্তন ও ঘটনা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Phenomena Around Us"
+   ],
+   "bundle_fallback": "Class VI Physical Science 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 44778,
+   "sha256": "50d32b4f7ee6ab25a8801beba0b0d17671a383ad0025ce7e8c3338959d15cb62"
+  },
+  {
+   "file": "notes/class-vi-history-ch1-itihaser-dharana-note-view.html",
+   "note_title": "ইতিহাসের ধারণা — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Concept of History",
+   "app_chapter_position_local_info_only": 1,
+   "match_regex": "^Concept of History$|ইতিহাসের ধারণা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Concept of History"
+   ],
+   "bundle_fallback": "Class VI History 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 40321,
+   "sha256": "0950aae5e39c1d26d7b56d63b5a90fae8b6f12b1ec2944cd31c165e5cc13b6df"
+  },
+  {
+   "file": "notes/class-vi-history-ch2-adim-manush-note-view.html",
+   "note_title": "আদিম মানুষ — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Primitive Humans in the Indian Subcontinent",
+   "app_chapter_position_local_info_only": 2,
+   "match_regex": "^Primitive Humans in the Indian Subcontinent$|আদিম মানুষ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Primitive Humans in the Indian Subcontinent"
+   ],
+   "bundle_fallback": "Class VI History 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 37704,
+   "sha256": "83b6aad7cb2c935ed7414dfb2596055da8014b89c88f12e203016349519c2a5b"
+  },
+  {
+   "file": "notes/class-vi-geography-ch1-akashbhora-surjo-tara-note-view.html",
+   "note_title": "আকাশভরা সূর্য-তারা — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Sky Full of Sun and Stars: Solar System",
+   "app_chapter_position_local_info_only": 1,
+   "match_regex": "^Sky Full of Sun and Stars: Solar System$|আকাশভরা সূর্য-তারা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Sky Full of Sun and Stars: Solar System"
+   ],
+   "bundle_fallback": "Class VI Geography 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 35302,
+   "sha256": "4c8ecdd066726f703c9563a063e36e362895c9d16edd41d2f5a27c370903cd92"
+  },
+  {
+   "file": "notes/class-vi-geography-ch2-prithibir-akar-note-view.html",
+   "note_title": "পৃথিবীর আকার — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Shape of the Earth",
+   "app_chapter_position_local_info_only": 2,
+   "match_regex": "^Shape of the Earth$|পৃথিবীর আকার",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Shape of the Earth"
+   ],
+   "bundle_fallback": "Class VI Geography 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 38034,
+   "sha256": "9c23e10d9216b398f4f0aa053eb8a6b36e30b945d65db5689ba9b097d2a30448"
+  }
+ ]
+}
