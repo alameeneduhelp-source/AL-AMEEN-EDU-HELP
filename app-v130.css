@@ -1,0 +1,155 @@
+/* AL AMEEN EDU HELP v130 candidate — Fees Card + ID Card visibility
+   repair (2026-12-16). Load AFTER app-v83..v129.css (last).
+   RENUMBER if v130 is already taken on live.
+   Card designs are unchanged: no .fc-card / .idc colours, sizes,
+   MONTH|DATE|SIGNATURE geometry or print sizes are touched here.
+   This file only guarantees the card containers are visible,
+   tappable, fit one phone screen, and print at natural size. */
+
+/* Separate Fees Card option stays removed (v90 rule, reinforced).
+   The card itself lives inside My Fees (#stu-fees). */
+#studSidebar .side-link[data-sv="feescard"],
+#appBottomNav [data-bn="feescard"],
+#stu-feescard {
+  display: none !important;
+}
+
+/* The three student subviews that carry cards must show when active,
+   even if an earlier overlay left an inline display:none on them.
+   Scoped to these three only — removed sections stay removed. */
+#stu-fees.active,
+#stu-idcard.active,
+#stu-profile.active {
+  display: block !important;
+}
+
+/* Card section inside My Fees */
+.v130-feescard {
+  margin-top: 14px;
+  overflow: visible;
+}
+.v130-feescard-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.v130-feescard-bar select {
+  min-height: 44px;
+  font-size: 16px; /* no iOS focus zoom */
+}
+.v130-feescard-bar .btn {
+  min-height: 44px;
+}
+@media (max-width: 640px) {
+  .v130-feescard-bar .btn { flex: 1 1 100%; }
+}
+
+/* Card wraps: never clip the scaled card, always tappable.
+   (Copy protection for notes/materials is untouched; these are the
+   student's own ID/fees documents, which must view/download.) */
+.v130-cardwrap,
+#stu-fees #studFeesCardWrap,
+#studIdCardWrap,
+#studProfileIdCard,
+#v130AdminIdWrap,
+#v130AdminFeesWrap {
+  overflow: visible !important;
+  width: 100%;
+  max-width: 100%;
+  pointer-events: auto !important;
+}
+.v130-feescard .btn,
+.v130-feescard select,
+#stu-idcard .btn,
+#stu-profile .btn,
+.v130-admin-cards .btn {
+  pointer-events: auto !important;
+}
+
+/* One fit box per card: explicit scaled width/height is set by
+   app-v130.js (converging with v83 fitCard); the card inside is
+   transform-scaled from its natural mm size, design unchanged. */
+.v130-fit {
+  position: relative;
+  margin: 0 auto;
+  overflow: hidden;
+  max-width: 100%;
+}
+.v130-fit > .fc-card,
+.v130-fit > .idc {
+  transform-origin: top left;
+  margin: 0 !important;
+  flex: none;
+}
+/* Ancestor wrappers from index/v83 must not reserve the unscaled
+   height or re-transform the card (blank gap / double shrink). */
+#stu-fees #studFeesCardWrap .fc-fit,
+#v130AdminFeesWrap .fc-fit {
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+#studIdCardWrap .idc-pair,
+#studProfileIdCard .idc-pair,
+#v130AdminIdWrap .idc-pair,
+#modalIdCard .idc-pair {
+  width: 100% !important;
+  height: auto !important;
+  transform: none !important;
+  margin: 0 auto !important;
+}
+
+/* Admin student detail: inline ID + fees cards */
+.v130-admin-cards {
+  margin-top: 8px;
+  max-width: 100%;
+}
+.v130-admin-cards .btn { min-height: 44px; }
+
+/* Card modals must actually show when opened (scoped: login and
+   other modals keep their existing behaviour). */
+#modalIdCard.active,
+#modalDoc.active {
+  display: flex !important;
+  pointer-events: auto !important;
+}
+#modalIdCard .modal,
+#modalDoc .modal {
+  max-width: calc(100dvw - 16px) !important;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#docContent .v130-admin-cards,
+#idCardContent {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media print {
+  .v130-feescard-bar { display: none !important; }
+  .v130-fit {
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .v130-fit > .fc-card,
+  .v130-fit > .idc {
+    transform: none !important;
+    zoom: 1 !important;
+  }
+  .v130-feescard,
+  .v130-admin-cards {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  #modalIdCard .modal,
+  #modalDoc .modal {
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
