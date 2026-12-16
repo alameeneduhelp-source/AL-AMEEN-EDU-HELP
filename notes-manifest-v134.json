@@ -1,0 +1,102 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class X Mathematics chapters 21-26 detailed notes embed (version-neutral)",
+ "overlay_template": "app-vNEXT.js.template / app-vNEXT.css.template — renumber with make_overlay.py <next-free-version>",
+ "note": "6 notes completing Class X Mathematics detailed notes (ch1-20 already in v119 83-note array). Appends to window.AEH_DETAILED_NOTES_83.notes, dedupe by file path. Load AFTER app-v119.js and after the v133 24-note overlay if present. Match by class+subject+anchored chapter-title regex, never position. Bundle: Class X Mathematics detailed-note count 20 -> 26; total detailed notes 83+24+6=113 if v133 landed, else 89.",
+ "count": 6,
+ "exact": 6,
+ "bundle_only": 0,
+ "notes": [
+  {
+   "chapter": 21,
+   "file": "notes/class-x-mathematics-ch21-mean-proportional-construction-note-view.html",
+   "note_title": "সম্পাদ্য: মধ্যসমানুপাতী নির্ণয় — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Construction: Determination of Mean Proportional",
+   "match_regex": "^Construction: Determination of Mean Proportional$|মধ্যসমানুপাতী নির্ণয়",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Construction: Determination of Mean Proportional"
+   ],
+   "size": 21239,
+   "sha256": "83b21ac052725902ba9a304f2a43db0158f3c32bb758e3347b11693e58caf4c8"
+  },
+  {
+   "chapter": 22,
+   "file": "notes/class-x-mathematics-ch22-pythagoras-theorem-note-view.html",
+   "note_title": "পিথাগোরাসের উপপাদ্য — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Pythagoras Theorem",
+   "match_regex": "^Pythagoras Theorem$|পিথাগোরাসের উপপাদ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Pythagoras Theorem"
+   ],
+   "size": 20139,
+   "sha256": "1bd60b5099c162ab2658b4941fd079e4f4831dfede3e9aafaa4539f8e1fe7120"
+  },
+  {
+   "chapter": 23,
+   "file": "notes/class-x-mathematics-ch23-trigonometric-ratios-identities-note-view.html",
+   "note_title": "ত্রিকোণমিতিক অনুপাত ও অভেদাবলি — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Trigonometric Ratios and Trigonometric Identities",
+   "match_regex": "^Trigonometric Ratios and Trigonometric Identities$|ত্রিকোণমিতিক অনুপাত ও অভেদাবলি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Trigonometric Ratios and Trigonometric Identities"
+   ],
+   "size": 18048,
+   "sha256": "a959fe98374db816b5e506690d5efc84bd3f4b606927d410b862d1c8d9256a2b"
+  },
+  {
+   "chapter": 24,
+   "file": "notes/class-x-mathematics-ch24-complementary-angles-note-view.html",
+   "note_title": "পূরক কোণের ত্রিকোণমিতিক অনুপাত — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Trigonometric Ratios of Complementary Angles",
+   "match_regex": "^Trigonometric Ratios of Complementary Angles$|পূরক কোণের ত্রিকোণমিতিক অনুপাত",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Trigonometric Ratios of Complementary Angles"
+   ],
+   "size": 16472,
+   "sha256": "f8579c577869d0a5508336ff3231111d3f991defd50710455ecda327b8dc6e3c"
+  },
+  {
+   "chapter": 25,
+   "file": "notes/class-x-mathematics-ch25-heights-distances-note-view.html",
+   "note_title": "ত্রিকোণমিতির প্রয়োগ: উচ্চতা ও দূরত্ব — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Application of Trigonometric Ratios: Heights and Distances",
+   "match_regex": "^Application of Trigonometric Ratios: Heights and Distances$|উচ্চতা ও দূরত্ব",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Application of Trigonometric Ratios: Heights and Distances"
+   ],
+   "size": 23055,
+   "sha256": "972d94b3f80d26738de0b38099de3cf869c3468a9b16a414c57111a5ec0aa4ec"
+  },
+  {
+   "chapter": 26,
+   "file": "notes/class-x-mathematics-ch26-statistics-mean-median-ogive-mode-note-view.html",
+   "note_title": "রাশিবিজ্ঞান: গড়, মধ্যমা, ওজাইভ, সংখ্যাগুরু মান — Class X Mathematics",
+   "cls": "X",
+   "subject": "Mathematics",
+   "app_chapter": "Statistics: Mean, Median, Ogive, Mode",
+   "match_regex": "^Statistics: Mean, Median, Ogive, Mode$|রাশিবিজ্ঞান",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Statistics: Mean, Median, Ogive, Mode"
+   ],
+   "size": 22277,
+   "sha256": "e75b848c66a7a37eadd42a92c0ecfada98ec41459e60ddd21290e4911b4e3cf2"
+  }
+ ],
+ "overlay_candidate": "app-v134.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)"
+}
