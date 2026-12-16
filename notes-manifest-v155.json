@@ -1,0 +1,198 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class VI next-12 batch C detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v155.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after v146 batch B (Bengali Ch6-7, English L5-6, Math Ch6-7, Science Ch5-6, History Ch5-6, Geography Ch5-6): 8 exact, 4 bundle-only (Bengali/English textbook). Math Ch6-7 map exact to app fraction/decimal multiplication-division chapters; Science Ch5-6 Physical Science exact. Strict mapping: match class+subject+anchored title regex, never position, never another subject/chapter. Appends v119 array dedupe by file. Load after app-v119.js, every earlier notes overlay and strict mapping fix. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 434182,
+ "notes": [
+  {
+   "file": "notes/class-vi-bengali-ch6-ghas-phoring-note-view.html",
+   "note_title": "ঘাস ফড়িং — অরুণ মিত্র (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "ঘাস ফড়িং",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 36549,
+   "sha256": "c4e8b64cef594206ad66055b07466081339c7153ee67d17513e90b7efd757cb5"
+  },
+  {
+   "file": "notes/class-vi-bengali-ch7-kumore-pokar-basabari-note-view.html",
+   "note_title": "কুমোরে-পোকার বাসাবাড়ি — গোপালচন্দ্র ভট্টাচার্য (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "কুমোরে-পোকার বাসাবাড়ি",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 35765,
+   "sha256": "48de0b0e79f00effab01b95579585e2eae6a519821a676d7e73c4b8fad62ac9e"
+  },
+  {
+   "file": "notes/class-vi-english-ch5-land-of-the-pharaohs-note-view.html",
+   "note_title": "Land of the Pharaohs — Class VI English (Blossoms Lesson 5)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Land of the Pharaohs(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 28338,
+   "sha256": "c2c4737dcab79fa7df1b67cd93286249971001d2041c497408fe98e0840a4bdf"
+  },
+  {
+   "file": "notes/class-vi-english-ch6-how-the-little-kite-learned-to-fly-note-view.html",
+   "note_title": "How the Little Kite Learned to Fly — Class VI English (Blossoms Lesson 6)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^How the Little Kite Learned to Fly(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 26730,
+   "sha256": "6ec0fe401191a1c869c406386431f7ad5f57a19b0e5d65ccc8d3317591b9b849"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch6-bhagnangsha-note-view.html",
+   "note_title": "ভগ্নাংশ (Fractions) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Multiplication and Division of a Fraction by Whole Number and by Fraction",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Multiplication and Division of a Fraction by Whole Number and by Fraction$|ভগ্নাংশ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Multiplication and Division of a Fraction by Whole Number and by Fraction"
+   ],
+   "bundle_fallback": null,
+   "size": 36697,
+   "sha256": "e3255d11c8714101f06e512fbb1ad88cf64736fc6da8b9552f18ae1d8a866fd0"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch7-dashamik-bhagnangsha-note-view.html",
+   "note_title": "দশমিক ভগ্নাংশ (Decimal Fractions) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Multiplication and Division of Decimal Fraction by Whole Number and by Decimal Fraction",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Multiplication and Division of Decimal Fraction by Whole Number and by Decimal Fraction$|দশমিক ভগ্নাংশ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Multiplication and Division of Decimal Fraction by Whole Number and by Decimal Fraction"
+   ],
+   "bundle_fallback": null,
+   "size": 37971,
+   "sha256": "897b37bdadf7dedca467a9af1fb89dbdb85434ba245a726da8496a8173b2eb63"
+  },
+  {
+   "file": "notes/class-vi-science-ch5-mapjokh-parimap-note-view.html",
+   "note_title": "মাপজোখ / পরিমাপ (Measurement) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Physical Science",
+   "app_chapter": "Measurement",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Measurement$|মাপজোখ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Measurement"
+   ],
+   "bundle_fallback": null,
+   "size": 39708,
+   "sha256": "e8c9b8d17f6c934465066baf5891edc37b57fd7c1fab44ee5329921373f853e8"
+  },
+  {
+   "file": "notes/class-vi-science-ch6-bol-o-shakti-note-view.html",
+   "note_title": "বল ও শক্তির প্রাথমিক ধারণা (Force and Energy) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Physical Science",
+   "app_chapter": "Primary Concept of Force and Energy",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Primary Concept of Force and Energy$|বল ও শক্তি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Primary Concept of Force and Energy"
+   ],
+   "bundle_fallback": null,
+   "size": 40567,
+   "sha256": "02868ad594d4da37bc63b22751315316f0d361d448f8b30e53b30474784114b9"
+  },
+  {
+   "file": "notes/class-vi-history-ch5-mahajanapad-pratibadi-andolan-note-view.html",
+   "note_title": "ষোড়শ মহাজনপদ ও প্রতিবাদী আন্দোলন — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Sixteen Mahajanapadas and Protest Movements",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Sixteen Mahajanapadas and Protest Movements$|ষোড়শ মহাজনপদ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Sixteen Mahajanapadas and Protest Movements"
+   ],
+   "bundle_fallback": null,
+   "size": 39808,
+   "sha256": "dec3c9f0dd55779c9921531c1e6a4d697fc57ed21db2d1b6e3c9aed83b3227a8"
+  },
+  {
+   "file": "notes/class-vi-history-ch6-maurya-kushan-note-view.html",
+   "note_title": "সাম্রাজ্য বিস্তার ও শাসন: মৌর্য ও কুশান — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Empire and Administration: Maurya and Kushana Age",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Empire and Administration: Maurya and Kushana Age$|মৌর্য ও কুশান",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Empire and Administration: Maurya and Kushana Age"
+   ],
+   "bundle_fallback": null,
+   "size": 38794,
+   "sha256": "c68e42abc90e32d2d0cb9dd082cf4aa5dee983a5601ab66acebc6f0a1765d17c"
+  },
+  {
+   "file": "notes/class-vi-geography-ch5-manchitra-o-scale-note-view.html",
+   "note_title": "মানচিত্র ও স্কেল — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Maps and Scales",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Maps and Scales$|মানচিত্র ও স্কেল",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Maps and Scales"
+   ],
+   "bundle_fallback": null,
+   "size": 36542,
+   "sha256": "8c58992bfca12b271f422d8c9b71260018d4f4afec754ed0ede17473c1dc5eaa"
+  },
+  {
+   "file": "notes/class-vi-geography-ch6-jal-sthal-batas-note-view.html",
+   "note_title": "পৃথিবীর জল-স্থল-বাতাস — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Land, Water and Air of the Earth",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Land, Water and Air of the Earth$|জল-স্থল-বাতাস",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Land, Water and Air of the Earth"
+   ],
+   "bundle_fallback": null,
+   "size": 36713,
+   "sha256": "0a3d118f47658ca597e0e2872015880205c31920770f645f81cf2e7f9bbe7d7c"
+  }
+ ]
+}
