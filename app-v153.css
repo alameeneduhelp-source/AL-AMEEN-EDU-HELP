@@ -1,0 +1,12 @@
+/* AL AMEEN EDU HELP — Three.js chapter 3D overlay styles (mobile-first) */
+.aeh-three-box{width:100%;height:min(58vh,480px);min-height:300px;border-radius:14px;
+  overflow:hidden;background:#0a1836;touch-action:none}
+.aeh-three-box canvas{width:100%!important;height:100%!important}
+.aeh-three-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;
+  font-size:13px;color:inherit}
+.aeh-three-bar label{display:flex;align-items:center;gap:8px;font-weight:600}
+.aeh-three-bar input[type=range]{width:min(46vw,220px);height:34px}
+.aeh-three-bar button{padding:8px 12px;border-radius:9px;border:0;font-weight:700;
+  background:#ffd166;color:#10204a;cursor:pointer}
+.aeh-three-hint{opacity:.75}
+@media (max-width:560px){.aeh-three-box{height:52vh;min-height:280px}}
