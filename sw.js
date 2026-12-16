@@ -2,7 +2,7 @@
    installed app opens fast and works offline for the shell; the app data
    itself still syncs through Firebase when online.
    v31: home-screen icons changed to the institution logo (AL's photo logo). */
-const CACHE = 'aeh-v165';
+const CACHE = 'aeh-v166';
 const CORE = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'app-v82.css', 'app-v83.css', 'app-v83.js', 'app-v84.css', 'app-v84.js', 'app-v85.css', 'app-v85.js', 'app-v86.css', 'app-v86.js', 'app-v87.css', 'app-v87.js', 'app-v88.css', 'app-v88.js', 'app-v89.css', 'app-v89.js', 'app-v90.css', 'app-v90.js', 'app-v91.css', 'app-v91.js', 'app-v92.css', 'app-v92.js', 'app-v93.css', 'app-v93.js', 'app-v94.css', 'app-v94.js', 'app-v95.css', 'app-v95.js', 'app-v96.css', 'app-v96.js', 'app-v97.css', 'app-v97.js', 'app-v98.css', 'app-v98.js', 'app-v99.css', 'app-v99.js', 'app-v100.css', 'app-v100.js', 'app-v107.css', 'app-v107.js', 'app-v119.css', 'app-v119.js', 'app-v130.css', 'app-v130.js', 'notes-manifest.json', 'notes/class-x-bengali-samas-note-view.html', 'notes/exam-upgrade-class-x-important-qa.html', 'notes/exam-upgrade-class-ix-important-qa.html', 'notes/exam-upgrade-class-viii-important-qa.html'];
 
 self.addEventListener('install', (e) => {
