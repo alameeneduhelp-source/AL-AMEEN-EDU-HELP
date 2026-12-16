@@ -1,0 +1,186 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class VII next-12 batch B detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v145.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after v138 batch A: 8 exact app-chapter matches, 4 bundle-only (Bengali বঙ্গভূমির প্রতি + মাতৃভাষা, English Beauty and the Beast + Uncle Podger — app VII Bengali/English grammar/writing only). Textbook Science maps to app subject Physical Science. Match class+subject+anchored title regex, never position. Load AFTER app-v119.js and every earlier notes overlay. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 461854,
+ "notes": [
+  {
+   "file": "notes/class-vii-bengali-ch4-bangabhumi-prati-note-view.html",
+   "note_title": "বঙ্গভূমির প্রতি — মাইকেল মধুসূদন দত্ত (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "বঙ্গভূমির প্রতি",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII Bengali textbook chapter yet; regex matches own title once inserted",
+   "size": 45336,
+   "sha256": "5959d05f107b359028238daec0e76e3eebac39194d08b881dfe52e5356cc238f"
+  },
+  {
+   "file": "notes/class-vii-bengali-ch5-matrivasha-note-view.html",
+   "note_title": "মাতৃভাষা — কেদারনাথ সিং (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "মাতৃভাষা",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII Bengali textbook chapter yet; regex matches own title once inserted",
+   "size": 40308,
+   "sha256": "61554474de3a8165bf5142451d2612573cde2b51339787a2e24418e645532df1"
+  },
+  {
+   "file": "notes/class-vii-english-ch4-the-beauty-and-the-beast-note-view.html",
+   "note_title": "The Beauty and the Beast — Class VII English (Blossoms Lesson 4)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^The Beauty and the Beast(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII English textbook chapter yet; regex matches own title once inserted",
+   "size": 30890,
+   "sha256": "6a44ff711838c68343585e2b1784e38aa694e618972fe0e760f6ff116d53db7c"
+  },
+  {
+   "file": "notes/class-vii-english-ch5-uncle-podger-hangs-a-picture-note-view.html",
+   "note_title": "Uncle Podger Hangs a Picture — Jerome K. Jerome (Class VII English, Blossoms Lesson 5)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^Uncle Podger Hangs a Picture(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII English textbook chapter yet; regex matches own title once inserted",
+   "size": 31221,
+   "sha256": "55ff0463179548ad5b2daa932c8f762746670fd22f73eb7f528efc271fc8cf76"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch4-integers-note-view.html",
+   "note_title": "পূর্ণসংখ্যার যোগ বিয়োগ গুণ ভাগ (Integers) — Class VII Mathematics",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Addition, Subtraction, Multiplication and Division of Integers",
+   "match_regex": "^Addition, Subtraction, Multiplication and Division of Integers$|পূর্ণসংখ্যা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Addition, Subtraction, Multiplication and Division of Integers"
+   ],
+   "bundle_fallback": "Class VII Mathematics 'All Detailed Notes' bundle also lists this note",
+   "size": 34832,
+   "sha256": "7e4b1b8edb66ae76f24ae56df47521a21027bc8086fd83e3afd68fb27d2e13e9"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch5-indices-note-view.html",
+   "note_title": "সূচকের ধারণা (Concept of Indices) — Class VII Mathematics",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Concept of Indices",
+   "match_regex": "^Concept of Indices$|সূচকের ধারণা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Concept of Indices"
+   ],
+   "bundle_fallback": "Class VII Mathematics 'All Detailed Notes' bundle also lists this note",
+   "size": 29733,
+   "sha256": "17c79c3a13e02e5153016608d8a8140c28d4f1f4d30ec30c6f9e1c53f99a7549"
+  },
+  {
+   "file": "notes/class-vii-science-ch3-atom-molecule-chemical-reaction-note-view.html",
+   "note_title": "পরমাণু, অণু ও রাসায়নিক বিক্রিয়া — Class VII Science Detailed Note",
+   "cls": "VII",
+   "subject": "Physical Science",
+   "app_chapter": "Atom, Molecule and Chemical Reaction",
+   "match_regex": "^Atom, Molecule and Chemical Reaction$|পরমাণু, অণু ও রাসায়নিক বিক্রিয়া",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Atom, Molecule and Chemical Reaction"
+   ],
+   "bundle_fallback": "Class VII Physical Science 'All Detailed Notes' bundle also lists this note",
+   "size": 39982,
+   "sha256": "8fc092fe597949da6c72ae91fff49b4de90c7d92ce7ae07be3a91e58f6e0f221"
+  },
+  {
+   "file": "notes/class-vii-science-ch4-role-of-substances-note-view.html",
+   "note_title": "পরিবেশ গঠনে পদার্থের ভূমিকা — Class VII Science Detailed Note",
+   "cls": "VII",
+   "subject": "Physical Science",
+   "app_chapter": "Role of Substances in Environment",
+   "match_regex": "^Role of Substances in Environment$|পরিবেশ গঠনে পদার্থের ভূমিকা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Role of Substances in Environment"
+   ],
+   "bundle_fallback": "Class VII Physical Science 'All Detailed Notes' bundle also lists this note",
+   "size": 43078,
+   "sha256": "194d25f6c2acfe3ec2d23dd17e0ec172a7bd895aed1eabf7b5348c200fd57bc3"
+  },
+  {
+   "file": "notes/class-vii-history-ch3-society-economy-culture-7-12-note-view.html",
+   "note_title": "ভারতের সমাজ, অর্থনীতি ও সংস্কৃতি: সপ্তম–দ্বাদশ শতক — Class VII History Detailed Note",
+   "cls": "VII",
+   "subject": "History",
+   "app_chapter": "Indian Society, Economy and Culture: 7th-12th Century",
+   "match_regex": "^Indian Society, Economy and Culture: 7th-12th Century$|সমাজ, অর্থনীতি ও সংস্কৃতি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Indian Society, Economy and Culture: 7th-12th Century"
+   ],
+   "bundle_fallback": "Class VII History 'All Detailed Notes' bundle also lists this note",
+   "size": 43881,
+   "sha256": "0cb0e2166bc05f02eeeaeed5c6be34929e7409a034ff5885a19c39c84d9ab993"
+  },
+  {
+   "file": "notes/class-vii-history-ch4-delhi-sultanate-note-view.html",
+   "note_title": "দিল্লি সুলতানি: তুর্কো-আফগান শাসন — Class VII History Detailed Note",
+   "cls": "VII",
+   "subject": "History",
+   "app_chapter": "The Delhi Sultanate: Turko-Afghan Rule",
+   "match_regex": "^The Delhi Sultanate: Turko-Afghan Rule$|দিল্লি সুলতানি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "The Delhi Sultanate: Turko-Afghan Rule"
+   ],
+   "bundle_fallback": "Class VII History 'All Detailed Notes' bundle also lists this note",
+   "size": 42441,
+   "sha256": "33cd98159ecf87608d8ddafcc42e0bd234ec58bd3f077a2823733b2edf2a581a"
+  },
+  {
+   "file": "notes/class-vii-geography-ch3-air-pressure-note-view.html",
+   "note_title": "বায়ুচাপ (Air Pressure) — Class VII Geography Detailed Note",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Air Pressure",
+   "match_regex": "^Air Pressure$|বায়ুচাপ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Air Pressure"
+   ],
+   "bundle_fallback": "Class VII Geography 'All Detailed Notes' bundle also lists this note",
+   "size": 41396,
+   "sha256": "89d8ce690725a4d9164f6adb39b9510006d188d8f262d259382b0228cbeffa1e"
+  },
+  {
+   "file": "notes/class-vii-geography-ch4-landforms-note-view.html",
+   "note_title": "ভূমিরূপ (Landforms) — Class VII Geography Detailed Note",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Landforms",
+   "match_regex": "^Landforms$|ভূমিরূপ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Landforms"
+   ],
+   "bundle_fallback": "Class VII Geography 'All Detailed Notes' bundle also lists this note",
+   "size": 38756,
+   "sha256": "97b81ee26ef7f0b5b434cdb1336870ac9f541bba22c154b316fc6b73549f9e59"
+  }
+ ]
+}
