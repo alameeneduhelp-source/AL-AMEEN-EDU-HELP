@@ -1,0 +1,178 @@
+{
+ "generated": "2026-12-17",
+ "package": "Class VII next-12 batch E detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v164.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 after batch D: 8 exact,4 bundle-only. History+Geography detailed complete. NOT uploaded.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 448306,
+ "notes": [
+  {
+   "file": "notes/class-vii-bengali-ch10-anka-lekha-note-view.html",
+   "note_title": "আঁকা, লেখা — মৃদুল দাশগুপ্ত (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "^আঁকা, লেখা(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "size": 35895,
+   "sha256": "6b2cd886d3b8b2f11f99b04e9772aae55fb9c3f3086c065e3488f8e915515ea0",
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle; app has no textbook chapter yet; regex matches own title once inserted"
+  },
+  {
+   "file": "notes/class-vii-bengali-ch11-khokoner-pratham-chhabi-note-view.html",
+   "note_title": "খোকনের প্রথম ছবি — বনফুল (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "^খোকনের প্রথম ছবি(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "size": 36443,
+   "sha256": "fb396c7ae983dfdea44bd6c410482354a42f26597f396528389c142c4f885db0",
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle; app has no textbook chapter yet; regex matches own title once inserted"
+  },
+  {
+   "file": "notes/class-vii-english-ch10-the-echoing-green-note-view.html",
+   "note_title": "The Echoing Green — William Blake (Class VII English, Blossoms Lesson 10)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^The Echoing Green(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "size": 25906,
+   "sha256": "416df2f2aa2b872cc1aaecb666b65a9444fa1c79dfb3f4444ffb84544bc11d37",
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle; app has no textbook chapter yet; regex matches own title once inserted"
+  },
+  {
+   "file": "notes/class-vii-english-ch11-the-axe-note-view.html",
+   "note_title": "The Axe — R. K. Narayan (Class VII English, Blossoms Lesson 11)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^The Axe(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "size": 25794,
+   "sha256": "624b44f67e8dd550c355e08d6d6b50096141c25bd90e46d1ef1777f9dd8dc7f0",
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle; app has no textbook chapter yet; regex matches own title once inserted"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch10-approximation-note-view.html",
+   "note_title": "আসন্ন মান (Approximation) (Class VII Mathematics Ch10)",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Approximation",
+   "match_regex": "^Approximation$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Approximation"
+   ],
+   "size": 36939,
+   "sha256": "b567df5fdba2c01932eca2640edc7bd1ddeeb6d1ae927fae08a91e6788cae8f1"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch11-square-root-fractions-note-view.html",
+   "note_title": "ভগ্নাংশের বর্গমূল (Square Root of Fractions) (Class VII Mathematics Ch11)",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Square Root of Fractions",
+   "match_regex": "^Square Root of Fractions$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Square Root of Fractions"
+   ],
+   "size": 30903,
+   "sha256": "56d45ae55e081ac239233506cbc896e64e8f3946be2382c824c09816b84ae69e"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch12-algebraic-formulae-note-view.html",
+   "note_title": "বীজগাণিতিক সূত্রাবলি (Algebraic Formulae) (Class VII Mathematics Ch12)",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Algebraic Formulae",
+   "match_regex": "^Algebraic Formulae$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Algebraic Formulae"
+   ],
+   "size": 28114,
+   "sha256": "a4318f053f77d99565333c4e52acef82a51c50ef256497567b559d22f7cf9ed1"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch13-parallel-lines-transversals-note-view.html",
+   "note_title": "সমান্তরাল সরলরেখা ও ভেদক (Parallel Lines and Transversals) (Class VII Mathematics Ch13)",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Parallel Lines and Transversals",
+   "match_regex": "^Parallel Lines and Transversals$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Parallel Lines and Transversals"
+   ],
+   "size": 37192,
+   "sha256": "512bcd5af34c99330d32182e5c57f3c63d84a7cdf3cb9aeaad3c23cdbf646f9b"
+  },
+  {
+   "file": "notes/class-vii-history-ch9-todays-india-government-democracy-note-view.html",
+   "note_title": "আজকের ভারত: সরকার, গণতন্ত্র ও স্বশাসন (Class VII History Ch9)",
+   "cls": "VII",
+   "subject": "History",
+   "app_chapter": "Today's India: Government, Democracy and Self-Governance",
+   "match_regex": "^Today's India: Government, Democracy and Self-Governance$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Today's India: Government, Democracy and Self-Governance"
+   ],
+   "size": 48803,
+   "sha256": "a393f46bc08c9a4eb09b759b96e70836558ca0a2818c86ecb0e68933c6f9c674"
+  },
+  {
+   "file": "notes/class-vii-geography-ch9-continent-asia-note-view.html",
+   "note_title": "এশিয়া মহাদেশ (Continent of Asia) (Class VII Geography Ch9)",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Continent of Asia",
+   "match_regex": "^Continent of Asia$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Continent of Asia"
+   ],
+   "size": 46925,
+   "sha256": "fd8e0aa206ed5fb4ca3b7827b98f3524cde2f18c51d19537fb64ae431911cb2d"
+  },
+  {
+   "file": "notes/class-vii-geography-ch10-continent-africa-note-view.html",
+   "note_title": "আফ্রিকা মহাদেশ (Continent of Africa) (Class VII Geography Ch10)",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Continent of Africa",
+   "match_regex": "^Continent of Africa$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Continent of Africa"
+   ],
+   "size": 48506,
+   "sha256": "aef528c4fa6e2472b234ca239dbff6cda79cfa57c5b99970bc03687b960bb21a"
+  },
+  {
+   "file": "notes/class-vii-geography-ch11-continent-europe-note-view.html",
+   "note_title": "ইউরোপ মহাদেশ (Continent of Europe) (Class VII Geography Ch11)",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Continent of Europe",
+   "match_regex": "^Continent of Europe$",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Continent of Europe"
+   ],
+   "size": 46886,
+   "sha256": "862c22661a38d15b5bce78d989f04644407f5e86d9eb93770496e42d4589e446"
+  }
+ ]
+}
