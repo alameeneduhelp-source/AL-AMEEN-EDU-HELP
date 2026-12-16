@@ -386,6 +386,7 @@ Class X Bengali is now complete: all 28 chapters have embedded videos
     https://youtu.be/pGyldE-b0uE (public on YouTube, embedded in the app)
   - Class X English, **Unseen Comprehension: How to Answer** —
     https://youtu.be/hMpLkc__IW0 (public on YouTube, embedded in the app)
+- Class X English, **Father's Help (Bliss Lesson 1)** — embed only xswKaPi7Sz4 (embedOnly, no external button; v128 chapter order: Bliss 1-8 first, Bengali Sahitya 1-16 first)
 - Class X English, **Fable (Bliss Lesson 2)** — https://youtu.be/7_Aj48F3TF4 (public on YouTube, embedded in the app)
 - Class X English, **The Passing Away of Bapu (Bliss Lesson 3)** — https://youtu.be/nlwq0zj40L0 (public on YouTube, embedded in the app)
 - Class X English, **My Own True Family (Bliss Lesson 4)** — https://youtu.be/BN5iQ_JbKRE (public on YouTube, embedded in the app)
@@ -393,7 +394,7 @@ Class X Bengali is now complete: all 28 chapters have embedded videos
 - Class X English, **Sea Fever (Bliss Lesson 6)** — https://youtu.be/N90bl-axubU (public on YouTube, embedded in the app)
 - Class X English, **The Cat (Bliss Lesson 7)** — https://youtu.be/FM-AQtzI7eA (public on YouTube, embedded in the app)
 - Class X English, **The Snail (Bliss Lesson 8)** — https://youtu.be/lkzZACtS3U0 (public on YouTube, embedded in the app)
-  Class X English chapters 1–12 and Bliss Lessons 2–8 are embedded; English is complete and
+  Class X English chapters 1–12 and Bliss Lessons 1–8 are embedded; English is complete and
   Class X chapter videos are complete.
   - Class IX Bengali, **Dhwani and Dhwani Paribartan (ধ্বনি ও ধ্বনি পরিবর্তন)** —
     https://youtu.be/41yVOaKpglk (public on YouTube, embedded in the app)
