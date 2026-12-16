@@ -1,0 +1,200 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class IX next-12 batch C detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v142.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "Third IX next-12 batch after v136 (batch A) and v141 (batch B). Selection: Physical Separation+Water (completes Physical Science), Math Area/Concurrency/Pythagoras/Construction/Distance, History League-UN (completes History), Geography West Bengal+Maps-Scale (completes Geography), English Bliss 6-7. 10 exact app-chapter matches verified against local index.html Class IX titles, 2 English Bliss bundle-only. Match by class+subject+anchored title regex, never position. Append to window.AEH_DETAILED_NOTES_83.notes with dedupe by file path; load after app-v119.js and every earlier notes overlay. NOT uploaded, NOT app-embedded, NOT login-verified.",
+ "count": 12,
+ "exact": 10,
+ "bundle_only": 2,
+ "total_note_bytes": 360325,
+ "notes": [
+  {
+   "file": "notes/class-ix-physical-science-ch11-separation-mixture-note-view.html",
+   "note_title": "মিশ্রণের উপাদানগুলির পৃথকীকরণ (Separation of Components of a Mixture) — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Separation of Components of a Mixture",
+   "app_chapter_position_local_info_only": 8,
+   "match_regex": "^Separation of Components of a Mixture$|পৃথকীকরণ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Physical Science 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 30538,
+   "sha256": "0ae3c79debb092b23f21e7124aa7ef69e7e568c164a8bbe11b31a05c245cdde9",
+   "matched_app_titles_local": [
+    "Separation of Components of a Mixture"
+   ]
+  },
+  {
+   "file": "notes/class-ix-physical-science-ch12-water-note-view.html",
+   "note_title": "জল (Water) — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Water",
+   "app_chapter_position_local_info_only": 9,
+   "match_regex": "^Water$",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Physical Science 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 26798,
+   "sha256": "36bfe71614c76af3229894d0fac7bc2186a981a057d17322f8ec22cf5c23c4f6",
+   "matched_app_titles_local": [
+    "Water"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch12-theorems-on-area-note-view.html",
+   "note_title": "ক্ষেত্রফল সংক্রান্ত উপপাদ্য (Theorems on Area) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Theorems on Area",
+   "app_chapter_position_local_info_only": 11,
+   "match_regex": "^Theorems on Area$|ক্ষেত্রফল সংক্রান্ত উপপাদ্য",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 32236,
+   "sha256": "0c025f8df34e99139876ca4a8a09573ff6a9a460619eeed4b435374ba2382319",
+   "matched_app_titles_local": [
+    "Theorems on Area"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch13-concurrency-note-view.html",
+   "note_title": "সমবিন্দু সংক্রান্ত উপপাদ্য (Theorems of Concurrency) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Theorems of Concurrency",
+   "app_chapter_position_local_info_only": 12,
+   "match_regex": "^Theorems of Concurrency$|সমবিন্দু",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 33364,
+   "sha256": "104bbbafe8037cb2c8ab15da7be817d9c6a444b8c08af0fc96f14bcd6cf5252c",
+   "matched_app_titles_local": [
+    "Theorems of Concurrency"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch14-pythagoras-application-note-view.html",
+   "note_title": "পিথাগোরাসের উপপাদ্যের প্রয়োগ (Application of Pythagoras Theorem) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Application of Pythagoras Theorem",
+   "app_chapter_position_local_info_only": 13,
+   "match_regex": "^Application of Pythagoras Theorem$|পিথাগোরাস",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 28892,
+   "sha256": "0c716dc520c130b631d5320cead20e63a3b9709ae292f8b0754e499a57998c96",
+   "matched_app_titles_local": [
+    "Application of Pythagoras Theorem"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch15-construction-note-view.html",
+   "note_title": "সম্পাদ্য (Construction) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Construction",
+   "app_chapter_position_local_info_only": 14,
+   "match_regex": "^Construction$|সম্পাদ্য",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 39383,
+   "sha256": "07a858611b7367d9eb9e121f738f430de9713e6ab32519045483ceeb68ea22c9",
+   "matched_app_titles_local": [
+    "Construction"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch16-distance-formula-note-view.html",
+   "note_title": "দুটি বিন্দুর মধ্যে দূরত্বের সূত্র (Formula of Distance Between Points) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Formula of Distance Between Points",
+   "app_chapter_position_local_info_only": 15,
+   "match_regex": "^Formula of Distance Between Points$|দূরত্বের সূত্র",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 30474,
+   "sha256": "032f1d6548cd2046d5da836c1334021682e11d821b01260aa70725c6416719d6",
+   "matched_app_titles_local": [
+    "Formula of Distance Between Points"
+   ]
+  },
+  {
+   "file": "notes/class-ix-history-ch7-league-un-note-view.html",
+   "note_title": "জাতিপুঞ্জ ও সম্মিলিত জাতিপুঞ্জ (League of Nations and United Nations) — Class IX History",
+   "cls": "IX",
+   "subject": "History",
+   "app_chapter": "The League of Nations and the United Nations Organisation",
+   "app_chapter_position_local_info_only": 7,
+   "match_regex": "^The League of Nations and the United Nations Organisation$|জাতিপুঞ্জ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX History 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 37260,
+   "sha256": "99e112787c4524c4b85eed0940172bddebfaa5bd20833f6eb8a9d49e88a109da",
+   "matched_app_titles_local": [
+    "The League of Nations and the United Nations Organisation"
+   ]
+  },
+  {
+   "file": "notes/class-ix-geography-ch8-west-bengal-note-view.html",
+   "note_title": "পশ্চিমবঙ্গ (West Bengal) — Class IX Geography",
+   "cls": "IX",
+   "subject": "Geography",
+   "app_chapter": "West Bengal",
+   "app_chapter_position_local_info_only": 8,
+   "match_regex": "^West Bengal$|পশ্চিমবঙ্গ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Geography 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 36087,
+   "sha256": "82f65976a66bf7291ec5d645117f2f47d107660dc14eea79cc2be5fff273559d",
+   "matched_app_titles_local": [
+    "West Bengal"
+   ]
+  },
+  {
+   "file": "notes/class-ix-geography-ch9-maps-scale-note-view.html",
+   "note_title": "মানচিত্র ও স্কেল (Maps and Scale) — Class IX Geography",
+   "cls": "IX",
+   "subject": "Geography",
+   "app_chapter": "Maps and Scale",
+   "app_chapter_position_local_info_only": 9,
+   "match_regex": "^Maps and Scale$|মানচিত্র ও স্কেল",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Geography 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 24467,
+   "sha256": "3b9c2b7b7375bdc5a46bede9cfcf754fbe1051c30d4e50fe13a56a4b88dc96a4",
+   "matched_app_titles_local": [
+    "Maps and Scale"
+   ]
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson6-mild-the-mist-note-view.html",
+   "note_title": "Bliss Lesson 6: Mild the Mist upon the Hill — Class IX English",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": "Bliss Lesson 6 Mild the Mist upon the Hill",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "Mild the Mist",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when Bliss chapters are inserted, same as Bliss L2-L5)",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 20921,
+   "sha256": "66ae86f52c2cc351f14f3e053987c6f33451035c920f34bfe64db0cc96d863d6",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson7-tom-loses-a-tooth-note-view.html",
+   "note_title": "Bliss Lesson 7: Tom Loses a Tooth — Class IX English",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": "Bliss Lesson 7 Tom Loses a Tooth",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "Tom Loses a Tooth",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when Bliss chapters are inserted, same as Bliss L2-L5)",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 19905,
+   "sha256": "d3b3cf6ec687c73344c8f15f45801e39e422aa81ec76801f42a743cff094031d",
+   "matched_app_titles_local": []
+  }
+ ]
+}
