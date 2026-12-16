@@ -1,0 +1,5 @@
+/* v161: Class V next-12 notes reuse v119 button styles
+   (.v119-notes). No new visual design; guarantees 44px touch targets
+   if v119 css is ever dropped in a merge. */
+.v119-notes{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.v119-notes .btn{min-height:44px;white-space:normal;text-align:left}

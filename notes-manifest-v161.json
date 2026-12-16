@@ -1,0 +1,152 @@
+{
+ "package": "Class V next-12 D detailed notes (2026-12-17)",
+ "count": 12,
+ "total_note_bytes": 360935,
+ "notes": [
+  {
+   "subject": "Bengali",
+   "match_regex": "^লিমেরিক(?: —.*)?$",
+   "note_title": "লিমেরিক — এডওয়ার্ড লিয়ার, অনুবাদ সত্যজিৎ রায় (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch10-limerick-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "লিমেরিক — এডওয়ার্ড লিয়ার, অনুবাদ সত্যজিৎ রায় (Class V Bengali)",
+   "size": 30866,
+   "sha256": "44141c8d0e01658112e028072863a78010755211e1e136bfb19842e62b18a774"
+  },
+  {
+   "subject": "Bengali",
+   "match_regex": "^ঝড়(?: —.*)?$",
+   "note_title": "ঝড় — মৈত্রেয়ী দেবী (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch11-jhar-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "ঝড় — মৈত্রেয়ী দেবী (Class V Bengali)",
+   "size": 30514,
+   "sha256": "6ab5ffe630377df45e149329276957f667bb3ae632837d3efe9d3bbad8a322a4"
+  },
+  {
+   "subject": "Bengali",
+   "match_regex": "^মধু আনতে বাঘের মুখে(?: —.*)?$",
+   "note_title": "মধু আনতে বাঘের মুখে — শিবশঙ্কর মিত্র (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch12-madhu-ante-bagher-mukhe-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "মধু আনতে বাঘের মুখে — শিবশঙ্কর মিত্র (Class V Bengali)",
+   "size": 30920,
+   "sha256": "e3179c7b4de18748eb4ddaba61a7a4b29eb7617dc70cbad7ad23aa19240eddec"
+  },
+  {
+   "subject": "English",
+   "match_regex": "^The Bird's Eye(?: —.*)?$",
+   "note_title": "The Bird's Eye — Class V English (Butterfly Lesson 9)",
+   "file": "notes/class-v-english-lesson9-the-birds-eye-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "The Bird's Eye — Class V English (Butterfly Lesson 9)",
+   "size": 28060,
+   "sha256": "3e8b21f54bc816864b33cd344ce748d2fa21be6fc089f4d1a2f42b2d0a4365b3"
+  },
+  {
+   "subject": "English",
+   "match_regex": "^A Great Social Reformer(?: —.*)?$",
+   "note_title": "A Great Social Reformer — Class V English (Butterfly Lesson 10)",
+   "file": "notes/class-v-english-lesson10-a-great-social-reformer-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "A Great Social Reformer — Class V English (Butterfly Lesson 10)",
+   "size": 27790,
+   "sha256": "7acfa9a5771319c513fbb78e61ece3d0de36a7dacd9d791666479b6fcb5bb119"
+  },
+  {
+   "subject": "English",
+   "match_regex": "^The Finishing Point(?: —.*)?$",
+   "note_title": "The Finishing Point — Class V English (Butterfly Lesson 11)",
+   "file": "notes/class-v-english-lesson11-the-finishing-point-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "The Finishing Point — Class V English (Butterfly Lesson 11)",
+   "size": 28092,
+   "sha256": "312e310b2ca93dce7f6f044caef82eef8728e8ceba6e299681512cacc57e424c"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Addition, Subtraction, Multiplication and Division$|ধাপে ধাপে হিসাব করি",
+   "note_title": "ধাপে ধাপে হিসাব করি (Order of Operations) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch11-dhape-dhape-hisab-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Addition, Subtraction, Multiplication and Division"
+   ],
+   "app_chapter": "Addition, Subtraction, Multiplication and Division",
+   "size": 28278,
+   "sha256": "f63ca573b33876d3f8e1130e809c6f9b9cceee9dfe6a4c8f422c7c44a220f72a"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Decimal Fractions$|ইচ্ছামতো বিভিন্ন অংশে রং দিই",
+   "note_title": "ইচ্ছামতো বিভিন্ন অংশে রং দিই (Decimal Fractions) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch12-icchamoto-rang-dashamik-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Decimal Fractions"
+   ],
+   "app_chapter": "Decimal Fractions",
+   "size": 28809,
+   "sha256": "b53b084a54b8d76249547412033bbdfdebf53b3564f75388e750cad96d9f5edc"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Measurement: Length, Weight, Capacity, Time and Money$|কাকার সাথে হিসাব করি",
+   "note_title": "কাকার সাথে হিসাব করি (Money and Decimals) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch13-kakar-sathe-hisab-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Measurement: Length, Weight, Capacity, Time and Money"
+   ],
+   "app_chapter": "Measurement: Length, Weight, Capacity, Time and Money",
+   "size": 31594,
+   "sha256": "dd96bd22e5f207919df972ae3b54ce037e4d913bfb42f0c17ebf99efa8dadd4d"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Geometry: Shapes, Lines and Angles$|এমন কিছু আঁকি যা খুব কম জায়গা নেবে",
+   "note_title": "এমন কিছু আঁকি যা খুব কম জায়গা নেবে (Point, Line and Ray) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch14-kom-jayga-anki-bindu-rekha-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Geometry: Shapes, Lines and Angles"
+   ],
+   "app_chapter": "Geometry: Shapes, Lines and Angles",
+   "size": 35148,
+   "sha256": "147990de38ece39a2c0c92e472a6f8c33fdaa7d5cdc0bbf6dba94554b46783e0"
+  },
+  {
+   "subject": "Science",
+   "match_regex": "^Environment and the Sky$|পরিবেশ ও আকাশ",
+   "note_title": "পরিবেশ ও আকাশ (Environment and the Sky) — Class V EVS Detailed Note",
+   "file": "notes/class-v-evs-ch10-paribesh-o-akash-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment and the Sky"
+   ],
+   "app_chapter": "Environment and the Sky",
+   "size": 30162,
+   "sha256": "36d5c1ae5e2cb1bbb3c78ac760893d8f6667880a53cb8b24f678b0b23092bf34"
+  },
+  {
+   "subject": "Science",
+   "match_regex": "^Human Rights and Values$|মানবাধিকার ও মূল্যবোধ",
+   "note_title": "মানবাধিকার ও মূল্যবোধ (Human Rights and Values) — Class V EVS Detailed Note",
+   "file": "notes/class-v-evs-ch11-manabadhikar-mulyabodh-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Human Rights and Values"
+   ],
+   "app_chapter": "Human Rights and Values",
+   "size": 30702,
+   "sha256": "41f2f9e8a09e77b0e4f827983520d21e5c5885380ddaf4a7366969af3bf35409"
+  }
+ ],
+ "overlay_candidate": "app-v161.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)"
+}
