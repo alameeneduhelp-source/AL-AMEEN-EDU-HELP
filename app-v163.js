@@ -1,0 +1,17 @@
+/* AL AMEEN EDU HELP v163 candidate — Class VIII next-12 batch E detailed notes embed, VIEW ONLY (2026-12-16).
+   VERSION-NEUTRAL: generate with make_overlay.py using NEXT FREE version after checking live title + GitHub main (local up to v150 at prep).
+   Load AFTER app-v119.js and every earlier notes overlay (before app-v148.js strict mapping fix if possible).
+   Only APPENDS 12 entries dedupe by file. STRICT: anchored exact app-title regex + exact class/subject; no fallback chapter. */
+(function(){'use strict';
+var NEW=[["VIII", "Bengali", "^Sadhu\\-Chalit\\ Rupantar\\ \\(সাধু\\-চলিত\\ রূপান্তর\\)$", "সাধু-চলিত রূপান্তর — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-sadhu-chalit-rupantar-note-view.html"], ["VIII", "Bengali", "^Bakya\\ Sankochan:\\ Ek\\ Kathay\\ Prakash$", "বাক্য সংকোচন: এক কথায় প্রকাশ — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-bakya-sankochan-ek-kathay-note-view.html"], ["VIII", "Bengali", "^Bakya\\ Paribartan:\\ Saral,\\ Jatil,\\ Jougik$", "বাক্য পরিবর্তন: সরল, জটিল, যৌগিক — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-bakya-paribartan-note-view.html"], ["VIII", "Bengali", "^Karak,\\ Bibhakti\\ and\\ Anusarga$", "কারক, বিভক্তি ও অনুসর্গ — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-karak-bibhakti-anusarga-note-view.html"], ["VIII", "Bengali", "^Shabda\\ Gathan:\\ Upsarga,\\ Pratyay,\\ Sandhi\\ Revision$", "শব্দগঠন: উপসর্গ, প্রত্যয়, সন্ধি (পুনরাবৃত্তি) — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-shabda-gathan-note-view.html"], ["VIII", "Bengali", "^Bachya\\ Paribartan\\ Parichay\\ \\(বাচ্য\\)$", "বাচ্য পরিবর্তন পরিচয় — Class VIII বাংলা ব্যাকরণ", "notes/class-viii-bengali-bachya-paribartan-note-view.html"], ["VIII", "English", "^Voice\\ Change$", "Voice Change — Class VIII English", "notes/class-viii-english-voice-change-note-view.html"], ["VIII", "English", "^Narration\\ Change$", "Narration Change — Class VIII English", "notes/class-viii-english-narration-change-note-view.html"], ["VIII", "English", "^Infinitives,\\ Gerunds\\ and\\ Participles$", "Infinitives, Gerunds and Participles — Class VIII English", "notes/class-viii-english-infinitives-gerunds-participles-note-view.html"], ["VIII", "English", "^Articles,\\ Prepositions\\ and\\ Phrasal\\ Verbs$", "Articles, Prepositions and Phrasal Verbs — Class VIII English", "notes/class-viii-english-articles-prepositions-phrasal-verbs-note-view.html"], ["VIII", "English", "^Transformation\\ of\\ Sentences$", "Transformation of Sentences — Class VIII English", "notes/class-viii-english-transformation-of-sentences-note-view.html"], ["VIII", "English", "^Vocabulary:\\ Synonyms,\\ Antonyms\\ and\\ Homophones$", "Vocabulary: Synonyms, Antonyms and Homophones — Class VIII English", "notes/class-viii-english-vocabulary-note-view.html"]];
+function apply(){
+ var host=window.AEH_DETAILED_NOTES_83;
+ if(!host||!host.notes)return false;
+ var have={};host.notes.forEach(function(n){have[n[4]]=1;});
+ var added=0;
+ NEW.forEach(function(n){if(!have[n[4]]){host.notes.push(n);added++;}});
+ if(added){var old=document.querySelectorAll('.v119-notes');for(var i=0;i<old.length;i++)old[i].remove();}
+ window.AEH_DETAILED_NOTES_V163={notes:NEW,added:added,total:host.notes.length};
+ return true;}
+if(!apply()){var tries=0;var t=setInterval(function(){if(apply()||++tries>50){clearInterval(t);if(!window.AEH_DETAILED_NOTES_V163&&window.console)console.warn('v163 notes: app-v119.js not found; load after v119.');}},100);}
+})();
