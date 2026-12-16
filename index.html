@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v143 (Class VIII Next 12 Notes B)</title>
+<title>AL AMEEN EDU HELP — v144 (Direct Install Fix)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -11970,32 +11970,58 @@ const AEH = {
     CloudSync.boot().then(()=>{ if(CloudSync.enabled){ CloudSync.listen(); try{ const ses=this.db.session; if(ses && ses.role==='student' && !document.querySelector('#view-student.active')){ const stu=(this.db.students||[]).find(x=>String(x.id)===String(ses.id)); if(stu) this.enterStudent(stu); } this.applyStudyGate(); }catch(_){} } else { this.toast('Cloud not connected — working from data saved on this device','err'); } if(!CloudSync.adminExists && !this.db.session){ this.openModal('modalLogin'); this.setLoginRole('admin'); } this.fixInstPhoneOnce(); this.fixInstAddressOnce(); this.fixSchoolSizeOnce(); this.fixFounderNameOnce(); }).catch(()=>{});
   }
 };
-/* ---------- Installable app (PWA) ---------- */
-/* SW already registered early in <head> (v133). */
-(function(){ const b=document.createElement('button'); b.id='installBtn'; b.textContent='⬇ Download App'; b.className='btn gold';
-  b.style.cssText='flex:none';
+/* ---------- Installable app (PWA) v144 ---------- */
+/* SW + beforeinstallprompt captured early in <head> (v133, intact in v143).
+   v144: clear button states — direct install when Chrome allows,
+   "already installed" when installed, help only as last fallback. */
+(function(){
+  const st=document.createElement('style');
+  st.textContent='@keyframes aehInstallPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(201,162,39,.55)}50%{transform:scale(1.05);box-shadow:0 0 0 12px rgba(201,162,39,0)}}'
+    +'.aeh-install-ready{animation:aehInstallPulse 1.4s ease-in-out infinite!important}'
+    +'.aeh-install-done{opacity:.85;cursor:default!important;animation:none!important}';
+  document.head.appendChild(st);
+  const b=document.createElement('button'); b.id='installBtn'; b.className='btn gold'; b.style.cssText='flex:none';
   const standalone=()=> (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-  function hideAll(){ const be=document.getElementById('installBar'); if(be) be.style.display='none'; const bn=document.getElementById('aehInstallBanner'); if(bn) bn.classList.remove('show'); document.querySelectorAll('[data-aeh-install]').forEach(x=>x.style.display='none'); }
-  function installBarEl(){ let el=document.getElementById('installBar'); if(!el){ el=document.createElement('div'); el.id='installBar'; el.className='install-bar no-print'; el.innerHTML='<span>📱 Get AL AMEEN EDU HELP on your phone — install the app for one-tap access to fees, attendance and ID card.</span>'; document.body.appendChild(el); } return el; }
-  function bannerEl(){ let el=document.getElementById('aehInstallBanner'); if(!el){ el=document.createElement('div'); el.id='aehInstallBanner'; el.className='no-print'; el.innerHTML='<span class="txt">📲 AL AMEEN EDU HELP অ্যাপ ইনস্টল করুন</span><button type="button" class="go">ইনস্টল করুন</button><button type="button" class="x" aria-label="Close">✕</button>'; document.body.appendChild(el);
+  const allBtns=()=>[b,...document.querySelectorAll('[data-aeh-install]')];
+  let installed=false;
+  try{ installed=localStorage.getItem('aehAppInstalled')==='1'; }catch(_){}
+  function installBarEl(){ let el=document.getElementById('installBar'); if(!el){ el=document.createElement('div'); el.id='installBar'; el.className='install-bar no-print'; el.innerHTML='<span>📱 AL AMEEN EDU HELP অ্যাপটি ফোনে ইনস্টল করুন — এক চাপেই খুলবে।</span>'; document.body.appendChild(el); } return el; }
+  function bannerEl(){ let el=document.getElementById('aehInstallBanner'); if(!el){ el=document.createElement('div'); el.id='aehInstallBanner'; el.className='no-print'; el.innerHTML='<span class="txt">📲 AL AMEEN EDU HELP অ্যাপ ইনস্টল করুন</span><button type="button" class="go">সরাসরি ইনস্টল করুন</button><button type="button" class="x" aria-label="Close">✕</button>'; document.body.appendChild(el);
       el.querySelector('.go').onclick=doInstall;
       el.querySelector('.x').onclick=()=>{ el.classList.remove('show'); try{sessionStorage.setItem('aehInstallBannerOff','1');}catch(_){} };
     } return el; }
-  function onReady(){ if(standalone()||window.__aehInstalled) return;
-    document.querySelectorAll('[data-aeh-install]').forEach(x=>x.setAttribute('data-ready','1'));
+  function setInstalled(){ installed=true; window.__aehInstalled=true;
+    try{ localStorage.setItem('aehAppInstalled','1'); }catch(_){}
+    const bn=document.getElementById('aehInstallBanner'); if(bn) bn.classList.remove('show');
+    allBtns().forEach(x=>{ x.textContent='✅ অ্যাপ ইনস্টল করা আছে'; x.disabled=true; x.classList.remove('aeh-install-ready'); x.classList.add('aeh-install-done'); x.style.display=''; });
+  }
+  function setReady(){ if(installed||standalone()){ setInstalled(); return; }
+    allBtns().forEach(x=>{ x.innerHTML='📲 সরাসরি ইনস্টল করুন'; x.disabled=false; x.classList.add('aeh-install-ready'); x.setAttribute('data-ready','1'); });
     let off=false; try{ off=sessionStorage.getItem('aehInstallBannerOff')==='1'; }catch(_){}
     if(!off && document.body) bannerEl().classList.add('show');
   }
-  window.addEventListener('DOMContentLoaded',()=>{ installBarEl().appendChild(b); if(standalone()||window.__aehInstalled) hideAll(); else if(window.__aehInstallPrompt) onReady(); });
-  window.addEventListener('aeh-install-ready',onReady);
-  window.addEventListener('aeh-installed',hideAll);
-  window.addEventListener('appinstalled',hideAll);
+  function setWaiting(){ if(installed||standalone()){ setInstalled(); return; }
+    allBtns().forEach(x=>{ x.innerHTML='📲 অ্যাপ ইনস্টল করুন <span>Install App</span>'; x.disabled=false; x.classList.remove('aeh-install-ready'); });
+  }
+  function checkInstalled(){
+    if(standalone()||window.__aehInstalled||installed){ setInstalled(); return; }
+    if(navigator.getInstalledRelatedApps){ navigator.getInstalledRelatedApps().then(apps=>{ if(apps&&apps.length) setInstalled(); }).catch(()=>{}); }
+  }
+  window.addEventListener('DOMContentLoaded',()=>{ installBarEl().appendChild(b);
+    if(standalone()||window.__aehInstalled||installed) setInstalled();
+    else if(window.__aehInstallPrompt) setReady(); else setWaiting();
+    checkInstalled();
+  });
+  window.addEventListener('aeh-install-ready',setReady);
+  window.addEventListener('aeh-installed',setInstalled);
+  window.addEventListener('appinstalled',setInstalled);
   function installHelp(){
     const ua=navigator.userAgent||'';
     const inApp=/FBAN|FBIO|Instagram|WhatsApp/i.test(ua);
     let h='<div class="box"><h3>📲 অ্যাপ ইনস্টল করুন</h3>';
-    if(inApp) h+='<div class="warn">আপনি WhatsApp / Facebook-এর ভেতর থেকে খুলেছেন — এখান থেকে ইনস্টল হবে না। প্রথমে <b>Chrome</b>-এ খুলুন: উপরের মেনু থেকে “Open in Chrome” বাছুন, তারপর আবার ইনস্টল বোতামে চাপ দিন।</div>';
-    h+='<b>Android — Chrome:</b><br>১. উপরে ডানদিকে <b>⋮</b> মেনুতে চাপ দিন।<br>২. <b>“Install app”</b> অথবা <b>“Add to Home screen”</b> বাছুন।<br>৩. <b>Install / Add</b> চাপলেই হোম স্ক্রিনে অ্যাপ আসবে।<br><br>';
+    if(inApp) h+='<div class="warn">আপনি WhatsApp / Facebook-এর ভেতর থেকে খুলেছেন — এখান থেকে ইনস্টল হবে না। উপরের মেনু থেকে <b>“Open in Chrome”</b> বাছুন, তারপর আবার ইনস্টল বোতামে চাপ দিন — সরাসরি ইনস্টল হবে।</div>';
+    else h+='<div class="warn">এই ফোনে/ব্রাউজারে অ্যাপটি হয়তো আগেই ইনস্টল করা আছে — হোম স্ক্রিনে <b>AL AMEEN</b> আইকনটি খুঁজুন। না থাকলে নিচেরভাবে করুন:</div>';
+    h+='<b>Android — Chrome:</b><br>১. উপরে ডানদিকে <b>⋮</b> মেনুতে চাপ দিন।<br>২. <b>“Install app”</b> বাছুন।<br>৩. <b>Install</b> চাপলেই হয়ে যাবে।<br><br>';
     h+='<b>iPhone — Safari:</b><br>১. নিচে <b>Share</b> বোতামে চাপ দিন।<br>২. <b>“Add to Home Screen”</b> বাছুন।<br>৩. <b>Add</b> চাপুন।';
     h+='<button type="button" class="close">ঠিক আছে</button></div>';
     let m=document.getElementById('aehInstallHelp');
@@ -12004,15 +12030,16 @@ const AEH = {
     m.querySelector('.close').onclick=()=>{ m.style.display='none'; };
     m.onclick=e=>{ if(e.target===m) m.style.display='none'; };
   }
-  function doInstall(){ const ev=window.__aehInstallPrompt;
+  function doInstall(){ if(installed||standalone()){ setInstalled(); return; }
+    const ev=window.__aehInstallPrompt;
     if(ev){ window.__aehInstallPrompt=null; const bn=document.getElementById('aehInstallBanner'); if(bn) bn.classList.remove('show');
       try{ const p=ev.prompt(); if(p&&p.catch) p.catch(()=>{});
-        if(ev.userChoice&&ev.userChoice.then) ev.userChoice.then(c=>{ if(c&&c.outcome==='accepted') hideAll(); }).catch(()=>{});
+        if(ev.userChoice&&ev.userChoice.then) ev.userChoice.then(c=>{ if(c&&c.outcome==='accepted') setInstalled(); else setWaiting(); }).catch(()=>setWaiting());
       }catch(_){ installHelp(); }
       return; }
     installHelp(); }
   b.onclick=doInstall;
-  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-aeh-install]'); if(t){ e.preventDefault(); doInstall(); } });
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-aeh-install]'); if(t&&!t.disabled){ e.preventDefault(); doInstall(); } });
 })();
 window.AEH = AEH;
 document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err){ console.error('[AEH init]', err); try{ if(AEH.db && AEH.db.session) AEH.forcePanel(AEH.db.session.role==='student'?'student':'admin'); }catch(_){} } });
