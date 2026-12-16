@@ -1,0 +1,154 @@
+{
+ "package": "Class V next-12 E detailed notes (2026-12-17)",
+ "count": 12,
+ "total_note_bytes": 387522,
+ "notes": [
+  {
+   "subject": "Bengali",
+   "match_regex": "^মায়াতরু(?: —.*)?$",
+   "note_title": "মায়াতরু — অশোকবিজয় রাহা (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch13-mayatru-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "মায়াতরু — অশোকবিজয় রাহা (Class V Bengali)",
+   "size": 30642,
+   "sha256": "683b3594d084bc6452ed0fb81e41d2fb6a92e061ed41c352456c8906d9bc8094"
+  },
+  {
+   "subject": "Bengali",
+   "match_regex": "^ফণীমনসা ও বনের পরি(?: —.*)?$",
+   "note_title": "ফণীমনসা ও বনের পরি — বীরু চট্টোপাধ্যায় (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch14-phanimansa-boner-pori-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "ফণীমনসা ও বনের পরি — বীরু চট্টোপাধ্যায় (Class V Bengali)",
+   "size": 29218,
+   "sha256": "8be3131b7a287ab6f3c9b04ce12bf6df2f9b6f4145639e3a84be7056c056f4ec"
+  },
+  {
+   "subject": "Bengali",
+   "match_regex": "^বৃষ্টি পড়ে টাপুর টুপুর(?: —.*)?$",
+   "note_title": "বৃষ্টি পড়ে টাপুর টুপুর — রবীন্দ্রনাথ ঠাকুর (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch15-brishti-pore-tapur-tupur-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "বৃষ্টি পড়ে টাপুর টুপুর — রবীন্দ্রনাথ ঠাকুর (Class V Bengali)",
+   "size": 29239,
+   "sha256": "73a671a5982aa6eac249f782a4c7982c7bcbbc31ceaa5c240cc3a144ef53caa8"
+  },
+  {
+   "subject": "Bengali",
+   "match_regex": "^বোকা কুমিরের কথা(?: —.*)?$",
+   "note_title": "বোকা কুমিরের কথা — উপেন্দ্রকিশোর রায়চৌধুরী (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch16-boka-kumirer-katha-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "বোকা কুমিরের কথা — উপেন্দ্রকিশোর রায়চৌধুরী (Class V Bengali)",
+   "size": 29027,
+   "sha256": "18c69c05a80866b61a4bf79cc0ea8d430c37df631df10afa5c2b323987e0e8af"
+  },
+  {
+   "subject": "English",
+   "match_regex": "^Beyond Barriers(?: —.*)?$",
+   "note_title": "Beyond Barriers — Class V English (Butterfly Lesson 12)",
+   "file": "notes/class-v-english-lesson12-beyond-barriers-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "Beyond Barriers — Class V English (Butterfly Lesson 12)",
+   "size": 28222,
+   "sha256": "294e451c7bbeb29f5606de36a3b6ddb7d9d490fab4196f19be6b3bbbbc57374e"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Measurement: Length, Weight, Capacity, Time and Money$|সময়ের সঙ্গে ঘড়ির কাঁটার অবস্থান দেখি",
+   "note_title": "সময়ের সঙ্গে ঘড়ির কাঁটার অবস্থান দেখি (Time and Clock) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch15-ghorir-kanta-samay-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Measurement: Length, Weight, Capacity, Time and Money"
+   ],
+   "app_chapter": "Measurement: Length, Weight, Capacity, Time and Money",
+   "size": 32757,
+   "sha256": "c5119660d55be3c7bbdcae053d9e8781db5f8f710491af15b316ea1148d49251"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Data Handling and Patterns$|ছবি দিয়ে তথ্য বিচার করি",
+   "note_title": "ছবি দিয়ে তথ্য বিচার করি (Pictograph) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch16-chhobi-tathya-bichar-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Data Handling and Patterns"
+   ],
+   "app_chapter": "Data Handling and Patterns",
+   "size": 33780,
+   "sha256": "d2bd1a3d53f7dd0239ac42f379a3814e7889c460054e8212a6c7a0fef187f73b"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Geometry: Shapes, Lines and Angles$|ঘনবস্তু দেখি",
+   "note_title": "ঘনবস্তু দেখি (Solid Objects) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch17-ghanabastu-dekhi-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Geometry: Shapes, Lines and Angles"
+   ],
+   "app_chapter": "Geometry: Shapes, Lines and Angles",
+   "size": 33304,
+   "sha256": "297a2ed53a2d24681f4a960154ce496b92d4390d56b6ac3727c8d1ca074f683f"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Unitary Method$|ঐকিক শব্দের অর্থ খুঁজি",
+   "note_title": "ঐকিক শব্দের অর্থ খুঁজি (Unitary Method) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch18-oikik-shabda-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Unitary Method"
+   ],
+   "app_chapter": "Unitary Method",
+   "size": 33521,
+   "sha256": "ab91008fe30a1c1dc6d497d5ab75c615ae0a5d86e2a09003a984b60bce7406b4"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Geometry: Shapes, Lines and Angles$|তিনটি কাঠি নিয়ে খেলি",
+   "note_title": "তিনটি কাঠি নিয়ে খেলি (Triangles) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch19-tinti-kathi-tribhuj-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Geometry: Shapes, Lines and Angles"
+   ],
+   "app_chapter": "Geometry: Shapes, Lines and Angles",
+   "size": 37033,
+   "sha256": "2724daac4593ab35aafa89357be6ec0a0d356addd699c55adf7084f427299a76"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Geometry: Shapes, Lines and Angles$|গোলাকার পথে কিছু খুঁজি",
+   "note_title": "গোলাকার পথে কিছু খুঁজি (Circle) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch20-golakar-path-britta-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Geometry: Shapes, Lines and Angles"
+   ],
+   "app_chapter": "Geometry: Shapes, Lines and Angles",
+   "size": 35633,
+   "sha256": "dfe0874ab64d7feeb9e320de6d86d4695c93b5c2a3059b4e6fc29f9baa7cf3df"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Data Handling and Patterns$|অঙ্কের মজা",
+   "note_title": "অঙ্কের মজা (Number Patterns) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch21-anker-maja-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Data Handling and Patterns"
+   ],
+   "app_chapter": "Data Handling and Patterns",
+   "size": 35146,
+   "sha256": "4a04abdbaf4bec26e65e1d519c49866f9804003b040ec4689fdf4e91e443bc08"
+  }
+ ],
+ "overlay_candidate": "app-v166.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)"
+}
