@@ -4,11 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v134 (Class X Math 21-26 Notes)</title>
+<title>AL AMEEN EDU HELP — v135 (Direct Install)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2545"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AL AMEEN">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+/* v133: capture the install prompt at the earliest possible moment (head),
+   before the large app code below parses, so Chrome's one-time
+   beforeinstallprompt event is never missed. */
+window.__aehInstallPrompt=null; window.__aehInstalled=false;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__aehInstallPrompt=e; try{ window.dispatchEvent(new Event('aeh-install-ready')); }catch(_){} });
+window.addEventListener('appinstalled',function(){ window.__aehInstalled=true; window.__aehInstallPrompt=null; try{ window.dispatchEvent(new Event('aeh-installed')); }catch(_){} });
+/* Register the service worker early too (same sw.js, default scope = app folder),
+   so Chrome's installability check passes as soon as possible. */
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){ try{reg.update();}catch(_){} }).catch(function(){}); }catch(_){} }
+</script><meta name="theme-color" content="#0B2545"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AL AMEEN">
 <style>
 :root{
   --navy:#0B2545; --navy2:#123B6D; --gold:#C9A227; --gold-light:#E9C46A;
@@ -870,6 +881,13 @@ table tr:hover td{background:#F7FAFD}
 #aehInstallHelp .warn{background:#FFF3CD;border:1px solid #F0C36D;border-radius:10px;padding:10px;margin:10px 0}
 #aehInstallHelp .close{width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,#14386E,#0A1F44);color:#fff;font-weight:800;cursor:pointer}
 body.printing .aeh-install-btn{display:none!important}
+#aehInstallBanner{position:fixed;left:12px;right:12px;bottom:12px;z-index:99998;display:none;align-items:center;gap:10px;max-width:520px;margin:0 auto;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#0B2545,#14386E);color:#fff;box-shadow:0 16px 40px rgba(8,26,58,.45);border:1.5px solid #C9A227;font-size:13.5px;font-weight:700}
+#aehInstallBanner.show{display:flex;animation:aehBannerIn .35s ease}
+@keyframes aehBannerIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+#aehInstallBanner .txt{flex:1;line-height:1.35}
+#aehInstallBanner .go{flex:none;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:800;font-size:13.5px;color:#081C30;background:linear-gradient(120deg,#F6D365,#C9A227)}
+#aehInstallBanner .x{flex:none;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer;padding:2px 6px;opacity:.85}
+body.printing #aehInstallBanner{display:none!important}
 .install-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#081C30;color:#fff;border-top:3px solid #C9A227;padding:18px 20px;text-align:center;font-size:14px}
 .install-bar .btn{flex:none}
 body.printing .install-bar{display:none!important}
@@ -4094,7 +4112,7 @@ const AEH = {
     return a.submittedAt<b.submittedAt;
   },
   classRank(stu){
-    const peers = this.db.students.filter(p=>p.status!=='archived' && p.cls===stu.cls);
+    const peers = this.db.students.filter(p=>p.status!=='archived' && !this.isTestStudent(p) && p.cls===stu.cls);
     const avgs = peers.map(p=>{ const best = this.bestAttempts(a=>a.studentId===p.id); return {id:p.id, n:best.length, avg: best.length? best.reduce((t,a)=>t+a.percentage,0)/best.length : 0}; }).filter(x=>x.n>0);
     const me = avgs.find(x=>x.id===stu.id); if(!me) return null;
     return {rank: 1+avgs.filter(x=>x.avg>me.avg+1e-9).length, of: avgs.length};
@@ -4130,7 +4148,7 @@ const AEH = {
   maskName(n){ return String(n||'').split(/\s+/).filter(Boolean).map(w=>w.charAt(0)+'*'.repeat(Math.max(2, w.length-1))).join(' '); },
   leaderboardData(o){
     o = o || {}; const now = Date.now();
-    const students = {}; this.db.students.forEach(s=>{ if(s.status!=='archived') students[s.id]=s; });
+    const students = {}; this.db.students.forEach(s=>{ if(s.status!=='archived' && !this.isTestStudent(s)) students[s.id]=s; });
     const today = this.istDay(now);
     const cutoff = o.period==='week' ? now-7*864e5 : (o.period==='month' ? now-30*864e5 : 0);
     const best = this.bestAttempts(a=>{
@@ -4323,7 +4341,7 @@ const AEH = {
     const f = document.getElementById('examForm'); f.reset(); const idEl = f.elements.namedItem('id'); if(idEl) idEl.value = id||'';
     this.fillSelect(f.cls, CLASSES, 'Any Class'); this.fillSelect(f.board, BOARDS, 'Any Board');
     f.courseId.innerHTML = '<option value="">Not linked to a course</option>' + this.db.courses.map(c=>'<option value="'+this.esc(c.id)+'">'+this.esc(c.title)+'</option>').join('');
-    f.studentIds.innerHTML = this.db.students.filter(s=>s.status!=='archived').map(s=>'<option value="'+this.esc(s.id)+'">'+this.esc(s.name)+' ('+this.esc(s.admissionNo)+') — Class '+this.esc(s.cls)+'</option>').join('');
+    f.studentIds.innerHTML = this.db.students.filter(s=>s.status!=='archived' && !this.isTestStudent(s)).map(s=>'<option value="'+this.esc(s.id)+'">'+this.esc(s.name)+' ('+this.esc(s.admissionNo)+') — Class '+this.esc(s.cls)+'</option>').join('');
     document.getElementById('examFormTitle').textContent = id? 'Edit Exam' : 'Create Exam';
     document.getElementById('fldNegMarks').style.display='none';
     const d = this.db.settings.examDefaults;
@@ -7864,10 +7882,10 @@ const AEH = {
     const bar = document.getElementById('studentFilters');
     if(bar && !bar.dataset.ready){ bar.dataset.ready = '1'; bar.innerHTML = '<input id="sfQ" placeholder="Search name, ID, admission no., mobile…" style="max-width:260px" oninput="AEH._sf=Object.assign(AEH.studentFilters(),{q:this.value});AEH.renderStudentTable()">'+this.sel('sfCls',CLASSES,f.cls,'All classes','onchange="AEH._sf=Object.assign(AEH.studentFilters(),{cls:this.value});AEH.renderStudentTable()" style="max-width:130px"')+''+this.sel('sfGen',['Male','Female','Other'],f.gender,'All genders','onchange="AEH._sf=Object.assign(AEH.studentFilters(),{gender:this.value});AEH.renderStudentTable()" style="max-width:130px"')+this.sel('sfSt',[['active','Active'],['archived','Archived']],f.status,null,'onchange="AEH._sf=Object.assign(AEH.studentFilters(),{status:this.value});AEH.renderStudentTable()" style="max-width:130px"')+'<select id="bulkSel" style="max-width:170px"><option value="">Bulk action…</option><option value="idcards">Print ID cards</option><option value="feescards">Print fees cards</option><option value="export">Export CSV</option><option value="archive">Archive</option></select><button class="btn sm outline" onclick="AEH.bulkAction()">Apply</button>'; }
     const cSel = document.getElementById('sfCls'); if(cSel && cSel.options.length-1!==CLASSES.length) cSel.innerHTML = '<option value="">All classes</option>'+CLASSES.map(c=>'<option value="'+this.esc(c)+'"'+(c===f.cls?' selected':'')+'>'+this.esc(c)+'</option>').join('');
-    document.getElementById('studentCount').textContent = rows.length+' student(s)';
+    document.getElementById('studentCount').textContent = rows.filter(s=>!this.isTestStudent(s)).length+' student(s)';
     if(!rows.length){ el.innerHTML='<div class="empty">No students found.<br><button class="btn sm gold" style="margin-top:8px" onclick="AEH.openAdmissionForm()">Create New Admission</button></div>'; return; }
     el.innerHTML = '<table><thead><tr><th><input type="checkbox" style="width:auto" aria-label="Select all" onchange="AEH.toggleAllStudents(this.checked)"></th><th>Student</th><th>Guardian</th><th>Class</th><th>Mobile</th><th>Payable</th><th>Paid</th><th>Due / Status</th><th>Actions</th></tr></thead><tbody>'+rows.slice(0,300).map(s=>{ const fe = this.studentFee(s.id,pm); const arch = s.status==='archived';
-      return '<tr><td><input type="checkbox" class="stu-chk" style="width:auto" value="'+this.esc(s.id)+'" aria-label="Select '+this.esc(s.name)+'"></td><td><div style="display:flex;gap:8px;align-items:center"><div class="mini-av">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div><div><b>'+this.esc(s.name)+'</b><div class="muted-s">'+this.esc(s.admissionNo)+'</div></div></div></td><td>'+this.esc(s.father||'-')+'</td><td>'+this.esc(s.cls)+'</td><td>'+this.esc(s.mobile)+'</td><td>'+this.money(fe.payable)+'</td><td>'+this.money(fe.paid)+'</td>'+
+      return '<tr><td><input type="checkbox" class="stu-chk" style="width:auto" value="'+this.esc(s.id)+'" aria-label="Select '+this.esc(s.name)+'"></td><td><div style="display:flex;gap:8px;align-items:center"><div class="mini-av">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div><div><b>'+this.esc(s.name)+'</b>'+(this.isTestStudent(s)?' <span class="badge gold">Test</span>':'')+'<div class="muted-s">'+this.esc(s.admissionNo)+'</div></div></div></td><td>'+this.esc(s.father||'-')+'</td><td>'+this.esc(s.cls)+'</td><td>'+this.esc(s.mobile)+'</td><td>'+this.money(fe.payable)+'</td><td>'+this.money(fe.paid)+'</td>'+
         '<td>'+(!fe.rows.length?'<span class="badge gold">No dues</span>':(fe.due>0?'<span class="badge red">'+this.money(fe.due)+' due</span>':'<span class="badge green">Fully paid</span>'))+'</td><td><div class="act-row">'+
         (arch?'<button class="btn sm gold" onclick="AEH.restoreStudent('+this.jsq(s.id)+')">Restore</button>':'<button class="btn sm outline" onclick="AEH.viewStudent('+this.jsq(s.id)+')">View</button><button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Edit</button><button class="btn sm" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm outline" onclick="AEH.showFeesCard('+this.jsq(s.id)+')">Download Fees Card</button><button class="btn sm outline" onclick="AEH.printStudentForm('+this.jsq(s.id)+')">Form PDF</button><button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">Fees</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile,'Hello, regarding '+s.name+' ('+s.admissionNo+') — '+this.db.settings.instName)+'">WhatsApp</a>':'')+'<button class="btn sm danger" onclick="AEH.archiveStudent('+this.jsq(s.id)+')">Archive</button>')+'</div></td></tr>'; }).join('')+'</tbody></table>'+(rows.length>300?'<div class="muted-s" style="margin-top:6px">Showing the first 300. Use the filters to narrow down.</div>':'');
   },
@@ -7891,7 +7909,10 @@ const AEH = {
   validDate(v){ return /^\d{4}-\d{2}-\d{2}$/.test(String(v||'')) && !isNaN(new Date(v+'T00:00:00Z')); },
   validPhone(v){ return /^[0-9]{10}$/.test(String(v||'')); },
   waLink(phone, text){ let n = String(phone||'').replace(/\D/g,''); if(n.length===10) n='91'+n; if(n.length<11||n.length>15) return ''; return 'https://wa.me/'+n+'?text='+encodeURIComponent(text||''); },
-  activeStudents(cls){ return this.arr(this.db&&this.db.students).filter(s=>s && s.status!=='archived' && (!cls || s.cls===cls)); },
+  /* v135: Maha (Class X, AEH-2026-0001) is AL's test login only — never counted as a student.
+     Login (findStudentForLogin) reads db.students directly, so her login keeps working. */
+  isTestStudent(s){ return !!s && (String(s.admissionNo||'')==='AEH-2026-0001' || (String(s.name||'').trim().toLowerCase()==='maha' && String(s.cls||'')==='X')); },
+  activeStudents(cls){ return this.arr(this.db&&this.db.students).filter(s=>s && s.status!=='archived' && !this.isTestStudent(s) && (!cls || s.cls===cls)); },
   activeStaff(){ return this.arr(this.db&&this.db.staff).filter(s=>s && s.status!=='archived'); },
   staffName(id){ const s = this.db.staff.find(x=>x.id===id); return s ? s.name : ''; },
   studentName(id){ const s = this.db.students.find(x=>x.id===id); return s ? s.name : id; },
@@ -9304,7 +9325,7 @@ const AEH = {
     return this.db.students.filter(s=>{ if(f.status==='active' ? s.status==='archived' : s.status!=='archived') return false; if(f.cls && s.cls!==f.cls) return false; if(f.gender && s.gender!==f.gender) return false;
       return !q || [s.name,s.id,s.admissionNo,s.mobile,s.cls,s.father].join(' ').toLowerCase().includes(q); });
   },
-  studentsForExport(){ const pm = this.paidMap(); return this.filteredStudents().map(s=>{ const fe = this.studentFee(s.id,pm); return {AdmissionNo:s.admissionNo, Name:s.name, Class:s.cls, Gender:s.gender||'', Mobile:s.mobile, Guardian:s.father||'', Payable:fe.payable, Paid:fe.paid, Due:fe.due}; }); },
+  studentsForExport(){ const pm = this.paidMap(); return this.filteredStudents().filter(s=>!this.isTestStudent(s)).map(s=>{ const fe = this.studentFee(s.id,pm); return {AdmissionNo:s.admissionNo, Name:s.name, Class:s.cls, Gender:s.gender||'', Mobile:s.mobile, Guardian:s.father||'', Payable:fe.payable, Paid:fe.paid, Due:fe.due}; }); },
   archiveStudent(id){
     const s = this.db.students.find(x=>x.id===id); if(!s) return;
     this.ask('Archive '+s.name+'? They will disappear from lists but can be restored later. Fee and attendance records are kept.', ()=>{ s.status='archived'; this.activity('student_archived', id, s.name); this.persist('Student archived'); this.renderStudentTable(); }, 'Archive');
@@ -11583,7 +11604,7 @@ const AEH = {
   renderAccountPane(){ const el = document.getElementById('studAccountNote'); if(el) el.textContent = 'Changing your password replaces the default (Date of Birth). If you forget it, ask your teacher to reset it.'; },
   /* ---------- Dashboard ---------- */
   renderClassDonut(){
-    const active = this.db.students.filter(s=>s.status!=='archived');
+    const active = this.activeStudents();
     const el = document.getElementById('classDonut');
     if(!el) return;
     if(!active.length){ el.innerHTML='<div class="empty">No students yet.</div>'; return; }
@@ -11950,14 +11971,24 @@ const AEH = {
   }
 };
 /* ---------- Installable app (PWA) ---------- */
-if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{ try{ reg.update(); }catch(e){} }).catch(()=>{});
-(function(){ let ev=null; const b=document.createElement('button'); b.id='installBtn'; b.textContent='⬇ Download App'; b.className='btn gold';
+/* SW already registered early in <head> (v133). */
+(function(){ const b=document.createElement('button'); b.id='installBtn'; b.textContent='⬇ Download App'; b.className='btn gold';
   b.style.cssText='flex:none';
   const standalone=()=> (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-  function hideAll(){ const be=document.getElementById('installBar'); if(be) be.style.display='none'; document.querySelectorAll('[data-aeh-install]').forEach(x=>x.style.display='none'); }
+  function hideAll(){ const be=document.getElementById('installBar'); if(be) be.style.display='none'; const bn=document.getElementById('aehInstallBanner'); if(bn) bn.classList.remove('show'); document.querySelectorAll('[data-aeh-install]').forEach(x=>x.style.display='none'); }
   function installBarEl(){ let el=document.getElementById('installBar'); if(!el){ el=document.createElement('div'); el.id='installBar'; el.className='install-bar no-print'; el.innerHTML='<span>📱 Get AL AMEEN EDU HELP on your phone — install the app for one-tap access to fees, attendance and ID card.</span>'; document.body.appendChild(el); } return el; }
-  window.addEventListener('DOMContentLoaded',()=>{ installBarEl().appendChild(b); if(standalone()) hideAll(); });
-  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; });
+  function bannerEl(){ let el=document.getElementById('aehInstallBanner'); if(!el){ el=document.createElement('div'); el.id='aehInstallBanner'; el.className='no-print'; el.innerHTML='<span class="txt">📲 AL AMEEN EDU HELP অ্যাপ ইনস্টল করুন</span><button type="button" class="go">ইনস্টল করুন</button><button type="button" class="x" aria-label="Close">✕</button>'; document.body.appendChild(el);
+      el.querySelector('.go').onclick=doInstall;
+      el.querySelector('.x').onclick=()=>{ el.classList.remove('show'); try{sessionStorage.setItem('aehInstallBannerOff','1');}catch(_){} };
+    } return el; }
+  function onReady(){ if(standalone()||window.__aehInstalled) return;
+    document.querySelectorAll('[data-aeh-install]').forEach(x=>x.setAttribute('data-ready','1'));
+    let off=false; try{ off=sessionStorage.getItem('aehInstallBannerOff')==='1'; }catch(_){}
+    if(!off && document.body) bannerEl().classList.add('show');
+  }
+  window.addEventListener('DOMContentLoaded',()=>{ installBarEl().appendChild(b); if(standalone()||window.__aehInstalled) hideAll(); else if(window.__aehInstallPrompt) onReady(); });
+  window.addEventListener('aeh-install-ready',onReady);
+  window.addEventListener('aeh-installed',hideAll);
   window.addEventListener('appinstalled',hideAll);
   function installHelp(){
     const ua=navigator.userAgent||'';
@@ -11973,7 +12004,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigato
     m.querySelector('.close').onclick=()=>{ m.style.display='none'; };
     m.onclick=e=>{ if(e.target===m) m.style.display='none'; };
   }
-  async function doInstall(){ if(ev){ try{ ev.prompt(); const c=await ev.userChoice; if(c&&c.outcome==='accepted') hideAll(); }catch(_){} ev=null; return; } installHelp(); }
+  function doInstall(){ const ev=window.__aehInstallPrompt;
+    if(ev){ window.__aehInstallPrompt=null; const bn=document.getElementById('aehInstallBanner'); if(bn) bn.classList.remove('show');
+      try{ const p=ev.prompt(); if(p&&p.catch) p.catch(()=>{});
+        if(ev.userChoice&&ev.userChoice.then) ev.userChoice.then(c=>{ if(c&&c.outcome==='accepted') hideAll(); }).catch(()=>{});
+      }catch(_){ installHelp(); }
+      return; }
+    installHelp(); }
   b.onclick=doInstall;
   document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-aeh-install]'); if(t){ e.preventDefault(); doInstall(); } });
 })();
