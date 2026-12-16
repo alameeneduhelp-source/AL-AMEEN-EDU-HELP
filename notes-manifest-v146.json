@@ -1,0 +1,198 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class VI next-12 batch B detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v146.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after v139 batch: 8 exact, 4 bundle-only (Bengali Ch4-5, English Lessons3-4; app grammar/writing only). Science Ch3-4 map Physical Science exact. Match class+subject+anchored title regex, never position. Appends v119 array dedupe file. Load after app-v119.js and every earlier notes overlay. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 475498,
+ "notes": [
+  {
+   "file": "notes/class-vi-bengali-ch4-mon-bhalo-kora-note-view.html",
+   "note_title": "মন-ভালো-করা — শক্তি চট্টোপাধ্যায় (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "মন-ভালো-করা",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 41026,
+   "sha256": "cc001853753818fb396401d2396669e57c4518c5dcb1b34ebe30ee49519dd131"
+  },
+  {
+   "file": "notes/class-vi-bengali-ch5-pashu-pakhir-bhasha-note-view.html",
+   "note_title": "পশু-পাখির ভাষা — সুবিনয় রায়চৌধুরী (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "পশু-পাখির ভাষা",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 42403,
+   "sha256": "23003501cd9819050918679064172d0574dcb6a11275243415af1eb3004508f5"
+  },
+  {
+   "file": "notes/class-vi-english-ch3-the-rainbow-note-view.html",
+   "note_title": "The Rainbow — Class VI English (Blossoms Lesson 3)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^The Rainbow(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 31572,
+   "sha256": "3d5dab7d43d9a379c8ca582bed4aed5d7490b3549125315d16cfd99cfef040e6"
+  },
+  {
+   "file": "notes/class-vi-english-ch4-the-shop-that-never-was-note-view.html",
+   "note_title": "The Shop That Never Was — Class VI English (Blossoms Lesson 4)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^The Shop That Never Was(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 33594,
+   "sha256": "f6b03f7fce78da0cffa92585451b19a386fb9cc333105e3bb25afe081a437b70"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch4-roman-sankhya-note-view.html",
+   "note_title": "রোমান সংখ্যা (Roman Numbers) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Roman Numbers and Numbers Upto Hundred",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Roman Numbers and Numbers Upto Hundred$|রোমান সংখ্যা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Roman Numbers and Numbers Upto Hundred"
+   ],
+   "bundle_fallback": "Class VI Mathematics 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 38861,
+   "sha256": "8c15768c0b4e59e03e75a1273035e93f0d8cc1634232c361b2abd585a0a639f9"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch5-lasagu-gasagu-note-view.html",
+   "note_title": "লসাগু ও গসাগু (LCM and HCF) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "HCF and LCM of Three Numbers",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^HCF and LCM of Three Numbers$|লসাগু ও গসাগু",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "HCF and LCM of Three Numbers"
+   ],
+   "bundle_fallback": "Class VI Mathematics 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 44449,
+   "sha256": "1fd64a4381699ec74e905609b246f56df29a87f0c24383a21659b5b86b57e08b"
+  },
+  {
+   "file": "notes/class-vi-science-ch3-moulik-yougik-mishra-padartha-note-view.html",
+   "note_title": "মৌলিক, যৌগিক ও মিশ্র পদার্থ (Element, Compound and Mixture) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Physical Science",
+   "app_chapter": "Element, Compound and Mixture",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Element, Compound and Mixture$|মৌলিক, যৌগিক ও মিশ্র পদার্থ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Element, Compound and Mixture"
+   ],
+   "bundle_fallback": "Class VI Physical Science 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 44919,
+   "sha256": "70d1d0a5a7e8f40aa361f3faf6b415e18169480c011689d0a63da2ebb36c391c"
+  },
+  {
+   "file": "notes/class-vi-science-ch4-shila-o-khanij-padartha-note-view.html",
+   "note_title": "শিলা ও খনিজ পদার্থ (Rocks and Minerals) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Physical Science",
+   "app_chapter": "Rocks and Minerals",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Rocks and Minerals$|শিলা ও খনিজ পদার্থ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Rocks and Minerals"
+   ],
+   "bundle_fallback": "Class VI Physical Science 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 44897,
+   "sha256": "3cbbab415acee660de845d959ac92a7cda2f44cba6b3c6388cd4f39c02122240"
+  },
+  {
+   "file": "notes/class-vi-history-ch3-harappa-sabhyata-note-view.html",
+   "note_title": "হরপ্পা সভ্যতা — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Harappan Civilization",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Harappan Civilization$|হরপ্পা সভ্যতা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Harappan Civilization"
+   ],
+   "bundle_fallback": "Class VI History 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 39974,
+   "sha256": "46654e391c531cb57fffd691864939693351a225e4d92254cf8946ba777edd1b"
+  },
+  {
+   "file": "notes/class-vi-history-ch4-adhi-o-parabarti-vaidik-yug-note-view.html",
+   "note_title": "আদি ও পরবর্তী বৈদিক যুগ — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "Ancient India: Early and Later Vedic Age",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Ancient India: Early and Later Vedic Age$|আদি ও পরবর্তী বৈদিক যুগ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Ancient India: Early and Later Vedic Age"
+   ],
+   "bundle_fallback": "Class VI History 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 38868,
+   "sha256": "8af314966eb12141480c692f2fb68e7483d8333096a4e90c39e1b41bc5869e16"
+  },
+  {
+   "file": "notes/class-vi-geography-ch3-prithibir-abartan-note-view.html",
+   "note_title": "পৃথিবীর আবর্তন — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Rotation of the Earth",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Rotation of the Earth$|পৃথিবীর আবর্তন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Rotation of the Earth"
+   ],
+   "bundle_fallback": "Class VI Geography 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 36528,
+   "sha256": "bc5035eba4b6d8aae3dacffab0d611da935821c308280a2096e1cba47d0f7af4"
+  },
+  {
+   "file": "notes/class-vi-geography-ch4-prithibir-parikraman-o-ritu-paribartan-note-view.html",
+   "note_title": "পৃথিবীর পরিক্রমণ ও ঋতু পরিবর্তন — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Revolution of the Earth and Change of Seasons",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Revolution of the Earth and Change of Seasons$|পৃথিবীর পরিক্রমণ ও ঋতু পরিবর্তন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Revolution of the Earth and Change of Seasons"
+   ],
+   "bundle_fallback": "Class VI Geography 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 38407,
+   "sha256": "9ba7e20e354e2fac54eebcb9ffb0a052cb5eb6b86760fbb2cd3a1f91ef33ea81"
+  }
+ ]
+}
