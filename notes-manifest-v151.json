@@ -1,0 +1,178 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class IX next-12 batch D detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v151.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "Fourth IX next-12 batch after v136 A, v141 B, v142 C. Completes Class IX Mathematics (Logarithm, Rectangle/Square/Triangle, Circle, Sets, Probability) and English Bliss Lessons 8-12 (Bliss complete 2-12 detailed; Lesson 1 Tales of Bhola Grandpa still pending), starts Bengali Sahitya Sanchayan detailed Ch1-2. STRICT mapping: 5 exact anchored full-title regex (no alternation), 7 bundle-only (Bengali/English textbook chapters not in app library yet; regex matches own title only, zero hits among current same-subject app titles, becomes exact when textbook chapter inserted). Match class+subject+regex, never position. Append dedupe by file; load after app-v119 and every earlier notes overlay AND after strict mapping fix overlay if present. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "exact": 5,
+ "bundle_only": 7,
+ "total_note_bytes": 339027,
+ "notes": [
+  {
+   "file": "notes/class-ix-mathematics-ch17-logarithm-note-view.html",
+   "note_title": "লগারিদম (Logarithm) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Logarithm",
+   "match_regex": "^Logarithm$",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 25573,
+   "sha256": "054151d477d6ac9c918782c9bda0efff911fda828593618d74c1e6774d6fc2ad",
+   "matched_app_titles_local": [
+    "Logarithm"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch18-rectangle-square-triangle-note-view.html",
+   "note_title": "আয়তক্ষেত্র, বর্গক্ষেত্র ও ত্রিভুজের পরিসীমা ও ক্ষেত্রফল (Rectangle, Square and Triangle) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Rectangle, Square and Triangle",
+   "match_regex": "^Rectangle, Square and Triangle$",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 31751,
+   "sha256": "91fd199dca4a9bff6ada7e3ce434b4fbc99a23f8ca1b012dd62e7d4787987442",
+   "matched_app_titles_local": [
+    "Rectangle, Square and Triangle"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch19-perimeter-area-circle-note-view.html",
+   "note_title": "বৃত্তের পরিধি ও ক্ষেত্রফল (Perimeter and Area of Circle) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Perimeter and Area of Circle",
+   "match_regex": "^Perimeter and Area of Circle$",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 30201,
+   "sha256": "720dd6aed7dc05c4fb5a1e0b4e1963e8bcd1bf8c5f4b771e581726aea4678a08",
+   "matched_app_titles_local": [
+    "Perimeter and Area of Circle"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch20-theory-of-sets-note-view.html",
+   "note_title": "সেট তত্ত্ব (Theory of Sets) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Theory of Sets",
+   "match_regex": "^Theory of Sets$",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 29420,
+   "sha256": "7f7c7f7a218444802f1ba2c195e4a26b7d0cf10e9c4022f840112636db60b24b",
+   "matched_app_titles_local": [
+    "Theory of Sets"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch21-theory-of-probability-note-view.html",
+   "note_title": "সম্ভাবনা তত্ত্ব (Theory of Probability) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Theory of Probability",
+   "match_regex": "^Theory of Probability$",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 28651,
+   "sha256": "3a60710c8b5efbd4cdf623b9a7850000633b5b943b7be3282ca17203e6719aef",
+   "matched_app_titles_local": [
+    "Theory of Probability"
+   ]
+  },
+  {
+   "file": "notes/class-ix-bengali-ch1-kalingadeshe-jhar-brishti-note-view.html",
+   "note_title": "কলিঙ্গদেশে ঝড়-বৃষ্টি — মুকুন্দ চক্রবর্তী (সাহিত্য সঞ্চয়ন অধ্যায় ১) — Class IX Bengali",
+   "cls": "IX",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "কলিঙ্গদেশে ঝড়-বৃষ্টি",
+   "match_type": "bundle-only",
+   "bundle_fallback": "Class IX Bengali 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 33847,
+   "sha256": "aa5f2a2dcb1a3dcb0885dfefc6396ee0fd5dee65b6ef9b4ade87d4bfa5b5840f",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-bengali-ch2-iliyas-note-view.html",
+   "note_title": "ইলিয়াস — লিও তলস্তয় (সাহিত্য সঞ্চয়ন অধ্যায় ২) — Class IX Bengali",
+   "cls": "IX",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "^ইলিয়াস( |$|—)",
+   "match_type": "bundle-only",
+   "bundle_fallback": "Class IX Bengali 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 39294,
+   "sha256": "a16655da9f9edceebff6b2c94909eb167350d7952f21ef4f3d43aa9262d68247",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson8-his-first-flight-note-view.html",
+   "note_title": "Bliss Lesson 8: His First Flight — Liam O'Flaherty — Class IX English",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "His First Flight",
+   "match_type": "bundle-only",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 27350,
+   "sha256": "036ef0b7992e3a2b371d6369661481264c01221bf0afc9dd51e53ccff0cd101a",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson9-the-north-ship-note-view.html",
+   "note_title": "Bliss Lesson 9: The North Ship — Philip Larkin — Class IX English",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "The North Ship",
+   "match_type": "bundle-only",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 27611,
+   "sha256": "39cefc65b432112e69e5832eceef11a0f162179ff6921b864f1c9dfd556b1994",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson10-the-price-of-bananas-note-view.html",
+   "note_title": "Bliss Lesson 10: The Price of Bananas — Mulk Raj Anand — Class IX English",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "The Price of Bananas",
+   "match_type": "bundle-only",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 22974,
+   "sha256": "525729893b0636a376f4e4460f63564f95aa28c4da4097b1911f0c5d992ac77b",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson11-a-shipwrecked-sailor-note-view.html",
+   "note_title": "Bliss Lesson 11: A Shipwrecked Sailor — Daniel Defoe — Class IX English",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "A Shipwrecked Sailor",
+   "match_type": "bundle-only",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 21431,
+   "sha256": "41ee441a4c937ccd5ef08a0387cdb12ed021e11ad12c08c2502435f3c7b1fdbe",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson12-hunting-snake-note-view.html",
+   "note_title": "Bliss Lesson 12: Hunting Snake — Judith Wright — Class IX English",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "Hunting Snake",
+   "match_type": "bundle-only",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note",
+   "size": 20924,
+   "sha256": "f14e0f2bb244076c75f0c1dd57de40ec7a185dcc51d7f4ddfe5655d33b55859c",
+   "matched_app_titles_local": []
+  }
+ ]
+}
