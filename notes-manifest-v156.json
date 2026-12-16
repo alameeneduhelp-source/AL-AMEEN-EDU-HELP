@@ -1,0 +1,152 @@
+{
+ "package": "Class V next-12 C detailed notes (2026-12-16)",
+ "count": 12,
+ "total_note_bytes": 375370,
+ "notes": [
+  {
+   "subject": "Bengali",
+   "match_regex": "ছেলেবেলা",
+   "note_title": "ছেলেবেলা — রবীন্দ্রনাথ ঠাকুর (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch7-chhelebela-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "ছেলেবেলা — রবীন্দ্রনাথ ঠাকুর (Class V Bengali)",
+   "size": 33282,
+   "sha256": "3459e726f629dbd6c6e068fca6dd4b763ae9afa59c297f877038d683a4d6deca"
+  },
+  {
+   "subject": "Bengali",
+   "match_regex": "মাঠ মানে ছুট",
+   "note_title": "মাঠ মানে ছুট — কার্তিক ঘোষ (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch8-math-mane-chhut-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "মাঠ মানে ছুট — কার্তিক ঘোষ (Class V Bengali)",
+   "size": 28867,
+   "sha256": "486c1c82716eaa271004aa5c721e3c9ba4a7914e0ca48551d638866f1da9cca0"
+  },
+  {
+   "subject": "Bengali",
+   "match_regex": "পাহাড়িয়া বর্ষার সুরে",
+   "note_title": "পাহাড়িয়া বর্ষার সুরে (Class V Bengali)",
+   "file": "notes/class-v-bengali-ch9-pahariya-barshar-sure-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "পাহাড়িয়া বর্ষার সুরে (Class V Bengali)",
+   "size": 31596,
+   "sha256": "3e319c4d426662c0e92dc86ffb889deabae03344f07bf43b26efc8a26b9bf90a"
+  },
+  {
+   "subject": "English",
+   "match_regex": "^The Clever Monkey(?: —.*)?$",
+   "note_title": "The Clever Monkey — Class V English (Butterfly Lesson 6)",
+   "file": "notes/class-v-english-lesson6-the-clever-monkey-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "The Clever Monkey — Class V English (Butterfly Lesson 6)",
+   "size": 28839,
+   "sha256": "fef4dd8cbe45b13e352b22d9f4803a336ad4e0e0870045ad42b7077dedc39aa2"
+  },
+  {
+   "subject": "English",
+   "match_regex": "^The Rebel Poet(?: —.*)?$",
+   "note_title": "The Rebel Poet — Class V English (Butterfly Lesson 7)",
+   "file": "notes/class-v-english-lesson7-the-rebel-poet-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "The Rebel Poet — Class V English (Butterfly Lesson 7)",
+   "size": 27185,
+   "sha256": "482a8adf95e7ccc3ad3cd8501d56e5e0e94a28164dc5489e559f80e2edeb566e"
+  },
+  {
+   "subject": "English",
+   "match_regex": "^Buildings to Remember(?: —.*)?$",
+   "note_title": "Buildings to Remember — Class V English (Butterfly Lesson 8)",
+   "file": "notes/class-v-english-lesson8-buildings-to-remember-note-view.html",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "app_chapter": "Buildings to Remember — Class V English (Butterfly Lesson 8)",
+   "size": 29151,
+   "sha256": "5dff5ec46d2f506da995426097dbefcc0d5826d59c6b7a09f15b3e798d48b85c"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Measurement: Length, Weight, Capacity, Time and Money$|চৌবাচ্চায় কত জল আছে দেখি",
+   "note_title": "চৌবাচ্চায় কত জল আছে দেখি (Capacity/Volume) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch8-choubachchay-jal-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Measurement: Length, Weight, Capacity, Time and Money"
+   ],
+   "app_chapter": "Measurement: Length, Weight, Capacity, Time and Money",
+   "size": 35172,
+   "sha256": "4624883d51a0475565aefc5c52ceb06741e4c02c8cf214e954c4bec60a84a2c5"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Perimeter and Area$|জানালায় সবুজ রং দিই",
+   "note_title": "আজ স্কুলবাড়ির জানালায় সবুজ রং দিই (Perimeter and Area) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch9-janalay-rang-kshetraphal-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Perimeter and Area"
+   ],
+   "app_chapter": "Perimeter and Area",
+   "size": 37563,
+   "sha256": "109097030413a834a927db2391070744ebf88082d8cd073495ab390f40e307af"
+  },
+  {
+   "subject": "Mathematics",
+   "match_regex": "^Data Handling and Patterns$|দেশলাই কাঠির খেলা খেলি",
+   "note_title": "দেশলাই কাঠির খেলা খেলি (Patterns) — Class V Mathematics",
+   "file": "notes/class-v-mathematics-ch10-deshlai-kathir-khela-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Data Handling and Patterns"
+   ],
+   "app_chapter": "Data Handling and Patterns",
+   "size": 34042,
+   "sha256": "5cfee3288b83045a33ed5b4238c8c4ae29c14a2d5ede57cf3bfc4f386eb7acba"
+  },
+  {
+   "subject": "Science",
+   "match_regex": "^Environment, Minerals and Energy Resources$|পরিবেশ, খনিজ ও শক্তি সম্পদ",
+   "note_title": "পরিবেশ, খনিজ ও শক্তি সম্পদ (Environment, Minerals and Energy Resources) — Class V EVS Detailed Note",
+   "file": "notes/class-v-evs-ch7-khanij-shakti-sampad-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment, Minerals and Energy Resources"
+   ],
+   "app_chapter": "Environment, Minerals and Energy Resources",
+   "size": 31131,
+   "sha256": "6136aad70787536b868fef5bb05c41d5ab8b1c78e0e1cbc94cd1cc4c25bf022c"
+  },
+  {
+   "subject": "Science",
+   "match_regex": "^Environment and Transport$|পরিবেশ ও পরিবহণ",
+   "note_title": "পরিবেশ ও পরিবহণ (Environment and Transport) — Class V EVS Detailed Note",
+   "file": "notes/class-v-evs-ch8-paribesh-o-paribahan-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment and Transport"
+   ],
+   "app_chapter": "Environment and Transport",
+   "size": 28202,
+   "sha256": "51710e6d147c13058ba02be0282dff197801d83cd244b2749e3747a27d21ea69"
+  },
+  {
+   "subject": "Science",
+   "match_regex": "^Human Settlement and Environment$|জনবসতি ও পরিবেশ",
+   "note_title": "জনবসতি ও পরিবেশ (Human Settlement and Environment) — Class V EVS Detailed Note",
+   "file": "notes/class-v-evs-ch9-janabasati-o-paribesh-note-view.html",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Human Settlement and Environment"
+   ],
+   "app_chapter": "Human Settlement and Environment",
+   "size": 30340,
+   "sha256": "547b9ac45fb4fd29255b29b7d337df2fecefb803445c527696c2fe13322bfdb7"
+  }
+ ],
+ "overlay_candidate": "app-v156.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)"
+}
