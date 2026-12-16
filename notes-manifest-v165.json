@@ -1,0 +1,198 @@
+{
+ "generated": "2026-12-17",
+ "package": "Class VI next-12 batch E detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v165.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after batch D (Bengali Ch10-11, English L9-10, Math Ch10-11, Science Ch9-10, History Ch9, Geography Ch9-11): 8 exact, 4 bundle-only (Bengali/English textbook). Math Ch10-11 exact Recurring Decimal/Regular Solids; Science Ch9 Physical Science Common Machines exact, Ch10 Life Science Biodiversity exact; History Ch9 (History complete) and Geography Ch9-11 (Geography complete) exact app titles. Strict mapping: match class+subject+anchored title regex, never position, never another subject/chapter. Appends v119 array dedupe by file. Load after app-v119.js, every earlier notes overlay and strict mapping fix. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 545648,
+ "notes": [
+  {
+   "file": "notes/class-vi-bengali-ch10-haat-note-view.html",
+   "note_title": "হাট — যতীন্দ্রনাথ সেনগুপ্ত (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^হাট(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 46967,
+   "sha256": "885ea3cfb0f6dbd7d24e6f933e454cded31e87d68929d41209fb0396e939334b"
+  },
+  {
+   "file": "notes/class-vi-bengali-ch11-matir-ghare-deyalchitra-note-view.html",
+   "note_title": "মাটির ঘরে দেয়ালচিত্র — তপন কর (Class VI Bengali)",
+   "cls": "VI",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^মাটির ঘরে দেয়ালচিত্র(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI Bengali 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 48042,
+   "sha256": "218b5e943773f666424b01684a77f333c9af2b513c9092fc3db2c02a6b14d653"
+  },
+  {
+   "file": "notes/class-vi-english-ch9-i-will-go-with-my-father-a-ploughing-note-view.html",
+   "note_title": "I Will Go With My Father A-ploughing — Class VI English (Blossoms Lesson 9)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^I Will Go With My Father A-ploughing(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 40608,
+   "sha256": "47e1ce5c2c82cd1b354beb400db4a30878b8ffb7cc6ebc8767b3217fe4246311"
+  },
+  {
+   "file": "notes/class-vi-english-ch10-smart-ice-cream-note-view.html",
+   "note_title": "Smart Ice Cream — Class VI English (Blossoms Lesson 10)",
+   "cls": "VI",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Smart Ice Cream(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VI English 'All Detailed Notes' bundle is current route: app has grammar/writing chapters only, no textbook chapter yet; regex matches own title once chapter inserted. Do not force-map onto generic answering chapter.",
+   "size": 39469,
+   "sha256": "06068e1f528c2a402ed5e768c6f629dd1aa0edfb85fba51bab02e0c7a2475cd4"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch10-abritta-dashamik-note-view.html",
+   "note_title": "আবৃত্ত দশমিক সংখ্যা (Recurring Decimal Number) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Recurring Decimal Number",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Recurring Decimal Number$|আবৃত্ত দশমিক",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Recurring Decimal Number"
+   ],
+   "bundle_fallback": null,
+   "size": 41159,
+   "sha256": "c7c8fe1a875401cf09c45873e00a89e3c4bc32ca133fc6088a2be53ad0a83190"
+  },
+  {
+   "file": "notes/class-vi-mathematics-ch11-sushama-ghanabastu-note-view.html",
+   "note_title": "সুষম ঘনবস্তু সংক্রান্ত জ্যামিতিক ধারণা (Geometrical Concepts Related to Regular Solids) — Class VI Mathematics",
+   "cls": "VI",
+   "subject": "Mathematics",
+   "app_chapter": "Geometrical Concepts Related to Regular Solids",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Geometrical Concepts Related to Regular Solids$|সুষম ঘনবস্তু",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Geometrical Concepts Related to Regular Solids"
+   ],
+   "bundle_fallback": null,
+   "size": 39506,
+   "sha256": "87aa82612364afcb424466d97b01040b7b5e27b93db0957c023c04c82db7c34e"
+  },
+  {
+   "file": "notes/class-vi-science-ch9-sadharan-jantra-note-view.html",
+   "note_title": "সাধারণ যন্ত্রসমূহ (Common Machines) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Physical Science",
+   "app_chapter": "Common Machines",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Common Machines$|সাধারণ যন্ত্র",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Common Machines"
+   ],
+   "bundle_fallback": null,
+   "size": 42953,
+   "sha256": "3c15952a351a1070c04ccf470dd3ee95525f8dc36af02ccaad00b11cb373058e"
+  },
+  {
+   "file": "notes/class-vi-science-ch10-jiboboichitra-note-view.html",
+   "note_title": "জীববৈচিত্র্য ও তার শ্রেণিবিভাগ (Biodiversity and Its Classification) — Class VI Science Detailed Note",
+   "cls": "VI",
+   "subject": "Life Science",
+   "app_chapter": "Biodiversity and Its Classification",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Biodiversity and Its Classification$|জীববৈচিত্র্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Biodiversity and Its Classification"
+   ],
+   "bundle_fallback": null,
+   "size": 41242,
+   "sha256": "00f703026141d457cac36542b10a4e1db0782eb988b7f2fd271651906c017d42"
+  },
+  {
+   "file": "notes/class-vi-history-ch9-bharat-o-bahirbiswa-note-view.html",
+   "note_title": "ভারত ও বহির্বিশ্ব: সাংস্কৃতিক আদান-প্রদান (India and the World: Cultural Exchange) — Class VI History Detailed Note",
+   "cls": "VI",
+   "subject": "History",
+   "app_chapter": "India and the World: Cultural Exchange",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^India and the World: Cultural Exchange$|ভারত ও বহির্বিশ্ব",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "India and the World: Cultural Exchange"
+   ],
+   "bundle_fallback": null,
+   "size": 53102,
+   "sha256": "ed44130bd699356098d7e738f1af6e0690ee8b56979edde41c474776a4dcfdbc"
+  },
+  {
+   "file": "notes/class-vi-geography-ch9-bharat-bhuprakriti-nadnadi-note-view.html",
+   "note_title": "আমাদের দেশ ভারত: ভূপ্রকৃতি ও নদনদী (Our Country India: Relief and Rivers) — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Our Country India: Relief and Rivers",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Our Country India: Relief and Rivers$|ভূপ্রকৃতি ও নদনদী",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Our Country India: Relief and Rivers"
+   ],
+   "bundle_fallback": null,
+   "size": 52236,
+   "sha256": "7319e55f36bc144f1125280641c101859a6210fd54b05090fb1f89655924121d"
+  },
+  {
+   "file": "notes/class-vi-geography-ch10-bharater-jalbayu-mati-udbhid-note-view.html",
+   "note_title": "ভারতের জলবায়ু, মাটি ও স্বাভাবিক উদ্ভিদ (Climate, Soil and Natural Vegetation of India) — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Climate, Soil and Natural Vegetation of India",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Climate, Soil and Natural Vegetation of India$|জলবায়ু, মাটি ও স্বাভাবিক উদ্ভিদ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Climate, Soil and Natural Vegetation of India"
+   ],
+   "bundle_fallback": null,
+   "size": 51198,
+   "sha256": "0133b54a316b691f62ff0546d48e98239d969d0bc292afbc6be4964a42d63e07"
+  },
+  {
+   "file": "notes/class-vi-geography-ch11-bharater-arthaniti-janjiban-note-view.html",
+   "note_title": "ভারতের অর্থনীতি ও জনজীবন (Economy and Life of the People of India) — Class VI Geography Detailed Note",
+   "cls": "VI",
+   "subject": "Geography",
+   "app_chapter": "Economy and Life of the People of India",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Economy and Life of the People of India$|ভারতের অর্থনীতি ও জনজীবন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Economy and Life of the People of India"
+   ],
+   "bundle_fallback": null,
+   "size": 49166,
+   "sha256": "02d2b5b3c67bd462d3fdf54bf88c935f868b763b5474eec55e3941ba6d83b18b"
+  }
+ ]
+}
