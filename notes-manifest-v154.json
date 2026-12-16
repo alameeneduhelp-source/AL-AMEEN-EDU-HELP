@@ -1,0 +1,186 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class VII next-12 batch C detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v154.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after v145 batch B: 8 exact app-chapter matches, 4 bundle-only (Bengali একুশের কবিতা + একুশের তাৎপর্য, English The Vagabond + Mowgli's Brothers — app VII Bengali/English grammar/writing only). Textbook Science Ch5-6 maps to app subject Life Science. Match class+subject+anchored title regex, never position. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 469643,
+ "notes": [
+  {
+   "file": "notes/class-vii-bengali-ch6-ekusher-kobita-note-view.html",
+   "note_title": "একুশের কবিতা — আশরাফ সিদ্দিকী (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "একুশের কবিতা",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII Bengali textbook chapter yet; regex matches own title once inserted",
+   "size": 41531,
+   "sha256": "a9e8ad3af21aee9a20e9334fa2cc40c55b5e2047ef32f7fd1c5fc1828a23916a"
+  },
+  {
+   "file": "notes/class-vii-bengali-ch7-ekusher-tatparya-note-view.html",
+   "note_title": "একুশের তাৎপর্য — আবুল ফজল (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "একুশের তাৎপর্য",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII Bengali textbook chapter yet; regex matches own title once inserted",
+   "size": 39328,
+   "sha256": "6ad963aa134c619bc810c94acf0f8aa7700d6db9d1a810249caaf6da286e6978"
+  },
+  {
+   "file": "notes/class-vii-english-ch6-the-vagabond-note-view.html",
+   "note_title": "The Vagabond — Robert Louis Stevenson (Class VII English, Blossoms Lesson 6)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^The Vagabond(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII English textbook chapter yet; regex matches own title once inserted",
+   "size": 26136,
+   "sha256": "e8deb43d8538ed8e299235de6e9798b6254222f4561da5f7557ebd58ddc64ed9"
+  },
+  {
+   "file": "notes/class-vii-english-ch7-mowglis-brothers-note-view.html",
+   "note_title": "Mowgli's Brothers — Rudyard Kipling (Class VII English, Blossoms Lesson 7)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^Mowgli's Brothers(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII English textbook chapter yet; regex matches own title once inserted",
+   "size": 25400,
+   "sha256": "785c9e24054eb2844ed1b5d4d3cae7381db7fdd8ee9f122b81f3cc58df9b1a47"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch6-algebraic-operations-note-view.html",
+   "note_title": "বীজগাণিতিক প্রক্রিয়া (Algebraic Operations) — Class VII Mathematics",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Algebraic Operations",
+   "match_regex": "^Algebraic Operations$|বীজগাণিতিক প্রক্রিয়া",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Algebraic Operations"
+   ],
+   "bundle_fallback": "Class VII Mathematics 'All Detailed Notes' bundle also lists this note",
+   "size": 32038,
+   "sha256": "7e1a4c1e8143919db782dd86e8b0bb88a081b996e8806c8df068084a4b878360"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch7-construction-specific-angles-note-view.html",
+   "note_title": "কম্পাসের সাহায্যে নির্দিষ্ট কোণ অঙ্কন (Construction of Specific Angles) — Class VII Mathematics",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Construction of Specific Angles with Compass",
+   "match_regex": "^Construction of Specific Angles with Compass$|নির্দিষ্ট কোণ অঙ্কন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Construction of Specific Angles with Compass"
+   ],
+   "bundle_fallback": "Class VII Mathematics 'All Detailed Notes' bundle also lists this note",
+   "size": 45669,
+   "sha256": "8939eb27932be139a4ca62150d8807e0401b5cddbb8cb03d10658a03953ac96f"
+  },
+  {
+   "file": "notes/class-vii-science-ch5-living-components-diversity-note-view.html",
+   "note_title": "পরিবেশের সজীব উপাদানের গঠনগত বৈচিত্র্য ও কার্যগত প্রক্রিয়া — Class VII Science Detailed Note",
+   "cls": "VII",
+   "subject": "Life Science",
+   "app_chapter": "Morphological Diversity and Functions of Living Components of Environment",
+   "match_regex": "^Morphological Diversity and Functions of Living Components of Environment$|সজীব উপাদানের গঠনগত বৈচিত্র্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Morphological Diversity and Functions of Living Components of Environment"
+   ],
+   "bundle_fallback": "Class VII Life Science 'All Detailed Notes' bundle also lists this note",
+   "size": 43095,
+   "sha256": "d94e72d735b3873db00aa43e2dd21bd92fdea905d30bf5009e4cbd17ce4f15fd"
+  },
+  {
+   "file": "notes/class-vii-science-ch6-environment-public-health-note-view.html",
+   "note_title": "পরিবেশ ও জনস্বাস্থ্য (Environment and Public Health) — Class VII Science Detailed Note",
+   "cls": "VII",
+   "subject": "Life Science",
+   "app_chapter": "Environment and Public Health",
+   "match_regex": "^Environment and Public Health$|পরিবেশ ও জনস্বাস্থ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment and Public Health"
+   ],
+   "bundle_fallback": "Class VII Life Science 'All Detailed Notes' bundle also lists this note",
+   "size": 44073,
+   "sha256": "0e8488c74ffb8d53f232f69c16da0448af4f0d0704335dfae60de0bc94d0715c"
+  },
+  {
+   "file": "notes/class-vii-history-ch5-mughal-empire-note-view.html",
+   "note_title": "মুঘল সাম্রাজ্য (The Mughal Empire) — Class VII History Detailed Note",
+   "cls": "VII",
+   "subject": "History",
+   "app_chapter": "The Mughal Empire",
+   "match_regex": "^The Mughal Empire$|মুঘল সাম্রাজ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "The Mughal Empire"
+   ],
+   "bundle_fallback": "Class VII History 'All Detailed Notes' bundle also lists this note",
+   "size": 47813,
+   "sha256": "878debe64ead090e3023b60cfec2602c6a696b2fa99ec2ba2ed37c12e55038d7"
+  },
+  {
+   "file": "notes/class-vii-history-ch6-cities-merchants-trade-note-view.html",
+   "note_title": "নগর, বণিক ও বাণিজ্য (Cities, Merchants and Trade) — Class VII History Detailed Note",
+   "cls": "VII",
+   "subject": "History",
+   "app_chapter": "Cities, Merchants and Trade",
+   "match_regex": "^Cities, Merchants and Trade$|নগর, বণিক ও বাণিজ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Cities, Merchants and Trade"
+   ],
+   "bundle_fallback": "Class VII History 'All Detailed Notes' bundle also lists this note",
+   "size": 41989,
+   "sha256": "87a8a75b8a1d36ba8d7918b0d7a1238dca0dbbf3ee73d10686e6b9a795f8e17d"
+  },
+  {
+   "file": "notes/class-vii-geography-ch5-river-note-view.html",
+   "note_title": "নদী (River) — Class VII Geography Detailed Note",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "River",
+   "match_regex": "^River$|^নদী(?: \\(.*\\))? —",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "River"
+   ],
+   "bundle_fallback": "Class VII Geography 'All Detailed Notes' bundle also lists this note",
+   "size": 41386,
+   "sha256": "511c6b392bd856090ab1a6758486a1d26cdab36d6fd8c4ef30c702e879200994"
+  },
+  {
+   "file": "notes/class-vii-geography-ch6-rock-soil-note-view.html",
+   "note_title": "শিলা ও মাটি (Rock and Soil) — Class VII Geography Detailed Note",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Rock and Soil",
+   "match_regex": "^Rock and Soil$|শিলা ও মাটি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Rock and Soil"
+   ],
+   "bundle_fallback": "Class VII Geography 'All Detailed Notes' bundle also lists this note",
+   "size": 41185,
+   "sha256": "b8884e9101acbd2e9f0c9343f942276bca0d0da5b22e4e151bcc001fb02e2622"
+  }
+ ]
+}
