@@ -1,0 +1,186 @@
+{
+ "generated": "2026-12-17",
+ "package": "Class VII next-12 batch D detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v159.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after batch C (v154): 8 exact app-chapter matches, 4 bundle-only (Bengali নানান দেশে নানান ভাষা + আত্মকথা, English The Story of Proserpine + J.C. Bose — app VII Bengali/English grammar/writing only). Textbook Science Ch7-8 maps to app subject Life Science and completes Class VII Science detailed notes. Match class+subject+anchored title regex, never position. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 8,
+  "bundle-only": 4
+ },
+ "total_note_bytes": 476158,
+ "notes": [
+  {
+   "file": "notes/class-vii-bengali-ch8-nanan-deshe-nanan-bhasha-note-view.html",
+   "note_title": "নানান দেশে নানান ভাষা — রামনিধি গুপ্ত (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "^নানান দেশে নানান ভাষা(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII Bengali textbook chapter yet; regex matches own title once inserted",
+   "size": 39036,
+   "sha256": "ff86c8e1853218ca474034df3ab96de0467c42b172913ae77517e0eab5e94420"
+  },
+  {
+   "file": "notes/class-vii-bengali-ch9-atmakatha-note-view.html",
+   "note_title": "আত্মকথা — রামকিঙ্কর বেইজ (Class VII Bengali)",
+   "cls": "VII",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "match_regex": "^আত্মকথা(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII Bengali 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII Bengali textbook chapter yet; regex matches own title once inserted",
+   "size": 38382,
+   "sha256": "0c3b7fb32b65432130db7c2f806156f6421059a4e00bb9f740d11f07cf2ca40f"
+  },
+  {
+   "file": "notes/class-vii-english-ch8-the-story-of-proserpine-note-view.html",
+   "note_title": "The Story of Proserpine — Roman Mythology (Class VII English, Blossoms Lesson 8)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^The Story of Proserpine(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII English textbook chapter yet; regex matches own title once inserted",
+   "size": 26551,
+   "sha256": "6e38f47ace57eeff0d111b8e87fd1503f3ee3cb356ea3e6dbc08253ebb884a2c"
+  },
+  {
+   "file": "notes/class-vii-english-ch9-jc-bose-note-view.html",
+   "note_title": "J.C. Bose: A Beautiful Mind (Class VII English, Blossoms Lesson 9)",
+   "cls": "VII",
+   "subject": "English",
+   "app_chapter": null,
+   "match_regex": "^J\\.C\\. Bose(?::.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class VII English 'All Detailed Notes' bundle (v119 mechanism) is the current route: app has no Class VII English textbook chapter yet; regex matches own title once inserted",
+   "size": 26546,
+   "sha256": "faa05bb6551f6360be7fe114bc608ee00a94f99850494b913361e1b8a207bb13"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch8-construction-of-triangles-note-view.html",
+   "note_title": "ত্রিভুজ অঙ্কন (Construction of Triangles) — Class VII Mathematics",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Construction of Triangles",
+   "match_regex": "^Construction of Triangles$|ত্রিভুজ অঙ্কন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Construction of Triangles"
+   ],
+   "bundle_fallback": "Class VII Mathematics 'All Detailed Notes' bundle also lists this note",
+   "size": 47421,
+   "sha256": "fb8d41aa9bb236a9b03983dfbee498eaa401f7a31e69733ec095f63b1927ad89"
+  },
+  {
+   "file": "notes/class-vii-mathematics-ch9-concept-of-congruence-note-view.html",
+   "note_title": "সর্বসমতার ধারণা (Concept of Congruence) — Class VII Mathematics",
+   "cls": "VII",
+   "subject": "Mathematics",
+   "app_chapter": "Concept of Congruence",
+   "match_regex": "^Concept of Congruence$|সর্বসমতার ধারণা",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Concept of Congruence"
+   ],
+   "bundle_fallback": "Class VII Mathematics 'All Detailed Notes' bundle also lists this note",
+   "size": 38497,
+   "sha256": "686de75e57797c2589167d45169da0123f1190c775d4b8f1171d1cdfee9cd9bd"
+  },
+  {
+   "file": "notes/class-vii-science-ch7-human-food-note-view.html",
+   "note_title": "মানুষের খাদ্য (Human Food) — Class VII Science Detailed Note",
+   "cls": "VII",
+   "subject": "Life Science",
+   "app_chapter": "Human Food",
+   "match_regex": "^Human Food$|মানুষের খাদ্য",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Human Food"
+   ],
+   "bundle_fallback": "Class VII Life Science 'All Detailed Notes' bundle also lists this note",
+   "size": 42934,
+   "sha256": "605c507c418805770b620d01529997f8c6bb3f278889bfa57826aa4babad9d7c"
+  },
+  {
+   "file": "notes/class-vii-science-ch8-environment-crisis-conservation-note-view.html",
+   "note_title": "পরিবেশের সংকট, উদ্ভিদ ও সংরক্ষণ (Crisis of Environment, Plants and Conservation) — Class VII Science Detailed Note",
+   "cls": "VII",
+   "subject": "Life Science",
+   "app_chapter": "Crisis of Environment, Plants and Conservation",
+   "match_regex": "^Crisis of Environment, Plants and Conservation$|পরিবেশের সংকট",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Crisis of Environment, Plants and Conservation"
+   ],
+   "bundle_fallback": "Class VII Life Science 'All Detailed Notes' bundle also lists this note",
+   "size": 43392,
+   "sha256": "bd1ce94191fb2b41df16c7e60d7b1acfa48ea771780d108c005088b0ea9d6a75"
+  },
+  {
+   "file": "notes/class-vii-history-ch7-lifestyle-culture-sultanate-mughal-note-view.html",
+   "note_title": "জীবনযাত্রা ও সংস্কৃতি: সুলতানি ও মুঘল যুগ (Lifestyle and Culture) — Class VII History Detailed Note",
+   "cls": "VII",
+   "subject": "History",
+   "app_chapter": "Lifestyle and Culture: Sultanate and Mughal Period",
+   "match_regex": "^Lifestyle and Culture: Sultanate and Mughal Period$|জীবনযাত্রা ও সংস্কৃতি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Lifestyle and Culture: Sultanate and Mughal Period"
+   ],
+   "bundle_fallback": "Class VII History 'All Detailed Notes' bundle also lists this note",
+   "size": 46827,
+   "sha256": "3fa814a87d8f9679f58b5c85c2420a2ead4392954843800972bed0ada980e131"
+  },
+  {
+   "file": "notes/class-vii-history-ch8-crisis-mughal-empire-note-view.html",
+   "note_title": "মুঘল সাম্রাজ্যের সংকট (Crisis of the Mughal Empire) — Class VII History Detailed Note",
+   "cls": "VII",
+   "subject": "History",
+   "app_chapter": "Crisis of the Mughal Empire",
+   "match_regex": "^Crisis of the Mughal Empire$|মুঘল সাম্রাজ্যের সংকট",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Crisis of the Mughal Empire"
+   ],
+   "bundle_fallback": "Class VII History 'All Detailed Notes' bundle also lists this note",
+   "size": 44903,
+   "sha256": "119337135692e84975f48962ce92c1fff617b25c2b2e4f0dcd10ccb08f720a18"
+  },
+  {
+   "file": "notes/class-vii-geography-ch7-water-pollution-note-view.html",
+   "note_title": "জলদূষণ (Water Pollution) — Class VII Geography Detailed Note",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Water Pollution",
+   "match_regex": "^Water Pollution$|জলদূষণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Water Pollution"
+   ],
+   "bundle_fallback": "Class VII Geography 'All Detailed Notes' bundle also lists this note",
+   "size": 41060,
+   "sha256": "e0dd4e20d135baf59e3a1ece697d384636b78422d473b33d88ea93445a257ad6"
+  },
+  {
+   "file": "notes/class-vii-geography-ch8-soil-pollution-note-view.html",
+   "note_title": "মৃত্তিকা দূষণ (Soil Pollution) — Class VII Geography Detailed Note",
+   "cls": "VII",
+   "subject": "Geography",
+   "app_chapter": "Soil Pollution",
+   "match_regex": "^Soil Pollution$|মৃত্তিকা দূষণ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Soil Pollution"
+   ],
+   "bundle_fallback": "Class VII Geography 'All Detailed Notes' bundle also lists this note",
+   "size": 40609,
+   "sha256": "2dbc3808f3e34581719aad38137a5918a1538103d57433a57d51bf3d34669223"
+  }
+ ]
+}
