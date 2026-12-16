@@ -1,0 +1,200 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class IX next-12 (batch B) detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v141.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "Second IX next-12 batch after NOTES-IX-NEXT12-2026-12-16.md (Physical 6-7, Life 5, Math 5-8, History 3-4, Geography 3-5, live as v136 per memory). Selection = next remaining chapters in syllabus order: Physical chemistry Mole/Solution/Acids-Bases-Salts (app 5-7), Math textbook ch9-11, History 5-6, Geography 6-7, English Bliss Lessons 4-5. 10 exact app-chapter matches verified against local index.html Class IX chapter titles, 2 English Bliss bundle-only (same as Bliss L2/L3). Match by class+subject+anchored title regex, never position. Append to window.AEH_DETAILED_NOTES_83.notes with dedupe by file path; load after app-v119.js and every earlier notes overlay. NOT uploaded, NOT app-embedded, NOT login-verified.",
+ "count": 12,
+ "exact": 10,
+ "bundle_only": 2,
+ "notes": [
+  {
+   "file": "notes/class-ix-physical-science-ch8-mole-concept-note-view.html",
+   "note_title": "মোল ধারণা (Mole Concept) — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Mole Concept",
+   "app_chapter_position_local_info_only": 5,
+   "match_regex": "^Mole Concept$|মোল ধারণা",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Physical Science 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 23313,
+   "sha256": "40cfe5b5a743a4cdddf9db3744f077141f55e06f8752377e3dcdcc48ce404aba",
+   "matched_app_titles_local": [
+    "Mole Concept"
+   ]
+  },
+  {
+   "file": "notes/class-ix-physical-science-ch9-solution-note-view.html",
+   "note_title": "দ্রবণ (Solution) — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Solution",
+   "app_chapter_position_local_info_only": 6,
+   "match_regex": "^Solution$|দ্রবণ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Physical Science 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 26053,
+   "sha256": "fb777d3e01c4d4c2d00e207839139e5ffa98a24483f71b43295827c0e32f8a78",
+   "matched_app_titles_local": [
+    "Solution"
+   ]
+  },
+  {
+   "file": "notes/class-ix-physical-science-ch10-acids-bases-salts-note-view.html",
+   "note_title": "অম্ল, ক্ষার ও লবণ (Acids, Bases and Salts) — Class IX Physical Science",
+   "cls": "IX",
+   "subject": "Physical Science",
+   "app_chapter": "Acids, Bases and Salts",
+   "app_chapter_position_local_info_only": 7,
+   "match_regex": "^Acids, Bases and Salts$|অম্ল, ক্ষার ও লবণ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Physical Science 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 24513,
+   "sha256": "ccb59549ce305f0524a69dbc0c50f4cf31604ec7a87831ac132894548fb1dbc4",
+   "matched_app_titles_local": [
+    "Acids, Bases and Salts"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch9-bhedok-madhyabindu-note-view.html",
+   "note_title": "ভেদক ও মধ্যবিন্দু সংক্রান্ত উপপাদ্য — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Theorems Regarding Intercepts and Mid-points",
+   "app_chapter_position_local_info_only": 10,
+   "match_regex": "^Theorems Regarding Intercepts and Mid-points$|মধ্যবিন্দু",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 25542,
+   "sha256": "f53f6e213a045bbb80ca0ee11e083ea0ffe4dc0e3bee41541de07cc671050f9d",
+   "matched_app_titles_local": [
+    "Theorems Regarding Intercepts and Mid-points"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch10-labhkhati-note-view.html",
+   "note_title": "লাভ ও ক্ষতি (Profit and Loss) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Profit and Loss",
+   "app_chapter_position_local_info_only": 8,
+   "match_regex": "^Profit and Loss$|লাভ ও ক্ষতি",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 22854,
+   "sha256": "915d24e86829e0e536aa891395effa34664815d492dd97063c4ef55c9e8c9052",
+   "matched_app_titles_local": [
+    "Profit and Loss"
+   ]
+  },
+  {
+   "file": "notes/class-ix-mathematics-ch11-rashibigyan-note-view.html",
+   "note_title": "রাশিবিজ্ঞান (Statistics) — Class IX Mathematics",
+   "cls": "IX",
+   "subject": "Mathematics",
+   "app_chapter": "Frequency Distribution",
+   "app_chapter_position_local_info_only": 18,
+   "match_regex": "^Frequency Distribution$|রাশিবিজ্ঞান",
+   "match_type": "exact-primary (Statistics textbook ch11; app splits into Frequency Distribution + Graphs and Charts, bundle fallback covers both)",
+   "bundle_fallback": "Class IX Mathematics 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 23644,
+   "sha256": "6be451f66615f69a5d0befa213e41e89588d57f02a013be1f8fecd2c0493b503",
+   "matched_app_titles_local": [
+    "Frequency Distribution"
+   ]
+  },
+  {
+   "file": "notes/class-ix-history-ch5-europe-20th-century-note-view.html",
+   "note_title": "বিংশ শতকে ইউরোপ — Class IX History",
+   "cls": "IX",
+   "subject": "History",
+   "app_chapter": "Europe in the Twentieth Century",
+   "app_chapter_position_local_info_only": 5,
+   "match_regex": "^Europe in the Twentieth Century$|বিংশ শতকে ইউরোপ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX History 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 28738,
+   "sha256": "ed8409c98e36b24d10302288bc92175ad4d8dc2df375b2fbf8325251bee4d6dd",
+   "matched_app_titles_local": [
+    "Europe in the Twentieth Century"
+   ]
+  },
+  {
+   "file": "notes/class-ix-history-ch6-second-world-war-note-view.html",
+   "note_title": "দ্বিতীয় বিশ্বযুদ্ধ ও তার পরিণতি — Class IX History",
+   "cls": "IX",
+   "subject": "History",
+   "app_chapter": "The Second World War and its Aftermath",
+   "app_chapter_position_local_info_only": 6,
+   "match_regex": "^The Second World War and its Aftermath$|দ্বিতীয় বিশ্বযুদ্ধ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX History 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 26707,
+   "sha256": "6018adc8fa96fcca07a351086ae10333e6fe59e207ae59cb09977e2f3534b36d",
+   "matched_app_titles_local": [
+    "The Second World War and its Aftermath"
+   ]
+  },
+  {
+   "file": "notes/class-ix-geography-ch6-hazards-disasters-note-view.html",
+   "note_title": "বিপর্যয় ও বিপদ (Hazards and Disasters) — Class IX Geography",
+   "cls": "IX",
+   "subject": "Geography",
+   "app_chapter": "Hazards and Disasters",
+   "app_chapter_position_local_info_only": 6,
+   "match_regex": "^Hazards and Disasters$|বিপর্যয়",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Geography 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 26233,
+   "sha256": "005399fc55fbe4d7975cfe2450ff757d9739f8d629c996a6b3013dc45d484a82",
+   "matched_app_titles_local": [
+    "Hazards and Disasters"
+   ]
+  },
+  {
+   "file": "notes/class-ix-geography-ch7-resources-india-note-view.html",
+   "note_title": "ভারতের সম্পদ (Resources of India) — Class IX Geography",
+   "cls": "IX",
+   "subject": "Geography",
+   "app_chapter": "Resources of India",
+   "app_chapter_position_local_info_only": 7,
+   "match_regex": "^Resources of India$|ভারতের সম্পদ",
+   "match_type": "exact",
+   "bundle_fallback": "Class IX Geography 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 26756,
+   "sha256": "934b0ac6f85f8a1a6076e60cd5f2a0c25e8ea7908358342415c134ecfc9c77d5",
+   "matched_app_titles_local": [
+    "Resources of India"
+   ]
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson4-a-day-in-the-zoo-note-view.html",
+   "note_title": "A Day in the Zoo — Gerald Durrell (Bliss Lesson 4)",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "A Day in the Zoo",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when Bliss chapters are inserted, same as Bliss L2/L3)",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 18988,
+   "sha256": "87928bee10cd0347f32a5a1b8e7ab7f6e2823615b2d895acc39e29d11fa06375",
+   "matched_app_titles_local": []
+  },
+  {
+   "file": "notes/class-ix-english-bliss-lesson5-all-summer-in-a-day-note-view.html",
+   "note_title": "All Summer in a Day — Ray Bradbury (Bliss Lesson 5)",
+   "cls": "IX",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "All Summer in a Day",
+   "match_type": "bundle-only (no app textbook chapter yet; regex matches own title when Bliss chapters are inserted, same as Bliss L2/L3)",
+   "bundle_fallback": "Class IX English 'All Detailed Notes' bundle (v119 mechanism) lists this note even if the live chapter title is renamed",
+   "size": 18495,
+   "sha256": "ff71881c1279552aa6e81cac03c1dd1dd1f2e009546b09a0f0c5c9e0158da2f9",
+   "matched_app_titles_local": []
+  }
+ ],
+ "total_note_bytes": 291836
+}
