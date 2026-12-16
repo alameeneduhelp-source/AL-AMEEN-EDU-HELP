@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v131 (Admission Form Two Pages)</title>
+<title>AL AMEEN EDU HELP — v132 (Install Button)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2545"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0B2545"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AL AMEEN">
 <style>
 :root{
   --navy:#0B2545; --navy2:#123B6D; --gold:#C9A227; --gold-light:#E9C46A;
@@ -855,6 +855,21 @@ table tr:hover td{background:#F7FAFD}
 }
 /* ---- v29: professional polish + fixes ---- */
 /* install bar: in-flow strip at the bottom of the page (never overlaps content) */
+
+/* v132: small animated install button (login panel + hero) */
+.aeh-install-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:12px auto 2px;padding:9px 18px;border:0;border-radius:999px;cursor:pointer;font-weight:800;font-size:13.5px;color:#081C30;background:linear-gradient(120deg,#F6D365,#C9A227 55%,#F6D365);background-size:200% 100%;box-shadow:0 6px 18px rgba(201,162,39,.45),inset 0 1px 0 rgba(255,255,255,.7);animation:aehInstallPulse 1.8s ease-in-out infinite,aehInstallShine 2.6s linear infinite;max-width:100%}
+.aeh-install-btn span{font-size:11px;font-weight:700;opacity:.75}
+.aeh-install-btn:active{transform:scale(.97)}
+@keyframes aehInstallPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes aehInstallShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+#modalLogin .aeh-install-wrap{text-align:center}
+.hero-btns .aeh-install-btn{margin:0}
+#aehInstallHelp{position:fixed;inset:0;z-index:99999;background:rgba(8,26,58,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+#aehInstallHelp .box{background:#fff;border-radius:20px;border-top:6px solid #C9A227;max-width:380px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(10,31,68,.35);font-size:14.5px;line-height:1.75;color:#14243d}
+#aehInstallHelp h3{margin:0 0 8px;font-size:18px;color:#0B2545}
+#aehInstallHelp .warn{background:#FFF3CD;border:1px solid #F0C36D;border-radius:10px;padding:10px;margin:10px 0}
+#aehInstallHelp .close{width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,#14386E,#0A1F44);color:#fff;font-weight:800;cursor:pointer}
+body.printing .aeh-install-btn{display:none!important}
 .install-bar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#081C30;color:#fff;border-top:3px solid #C9A227;padding:18px 20px;text-align:center;font-size:14px}
 .install-bar .btn{flex:none}
 body.printing .install-bar{display:none!important}
@@ -1198,6 +1213,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
     <p id="heroDesc">Learn by seeing, rotating and touching on the 3D interactive panel — Maths, Science, English, Bengali, History and Geography. Admissions, attendance, fees and records — all in one place.</p>
     <div class="hero-btns">
       <button class="btn blue" id="heroBtn1" onclick="AEH.scrollTo('register')">Register as a Student →</button>
+      <button type="button" class="aeh-install-btn" data-aeh-install>📲 অ্যাপ ইনস্টল করুন <span>Install App</span></button>
       <button class="btn outline" id="heroBtn2" style="background:transparent;color:inherit;border-color:currentColor" onclick="AEH.scrollTo('programs')">Check Our Programs →</button>
     </div>
   </section>
@@ -1410,6 +1426,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
       <button class="portal-role" onclick="AEH.setLoginRole('admin')"><span class="ic g2">👤</span> Admin Login</button>
       <button class="portal-role" onclick="AEH.setLoginRole('staff')"><span class="ic g3">🧑‍🏫</span> Staff Login</button>
       <button class="portal-role" onclick="AEH.setLoginRole('student')"><span class="ic g9">🎓</span> Student Login</button>
+      <div class="aeh-install-wrap"><button type="button" class="aeh-install-btn" data-aeh-install>📲 অ্যাপ ইনস্টল করুন <span>Install App</span></button></div>
     </div>
     <div id="loginStepForm" style="display:none">
       <h3 id="loginFormTitle">Admin Login</h3>
@@ -11936,21 +11953,29 @@ const AEH = {
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{ try{ reg.update(); }catch(e){} }).catch(()=>{});
 (function(){ let ev=null; const b=document.createElement('button'); b.id='installBtn'; b.textContent='⬇ Download App'; b.className='btn gold';
   b.style.cssText='flex:none';
-  function installBarEl(){ let el=document.getElementById('installBar'); if(!el){ el=document.createElement('div'); el.id='installBar'; el.className='install-bar no-print'; el.innerHTML='<span>📱 Get AL AMEEN EDU HELP on your phone — install the app for one-tap access to fees, attendance and ID card.</span>'; document.body.appendChild(el); } return el; } 
-  window.addEventListener('DOMContentLoaded',()=>{ installBarEl().appendChild(b); });
+  const standalone=()=> (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+  function hideAll(){ const be=document.getElementById('installBar'); if(be) be.style.display='none'; document.querySelectorAll('[data-aeh-install]').forEach(x=>x.style.display='none'); }
+  function installBarEl(){ let el=document.getElementById('installBar'); if(!el){ el=document.createElement('div'); el.id='installBar'; el.className='install-bar no-print'; el.innerHTML='<span>📱 Get AL AMEEN EDU HELP on your phone — install the app for one-tap access to fees, attendance and ID card.</span>'; document.body.appendChild(el); } return el; }
+  window.addEventListener('DOMContentLoaded',()=>{ installBarEl().appendChild(b); if(standalone()) hideAll(); });
   window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); ev=e; });
-  window.addEventListener('appinstalled',()=>{ const be=document.getElementById('installBar'); if(be) be.style.display='none'; else b.style.display='none'; });
+  window.addEventListener('appinstalled',hideAll);
   function installHelp(){
-    const ua = navigator.userAgent||'';
-    const inApp = /FBAN|FBIO|Instagram|WhatsApp/i.test(ua);
-    let h = '<div style="font-size:14px;line-height:1.6"><b>⬇ Download the app</b><br>';
-    if(inApp) h += '<div style="background:#FFF3CD;border:1px solid #F0C36D;border-radius:8px;padding:10px;margin:10px 0"><b>You opened the app inside WhatsApp / Facebook / Instagram.</b><br>Install will not work from here. Open this site in Chrome first: tap the menu in the app you are in and choose “Open in Chrome” (or copy the link and paste it in Chrome), then tap Download App again.</div>';
-    h += '<b>Android — Chrome:</b><br>1. Open this site in Chrome.<br>2. Tap the ⋮ menu (top right).<br>3. Tap “Install app” (or “Add to Home screen”).<br><br>';
-    h += '<b>iPhone — Safari:</b><br>1. Open this site in Safari.<br>2. Tap the Share button.<br>3. Tap “Add to Home Screen”.<br><br>';
-    h += '<span class="muted-s">After installing, the app opens from your home screen with the AL AMEEN logo.</span></div>';
-    if(typeof AEH!=='undefined' && AEH.showDoc) AEH.showDoc(h); else alert('Android Chrome: menu > Install app. iPhone Safari: Share > Add to Home Screen.');
+    const ua=navigator.userAgent||'';
+    const inApp=/FBAN|FBIO|Instagram|WhatsApp/i.test(ua);
+    let h='<div class="box"><h3>📲 অ্যাপ ইনস্টল করুন</h3>';
+    if(inApp) h+='<div class="warn">আপনি WhatsApp / Facebook-এর ভেতর থেকে খুলেছেন — এখান থেকে ইনস্টল হবে না। প্রথমে <b>Chrome</b>-এ খুলুন: উপরের মেনু থেকে “Open in Chrome” বাছুন, তারপর আবার ইনস্টল বোতামে চাপ দিন।</div>';
+    h+='<b>Android — Chrome:</b><br>১. উপরে ডানদিকে <b>⋮</b> মেনুতে চাপ দিন।<br>২. <b>“Install app”</b> অথবা <b>“Add to Home screen”</b> বাছুন।<br>৩. <b>Install / Add</b> চাপলেই হোম স্ক্রিনে অ্যাপ আসবে।<br><br>';
+    h+='<b>iPhone — Safari:</b><br>১. নিচে <b>Share</b> বোতামে চাপ দিন।<br>২. <b>“Add to Home Screen”</b> বাছুন।<br>৩. <b>Add</b> চাপুন।';
+    h+='<button type="button" class="close">ঠিক আছে</button></div>';
+    let m=document.getElementById('aehInstallHelp');
+    if(!m){ m=document.createElement('div'); m.id='aehInstallHelp'; document.body.appendChild(m); }
+    m.innerHTML=h; m.style.display='flex';
+    m.querySelector('.close').onclick=()=>{ m.style.display='none'; };
+    m.onclick=e=>{ if(e.target===m) m.style.display='none'; };
   }
-  b.onclick = async()=>{ if(ev){ try{ ev.prompt(); await ev.userChoice; }catch(_){} ev=null; const be=document.getElementById('installBar'); if(be) be.style.display='none'; else b.style.display='none'; return; } installHelp(); };
+  async function doInstall(){ if(ev){ try{ ev.prompt(); const c=await ev.userChoice; if(c&&c.outcome==='accepted') hideAll(); }catch(_){} ev=null; return; } installHelp(); }
+  b.onclick=doInstall;
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-aeh-install]'); if(t){ e.preventDefault(); doInstall(); } });
 })();
 window.AEH = AEH;
 document.addEventListener('DOMContentLoaded', ()=>{ try{ AEH.init(); }catch(err){ console.error('[AEH init]', err); try{ if(AEH.db && AEH.db.session) AEH.forcePanel(AEH.db.session.role==='student'?'student':'admin'); }catch(_){} } });
