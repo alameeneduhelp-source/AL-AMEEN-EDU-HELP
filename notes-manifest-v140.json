@@ -1,0 +1,206 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class V next-12 detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v140.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes: 6 exact single app-chapter matches (Mathematics পাঠ ২-৪ topic-matched to Large Numbers and Place Value / Addition, Subtraction, Multiplication and Division / Factors, Multiples, HCF and LCM — the last two app chapters are broader than the textbook পাঠ; EVS আমাদের পরিবেশ অধ্যায় ১-৩ mapped to app subject Science exact Human Body / Physical Environment: Soil, Water and Biodiversity / General Introduction to West Bengal), 6 bundle-only (Bengali পাতাবাহার অধ্যায় ১-৩ গল্পবুড়ো/বুনো হাঁস/দারোগাবাবু এবং হাবু and English Butterfly Revision Lesson/Lesson 1/Lesson 2 — app Class V Bengali/English have grammar/writing chapters only). Verified against local index.html Class V chapter titles (local index stale for app code; titles cross-checked with v131/v133 24-note manifest). Match by class+subject+anchored title regex, never position. Appends to window.AEH_DETAILED_NOTES_83.notes (v119 array) dedupe by file path. Load AFTER app-v119.js and after every earlier notes overlay if present. NOT uploaded, NOT app-embedded, NOT login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 6,
+  "bundle-only": 6
+ },
+ "total_note_bytes": 316778,
+ "bundle_counts_after_if_24note_landed": {
+  "V Bengali": "0 -> 3",
+  "V English": "0 -> 3",
+  "V Mathematics": "1 -> 4",
+  "V Science": "0 -> 3"
+ },
+ "bundle_counts_after_if_24note_not_landed": {
+  "V Bengali": "0 -> 3",
+  "V English": "0 -> 3",
+  "V Mathematics": "0 -> 3",
+  "V Science": "0 -> 3"
+ },
+ "notes": [
+  {
+   "file": "notes/class-v-bengali-ch1-golpoburo-note-view.html",
+   "note_title": "গল্পবুড়ো — সুনির্মল বসু (Class V Bengali)",
+   "cls": "V",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "গল্পবুড়ো",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V Bengali 'All Detailed Notes' bundle is the current route: app has grammar/writing chapters only, no পাতাবাহার textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Answering Prose and Poetry Questions (পাতাবাহার).",
+   "size": 30283,
+   "sha256": "594bbd450ad93034cfd730ec52ff4e23240a2b108b33a32d74f2813a0e174004"
+  },
+  {
+   "file": "notes/class-v-bengali-ch2-buno-hans-note-view.html",
+   "note_title": "বুনো হাঁস — লীলা মজুমদার (Class V Bengali)",
+   "cls": "V",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "বুনো হাঁস",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V Bengali 'All Detailed Notes' bundle is the current route: app has grammar/writing chapters only, no পাতাবাহার textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Answering Prose and Poetry Questions (পাতাবাহার).",
+   "size": 29682,
+   "sha256": "5d2405629b556e7a208251857effd406ef14b30ecfb04a0a368ee93083f35436"
+  },
+  {
+   "file": "notes/class-v-bengali-ch3-darogababu-habu-note-view.html",
+   "note_title": "দারোগাবাবু এবং হাবু — ভবানীপ্রসাদ মজুমদার (Class V Bengali)",
+   "cls": "V",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "দারোগাবাবু এবং হাবু",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V Bengali 'All Detailed Notes' bundle is the current route: app has grammar/writing chapters only, no পাতাবাহার textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Answering Prose and Poetry Questions (পাতাবাহার).",
+   "size": 26670,
+   "sha256": "8528159fd8d28f735fbc6f7eab68189cd579e79bcd56989e0fcdca00ce310a96"
+  },
+  {
+   "file": "notes/class-v-english-revision-lesson-note-view.html",
+   "note_title": "Revision Lesson — Class V English (Butterfly)",
+   "cls": "V",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Revision Lesson(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V English 'All Detailed Notes' bundle is the current route: app has grammar/writing chapters only, no Butterfly textbook/revision chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Seen Comprehension: How to Answer.",
+   "size": 21607,
+   "sha256": "7218eaea53c6e28c4fb31148dd7763eeb2a016aef20d2cf7d9b872817f4653f0"
+  },
+  {
+   "file": "notes/class-v-english-lesson1-india-superpower-in-cricket-note-view.html",
+   "note_title": "India: Superpower in Cricket — Class V English (Butterfly Lesson 1)",
+   "cls": "V",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^India: Superpower in Cricket(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V English 'All Detailed Notes' bundle is the current route: app has grammar/writing chapters only, no Butterfly textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Seen Comprehension: How to Answer.",
+   "size": 22585,
+   "sha256": "c874fedcbdaaa73505504e32ea024bfbd56e380d83cb5ffc22c351168f2c6661"
+  },
+  {
+   "file": "notes/class-v-english-lesson2-a-feat-on-feet-note-view.html",
+   "note_title": "A Feat on Feet — Class V English (Butterfly Lesson 2)",
+   "cls": "V",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^A Feat on Feet(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V English 'All Detailed Notes' bundle is the current route: app has grammar/writing chapters only, no Butterfly textbook chapter yet; regex matches own title automatically once chapter is inserted. Do not force-map onto Seen Comprehension: How to Answer.",
+   "size": 21991,
+   "sha256": "02dba9957b04414b54225e6f639562762f07eb1ec688dd32ab09057072d5efb9"
+  },
+  {
+   "file": "notes/class-v-mathematics-ch2-gramer-jonosankhya-note-view.html",
+   "note_title": "সহজে গ্রামের জনসংখ্যা গুনি (Large Numbers) — Class V Mathematics",
+   "cls": "V",
+   "subject": "Mathematics",
+   "app_chapter": "Large Numbers and Place Value",
+   "app_chapter_position_local_info_only": 1,
+   "match_regex": "^Large Numbers and Place Value$|সহজে গ্রামের জনসংখ্যা গুনি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Large Numbers and Place Value"
+   ],
+   "bundle_fallback": "Class V Mathematics 'All Detailed Notes' bundle also lists this note even if live chapter title is renamed.",
+   "size": 26685,
+   "sha256": "c510815478f07d0b62ed9fe37ca1a4c9ee800018c14088b321cfbd5651e8b27e"
+  },
+  {
+   "file": "notes/class-v-mathematics-ch3-card-diye-hisab-note-view.html",
+   "note_title": "কার্ড দিয়ে সহজে হিসাব করি (Addition and Subtraction) — Class V Mathematics",
+   "cls": "V",
+   "subject": "Mathematics",
+   "app_chapter": "Addition, Subtraction, Multiplication and Division",
+   "app_chapter_position_local_info_only": 2,
+   "match_regex": "^Addition, Subtraction, Multiplication and Division$|কার্ড দিয়ে সহজে হিসাব করি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Addition, Subtraction, Multiplication and Division"
+   ],
+   "bundle_fallback": "Topic-match: textbook পাঠ ৩ covers card-based addition/subtraction within the broader app chapter (which also names multiplication/division). Class V Mathematics bundle also lists this note even if live chapter title is renamed.",
+   "size": 25794,
+   "sha256": "35a3e0806824b6f8a27a07edc8296418910728d42842ad94183ebf548673f47c"
+  },
+  {
+   "file": "notes/class-v-mathematics-ch4-soman-bhag-gosagu-note-view.html",
+   "note_title": "সবথেকে বেশি কতজনের মধ্যে সমান ভাগ করতে পারি (গ.সা.গু. / HCF) — Class V Mathematics",
+   "cls": "V",
+   "subject": "Mathematics",
+   "app_chapter": "Factors, Multiples, HCF and LCM",
+   "app_chapter_position_local_info_only": 3,
+   "match_regex": "^Factors, Multiples, HCF and LCM$|সবথেকে বেশি কতজনের মধ্যে সমান ভাগ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Factors, Multiples, HCF and LCM"
+   ],
+   "bundle_fallback": "Topic-match: textbook পাঠ ৪ is the HCF part of the broader app chapter (factors/multiples/HCF/LCM). Class V Mathematics bundle also lists this note even if live chapter title is renamed.",
+   "size": 26624,
+   "sha256": "ba93a47381d5f2c5777e19709c9e56b42e49ac3a592ddeff4af49ea2b4fff1bc"
+  },
+  {
+   "file": "notes/class-v-evs-ch1-manabdeha-note-view.html",
+   "note_title": "মানবদেহ (Human Body) — Class V EVS Detailed Note",
+   "cls": "V",
+   "subject": "Science",
+   "app_chapter": "Human Body",
+   "app_chapter_position_local_info_only": 1,
+   "match_regex": "^Human Body$|মানবদেহ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Human Body"
+   ],
+   "bundle_fallback": "Textbook আমাদের পরিবেশ (EVS) maps to app subject Science for Class V. Bundle also lists this note even if live chapter title is renamed.",
+   "size": 27643,
+   "sha256": "2ccbcfbff983f8febdecd56d2821ec05b5b385d2753a93cab846cb4ef847e16d"
+  },
+  {
+   "file": "notes/class-v-evs-ch2-bhouto-paribesh-note-view.html",
+   "note_title": "ভৌত পরিবেশ (মাটি, জল, জীববৈচিত্র্য) — Class V EVS Detailed Note",
+   "cls": "V",
+   "subject": "Science",
+   "app_chapter": "Physical Environment: Soil, Water and Biodiversity",
+   "app_chapter_position_local_info_only": 2,
+   "match_regex": "^Physical Environment: Soil, Water and Biodiversity$|ভৌত পরিবেশ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Physical Environment: Soil, Water and Biodiversity"
+   ],
+   "bundle_fallback": "Textbook আমাদের পরিবেশ (EVS) maps to app subject Science for Class V. Bundle also lists this note even if live chapter title is renamed.",
+   "size": 27968,
+   "sha256": "ab98ccf23dcf5a2bc12a3b865ad0a4f01438624d907911444a0e34d35f0be8e5"
+  },
+  {
+   "file": "notes/class-v-evs-ch3-paschimbanga-porichiti-note-view.html",
+   "note_title": "পশ্চিমবঙ্গের সাধারণ পরিচিতি (General Introduction to West Bengal) — Class V EVS Detailed Note",
+   "cls": "V",
+   "subject": "Science",
+   "app_chapter": "General Introduction to West Bengal",
+   "app_chapter_position_local_info_only": 3,
+   "match_regex": "^General Introduction to West Bengal$|পশ্চিমবঙ্গের সাধারণ পরিচিতি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "General Introduction to West Bengal"
+   ],
+   "bundle_fallback": "Textbook আমাদের পরিবেশ (EVS) maps to app subject Science for Class V (not the separate app Geography/History West Bengal chapters). Bundle also lists this note even if live chapter title is renamed.",
+   "size": 29246,
+   "sha256": "e389c89ea8296cef6baa58cc997c7d80c82fe73512c9265435055eed1fc5385b"
+  }
+ ]
+}
