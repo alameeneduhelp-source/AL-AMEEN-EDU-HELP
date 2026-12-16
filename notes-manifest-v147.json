@@ -1,0 +1,194 @@
+{
+ "generated": "2026-12-16",
+ "package": "Class V next-12 B detailed notes embed (version-neutral)",
+ "overlay_candidate": "app-v147.js/css (generated from version-neutral template; confirm this version was free on live + GitHub main before upload)",
+ "note": "12 notes after v140: Bengali ch4-6, English Lesson3-5 bundle-only; Math path5-7 and EVS ch4-6 exact (EVS subject Science). Math path5 LCM shares Factors/Multiples/HCF/LCM chapter with path4 HCF note; path6 topic-matches Large Numbers. NOT uploaded/embedded/login-verified.",
+ "count": 12,
+ "mapping_summary": {
+  "exact": 6,
+  "bundle-only": 6
+ },
+ "total_note_bytes": 354184,
+ "notes": [
+  {
+   "file": "notes/class-v-bengali-ch4-etowa-mundar-kahini-note-view.html",
+   "note_title": "এতোয়া মুন্ডার কাহিনি — মহাশ্বেতা দেবী (Class V Bengali)",
+   "cls": "V",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "এতোয়া মুন্ডার কাহিনি",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V Bengali All Detailed Notes bundle lists this note; textbook chapter not yet in app, regex matches own title once inserted. Do not force-map.",
+   "size": 29681,
+   "sha256": "bb21505b7ae6f1338ec7a3751c6b678f06e6cb0e35881a80894dcb12414d4457"
+  },
+  {
+   "file": "notes/class-v-bengali-ch5-pakhir-kache-phuler-kache-note-view.html",
+   "note_title": "পাখির কাছে, ফুলের কাছে — আল মাহমুদ (Class V Bengali)",
+   "cls": "V",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "পাখির কাছে, ফুলের কাছে",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V Bengali All Detailed Notes bundle lists this note; textbook chapter not yet in app, regex matches own title once inserted. Do not force-map.",
+   "size": 28606,
+   "sha256": "4126e457adc1e7f97f296e3c16dfdd25083d90061033a7392cbb844479883e5d"
+  },
+  {
+   "file": "notes/class-v-bengali-ch6-bimalar-abhiman-note-view.html",
+   "note_title": "বিমলার অভিমান — নবকৃষ্ণ ভট্টাচার্য (Class V Bengali)",
+   "cls": "V",
+   "subject": "Bengali",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "বিমলার অভিমান",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V Bengali All Detailed Notes bundle lists this note; textbook chapter not yet in app, regex matches own title once inserted. Do not force-map.",
+   "size": 28124,
+   "sha256": "921ce0b890d855e3cbfae0af50f5f6101a9204c34d500c1c2856b14ebb6f4095"
+  },
+  {
+   "file": "notes/class-v-english-lesson3-phulmanis-india-note-view.html",
+   "note_title": "Phulmani's India — Class V English (Butterfly Lesson 3)",
+   "cls": "V",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Phulmani's India(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V English All Detailed Notes bundle lists this note; textbook chapter not yet in app, regex matches own title once inserted. Do not force-map.",
+   "size": 28092,
+   "sha256": "2ae99f5f0f777dee81656e2a569dfc02f119b912cc59e4b16e6c508c9791a745"
+  },
+  {
+   "file": "notes/class-v-english-lesson4-memory-in-marble-note-view.html",
+   "note_title": "Memory in Marble — Class V English (Butterfly Lesson 4)",
+   "cls": "V",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Memory in Marble(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V English All Detailed Notes bundle lists this note; textbook chapter not yet in app, regex matches own title once inserted. Do not force-map.",
+   "size": 27003,
+   "sha256": "7b690b1544806b6dcd1419d9b07d5ca9af493212518d9fa2e2e4144105654ef4"
+  },
+  {
+   "file": "notes/class-v-english-lesson5-my-school-days-note-view.html",
+   "note_title": "My School Days — Class V English (Butterfly Lesson 5)",
+   "cls": "V",
+   "subject": "English",
+   "app_chapter": null,
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^My School Days(?: —.*)?$",
+   "match_type": "bundle-only",
+   "matched_app_titles_local": [],
+   "bundle_fallback": "Class V English All Detailed Notes bundle lists this note; textbook chapter not yet in app, regex matches own title once inserted. Do not force-map.",
+   "size": 26995,
+   "sha256": "a9f509006a8f6172b8c7cff24ba55c1475b2d1d9e780566e66d71250efe72172"
+  },
+  {
+   "file": "notes/class-v-mathematics-ch5-mishtimukh-hok-losagu-note-view.html",
+   "note_title": "মিষ্টিমুখ হোক (ল.সা.গু. / LCM) — Class V Mathematics",
+   "cls": "V",
+   "subject": "Mathematics",
+   "app_chapter": "Factors, Multiples, HCF and LCM",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Factors, Multiples, HCF and LCM$|মিষ্টিমুখ হোক",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Factors, Multiples, HCF and LCM"
+   ],
+   "bundle_fallback": "Class V Mathematics All Detailed Notes bundle lists this note; exact chapter button plus bundle.",
+   "size": 31826,
+   "sha256": "f9149ed642db17e9b700bd4523f4ab8a1dce68262d7b91aa600536b71b1db852"
+  },
+  {
+   "file": "notes/class-v-mathematics-ch6-boro-sankhyar-hisab-note-view.html",
+   "note_title": "সহজে বড়ো সংখ্যার হিসাব করি (Large Numbers) — Class V Mathematics",
+   "cls": "V",
+   "subject": "Mathematics",
+   "app_chapter": "Large Numbers and Place Value",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Large Numbers and Place Value$|সহজে বড়ো সংখ্যার হিসাব করি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Large Numbers and Place Value"
+   ],
+   "bundle_fallback": "Class V Mathematics All Detailed Notes bundle lists this note; exact chapter button plus bundle.",
+   "size": 32505,
+   "sha256": "a9ecce3b0f6d430a641562602fd7ba7cc258bb87aaa4a40faf15aa6c41acf415"
+  },
+  {
+   "file": "notes/class-v-mathematics-ch7-soman-bhag-bhagnangsha-note-view.html",
+   "note_title": "একটা গোটা জিনিসকে সমান ভাগে ভাগ করে নিই (ভগ্নাংশ / Fractions) — Class V Mathematics",
+   "cls": "V",
+   "subject": "Mathematics",
+   "app_chapter": "Fractions",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Fractions$|সমান ভাগে ভাগ করে নিই",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Fractions"
+   ],
+   "bundle_fallback": "Class V Mathematics All Detailed Notes bundle lists this note; exact chapter button plus bundle.",
+   "size": 28353,
+   "sha256": "6d580228d8a4b8596bf4c1440b2653cec05345b5810c311257808a898c659e9c"
+  },
+  {
+   "file": "notes/class-v-evs-ch4-paribesh-o-sampad-note-view.html",
+   "note_title": "পরিবেশ ও সম্পদ (Environment and Resources) — Class V EVS Detailed Note",
+   "cls": "V",
+   "subject": "Science",
+   "app_chapter": "Environment and Resources",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Environment and Resources$|পরিবেশ ও সম্পদ",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment and Resources"
+   ],
+   "bundle_fallback": "Class V Science All Detailed Notes bundle lists this note; exact chapter button plus bundle.",
+   "size": 32732,
+   "sha256": "213ce0707fa25474840567faadaf11ad3ecc8adeed93dae9a3c93f01faa7dd5c"
+  },
+  {
+   "file": "notes/class-v-evs-ch5-paribesh-o-utpadan-note-view.html",
+   "note_title": "পরিবেশ ও উৎপাদন (Environment and Production) — Class V EVS Detailed Note",
+   "cls": "V",
+   "subject": "Science",
+   "app_chapter": "Environment and Production: Agriculture and Fishery",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Environment and Production: Agriculture and Fishery$|পরিবেশ ও উৎপাদন",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment and Production: Agriculture and Fishery"
+   ],
+   "bundle_fallback": "Class V Science All Detailed Notes bundle lists this note; exact chapter button plus bundle.",
+   "size": 29052,
+   "sha256": "08e3c104a716ed9b1503c573a183b78afabe965e4baab527d68871e89c2e8ffd"
+  },
+  {
+   "file": "notes/class-v-evs-ch6-paribesh-o-bonobhumi-note-view.html",
+   "note_title": "পরিবেশ ও বনভূমি (Environment and Forests) — Class V EVS Detailed Note",
+   "cls": "V",
+   "subject": "Science",
+   "app_chapter": "Environment and Forests",
+   "app_chapter_position_local_info_only": null,
+   "match_regex": "^Environment and Forests$|পরিবেশ ও বনভূমি",
+   "match_type": "exact",
+   "matched_app_titles_local": [
+    "Environment and Forests"
+   ],
+   "bundle_fallback": "Class V Science All Detailed Notes bundle lists this note; exact chapter button plus bundle.",
+   "size": 31215,
+   "sha256": "938365e954607192964149d25af6d8f602655547b7d69de3245c4dab5df4a5a6"
+  }
+ ]
+}
