@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>লগারিদম (Logarithm) — Class IX Mathematics | AL AMEEN EDU HELP</title><style>body{font-family:system-ui,'Noto Sans Bengali',sans-serif;margin:0;background:#f4f6fb;color:#17203a;line-height:1.75}header,footer{background:#0b2a5b;color:#fff;text-align:center;padding:18px 12px}header h1{margin:4px 0;font-size:1.45rem}main{max-width:760px;margin:auto;padding:12px}section{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #0001}h2{color:#0b2a5b;border-bottom:3px solid #f5b301;padding-bottom:6px;font-size:1.18rem}h3{color:#0b2a5b}table{width:100%;border-collapse:collapse;font-size:.97rem}th,td{border:1px solid #d7deee;padding:7px;text-align:left;vertical-align:top}th{background:#eaf0ff}.tip{background:#fff7dd;border-left:5px solid #f5b301;padding:10px;border-radius:8px}.bad{background:#ffecec;border-left:5px solid #d33;padding:10px;border-radius:8px}.easy{background:#eef7ee;border-left:5px solid #2e7d32;padding:10px;border-radius:8px;margin:8px 0}.model{background:#f7faff;border:1px solid #c9d8f5;border-left:5px solid #0b2a5b;border-radius:10px;padding:10px 12px;margin:10px 0}.model ul{margin:6px 0;padding-left:22px}.memorise{background:#fff7dd;border:1px dashed #f5b301;border-radius:8px;padding:8px 10px;margin:8px 0}img{max-width:100%}@media print{body{display:none}}</style></head><body oncontextmenu="return false">
+<header><div><b>AL AMEEN EDU HELP</b></div><h1>লগারিদম (Logarithm) — সম্পূর্ণ বিস্তারিত নোট</h1><div>Class IX • Mathematics • Chapter 17 • WBBSE</div><div>Director: Mahamudul Hasan Asif • Phone: 9062340275</div><div>View-only note — শুধু পড়ার জন্য</div></header><main>
+<section><h2>অধ্যায় পরিচিতি ও পরীক্ষায় গুরুত্ব</h2><p>ঘাতের হিসাবকে উল্টো দিক থেকে দেখলেই লগারিদম। <b>2<sup>5</sup> = 32</b> হলে প্রশ্ন ওঠে — 2-কে কত ঘাতে তুললে 32 পাব? উত্তর 5, আর এই 5-কেই লেখা হয় <b>log<sub>2</sub> 32 = 5</b>। বড় গুণ-ভাগকে যোগ-বিয়োগে বদলে দেওয়ার এই কৌশলই এই অধ্যায়ের প্রাণ।</p><table><tr><th>বিষয়</th><th>তথ্য</th></tr><tr><td>সামেটিভে আসে কীভাবে</td><td>সংজ্ঞা থেকে মান নির্ণয়, গুণ-ভাগ-ঘাতের সূত্র প্রয়োগ, ভিত্তি পরিবর্তন, log<sub>10</sub>2 ও log<sub>10</sub>3-এর মান দিয়ে হিসাব এবং সরল লগ-সমীকরণ — এই ধরনগুলি থেকে MCQ, সংক্ষিপ্ত ও ব্যাখ্যামূলক প্রশ্ন আসে।</td></tr><tr><td>প্রশ্নের ধরন</td><td>MCQ (১ নম্বর), SAQ (২ নম্বর), ব্যাখ্যামূলক ও বড় প্রশ্ন (৩–৫ নম্বর)। প্রশ্নের নম্বর অনুযায়ী পয়েন্ট ও লাইন ঠিক রাখো।</td></tr><tr><td>খাতায় লেখার ছাঁচ</td><td>প্রথম লাইনে সংজ্ঞা বা সূত্রটি লেখো, তারপর ধাপে ধাপে সরল করো। শেষ লাইনে উত্তর আলাদা করে স্পষ্ট লেখো। ভিত্তি (base) প্রতিটি ধাপে লিখতে ভুলো না — ভিত্তি বাদ গেলে উত্তর অর্থহীন হয়ে যায়।</td></tr></table><div class="tip"><b>মনে রাখার কৌশল:</b> ‘ঘাতই লগ’ — a<sup>x</sup> = N হলে log<sub>a</sub> N = x। গুণ হলে যোগ, ভাগ হলে বিয়োগ, ঘাত সামনে নেমে আসে গুণ হয়ে।</div></section>
+<section><h2>মূল ধারণা ধাপে ধাপে</h2>
+<h3>১. লগারিদমের সংজ্ঞা</h3><p>a &gt; 0, a ≠ 1 এবং N &gt; 0 হলে <b>a<sup>x</sup> = N ⟺ log<sub>a</sub> N = x</b>। এখানে a হলো <b>ভিত্তি (base)</b>, N হলো সংখ্যা, x হলো লগারিদমের মান অর্থাৎ ঘাত। যেমন 3<sup>4</sup> = 81 বলে log<sub>3</sub> 81 = 4।</p>
+<h3>২. ভিত্তি ও সংখ্যার শর্ত</h3><p>ভিত্তি <b>ধনাত্মক ও 1-এর সমান নয়</b> (a &gt; 0, a ≠ 1), আর যার লগ নেওয়া হচ্ছে সেই সংখ্যা <b>অবশ্যই ধনাত্মক</b> (N &gt; 0)। শূন্য বা ঋণাত্মক সংখ্যার লগারিদম বাস্তব সংখ্যায় হয় না, কারণ ধনাত্মক ভিত্তির কোনো ঘাতই শূন্য বা ঋণাত্মক হতে পারে না।</p>
+<h3>৩. দুটি বিশেষ মান</h3><p><b>log<sub>a</sub> 1 = 0</b> (কারণ a<sup>0</sup> = 1) এবং <b>log<sub>a</sub> a = 1</b> (কারণ a<sup>1</sup> = a)। আরও একটি দরকারি রূপ: <b>a<sup>log<sub>a</sub> N</sup> = N</b>। এই তিনটি মনে থাকলে অনেক MCQ এক লাইনে হয়ে যায়।</p>
+<h3>৪. গুণের সূত্র</h3><p><b>log<sub>a</sub>(MN) = log<sub>a</sub> M + log<sub>a</sub> N</b>। অর্থাৎ গুণফলের লগ = লগগুলির যোগফল। শর্ত: M, N &gt; 0 এবং দুটি লগের ভিত্তি একই হতে হবে। যেমন log<sub>2</sub>8 + log<sub>2</sub>4 = log<sub>2</sub>32 = 5।</p>
+<h3>৫. ভাগের সূত্র</h3><p><b>log<sub>a</sub>(M/N) = log<sub>a</sub> M − log<sub>a</sub> N</b>। ভাগফলের লগ = লগগুলির বিয়োগফল। যেমন log<sub>10</sub>50 − log<sub>10</sub>5 = log<sub>10</sub>10 = 1। ভাগের ক্রম উল্টালে চিহ্ন উল্টে যায়, এখানেই সবচেয়ে বেশি ভুল হয়।</p>
+<h3>৬. ঘাতের সূত্র</h3><p><b>log<sub>a</sub>(M<sup>p</sup>) = p · log<sub>a</sub> M</b>। ঘাতটি সামনে নেমে এসে গুণ হয়। যেমন log<sub>10</sub>8 = log<sub>10</sub>2<sup>3</sup> = 3 log<sub>10</sub>2। বর্গমূল থাকলে ঘাত 1/2 লিখে এই সূত্রই লাগে: log<sub>a</sub>√M = (1/2) log<sub>a</sub> M।</p>
+<h3>৭. ভিত্তি পরিবর্তনের সূত্র</h3><p><b>log<sub>a</sub> N = log<sub>b</sub> N / log<sub>b</sub> a</b>। বিশেষ করে log<sub>a</sub> N = 1 / log<sub>N</sub> a এবং log<sub>a</sub> b × log<sub>b</sub> c = log<sub>a</sub> c। ভিত্তি ও সংখ্যা দুটোকেই একই ঘাতে তুললে মান বদলায় না: log<sub>a<sup>p</sup></sub> N<sup>p</sup> = log<sub>a</sub> N, যেমন log<sub>4</sub>8 = log<sub>2<sup>2</sup></sub>2<sup>3</sup> = 3/2।</p>
+<h3>৮. সাধারণ লগ ও সমীকরণ</h3><p>ভিত্তি 10 হলে তাকে <b>সাধারণ লগারিদম</b> বলে, শুধু log N লেখা হয়। log<sub>10</sub>2 ≈ 0.3010, log<sub>10</sub>3 ≈ 0.4771 — এই দুটি মান থেকে 6, 12, 18, 1.5 ইত্যাদির লগ বের করা যায়। সমীকরণে log<sub>a</sub> x = k হলে সরাসরি <b>x = a<sup>k</sup></b> লিখে সমাধান হয়, শেষে x ধনাত্মক কিনা যাচাই করতে হয়।</p>
+<table><tr><th>সূত্র</th><th>রূপ</th><th>উদাহরণ</th></tr>
+<tr><td>সংজ্ঞা</td><td>a<sup>x</sup> = N ⟺ log<sub>a</sub> N = x</td><td>2<sup>5</sup>=32 ⟹ log<sub>2</sub>32 = 5</td></tr>
+<tr><td>log<sub>a</sub> 1</td><td>0</td><td>log<sub>7</sub>1 = 0</td></tr>
+<tr><td>log<sub>a</sub> a</td><td>1</td><td>log<sub>7</sub>7 = 1</td></tr>
+<tr><td>গুণ</td><td>log<sub>a</sub>(MN) = log<sub>a</sub>M + log<sub>a</sub>N</td><td>log<sub>10</sub>2 + log<sub>10</sub>5 = 1</td></tr>
+<tr><td>ভাগ</td><td>log<sub>a</sub>(M/N) = log<sub>a</sub>M − log<sub>a</sub>N</td><td>log<sub>3</sub>27 − log<sub>3</sub>3 = 2</td></tr>
+<tr><td>ঘাত</td><td>log<sub>a</sub>(M<sup>p</sup>) = p log<sub>a</sub>M</td><td>log<sub>10</sub>8 = 3 log<sub>10</sub>2</td></tr>
+<tr><td>ভিত্তি পরিবর্তন</td><td>log<sub>a</sub>N = log<sub>b</sub>N / log<sub>b</sub>a</td><td>log<sub>4</sub>8 = 3/2</td></tr>
+</table>
+</section>
+<section><h2>সমাধানসহ উদাহরণ (নিজে করে মিলিয়ে নাও)</h2>
+<div class="easy"><b>উদাহরণ 1.</b> log<sub>2</sub> 32-এর মান নির্ণয় করো।<br><b>সমাধান:</b> ধরি log<sub>2</sub>32 = x ⟹ 2<sup>x</sup> = 32 = 2<sup>5</sup> ⟹ x = 5।<br><i>সহজভাবে:</i> 2-কে কত ঘাতে তুললে 32 হয়? 2,4,8,16,32 — পাঁচ ধাপ, তাই উত্তর 5।</div>
+<div class="easy"><b>উদাহরণ 2.</b> log<sub>3</sub> 81-এর মান নির্ণয় করো।<br><b>সমাধান:</b> 81 = 3<sup>4</sup>, তাই log<sub>3</sub>81 = 4।<br><i>সহজভাবে:</i> 3×3×3×3 = 81, মোট চারবার 3 গুণ হয়েছে।</div>
+<div class="easy"><b>উদাহরণ 3.</b> log<sub>10</sub> 0.01-এর মান নির্ণয় করো।<br><b>সমাধান:</b> 0.01 = 1/100 = 10<sup>−2</sup>, তাই log<sub>10</sub>0.01 = −2।<br><i>সহজভাবে:</i> 1-এর চেয়ে ছোট সংখ্যার সাধারণ লগ ঋণাত্মক হয়।</div>
+<div class="easy"><b>উদাহরণ 4.</b> log<sub>x</sub> 64 = 3 হলে x-এর মান নির্ণয় করো।<br><b>সমাধান:</b> সংজ্ঞা অনুযায়ী x<sup>3</sup> = 64 = 4<sup>3</sup> ⟹ x = 4 (x &gt; 0, x ≠ 1)।<br><i>সহজভাবে:</i> কোন সংখ্যার ঘন 64? 4-এর, তাই ভিত্তি 4।</div>
+<div class="easy"><b>উদাহরণ 5.</b> log<sub>2</sub> 8 + log<sub>2</sub> 4-এর মান নির্ণয় করো।<br><b>সমাধান:</b> = log<sub>2</sub>(8×4) = log<sub>2</sub>32 = 5।<br><i>সহজভাবে:</i> একই ভিত্তির লগ যোগ মানে সংখ্যা দুটি গুণ করা।</div>
+<div class="easy"><b>উদাহরণ 6.</b> log<sub>10</sub> 50 + log<sub>10</sub> 2-এর মান নির্ণয় করো।<br><b>সমাধান:</b> = log<sub>10</sub>(50×2) = log<sub>10</sub>100 = log<sub>10</sub>10<sup>2</sup> = 2।<br><i>সহজভাবে:</i> 50×2 = 100, আর 100 = 10<sup>2</sup>।</div>
+<div class="easy"><b>উদাহরণ 7.</b> log<sub>3</sub> 27 − log<sub>3</sub> 3-এর মান নির্ণয় করো।<br><b>সমাধান:</b> = log<sub>3</sub>(27/3) = log<sub>3</sub>9 = 2।<br><i>সহজভাবে:</i> লগ বিয়োগ মানে সংখ্যা ভাগ করা।</div>
+<div class="easy"><b>উদাহরণ 8.</b> (log<sub>10</sub> 25)/(log<sub>10</sub> 5)-এর মান নির্ণয় করো।<br><b>সমাধান:</b> log<sub>10</sub>25 = log<sub>10</sub>5<sup>2</sup> = 2 log<sub>10</sub>5, তাই ভাগফল = 2।<br><i>সহজভাবে:</i> 25 = 5<sup>2</sup>, ঘাত 2 সামনে নেমে আসে, তারপর কাটাকাটি।</div>
+<div class="easy"><b>উদাহরণ 9.</b> log<sub>4</sub> 8-এর মান নির্ণয় করো।<br><b>সমাধান:</b> log<sub>4</sub>8 = log<sub>2<sup>2</sup></sub>2<sup>3</sup> = 3/2।<br><i>সহজভাবে:</i> ভিত্তি ও সংখ্যা দুটোকেই 2-এর ঘাতে লেখো, ঘাত দুটির ভাগই উত্তর।</div>
+<div class="easy"><b>উদাহরণ 10.</b> log<sub>9</sub> 27-এর মান নির্ণয় করো।<br><b>সমাধান:</b> log<sub>9</sub>27 = log<sub>3<sup>2</sup></sub>3<sup>3</sup> = 3/2।<br><i>সহজভাবে:</i> 9 = 3<sup>2</sup>, 27 = 3<sup>3</sup>, তাই উত্তর 3/2।</div>
+<div class="easy"><b>উদাহরণ 11.</b> log<sub>10</sub>2 = 0.3010, log<sub>10</sub>3 = 0.4771 হলে log<sub>10</sub>12-এর মান নির্ণয় করো।<br><b>সমাধান:</b> log<sub>10</sub>12 = log<sub>10</sub>(2<sup>2</sup>×3) = 2 log<sub>10</sub>2 + log<sub>10</sub>3 = 2×0.3010 + 0.4771 = 1.0791।<br><i>সহজভাবে:</i> 12-কে 2 আর 3-এর গুণফলে ভাঙলেই দেওয়া মান দুটি কাজে লাগে।</div>
+<div class="easy"><b>উদাহরণ 12.</b> log<sub>10</sub>2 = 0.3010, log<sub>10</sub>3 = 0.4771 হলে log<sub>10</sub>1.5-এর মান নির্ণয় করো।<br><b>সমাধান:</b> log<sub>10</sub>1.5 = log<sub>10</sub>(3/2) = log<sub>10</sub>3 − log<sub>10</sub>2 = 0.4771 − 0.3010 = 0.1761।<br><i>সহজভাবে:</i> 1.5 মানেই 3/2, ভাগ থাকলে লগে বিয়োগ।</div>
+<div class="easy"><b>উদাহরণ 13.</b> সমাধান করো: log<sub>2</sub>(x − 1) = 3।<br><b>সমাধান:</b> x − 1 = 2<sup>3</sup> = 8 ⟹ x = 9। যাচাই: x − 1 = 8 &gt; 0, গ্রহণযোগ্য।<br><i>সহজভাবে:</i> লগ সরিয়ে ঘাতের আকারে লিখলেই সরল সমীকরণ।</div>
+<div class="easy"><b>উদাহরণ 14.</b> log<sub>2</sub>3 × log<sub>3</sub>8-এর মান নির্ণয় করো।<br><b>সমাধান:</b> ভিত্তি পরিবর্তনে log<sub>2</sub>3 × log<sub>3</sub>8 = log<sub>2</sub>8 = 3।<br><i>সহজভাবে:</i> মাঝের 3 দুটি কেটে যায়, থাকে log<sub>2</sub>8।</div>
+</section>
+<section><h2>সাধারণ ভুল — পরীক্ষায় নম্বর কাটে যেখানে</h2>
+<div class="bad">ভিত্তি না লেখা বা ভিত্তি 10 ধরে নেওয়া — log<sub>2</sub>8 আর log<sub>10</sub>8 এক নয়।</div>
+<div class="bad">log<sub>a</sub>(M + N)-কে log<sub>a</sub>M + log<sub>a</sub>N লেখা — সূত্রটি গুণের জন্য, যোগের জন্য নয়।</div>
+<div class="bad">ভাগের সূত্রে ক্রম উল্টে ফেলা: log<sub>a</sub>(M/N) = log<sub>a</sub>M − log<sub>a</sub>N, উল্টোটা নয়।</div>
+<div class="bad">সমীকরণ সমাধান করে x-এর মান যাচাই না করা — লগের ভিতরের রাশি ধনাত্মক না হলে সেই মান বাতিল।</div>
+<div class="bad">log<sub>a</sub>1 = 1 লেখা — সঠিক মান 0; log<sub>a</sub>a = 1।</div>
+</section>
+<section><h2>মুখস্থ করে লেখার মতো গুছানো মডেল উত্তর</h2><p>প্রতিটি উত্তরে পয়েন্টের সংখ্যা নম্বরের সঙ্গে মিলিয়ে রাখা হয়েছে। <b>মোটা হরফের শব্দ</b>গুলোই নম্বর পাওয়ার চাবিকাঠি।</p>
+<div class="model"><b>প্রশ্ন (3 নম্বর):</b> log<sub>8</sub>32-এর মান নির্ণয় করো।<div class="memorise">লিখবে প্রায় ৪–৫ লাইন লাইন, 3টি পয়েন্টে।</div><ul>
+<li>32 = 2<sup>5</sup> ও 8 = 2<sup>3</sup> লেখা</li>
+<li>log<sub>2<sup>3</sup></sub>2<sup>5</sup> আকারে সাজানো</li>
+<li>ঘাতের ভাগ 5/3 উত্তর লেখা</li>
+</ul></div>
+<div class="model"><b>প্রশ্ন (3 নম্বর):</b> log<sub>10</sub>2 = 0.3010, log<sub>10</sub>3 = 0.4771 হলে log<sub>10</sub>18-এর মান নির্ণয় করো।<div class="memorise">লিখবে প্রায় ৫–৬ লাইন লাইন, 3টি পয়েন্টে।</div><ul>
+<li>18 = 2×3<sup>2</sup> লেখা</li>
+<li>log<sub>10</sub>2 + 2 log<sub>10</sub>3 আকারে ভাঙা</li>
+<li>মান বসিয়ে 0.3010 + 0.9542 = 1.2552 লেখা</li>
+</ul></div>
+<div class="model"><b>প্রশ্ন (5 নম্বর):</b> সরল করো: log<sub>10</sub>25 + log<sub>10</sub>4 − log<sub>10</sub>10।<div class="memorise">লিখবে প্রায় ৬–৮ লাইন লাইন, 5টি পয়েন্টে।</div><ul>
+<li>গুণের সূত্রে প্রথম দুটি যোগ করে log<sub>10</sub>100 লেখা</li>
+<li>ভাগের সূত্রে log<sub>10</sub>(100/10) = log<sub>10</sub>10 লেখা</li>
+<li>log<sub>10</sub>10 = 1 উল্লেখ করা</li>
+<li>প্রতিটি ধাপে সূত্রের নাম পাশে লেখা</li>
+<li>শেষে উত্তর 1 আলাদা করে লেখা</li>
+</ul></div>
+<div class="model"><b>প্রশ্ন (5 নম্বর):</b> সমাধান করো: log<sub>3</sub>x + log<sub>3</sub>(x − 2) = 1।<div class="memorise">লিখবে প্রায় ৭–৯ লাইন লাইন, 5টি পয়েন্টে।</div><ul>
+<li>গুণের সূত্রে log<sub>3</sub>[x(x−2)] = 1 লেখা</li>
+<li>সংজ্ঞা অনুযায়ী x(x−2) = 3 লেখা</li>
+<li>x<sup>2</sup> − 2x − 3 = 0 অর্থাৎ (x−3)(x+1) = 0 করা</li>
+<li>x = 3 বা x = −1 পাওয়া</li>
+<li>x &gt; 2 শর্তে x = −1 বাতিল করে উত্তর x = 3 লেখা</li>
+</ul></div>
+</section>
+<section><h2>MCQ অনুশীলন (উত্তরসহ)</h2><ol>
+<li>log<sub>7</sub>49-এর মান কত?<br><b>A.</b> 1 &nbsp; <b>B.</b> 2 &nbsp; <b>C.</b> 7 &nbsp; <b>D.</b> 49<br><b>উত্তর: B</b></li>
+<li>log<sub>10</sub>1-এর মান কত?<br><b>A.</b> 0 &nbsp; <b>B.</b> 1 &nbsp; <b>C.</b> 10 &nbsp; <b>D.</b> অসংজ্ঞাত<br><b>উত্তর: A</b></li>
+<li>log<sub>5</sub>(1/5)-এর মান কত?<br><b>A.</b> 1 &nbsp; <b>B.</b> 5 &nbsp; <b>C.</b> −1 &nbsp; <b>D.</b> 0<br><b>উত্তর: C</b></li>
+<li>log<sub>2</sub>16 + log<sub>2</sub>2-এর মান কত?<br><b>A.</b> 4 &nbsp; <b>B.</b> 5 &nbsp; <b>C.</b> 6 &nbsp; <b>D.</b> 8<br><b>উত্তর: B</b></li>
+<li>log<sub>a</sub>M − log<sub>a</sub>N সমান কোনটি?<br><b>A.</b> log<sub>a</sub>(M−N) &nbsp; <b>B.</b> log<sub>a</sub>(M/N) &nbsp; <b>C.</b> log<sub>a</sub>(N/M) &nbsp; <b>D.</b> log<sub>a</sub>(MN)<br><b>উত্তর: B</b></li>
+<li>log<sub>a</sub>(x<sup>3</sup>) সমান কোনটি?<br><b>A.</b> (log<sub>a</sub>x)<sup>3</sup> &nbsp; <b>B.</b> 3 + log<sub>a</sub>x &nbsp; <b>C.</b> 3 log<sub>a</sub>x &nbsp; <b>D.</b> log<sub>a</sub>(3x)<br><b>উত্তর: C</b></li>
+<li>log<sub>8</sub>32-এর মান কত?<br><b>A.</b> 3/5 &nbsp; <b>B.</b> 5/3 &nbsp; <b>C.</b> 4 &nbsp; <b>D.</b> 2<br><b>উত্তর: B</b></li>
+<li>log<sub>3</sub>x = 2 হলে x-এর মান কত?<br><b>A.</b> 6 &nbsp; <b>B.</b> 8 &nbsp; <b>C.</b> 9 &nbsp; <b>D.</b> 5<br><b>উত্তর: C</b></li>
+<li>log<sub>10</sub>1000-এর মান কত?<br><b>A.</b> 2 &nbsp; <b>B.</b> 3 &nbsp; <b>C.</b> 4 &nbsp; <b>D.</b> 100<br><b>উত্তর: B</b></li>
+<li>log<sub>a</sub>N-এ ভিত্তি a-এর শর্ত কোনটি?<br><b>A.</b> a &gt; 0, a ≠ 1 &nbsp; <b>B.</b> a যেকোনো বাস্তব সংখ্যা &nbsp; <b>C.</b> a &lt; 0 &nbsp; <b>D.</b> a = 1<br><b>উত্তর: A</b></li>
+</ol></section>
+<section><h2>SAQ — সংক্ষিপ্ত প্রশ্নোত্তর (২ নম্বর)</h2>
+<p><b>প্রশ্ন:</b> log<sub>6</sub>36-এর মান কত?<br><b>উত্তর:</b> 2, কারণ 6<sup>2</sup> = 36।</p>
+<p><b>প্রশ্ন:</b> log<sub>a</sub>a-এর মান কত?<br><b>উত্তর:</b> 1।</p>
+<p><b>প্রশ্ন:</b> log<sub>10</sub>0.1-এর মান কত?<br><b>উত্তর:</b> −1, কারণ 0.1 = 10<sup>−1</sup>।</p>
+<p><b>প্রশ্ন:</b> log<sub>2</sub>3 × log<sub>3</sub>2-এর মান কত?<br><b>উত্তর:</b> 1, কারণ log<sub>2</sub>3 = 1/log<sub>3</sub>2।</p>
+<p><b>প্রশ্ন:</b> log<sub>10</sub>5 + log<sub>10</sub>2-এর মান কত?<br><b>উত্তর:</b> 1, কারণ log<sub>10</sub>(5×2) = log<sub>10</sub>10 = 1।</p>
+<p><b>প্রশ্ন:</b> log<sub>4</sub>x = 2 হলে x কত?<br><b>উত্তর:</b> x = 4<sup>2</sup> = 16।</p>
+<p><b>প্রশ্ন:</b> 7<sup>log<sub>7</sub>5</sup>-এর মান কত?<br><b>উত্তর:</b> 5।</p>
+<p><b>প্রশ্ন:</b> log<sub>10</sub>2 = 0.3010 হলে log<sub>10</sub>4-এর মান কত?<br><b>উত্তর:</b> 2×0.3010 = 0.6020।</p>
+</section>
+<section><h2>সামেটিভ / প্রশ্নবিচিত্রা-ধাঁচের গুরুত্বপূর্ণ প্রশ্ন — সমাধানসহ</h2><p><i>নীচের প্রশ্নগুলো সামেটিভ ও প্রশ্নবিচিত্রা-ধাঁচের অনুশীলন প্রশ্ন; কোনো বই থেকে হুবহু তোলা নয় এবং কোনো সালের প্রশ্ন বলে দাবি করা হয়নি।</i></p>
+<div class="model"><b>প্রশ্ন (3 নম্বর):</b> log<sub>10</sub>2 = 0.3010, log<sub>10</sub>3 = 0.4771 হলে log<sub>10</sub>6 ও log<sub>10</sub>1.5-এর মান নির্ণয় করো।<ul>
+<li>6 = 2×3 লিখে log<sub>10</sub>6 = 0.3010 + 0.4771 = 0.7781</li>
+<li>1.5 = 3/2 লিখে log<sub>10</sub>1.5 = 0.4771 − 0.3010 = 0.1761</li>
+<li>দুটি উত্তরে গুণ ও ভাগের সূত্রের ব্যবহার আলাদা করে দেখানো</li>
+</ul></div>
+<div class="model"><b>প্রশ্ন (3 নম্বর):</b> সরল করো: log<sub>2</sub>24 − log<sub>2</sub>3 + log<sub>2</sub>2।<ul>
+<li>ভাগের সূত্রে log<sub>2</sub>(24/3) = log<sub>2</sub>8 লেখা</li>
+<li>গুণের সূত্রে log<sub>2</sub>(8×2) = log<sub>2</sub>16 লেখা</li>
+<li>16 = 2<sup>4</sup> বলে উত্তর 4 লেখা</li>
+</ul></div>
+<div class="model"><b>প্রশ্ন (5 নম্বর):</b> সমাধান করো: log<sub>10</sub>x = −1 এবং log<sub>2</sub>(x + 3) = 4।<ul>
+<li>প্রথমটি থেকে x = 10<sup>−1</sup> = 0.1 লেখা</li>
+<li>দ্বিতীয়টি থেকে x + 3 = 2<sup>4</sup> = 16 লেখা</li>
+<li>x = 13 পাওয়া</li>
+<li>দুটি ক্ষেত্রেই লগের ভিতরের রাশি ধনাত্মক কিনা যাচাই করা</li>
+<li>উত্তর দুটি আলাদা করে স্পষ্ট লেখা</li>
+</ul></div>
+</section>
+<section><h2>শেষ মুহূর্তের রিভিশন</h2><ul>
+<li>সংজ্ঞা মুখস্থ রাখো: a<sup>x</sup> = N ⟺ log<sub>a</sub>N = x (a &gt; 0, a ≠ 1, N &gt; 0)।</li>
+<li>গুণ → যোগ, ভাগ → বিয়োগ, ঘাত → সামনে গুণ — তিনটি সূত্র উদাহরণসহ ঝালাই করো।</li>
+<li>log<sub>10</sub>2 ≈ 0.3010, log<sub>10</sub>3 ≈ 0.4771 দিয়ে 6, 12, 18, 1.5-এর লগ নিজে বের করে দেখো।</li>
+<li>সমীকরণে শেষ ধাপে অবশ্যই যাচাই করো লগের ভিতরের রাশি ধনাত্মক কিনা।</li>
+</ul></section></main>
+<footer><b>AL AMEEN EDU HELP</b><br>Director: Mahamudul Hasan Asif • Phone: 9062340275<br>Class IX Mathematics • Chapter 17 • View-only</footer></body></html>
