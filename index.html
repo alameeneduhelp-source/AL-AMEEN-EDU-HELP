@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v168 (Admission Form Bengali Numbers Fix)</title>
+<title>AL AMEEN EDU HELP — v169 (Teacher Registration Approval)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1464,6 +1464,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
         <div id="loginFieldsStaff" style="display:none">
           <div class="field"><label>Username</label><input name="staffU" placeholder="Staff username"></div>
           <div class="field"><label>Password</label><input name="staffP" type="password" placeholder="Password"></div>
+          <div style="text-align:center;margin-top:10px"><a href="#" onclick="AEH.openTeacherRegistration();return false" style="font-size:13px;font-weight:700">নতুন শিক্ষক? Teacher Registration করুন</a></div>
         </div>
         <div id="loginFieldsStudent" style="display:none">
           <div class="field"><label>Mobile Number or Student Name</label><input name="studentU" placeholder="Mobile number or name" autocomplete="username"></div>
@@ -1574,6 +1575,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
         </div>
       </div>
       <div class="content">
+        <div id="teacherReqBanner" style="display:none"></div>
 
         <div class="subview active" id="adm-dashboard">
           <div class="section-title">
@@ -2071,6 +2073,28 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
     <div class="muted-s" style="margin-bottom:10px">These students registered themselves from the public page. Approve to confirm their admission into the class. You set the monthly fee when you approve.</div>
     <div id="pendList"></div>
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn outline" onclick="AEH.closeModal('modalPending');AEH.showAdminView('registrations')">View all registrations</button><button class="btn" onclick="AEH.closeModal('modalPending')">Close</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modalTeacherReg">
+  <div class="modal">
+    <button class="modal-close" onclick="AEH.closeModal('modalTeacherReg')">&times;</button>
+    <h3>🧑‍🏫 Teacher Registration (শিক্ষক রেজিস্ট্রেশন)</h3>
+    <div class="muted-s" style="margin-bottom:10px">Registration জমা দিলে request সরাসরি <b>Admin panel-এর সামনে popup</b>-এ উঠবে। <b>Admin Approve করলেই</b> আপনার Staff/Teacher login চালু হবে — তার আগে login হবে না।</div>
+    <form id="teacherRegForm" onsubmit="return AEH.submitTeacherRegistration(event)">
+      <div class="grid c2">
+        <div class="field"><label>Teacher Name *</label><input required name="tname" placeholder="Full name"></div>
+        <div class="field"><label>Phone / WhatsApp *</label><input required name="tphone" inputmode="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile"></div>
+        <div class="field"><label>Subject</label><input name="tsubject" placeholder="e.g. Mathematics"></div>
+        <div class="field"><label>Class</label><select name="tcls"><option value="">Any Class</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option><option>XI</option><option>XII</option></select></div>
+        <div class="field"><label>Username * (login-এর জন্য)</label><input required name="tusername" autocomplete="username" placeholder="Choose a username"></div>
+        <div class="field"><label>Email</label><input type="email" name="temail" placeholder="Optional"></div>
+        <div class="field"><label>Password *</label><input required type="password" name="tpassword" autocomplete="new-password" placeholder="Minimum 4 characters"></div>
+        <div class="field"><label>Confirm Password *</label><input required type="password" name="tpassword2" autocomplete="new-password"></div>
+      </div>
+      <button class="btn gold" style="width:100%;margin-top:14px" type="submit">Submit Teacher Registration</button>
+      <button class="btn outline" style="width:100%;margin-top:8px" type="button" onclick="AEH.closeModal('modalTeacherReg')">Close</button>
+    </form>
   </div>
 </div>
 
@@ -2989,7 +3013,7 @@ const AEH = {
     db.library = obj(db.library); db.inventory = obj(db.inventory); db.classMeta = obj(db.classMeta); db.examSnaps = obj(db.examSnaps);
     if(!Array.isArray(db.users.staff)) db.users.staff = [];
     db.users.admin = obj(db.users.admin);
-    const recs = ['students','staff','notices','enquiries','registrations','attendance','staffAttendance','homework','charges','payments','feeHeads','finance','payroll','messages','bioImports','demandSlips','routine','exams','examAttempts','examinations','marks','tcs','certs','courses','notes','videos','subjects','answerChecks','broadQuestions','aiQuestions','activityLog','chapterExamResults'];
+    const recs = ['students','staff','notices','enquiries','registrations','attendance','staffAttendance','homework','charges','payments','feeHeads','finance','payroll','messages','bioImports','demandSlips','routine','exams','examAttempts','examinations','marks','tcs','certs','courses','notes','videos','subjects','answerChecks','broadQuestions','aiQuestions','activityLog','chapterExamResults','teacherRequests'];
     recs.forEach(k=>{ db[k] = this.arr(db[k]).filter(x=>x && typeof x==='object' && !Array.isArray(x)); });
     ['homeworkDone','videoProgress'].forEach(k=>{ db[k] = this.arr(db[k]).filter(x=>x && typeof x==='object'); });
     db.students.forEach(x=>{ x.name=String(x.name||'Student'); x.cls=String(x.cls||''); x.admissionNo=String(x.admissionNo||x.id||''); });
@@ -7726,6 +7750,66 @@ const AEH = {
     if(!id && admNo){ this._sf = Object.assign(this.studentFilters(), {q:admNo, cls:'', gender:'', status:'active'}); this.showAdminView('students'); const qEl = document.getElementById('sfQ'); if(qEl) qEl.value = admNo; this.toast('Student admitted — Admission No: '+admNo+(photoFailed?' (photo could not be saved — edit to add it)':''), photoFailed?'err':'ok'); }
     return false;
   },
+
+  /* ---------- v169: Teacher self-registration + Admin approval popup ---------- */
+  teacherRequests(){ if(!Array.isArray(this.db.teacherRequests)) this.db.teacherRequests=[]; return this.db.teacherRequests.filter(r=>r && r.status==='pending'); },
+  openTeacherRegistration(){ if(!this.db){ try{ this.initDatabase(); }catch(_){} } const f=document.getElementById('teacherRegForm'); if(f) f.reset(); this.closeModal('modalLogin'); this.openModal('modalTeacherReg'); },
+  submitTeacherRegistration(e){
+    e.preventDefault(); const f=e.target; const g=n=>{ const el=f.elements.namedItem(n); return el?String(el.value||'').trim():''; };
+    const name=g('tname'), phone=g('tphone').replace(/\D/g,'').slice(-10), username=g('tusername'), pw=f.elements.namedItem('tpassword').value, pw2=f.elements.namedItem('tpassword2').value;
+    if(!name) { this.toast('Teacher name দিন','err'); return false; }
+    if(phone.length!==10){ this.toast('সঠিক 10 digit phone number দিন','err'); return false; }
+    if(!username){ this.toast('Username দিন','err'); return false; }
+    if(pw.length<4){ this.toast('Password কমপক্ষে 4 অক্ষরের দিন','err'); return false; }
+    if(pw!==pw2){ this.toast('দুটো password মিলছে না','err'); return false; }
+    this.db=this.normalizeDB(this.db||{});
+    const unLow=username.toLowerCase();
+    if(this.db.users.staff.some(u=>String(u.username||'').toLowerCase()===unLow) || this.teacherRequests().some(r=>String(r.username||'').toLowerCase()===unLow)){ this.toast('এই username আগেই আছে — অন্য username দিন','err'); return false; }
+    if(this.db.staff.some(s=>String(s.phone||'').replace(/\D/g,'').slice(-10)===phone) || this.teacherRequests().some(r=>String(r.phone||'').replace(/\D/g,'').slice(-10)===phone)){ this.toast('এই phone number দিয়ে আগেই teacher registration আছে','err'); return false; }
+    this.db.teacherRequests.push({id:this.uid('TREQ'), name, phone, subject:g('tsubject'), cls:g('tcls'), email:g('temail'), username, password:pw, status:'pending', appliedOn:this.today()});
+    this.saveDB(); this.closeModal('modalTeacherReg');
+    this.toast('✅ Teacher registration জমা হয়েছে — Admin Approve করলেই Staff login চালু হবে','ok');
+    return false;
+  },
+  renderTeacherReqPopup(){
+    const host=document.getElementById('teacherReqBanner'); if(!host) return;
+    const isAdmin=this.db && this.db.session && this.db.session.role==='admin';
+    const list=isAdmin?this.teacherRequests():[];
+    const cT=document.getElementById('cntStaff'); if(cT) cT.textContent=this.activeStaff().length+(list.length?' 🔔'+list.length:'');
+    if(!list.length){ host.innerHTML=''; host.style.display='none'; return; }
+    host.style.display='block';
+    host.innerHTML='<div role="alert" style="position:sticky;top:8px;z-index:90;background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:2px solid #F59E0B;border-radius:16px;padding:14px;margin:0 0 16px;box-shadow:0 14px 30px rgba(146,64,14,.28)">'
+      +'<h3 style="margin:0 0 6px">🔔 নতুন Teacher Registration Request এসেছে ('+list.length+')</h3>'
+      +'<div style="font-weight:700;margin-bottom:8px">সবার আগে Approve / Reject করুন — Admin Approve না করলে teacher login চালু হবে না। এই popup Approve/Reject না করা পর্যন্ত admin panel-এর সামনেই থাকবে।</div>'
+      +list.map(r=>'<div class="card" style="margin:8px 0"><b>'+this.esc(r.name)+'</b>'+(r.subject?' · '+this.esc(r.subject):'')+(r.cls?' · Class '+this.esc(r.cls):'')+'<br>📞 '+this.esc(r.phone)+(r.email?' · '+this.esc(r.email):'')+'<br>Username: <b>'+this.esc(r.username)+'</b>'+(r.appliedOn?' · Registration: '+this.esc(this.fmtDate(r.appliedOn)):'')
+        +'<br><button class="btn gold" style="margin-top:8px" onclick="AEH.approveTeacherRequest('+this.jsq(r.id)+')">✅ Approve — Login চালু করুন</button> '
+        +'<button class="btn" style="margin-top:8px;background:#C0392B;color:#fff" onclick="AEH.rejectTeacherRequest('+this.jsq(r.id)+')">✖ Reject</button></div>').join('')
+      +'</div>';
+  },
+  approveTeacherRequest(id){
+    if(!this.db.session || this.db.session.role!=='admin'){ this.toast('শুধু Admin approve করতে পারবেন','err'); return; }
+    const r=this.teacherRequests().find(x=>x.id===id); if(!r) return;
+    this.ask('Approve করুন? '+r.name+' (Phone: '+r.phone+', Username: '+r.username+') — Approve করলেই এই teacher-এর Staff login চালু হয়ে যাবে।', ()=>{
+      if(this.db.users.staff.some(u=>String(u.username||'').toLowerCase()===String(r.username).toLowerCase())){ this.toast('এই username আগেই আছে','err'); return; }
+      const seq=String((this.db.settings&&this.db.settings.staffSeq)||1).padStart(4,'0'); if(this.db.settings) this.db.settings.staffSeq=(Number(this.db.settings.staffSeq)||1)+1;
+      this.db.staff.push({id:this.uid('STAFF'), staffId:'STF-'+seq, photo:'', status:'active', name:r.name, designation:'Teacher', subject:r.subject||'', cls:r.cls||'', phone:r.phone, email:r.email||'', joiningDate:this.today(), salary:'', username:r.username, password:r.password, perms:['classTeacher','library','notices']});
+      this.db.users.staff.push({username:r.username, password:r.password, name:r.name});
+      this.db.teacherRequests=this.db.teacherRequests.filter(x=>x.id!==id);
+      this.activity('teacher_approved', id, r.name+' ('+r.username+')');
+      this.saveDB(); this.renderTeacherReqPopup(); this.safe('staff',()=>this.renderStaffTable()); this.renderDashboardLight();
+      this.toast('✅ Approve হয়েছে — '+r.name+' এখন Staff login করতে পারবেন','ok');
+    }, 'Approve');
+  },
+  rejectTeacherRequest(id){
+    if(!this.db.session || this.db.session.role!=='admin'){ this.toast('শুধু Admin reject করতে পারবেন','err'); return; }
+    const r=this.teacherRequests().find(x=>x.id===id); if(!r) return;
+    this.ask('Reject করুন? '+r.name+' (Phone: '+r.phone+') — Reject করলে এই registration মুছে যাবে, teacher login চালু হবে না।', ()=>{
+      this.db.teacherRequests=this.db.teacherRequests.filter(x=>x.id!==id);
+      this.activity('teacher_rejected', id, r.name+' ('+r.username+')');
+      this.saveDB(); this.renderTeacherReqPopup(); this.renderDashboardLight();
+      this.toast('Teacher registration reject হয়েছে','ok');
+    }, 'Reject');
+  },
   /* ---------- Staff form with permissions ---------- */
   openStaffForm(id){
     const f = document.getElementById('staffForm'); f.reset(); const idEl = f.elements.namedItem('id'); if(idEl) idEl.value = id||'';
@@ -8020,7 +8104,7 @@ const AEH = {
   /* ---- extend the schema ---- */
   migrateSchool(db){
     const st = db.settings;
-    ['routine','homework','homeworkDone','charges','payments','feeHeads','finance','staffAttendance','payroll','messages','bioImports','demandSlips','attendance','enquiries','registrations','notices','staff'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
+    ['routine','homework','homeworkDone','charges','payments','feeHeads','finance','staffAttendance','payroll','messages','bioImports','demandSlips','attendance','enquiries','registrations','notices','staff','teacherRequests'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
     if(!db.classMeta || typeof db.classMeta!=='object') db.classMeta = {};
     if(!db.inventory || typeof db.inventory!=='object') db.inventory = {};
     if(!Array.isArray(db.inventory.items)) db.inventory.items=[]; if(!Array.isArray(db.inventory.moves)) db.inventory.moves=[];
@@ -9267,6 +9351,7 @@ const AEH = {
     const hr = Number(new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false})); const greet = hr<12?'Good morning':(hr<17?'Good afternoon':'Good evening');
     const g = document.getElementById('dashGreeting'); if(g) g.textContent = greet+', Admin 👋';
     const cS=document.getElementById('cntStudents'); if(cS) cS.textContent = active.length; const cE=document.getElementById('cntEnquiries'); if(cE) cE.textContent = this.arr(d.enquiries).length;     const cR=document.getElementById('cntRegistrations'); if(cR) cR.textContent = (d.registrations||[]).filter(r=>r.status==='pending').length;
+    this.safe('teacherReqPopup', ()=>this.renderTeacherReqPopup());
     const pb = document.getElementById('pendBanner'); if(pb){ const pend = (d.registrations||[]).filter(r=>r.status==='pending').length; pb.innerHTML = pend ? '<div class="card" style="border:2px solid var(--gold);background:#FFF8E1"><b>⏳ '+pend+' pending student approval(s)</b> — students registered themselves and are waiting for your approval. <button class="btn sm gold" style="margin-left:8px" onclick="AEH.openPendingPopup()">Review now</button></div>' : ''; }
     if(document.getElementById('modalPending') && document.getElementById('modalPending').classList.contains('active')) this.renderPendingPopup();
     const cN=document.getElementById('cntNotices'); if(cN) cN.textContent = this.arr(d.notices).length; const cT=document.getElementById('cntStaff'); if(cT) cT.textContent = this.activeStaff().length;
@@ -11456,8 +11541,14 @@ const AEH = {
     }
     // ---- STAFF: unchanged ----
     if(this.loginRole==='staff'){
-      const u = (fv('staffU')||'').trim() || ((this.db.users.staff[0]||{}).username||'Staff');
-      this.db.session={role:'staff', username:u}; try{ f.staffP.value=''; }catch(_){} try{ this.saveDB(); }catch(_){} try{ this.closeModal('modalLogin'); }catch(_){} this.enterAdmin(true); return false;
+      const u = (fv('staffU')||'').trim(); const p = fv('staffP')||'';
+      const rec = this.db.users.staff.find(x=>String(x.username||'').toLowerCase()===u.toLowerCase() && x.password===p);
+      if(!rec){
+        const pend = this.teacherRequests().find(r=>String(r.username||'').toLowerCase()===u.toLowerCase() || String(r.phone||'').replace(/\D/g,'').slice(-10)===u.replace(/\D/g,'').slice(-10));
+        if(pend) return err('আপনার Teacher Registration Admin-এর approval-এর জন্য অপেক্ষা করছে। Admin Approve করলেই Staff login চালু হবে।');
+        return err('Username / password মিলছে না — Admin Approve করা teacher-রাই Staff login করতে পারবেন। নতুন শিক্ষক হলে নিচে Teacher Registration করুন।');
+      }
+      this.db.session={role:'staff', username:rec.username}; try{ f.staffP.value=''; }catch(_){} try{ this.saveDB(); }catch(_){} try{ this.closeModal('modalLogin'); }catch(_){} this.enterAdmin(true); return false;
     }
     // ---- STUDENT: (mobile number OR student name) + date of birth (DDMMYYYY) ----
     const idRaw = String(fv('studentU')||'').trim();
@@ -11574,6 +11665,7 @@ const AEH = {
     if(v==='import'){ document.getElementById('importPreviewWrap').style.display='none'; }
     if(v==='staff') this.safe('staff', ()=>this.renderStaffTable());
     this.safe('rerender', ()=>this.rerender(v));
+    this.safe('teacherReqPopup', ()=>this.renderTeacherReqPopup());
     this.safe('backBtn', ()=>this.updateBackBtn());
   },
   toggleSideGroup(name){
