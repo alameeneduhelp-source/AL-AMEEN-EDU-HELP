@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v166 (Class V Next 12 Notes E)</title>
+<title>AL AMEEN EDU HELP — v167 (Student Delete Option)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -2252,7 +2252,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
   </div>
 </div>
 <div class="modal-bg" id="modalAsk" style="z-index:1200">
-  <div class="modal" style="max-width:420px"><p id="askMsg" style="margin-top:0"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="askYes" onclick="AEH.askYes()">Yes, continue</button><button class="btn outline" onclick="AEH.closeModal('modalAsk')">Cancel</button></div></div>
+  <div class="modal" style="max-width:420px"><p id="askMsg" style="margin-top:0;white-space:pre-line"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="askYes" onclick="AEH.askYes()">Yes, continue</button><button class="btn outline" onclick="AEH.closeModal('modalAsk')">Cancel</button></div></div>
 </div>
 <div class="modal-bg" id="modalIdCard">
   <div class="modal">
@@ -7887,7 +7887,7 @@ const AEH = {
     el.innerHTML = '<table><thead><tr><th><input type="checkbox" style="width:auto" aria-label="Select all" onchange="AEH.toggleAllStudents(this.checked)"></th><th>Student</th><th>Guardian</th><th>Class</th><th>Mobile</th><th>Payable</th><th>Paid</th><th>Due / Status</th><th>Actions</th></tr></thead><tbody>'+rows.slice(0,300).map(s=>{ const fe = this.studentFee(s.id,pm); const arch = s.status==='archived';
       return '<tr><td><input type="checkbox" class="stu-chk" style="width:auto" value="'+this.esc(s.id)+'" aria-label="Select '+this.esc(s.name)+'"></td><td><div style="display:flex;gap:8px;align-items:center"><div class="mini-av">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="">':this.esc((s.name||'?')[0]))+'</div><div><b>'+this.esc(s.name)+'</b>'+(this.isTestStudent(s)?' <span class="badge gold">Test</span>':'')+'<div class="muted-s">'+this.esc(s.admissionNo)+'</div></div></div></td><td>'+this.esc(s.father||'-')+'</td><td>'+this.esc(s.cls)+'</td><td>'+this.esc(s.mobile)+'</td><td>'+this.money(fe.payable)+'</td><td>'+this.money(fe.paid)+'</td>'+
         '<td>'+(!fe.rows.length?'<span class="badge gold">No dues</span>':(fe.due>0?'<span class="badge red">'+this.money(fe.due)+' due</span>':'<span class="badge green">Fully paid</span>'))+'</td><td><div class="act-row">'+
-        (arch?'<button class="btn sm gold" onclick="AEH.restoreStudent('+this.jsq(s.id)+')">Restore</button>':'<button class="btn sm outline" onclick="AEH.viewStudent('+this.jsq(s.id)+')">View</button><button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Edit</button><button class="btn sm" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm outline" onclick="AEH.showFeesCard('+this.jsq(s.id)+')">Download Fees Card</button><button class="btn sm outline" onclick="AEH.printStudentForm('+this.jsq(s.id)+')">Form PDF</button><button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">Fees</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile,'Hello, regarding '+s.name+' ('+s.admissionNo+') — '+this.db.settings.instName)+'">WhatsApp</a>':'')+'<button class="btn sm danger" onclick="AEH.archiveStudent('+this.jsq(s.id)+')">Archive</button>')+'</div></td></tr>'; }).join('')+'</tbody></table>'+(rows.length>300?'<div class="muted-s" style="margin-top:6px">Showing the first 300. Use the filters to narrow down.</div>':'');
+        (arch?'<button class="btn sm gold" onclick="AEH.restoreStudent('+this.jsq(s.id)+')">Restore</button>':'<button class="btn sm outline" onclick="AEH.viewStudent('+this.jsq(s.id)+')">View</button><button class="btn sm outline" onclick="AEH.openAdmissionForm('+this.jsq(s.id)+')">Edit</button><button class="btn sm" onclick="AEH.showIdCard('+this.jsq(s.id)+')">ID Card</button><button class="btn sm outline" onclick="AEH.showFeesCard('+this.jsq(s.id)+')">Download Fees Card</button><button class="btn sm outline" onclick="AEH.printStudentForm('+this.jsq(s.id)+')">Form PDF</button><button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">Fees</button>'+(this.waLink(s.parentMobile||s.mobile,'x')?'<a class="btn sm outline" target="_blank" rel="noopener" href="'+this.waLink(s.parentMobile||s.mobile,'Hello, regarding '+s.name+' ('+s.admissionNo+') — '+this.db.settings.instName)+'">WhatsApp</a>':'')+'<button class="btn sm danger" onclick="AEH.archiveStudent('+this.jsq(s.id)+')">Archive</button>')+(this.isAdminRole()?'<button class="btn sm danger" onclick="AEH.deleteStudent('+this.jsq(s.id)+')">🗑 Delete</button>':'')+'</div></td></tr>'; }).join('')+'</tbody></table>'+(rows.length>300?'<div class="muted-s" style="margin-top:6px">Showing the first 300. Use the filters to narrow down.</div>':'');
   },
   viewStudent(id){
     const s = this.db.students.find(x=>x.id===id); if(!s) return; const fe = this.studentFee(id); const rows = [['Admission No',s.admissionNo],['Class',s.cls],['Session',s.session],['Board',s.board],['Date of birth',s.dob?this.fmtDate(s.dob):''],['Gender',s.gender],['Blood group',s.blood],['Religion',s.religion],["Father's name",s.father],["Mother's name",s.mother],['Guardian',s.guardian||s.father],['Guardian mobile',s.parentMobile||s.mobile],['Student mobile',s.mobile],['Email',s.email],['Address',[s.village,s.district,s.state].filter(Boolean).join(', ')],['District',s.district||'South 24 Parganas'],['State',s.state||'West Bengal'],['Monthly fee',this.money(s.monthlyFee)],['Admission date',s.admDate?this.fmtDate(s.admDate):'Not set (1st/5th fee cycle)'],['Fee date',this.feeCycle(s).day===1?'Issued 1st, due by 5th':'Issued on the '+this.feeCycle(s).day+'th, 5 days grace'],['Fees due',this.money(fe.due)]];
@@ -9331,6 +9331,19 @@ const AEH = {
     this.ask('Archive '+s.name+'? They will disappear from lists but can be restored later. Fee and attendance records are kept.', ()=>{ s.status='archived'; this.activity('student_archived', id, s.name); this.persist('Student archived'); this.renderStudentTable(); }, 'Archive');
   },
   restoreStudent(id){ const s = this.db.students.find(x=>x.id===id); if(!s) return; s.status='active'; this.activity('student_restored', id, s.name); this.persist('Student restored'); this.renderStudentTable(); },
+  deleteStudent(id){
+    if(!this.isAdminRole()){ this.toast('Only the administrator can delete a student','err'); return; }
+    const s = this.db.students.find(x=>x.id===id); if(!s) return;
+    const linked = Object.keys(this.db).reduce((n,k)=> n + ((Array.isArray(this.db[k]) && k!=='students') ? this.db[k].filter(x=>x && String(x.studentId)===String(id)).length : 0), 0);
+    this.ask('⚠️ Permanently delete '+s.name+' ('+(s.admissionNo||s.id)+', Class '+(s.cls||'-')+')?\n\nThis CANNOT be undone. The student record'+(linked?' and '+linked+' linked record(s) (fees, attendance, marks, exam attempts etc.)':'')+' will be deleted. Other students\' data will not be affected.\n\n📥 Backup warning: if you may need this data later, Cancel now and download a backup first (Download Backup button in Admin tools / Dashboard), then delete.', ()=>{
+      if(!this.isAdminRole()){ this.toast('Only the administrator can delete a student','err'); return; }
+      Object.keys(this.db).forEach(k=>{ if(Array.isArray(this.db[k]) && k!=='students' && k!=='activityLog') this.db[k] = this.db[k].filter(x=>!(x && String(x.studentId)===String(id))); });
+      if(this.db.library && Array.isArray(this.db.library.issues)) this.db.library.issues = this.db.library.issues.filter(x=>!(x && String(x.studentId)===String(id)));
+      this.db.students = this.db.students.filter(x=>x.id!==id);
+      this.activity('student_deleted', id, s.name+' ('+(s.admissionNo||'')+')');
+      this.persist('Student deleted permanently'); this.renderStudentTable(); this.renderDashboard();
+    }, 'Delete permanently');
+  },
   studentOptionsHtml(){ return this.activeStudents().map(s=>'<option value="'+this.esc(s.id)+'">'+this.esc(s.name)+' — '+this.esc(s.admissionNo)+' ('+this.esc(s.cls)+')</option>').join(''); },
   /* ---------- ID card (configurable) ---------- */
   /* ---------- Staff ---------- */
