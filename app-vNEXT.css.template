@@ -1,0 +1,57 @@
+/* AL AMEEN EDU HELP v__VERSION__ — Exam fix styles (2026-12-18).
+   MCQ circles in fixed sequence/alignment; no blink animation. */
+
+/* stable Exam Important Q&A button: never animate/blink */
+.aeh-exam-pack-stable,.v103-notes,.v103-notes .btn{animation:none!important;transition:none!important;opacity:1!important}
+
+/* chapter MCQ options: fixed grid — circle | A/B/C/D + text.
+   Circles stay in one straight column, same size, sequence A B C D. */
+#stu-library label:has(>input[type="radio"]){
+  display:grid!important;
+  grid-template-columns:22px minmax(0,1fr)!important;
+  column-gap:10px!important;
+  align-items:start!important;
+  text-align:left!important;
+}
+#stu-library label:has(>input[type="radio"])>input[type="radio"]{
+  appearance:none;-webkit-appearance:none;
+  width:20px!important;height:20px!important;min-width:20px;
+  margin:2px 0 0!important;padding:0!important;
+  border:2px solid #5B6B82!important;border-radius:50%!important;
+  background:#fff;cursor:pointer;position:relative;flex:none;
+}
+#stu-library label:has(>input[type="radio"])>input[type="radio"]:checked{
+  border-color:#0B2545!important;
+  background:radial-gradient(circle at center,#0B2545 0 6px,#fff 7px)!important;
+}
+#stu-library label:has(>input[type="radio"])>span{min-width:0;line-height:1.55;overflow-wrap:anywhere}
+#stu-library label:has(>input[type="radio"]):has(>input:checked){
+  border-color:#0B2545!important;background:#EEF4FF!important;
+}
+
+/* discussion option rows: A/B/C/D badge fixed width, aligned column */
+#stu-library details .badge{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  min-width:26px;min-height:22px;margin-right:6px;vertical-align:middle;
+}
+
+/* generic online-exam options: circle before A/B/C/D, same column */
+#qOptions .opt-row{
+  display:grid!important;
+  grid-template-columns:22px minmax(0,1fr)!important;
+  column-gap:10px!important;align-items:start!important;text-align:left!important;
+}
+#qOptions .opt-row::before{
+  content:"";width:18px;height:18px;margin-top:2px;border-radius:50%;
+  border:2px solid #5B6B82;background:#fff;box-sizing:border-box;
+}
+#qOptions .opt-row.selected::before{
+  border-color:#0B2545;
+  background:radial-gradient(circle at center,#0B2545 0 5px,#fff 6px);
+}
+/* question-number circles: equal size, neat sequence */
+#qNav button{
+  width:38px!important;height:38px!important;min-width:38px;
+  border-radius:50%!important;padding:0!important;
+  display:inline-flex;align-items:center;justify-content:center;
+}
