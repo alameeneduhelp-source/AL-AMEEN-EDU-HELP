@@ -1,11 +1,11 @@
-/* AL AMEEN EDU HELP v__VERSION__ — Exam fix (2026-12-18).
+/* AL AMEEN EDU HELP v170 — Exam fix (2026-12-18).
    1) Exam Important Q&A blink: app-v103.js injects the pack button on
       every DOM mutation; app-v148.js removes it on every mutation.
       Add/remove loop = visible blink in student profile. Fix: keep ONE
       stable pack button OUTSIDE .v103-notes (v148 only removes inside
       it) and put a hidden placeholder inside .v103-notes so v148 never
       removes the wrap and v103 never re-injects. No loop, no blink.
-   2) MCQ circles/alignment: see app-v__VERSION__.css (fixed grid,
+   2) MCQ circles/alignment: see app-v170.css (fixed grid,
       fixed-size radio circle, A/B/C/D in sequence).
    3) Language: except English subject, chapter MCQ + Question-Answer
       Discuss + exam discussion UI in Bengali; English parenthetical
@@ -190,8 +190,8 @@
 
   function wrap() {
     var a = window.AEH;
-    if (!a || a._aehExamFixV__VERSION__) return !!a;
-    a._aehExamFixV__VERSION__ = true;
+    if (!a || a._aehExamFixV170) return !!a;
+    a._aehExamFixV170 = true;
     /* transform question text at source (non-English subjects) */
     if (typeof a.chapterQuestions === 'function') {
       var origCQ = a.chapterQuestions;
@@ -233,5 +233,5 @@
       if (wrap() || ++tries > 80) clearInterval(iv);
     }, 100);
   }
-  window.AEH_EXAM_FIX_V__VERSION__ = { stabilize: stabilize, bnText: bnText, bnHtml: bnHtml };
+  window.AEH_EXAM_FIX_V170 = { stabilize: stabilize, bnText: bnText, bnHtml: bnHtml };
 })();
