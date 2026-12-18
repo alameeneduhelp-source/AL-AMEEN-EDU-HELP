@@ -4,7 +4,7 @@
    so header + middle + footer are readable when printed.
    Load AFTER the main app CSS. No back side is generated anywhere:
    idCardHTML already renders a single front card. */
-.idc .idc-school{font-size:16px!important;line-height:1.08}
+.idc .idc-school{font-size:16px!important;line-height:1.08;white-space:nowrap!important}
 .idc .idc-tag{font-size:8.5px!important;white-space:normal}
 .idc .idc-coach{font-size:8.5px!important}
 .idc .idc-addr,.idc .idc-hinst{font-size:8.5px!important;line-height:1.25}
@@ -22,7 +22,7 @@
 .idc .idc-signline{width:17mm;height:8mm}
 .idc .idc-signcap{font-size:8.5px}
 @media print{
-  .idc .idc-school{font-size:16px!important}
+  .idc .idc-school{font-size:16px!important;white-space:nowrap!important}
   .idc .idc-row{font-size:11px!important}
   .idc .idc-name{font-size:17px!important}
 }
