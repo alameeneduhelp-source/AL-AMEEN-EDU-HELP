@@ -1,28 +1,84 @@
-/* AL AMEEN EDU HELP — ID card BIG TEXT overlay (front side only)
-   Follows the existing app design (d1 Executive Navy+Gold, 55x85mm,
-   idCardHTML) — design/data/signature unchanged, only text enlarged
-   so header + middle + footer are readable when printed.
-   Load AFTER the main app CSS. No back side is generated anywhere:
-   idCardHTML already renders a single front card. */
-.idc .idc-school{font-size:16px!important;line-height:1.08;white-space:nowrap!important}
-.idc .idc-tag{font-size:8.5px!important;white-space:normal}
-.idc .idc-coach{font-size:8.5px!important}
-.idc .idc-addr,.idc .idc-hinst{font-size:8.5px!important;line-height:1.25}
-.idc .idc-hmeta{font-size:8.5px!important}
-.idc .idc-hphone{font-size:10.5px!important}
-.idc .idc-logo{width:8mm;height:8mm}
-.idc .idc-name{font-size:17px!important;padding:.7mm 2.4mm}
-.idc .idc-row{font-size:11px!important;line-height:1.35}
-.idc .idc-row span:first-child{font-size:1em}
-.idc .idc-f{font-size:10px;padding:1.8mm 2mm 1.4mm}
-.idc .idc-ftext{font-size:9px!important}
-.idc .idc-dirname{font-size:11px!important}
-.idc .idc-dirrole{font-size:8px!important}
-.idc .idc-sign{height:8mm}
-.idc .idc-signline{width:17mm;height:8mm}
-.idc .idc-signcap{font-size:8.5px}
+/* AL AMEEN EDU HELP — ID card FIT overlay (front side only, v173)
+   Fixes the v172 big-text overflow: text overlapped, lines ran outside
+   the card, Director sign/name spilled out. Existing design/data/
+   signature unchanged. Root cause: middle blocks are absolutely
+   positioned for the original small sizes, so enlarging fonts alone
+   made them collide. This overlay puts the middle into normal grid
+   flow (photo | QR, then name, then detail rows) so nothing can
+   overlap, and caps every size so all text stays inside 55x85mm.
+   Load AFTER app CSS and after id-card-bigtext.css (or replace it). */
+.idc,.idc *{box-sizing:border-box!important}
+.idc{overflow:hidden!important}
+/* header: name big, ONE line, inside the card */
+.idc .idc-h{padding:1.2mm 2mm 1mm!important;gap:.4mm!important}
+.idc .idc-htop{gap:1.6mm!important;min-width:0}
+.idc .idc-logo{width:7.5mm!important;height:7.5mm!important;flex:none}
+.idc .idc-hname{min-width:0;flex:1}
+.idc .idc-school{font-size:13.5px!important;line-height:1.1;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:clip}
+.idc .idc-tag{font-size:7.5px!important;line-height:1.15;white-space:normal;
+  overflow:visible;text-overflow:clip}
+.idc .idc-coach{font-size:8px!important;line-height:1.15}
+.idc .idc-addr,.idc .idc-hinst{font-size:7.5px!important;line-height:1.2;
+  overflow-wrap:break-word}
+.idc .idc-hmeta{font-size:7.5px!important;line-height:1.2;margin-top:.2mm}
+.idc .idc-hphone{font-size:9.5px!important;white-space:nowrap}
+/* middle: normal flow grid — overlap impossible */
+.idc .idc-m.idc-free{display:grid!important;position:relative;
+  grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;
+  align-items:start;justify-items:center;column-gap:2mm;row-gap:1.4mm;
+  padding:2mm 2.6mm 1.4mm!important;overflow:hidden}
+.idc .idc-blk{position:static!important;left:auto!important;top:auto!important}
+.idc .idc-photo{grid-column:1;justify-self:start;width:16mm!important;height:19.5mm!important}
+.idc .idc-qr{grid-column:2;justify-self:end;width:16mm!important;height:16mm!important;
+  max-width:100%}
+.idc .idc-det{grid-column:1/-1;width:100%!important;min-width:0;text-align:center}
+.idc .idc-name{font-size:14px!important;line-height:1.15;padding:.6mm 2.2mm;
+  max-width:100%;margin:0;overflow-wrap:break-word}
+.idc .idc-detblk{grid-column:1/-1;width:100%!important;min-width:0;align-self:start}
+.idc .idc-row{font-size:9.5px!important;line-height:1.3;white-space:normal;
+  overflow-wrap:break-word}
+.idc .idc-row .idc-lbl{white-space:nowrap}
+.idc .idc-row .idc-val{white-space:normal;overflow-wrap:break-word}
+/* many detail lines: step down so the last line still fits */
+.idc.idc-many .idc-photo{width:14mm!important;height:17mm!important}
+.idc.idc-many .idc-qr{width:14mm!important;height:14mm!important}
+.idc.idc-many .idc-name{font-size:12.5px!important}
+.idc.idc-many .idc-row{font-size:8.5px!important;line-height:1.22}
+.idc.idc-many .idc-school{font-size:12.5px!important}
+/* footer: director name one line + sign, both inside the card */
+.idc .idc-f{padding:1.4mm 2.4mm 1.2mm!important;gap:.6mm!important}
+.idc .idc-ftext{font-size:7.5px!important;line-height:1.15;max-width:100%}
+.idc .idc-fbox{max-width:100%}
+.idc .idc-dir{display:flex!important;flex-direction:row;align-items:flex-end;
+  justify-content:space-between;gap:2mm;width:100%;max-width:100%}
+.idc .idc-dirmeta{text-align:left;min-width:0;flex:1 1 auto;line-height:1.15}
+.idc .idc-dirname{font-size:9.5px!important;line-height:1.15;white-space:nowrap;
+  overflow:hidden;text-overflow:clip}
+.idc .idc-dirrole{font-size:6.5px!important;line-height:1.15;white-space:nowrap}
+.idc .idc-signwrap{display:flex;flex-direction:column;align-items:center;
+  gap:.2mm;flex:none;margin-left:auto;max-width:16mm}
+.idc .idc-sign{height:5mm!important;max-width:15mm;object-fit:contain}
+.idc .idc-signline{display:block;width:14mm!important;height:4mm!important;
+  border-bottom:1px solid currentColor}
+.idc .idc-signcap{font-size:6.5px!important;line-height:1.1;white-space:nowrap}
 @media print{
-  .idc .idc-school{font-size:16px!important;white-space:nowrap!important}
-  .idc .idc-row{font-size:11px!important}
-  .idc .idc-name{font-size:17px!important}
+  .idc .idc-school{font-size:13.5px!important}
+  .idc .idc-name{font-size:14px!important}
+  .idc .idc-row{font-size:9.5px!important}
+  .idc.idc-many .idc-row{font-size:8.5px!important}
 }
+/* many lines: tighter header/footer/photo so rows never reach footer */
+.idc.idc-many .idc-h{padding:.8mm 2mm .7mm!important;gap:.25mm!important}
+.idc.idc-many .idc-logo{width:6.5mm!important;height:6.5mm!important}
+.idc.idc-many .idc-tag,.idc.idc-many .idc-addr{font-size:7px!important}
+.idc.idc-many .idc-coach{font-size:7.5px!important}
+.idc.idc-many .idc-hphone{font-size:8.5px!important}
+.idc.idc-many .idc-m.idc-free{row-gap:1mm;padding:1.4mm 2.6mm 1mm!important}
+.idc.idc-many .idc-photo{width:13mm!important;height:15.5mm!important}
+.idc.idc-many .idc-qr{width:13mm!important;height:13mm!important}
+.idc.idc-many .idc-name{font-size:12px!important;padding:.4mm 2mm}
+.idc.idc-many .idc-row{font-size:8px!important;line-height:1.18}
+.idc.idc-many .idc-f{padding:1mm 2.4mm .9mm!important;gap:.4mm!important}
+.idc.idc-many .idc-sign{height:4.2mm!important}
+.idc.idc-many .idc-signline{height:3.2mm!important}
