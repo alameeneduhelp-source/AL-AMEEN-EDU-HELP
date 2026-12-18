@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v174 (ID Card Name Box + Director Sign Fit)</title>
+<title>AL AMEEN EDU HELP — v175 (Data Sync Safety — Merge + Checksum)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1847,7 +1847,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
           </div>
           <div class="card">
             <h4>Restore Database</h4>
-            <p style="color:var(--muted);font-size:13px">Upload a previously exported JSON backup. This will ask for confirmation before replacing current data.</p>
+            <p style="color:var(--muted);font-size:13px">Upload a previously exported JSON backup. Restore merges the backup with current data — nothing is deleted.</p>
             <input type="file" id="restoreFile" accept="application/json">
             <button class="btn outline" style="margin-top:10px" onclick="AEH.restoreData()">Restore from File</button>
           </div>
@@ -2414,40 +2414,160 @@ const DB_KEY = 'aeh_db_v1';
    to reach Firestore. Needs: Authentication > Email/Password AND Anonymous ON.
    ===================================================================== */
 const CloudSync = {
+  /* v175 DATA-SAFETY HARDENING (Markaz lesson: never lose a record).
+     - Every key is written with a generation id + checksum + length; mixed /
+       half-written / tampered chunks are detected and never accepted, and a
+       key whose cloud copy cannot be verified is never overwritten blind.
+     - Push first PULLS the fresh cloud copy and MERGES (union by record id,
+       field-level vs last-known base, tombstones for real deletions), so two
+       devices saving at once can no longer erase each other's students.
+     - After writing, cloud is read back and verified; if another device
+       wrote meanwhile, merge and write again.
+     - If cloud cannot be read, push aborts and retries — local data stays
+       safe on the phone. Legacy (v174) chunks without gen/sum still read. */
   enabled:false, adminExists:true, last:{}, cnt:{}, CH:200000, _t:null, _pend:false,
+  badKeys:{}, _pushing:false, _pushAgain:false, _bootTry:0,
   deviceId(){ const r=storageService.read('aeh_device'); let v=r.ok&&r.value; if(!v){ v='D'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); storageService.write('aeh_device',v); } return v; },
   chunks(s){ const out=[]; let i=0; while(i<s.length){ let e=Math.min(s.length,i+this.CH); const c=s.charCodeAt(e-1); if(e<s.length && c>=0xD800 && c<=0xDBFF) e++; out.push(s.slice(i,e)); i=e; } return out.length?out:['']; },
-  assemble(snap){ const g={}; snap.forEach(d=>{ const x=d.data(); (g[x.key]=g[x.key]||{n:x.n,p:{}}).p[x.i]=x.d; });
-    const out={}, cnt={}; Object.keys(g).forEach(k=>{ const o=g[k]; let s=''; for(let i=0;i<o.n;i++){ if(o.p[i]==null) return; s+=o.p[i]; } try{ out[k]=JSON.parse(s); cnt[k]=o.n; }catch(err){} }); this.cnt=Object.assign(this.cnt,cnt); return out; },
+  hash(str){ let h1=0x811c9dc5, h2=5381; for(let i=0;i<str.length;i++){ const c=str.charCodeAt(i); h1=Math.imul(h1^c,0x01000193); h2=(Math.imul(h2,33)^c)|0; } return (h1>>>0).toString(36)+'.'+(h2>>>0).toString(36)+'.'+str.length; },
+  assemble(snap){ const g={}; snap.forEach(d=>{ const x=d.data(); if(!x||x.key==null) return;
+      const k=x.key, gen=x.gen||'legacy'; g[k]=g[k]||{gens:{},maxI:-1};
+      g[k].maxI=Math.max(g[k].maxI, x.i||0);
+      const o=g[k].gens[gen]=g[k].gens[gen]||{n:x.n,sum:x.sum||'',len:x.len||0,p:{}};
+      o.n=x.n; if(x.sum)o.sum=x.sum; if(x.len)o.len=x.len; o.p[x.i]=x.d; });
+    const out={}, cnt={}; this.badKeys={}; this.cloudStr={};
+    Object.keys(g).forEach(k=>{ cnt[k]=g[k].maxI+1;
+      const cands=Object.values(g[k].gens).sort((a,b)=>((b.sum?1:0)-(a.sum?1:0)));
+      let done=false;
+      for(const o of cands){ let str='', ok=true;
+        for(let i=0;i<o.n;i++){ if(o.p[i]==null){ ok=false; break; } str+=o.p[i]; }
+        if(!ok) continue;
+        if(o.len && str.length!==o.len) continue;
+        if(o.sum && this.hash(str)!==o.sum) continue;
+        try{ out[k]=JSON.parse(str); this.cloudStr[k]=str; done=true; break; }catch(err){} }
+      if(!done) this.badKeys[k]=true;   /* unverifiable cloud key: keep local, never overwrite blind */
+    });
+    this.cnt=Object.assign(this.cnt,cnt); return out; },
+  /* ---- merge helpers ---- */
+  _ts(x){ if(!x||typeof x!=='object') return 0;
+    const v=x.updatedAt||x.modifiedAt||x.createdAt||x.submittedAt||x.startedAt||x.date||x.t||x.at;
+    const n=typeof v==='number'?v:Date.parse(v||''); return isNaN(n)?0:n; },
+  _rid(key,x){ if(!x||typeof x!=='object') return 'v:'+JSON.stringify(x);
+    if(x.id!=null) return 'id:'+x.id;
+    if(x.username) return 'u:'+x.username;
+    if(key==='attendance'&&x.studentId) return 'a:'+x.studentId+'|'+(x.date||'');
+    if(key==='marks'&&x.examId) return 'm:'+x.examId+'|'+(x.studentId||'');
+    if(key==='homeworkDone') return 'h:'+(x.homeworkId||'')+'|'+(x.studentId||'');
+    if(key==='videoProgress') return 'vp:'+(x.studentId||'')+'|'+(x.lessonId||x.videoId||'');
+    if(key==='activityLog') return 'log:'+(x.t||'')+'|'+(x.type||'')+'|'+(x.refId||'')+'|'+(x.note||'');
+    return 'j:'+this.hash(JSON.stringify(x)); },
+  _empty(v){ return v==null||v===''||(Array.isArray(v)&&!v.length); },
+  mergeRec(key, local, remote, base){
+    if(JSON.stringify(local)===JSON.stringify(remote)) return local;
+    const out={}, keys=new Set([...Object.keys(remote||{}),...Object.keys(local||{})]);
+    keys.forEach(f=>{ const lv=local?local[f]:undefined, rv=remote?remote[f]:undefined, bv=base?base[f]:undefined;
+      if(Array.isArray(lv)&&Array.isArray(rv)) out[f]=this.mergeArr(key+'.'+f,lv,rv,Array.isArray(bv)?bv:null,null);
+      else if(lv&&rv&&typeof lv==='object'&&typeof rv==='object') out[f]=this.mergeObj(key+'.'+f,lv,rv,(bv&&typeof bv==='object')?bv:null);
+      else if(base && JSON.stringify(lv)!==JSON.stringify(bv)) out[f]=lv;        /* changed on this device */
+      else if(base) out[f]=(rv!==undefined?rv:lv);                              /* unchanged here: cloud wins */
+      else if(this._empty(lv)&&!this._empty(rv)) out[f]=rv;
+      else if(this._empty(rv)&&!this._empty(lv)) out[f]=lv;
+      else out[f]=(this._ts(local)>=this._ts(remote)?lv:rv); });
+    return out; },
+  mergeArr(key, local, remote, base, dead){
+    local=Array.isArray(local)?local:[]; remote=Array.isArray(remote)?remote:[];
+    const baseMap={}; (base||[]).forEach(x=>{ baseMap[this._rid(key,x)]=x; });
+    const map=new Map(), order=[];
+    const put=(x,isLocal)=>{ const id=this._rid(key,x);
+      if(dead && x && x.id!=null && dead[x.id] && this._ts(x)<=dead[x.id]) return;
+      if(!map.has(id)){ map.set(id,x); order.push(id); }
+      else if(isLocal) map.set(id,this.mergeRec(key,x,map.get(id),baseMap[id])); };
+    remote.forEach(x=>put(x,false)); local.forEach(x=>put(x,true));
+    let out=order.map(id=>map.get(id));
+    if(key==='activityLog') out=out.sort((a,b)=>String(a.t||'').localeCompare(String(b.t||''))).slice(-1000);
+    if(key==='chapterExamResults') out=out.slice(-2000);
+    return out; },
+  mergeObj(key, local, remote, base){
+    if(!local||typeof local!=='object') return remote;
+    if(!remote||typeof remote!=='object') return local;
+    const out={}, keys=new Set([...Object.keys(remote),...Object.keys(local)]);
+    keys.forEach(f=>{ const lv=local[f], rv=remote[f], bv=base?base[f]:undefined;
+      if(Array.isArray(lv)&&Array.isArray(rv)) out[f]=this.mergeArr(key+'.'+f,lv,rv,Array.isArray(bv)?bv:null,null);
+      else if(lv&&rv&&typeof lv==='object'&&typeof rv==='object') out[f]=this.mergeObj(key+'.'+f,lv,rv,(bv&&typeof bv==='object')?bv:null);
+      else if(/Seq$/.test(f)&&typeof lv==='number'&&typeof rv==='number') out[f]=Math.max(lv,rv);
+      else if(base && JSON.stringify(lv)!==JSON.stringify(bv)) out[f]=lv;
+      else if(base) out[f]=(rv!==undefined?rv:lv);
+      else out[f]=this._empty(lv)?rv:lv; });
+    return out; },
+  mergeDeleted(a,b){ const out={};
+    [a,b].forEach(src=>{ if(src&&typeof src==='object') Object.keys(src).forEach(k=>{
+      out[k]=out[k]||{}; const m=src[k]||{};
+      Object.keys(m).forEach(id=>{ out[k][id]=Math.max(out[k][id]||0, Number(m[id])||0); }); }); });
+    return out; },
+  /* Merge a whole remote db into local db (union, never drops records). */
+  mergeDb(local, remote){
+    const dead=this.mergeDeleted(local&&local._deleted, remote&&remote._deleted);
+    const out=Object.assign({},local);
+    Object.keys(remote||{}).forEach(k=>{ if(k==='session'||k==='_deleted') return;
+      let base=null; try{ base=this.last[k]!=null?JSON.parse(this.last[k]):null; }catch(e){}
+      const lv=local?local[k]:undefined, rv=remote[k];
+      if(Array.isArray(rv)||Array.isArray(lv)) out[k]=this.mergeArr(k,lv,rv,Array.isArray(base)?base:null,dead[k]||null);
+      else if(rv&&lv&&typeof rv==='object'&&typeof lv==='object') out[k]=this.mergeObj(k,lv,rv,(base&&typeof base==='object')?base:null);
+      else out[k]=(base!==null && JSON.stringify(lv)!==JSON.stringify(base))?lv:rv; });
+    /* apply tombstones to nested record lists too */
+    if(out.library&&dead['library.books']) out.library.books=(out.library.books||[]).filter(x=>!dead['library.books'][x.id]);
+    if(out.users&&dead['users.staff']) out.users.staff=(out.users.staff||[]).filter(x=>!dead['users.staff'][x.username]);
+    out._deleted=dead;
+    return out; },
+  _isDemoOnly(db){ const st=(db&&db.students)||[];
+    return st.length>0 && st.every(x=>/^DEMO/.test(String(x.id||''))); },
+  _applyMerged(merged){
+    const ses=AEH.db.session;
+    Object.keys(merged).forEach(k=>{ if(k!=='session') AEH.db[k]=merged[k]; });
+    AEH.db.session=ses;
+    AEH.migrate(AEH.db); AEH.applyConfigLists();
+    try{ storageService.write(DB_KEY, JSON.stringify(AEH.db)); }catch(e){}
+  },
   async boot(){
     if(!window.FB){ return; }
     const {A,S,auth,db}=FB;
-    const localBefore = storageService.read(DB_KEY).value;   // local data as boot started
     try{
       await auth.authStateReady(); if(!auth.currentUser) await A.signInAnonymously(auth);
       const m=await S.getDoc(S.doc(db,'meta','admin')); this.adminExists=m.exists();
       const snap=await S.getDocs(S.collection(db,'appdata'));
-      if(snap.size){ const data=this.assemble(snap); const r=storageService.read(DB_KEY); let loc={}; try{ loc=JSON.parse(r.value||'{}')||{}; }catch(err){}
-        data.session=loc.session||(()=>{ try{ return JSON.parse(localStorage.getItem('aeh_session')||'null'); }catch(_){ return null; } })();
-        // Only write cloud data if nothing changed locally while boot was waiting;
-        // a local edit made meanwhile must never be overwritten by older cloud data.
-        if(r.value===localBefore){ storageService.write(DB_KEY, JSON.stringify(data)); Object.keys(data).forEach(k=>{ if(k!=='session') AEH.db[k]=data[k]; }); AEH.migrate(AEH.db); AEH.applyConfigLists(); this._pend=true; }
-        Object.keys(data).forEach(k=>{ if(k!=='session') this.last[k]=JSON.stringify(data[k]); }); }
+      if(snap.size){ const data=this.assemble(snap);
+        Object.keys(data).forEach(k=>{ if(k!=='session') this.last[k]=this.cloudStr[k]; });
+        let local=AEH.db;
+        if(this._isDemoOnly(local) && (data.students||[]).length) local=Object.assign({},local,{students:[],notices:[]});
+        const merged=this.mergeDb(local,data);
+        this._applyMerged(merged); this._pend=true;
+        /* local-only records (e.g. admission made offline) go up to cloud */
+        if(Object.keys(data).some(k=>k!=='session'&&JSON.stringify(merged[k])!==this.cloudStr[k])) setTimeout(()=>this.push(),1200);
+      }
       this.enabled=true;
     }catch(err){ console.error('Cloud boot failed',err); this.bootErr=err; }
   },
-  listen(){ if(!this.enabled) return; const {S,db}=FB;
+  listen(){ if(!this.enabled||this._listening) return; this._listening=true; const {S,db}=FB;
     S.onSnapshot(S.collection(db,'appdata'), snap=>{
       if(snap.metadata.hasPendingWrites) return;
-      const data=this.assemble(snap); let changed=false;
-      Object.keys(data).forEach(k=>{ const s=JSON.stringify(data[k]); if(s===this.last[k]) return;
-        if(AEH.db[k]!==undefined && JSON.stringify(AEH.db[k])!==this.last[k]) return;   // local unsent edit wins
-        AEH.db[k]=data[k]; this.last[k]=s; changed=true; });
-      if(changed){ storageService.write(DB_KEY, JSON.stringify(AEH.db)); AEH.migrate(AEH.db); if(AEH._instPhoneFixed) AEH.fixInstPhoneOnce(); if(AEH._instAddrFixed) AEH.fixInstAddressOnce(); if(AEH._schoolSizeFixed) AEH.fixSchoolSizeOnce(); if(AEH._founderNameFixed) AEH.fixFounderNameOnce(); AEH.applyConfigLists(); AEH.checkSession(); this._pend=true; this.refresh(); }
+      const data=this.assemble(snap);
+      let changed=false, needPush=false;
+      Object.keys(data).forEach(k=>{ if(k==='session') return;
+        if(this.cloudStr[k]===this.last[k]) return; changed=true; });
+      if(!changed) return;
+      const merged=this.mergeDb(AEH.db,data);
+      Object.keys(data).forEach(k=>{ if(k!=='session') this.last[k]=this.cloudStr[k];
+        if(JSON.stringify(merged[k])!==this.cloudStr[k]) needPush=true; });
+      this._applyMerged(merged);
+      if(AEH._instPhoneFixed) AEH.fixInstPhoneOnce(); if(AEH._instAddrFixed) AEH.fixInstAddressOnce();
+      if(AEH._schoolSizeFixed) AEH.fixSchoolSizeOnce(); if(AEH._founderNameFixed) AEH.fixFounderNameOnce();
+      AEH.checkSession(); this._pend=true; this.refresh();
+      if(needPush) this.push();
     }, err=>console.error('Cloud listen',err));
     setInterval(()=>this.refresh(),3000);
   },
-  refresh(){ if(!this._pend || AEH._takingActive || document.hidden) return; if(document.querySelector('#view-student.active iframe[src*="youtube"],#view-admin.active iframe[src*="youtube"],#view-site.active iframe[src*="youtube"]')) return; /* keep video playing; retry after leaving */ const ae=document.activeElement;
+  refresh(){ if(!this._pend || AEH._takingActive || document.hidden) return; if(document.querySelector('#view-student.active iframe[src*="youtube"],#view-admin.active iframe[src*="youtube"],#view-site.active iframe[src*="youtube"]')) return;
+    const ae=document.activeElement;
     if(document.querySelector('.modal-bg.active') || (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) return;
     this._pend=false;
     try{ const a=document.querySelector('#view-admin.active .subview.active'), s=document.querySelector('#view-student.active .subview.active');
@@ -2457,22 +2577,72 @@ const CloudSync = {
       else if(s && s.id.indexOf('stu-')===0){ const v=s.id.slice(4); if(v==='dash'){ AEH._navNoPush=true; AEH.showStudentView(v); try{ window.scrollTo(0,y); }catch(_){} } }
       else if(document.querySelector('#view-site.active')) AEH.renderPublicExtras(); }catch(err){}
   },
-  push(){ if(!this.enabled) return; clearTimeout(this._t); this._t=setTimeout(()=>this._push(),800); },
-  pushNow(){ if(!this.enabled) return; clearTimeout(this._t); this._push(); },
-  async _push(){
-    const {S,db}=FB, d=AEH.db, ops=[], mark={};
-    Object.keys(d).forEach(k=>{ if(k==='session') return; const s=JSON.stringify(d[k]); if(s===undefined || s===this.last[k]) return;
-      const ch=this.chunks(s), old=this.cnt[k]||0; mark[k]=[s,ch.length];
-      ch.forEach((c,i)=>ops.push({sz:c.length, f:b=>b.set(S.doc(db,'appdata',k+'__'+i),{key:k,i,n:ch.length,d:c})}));
-      for(let i=ch.length;i<old;i++) ops.push({sz:10, f:b=>b.delete(S.doc(db,'appdata',k+'__'+i))}); });
-    if(!ops.length) return;
-    const prev={}; Object.keys(mark).forEach(k=>{ prev[k]=[this.last[k],this.cnt[k]]; this.last[k]=mark[k][0]; this.cnt[k]=mark[k][1]; });
+  push(){ if(!this.enabled){ this._retryBoot(); return; } clearTimeout(this._t); this._t=setTimeout(()=>this._push(),800); },
+  pushNow(){ if(!this.enabled){ this._retryBoot(); return; } clearTimeout(this._t); this._push(); },
+  _retryBoot(){ const now=Date.now(); if(now-this._bootTry<30000) return; this._bootTry=now;
+    this.boot().then(()=>{ if(this.enabled){ this.listen(); this.push(); } }); },
+  /* Record intentional deletions (present in last-known cloud, gone now)
+     as tombstones so merge never resurrects them. */
+  _noteDeletions(prevLast){
+    const SKIP={activityLog:1,chapterExamResults:1,homeworkDone:1,videoProgress:1};
+    AEH.db._deleted=AEH.db._deleted||{};
+    Object.keys(prevLast||{}).forEach(k=>{ if(SKIP[k]) return;
+      let prev; try{ prev=JSON.parse(prevLast[k]); }catch(e){ return; }
+      const cur=AEH.db[k];
+      const scan=(listKey,prevArr,curArr,idOf)=>{ if(!Array.isArray(prevArr)||!Array.isArray(curArr)) return;
+        const curIds=new Set(curArr.map(idOf).filter(Boolean));
+        prevArr.forEach(x=>{ const id=idOf(x); if(id&&!curIds.has(id)){
+          AEH.db._deleted[listKey]=AEH.db._deleted[listKey]||{};
+          if(!AEH.db._deleted[listKey][id]) AEH.db._deleted[listKey][id]=Date.now(); } }); };
+      if(Array.isArray(prev)) scan(k,prev,cur,x=>x&&x.id);
+      else if(k==='library'&&prev){ scan('library.books',prev.books,cur&&cur.books,x=>x&&x.id); }
+      else if(k==='users'&&prev){ scan('users.staff',prev.staff,cur&&cur.staff,x=>x&&x.username); }
+    });
+  },
+  async _push(round){
+    if(this._pushing){ this._pushAgain=true; return; }
+    this._pushing=true;
     try{
+      const {S,db}=FB;
+      /* 1) Pull fresh cloud first — if it cannot be read, DO NOT overwrite. */
+      let snap;
+      try{ snap=await S.getDocs(S.collection(db,'appdata')); }
+      catch(err){ console.error('Cloud pull-before-push failed',err);
+        clearTimeout(this._t); this._t=setTimeout(()=>this._push(),20000); return; }
+      const data=this.assemble(snap);
+      const prevLast=Object.assign({},this.last);
+      Object.keys(data).forEach(k=>{ if(k!=='session') this.last[k]=this.cloudStr[k]; });
+      this._noteDeletions(prevLast);  /* vs last-known, NOT fresh cloud: other device's new records are not deletions */
+      const merged=this.mergeDb(AEH.db,data);
+      this._applyMerged(merged);
+      /* 2) Write only keys that differ from verified cloud copy. */
+      const ops=[], mark={}, gen=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+      Object.keys(AEH.db).forEach(k=>{ if(k==='session') return;
+        if(this.badKeys[k]) return;  /* unverifiable cloud key: wait, never blind-overwrite */
+        const str=JSON.stringify(AEH.db[k]); if(str===undefined||str===this.last[k]) return;
+        const ch=this.chunks(str), old=this.cnt[k]||0, sum=this.hash(str);
+        mark[k]=[str,ch.length];
+        ch.forEach((c,i)=>ops.push({sz:c.length,f:b=>b.set(S.doc(db,'appdata',k+'__'+i),
+          {key:k,i,n:ch.length,d:c,gen:gen,sum:sum,len:str.length,at:Date.now(),dev:this.deviceId()})}));
+        for(let i=ch.length;i<old;i++) ops.push({sz:10,f:b=>b.delete(S.doc(db,'appdata',k+'__'+i))});
+      });
+      if(!ops.length) return;
       let b=S.writeBatch(db), sz=0, n=0;
-      for(const o of ops){ if(n>=400 || sz+o.sz>3000000){ await b.commit(); b=S.writeBatch(db); sz=0; n=0; } o.f(b); sz+=o.sz; n++; }
+      for(const o of ops){ if(n>=400||sz+o.sz>3000000){ await b.commit(); b=S.writeBatch(db); sz=0; n=0; } o.f(b); sz+=o.sz; n++; }
       await b.commit();
-    }catch(err){ console.error('Cloud push failed',err); Object.keys(prev).forEach(k=>{ this.last[k]=prev[k][0]; this.cnt[k]=prev[k][1]; });
-      AEH.toast('Could not save to cloud — check internet / Firestore rules','err'); }
+      /* 3) Read back and verify; concurrent write -> merge + rewrite. */
+      const back=await S.getDocs(S.collection(db,'appdata'));
+      const backData=this.assemble(back);
+      let conflict=false;
+      Object.keys(mark).forEach(k=>{ if(this.cloudStr[k]!==mark[k][0]) conflict=true; });
+      Object.keys(backData).forEach(k=>{ if(k!=='session') this.last[k]=this.cloudStr[k]; });
+      Object.keys(mark).forEach(k=>{ this.cnt[k]=mark[k][1]; });
+      if(conflict && (round||0)<3){ this._pushing=false; return this._push((round||0)+1); }
+    }catch(err){ console.error('Cloud push failed',err);
+      clearTimeout(this._t); this._t=setTimeout(()=>this._push(),20000);
+      AEH.toast('Could not save to cloud yet — data is safe on this phone, will retry','err');
+    }finally{ this._pushing=false;
+      if(this._pushAgain){ this._pushAgain=false; this.push(); } }
   },
   async registerAdmin(em,pw){ const {A,S,auth,db}=FB; let c;
     try{ c=await A.createUserWithEmailAndPassword(auth,em,pw); }catch(err){ if(err.code==='auth/email-already-in-use') c=await A.signInWithEmailAndPassword(auth,em,pw); else throw err; }
@@ -10937,6 +11107,10 @@ const AEH = {
   saveDB(){
     if(this._recoveryMode) return {ok:false, error:'recovery-mode'};
     if(this._takingActive) this.mergeFromStorage();
+    try{ const _prev=storageService.read(DB_KEY).value;
+      if(_prev && _prev.length<3000000){ storageService.write(DB_KEY+'_prev',_prev);
+        const _dk=DB_KEY+'_day_'+this.istDay(Date.now());
+        if(!storageService.read(_dk).value) storageService.write(_dk,_prev); } }catch(_){}
     const r = storageService.write(DB_KEY, JSON.stringify(this.db));
     /* v127: keep the login session in its own tiny key too. If the big DB
        write fails (storage full/blocked) the session still survives reload,
@@ -11285,7 +11459,7 @@ const AEH = {
       const c = res.counts;
       this.ask('This backup contains '+c.students+' students, '+(c.notices||0)+' notices, '+(c.enquiries||0)+' enquiries, '+(c.exams||0)+' online exams ('+(c.attempts||0)+' attempts) and '+(c.courses||0)+' courses. Restoring REPLACES all current data (including login passwords). A safety copy of your current data will be downloaded first. Continue?', ()=>{
         this.backupData('before-restore');
-        const old = this.db; res.db.session = old.session; this.db = res.db; const w = this.saveDB();
+        const old = this.db; res.db.session = old.session; try{ const _bk=res.db; Object.keys(_bk).forEach(k=>{ if(Array.isArray(_bk[k])&&old._deleted&&old._deleted[k]) _bk[k].forEach(x=>{ if(x&&x.id) delete old._deleted[k][x.id]; }); }); this.db = CloudSync.mergeDb(old,_bk); this.db.session = old.session; }catch(_){ this.db = res.db; } const w = this.saveDB();
         if(!w.ok){ this.db = old; this.toast('Restore failed: browser storage could not save the data. Nothing was changed.','err'); return; }
         this.activity('backup_restored','',file.name); this.saveDB(); this.toast('Data restored. Reloading…','ok'); setTimeout(()=>location.reload(), 900);
       }, 'Restore');
