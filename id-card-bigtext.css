@@ -1,0 +1,28 @@
+/* AL AMEEN EDU HELP — ID card BIG TEXT overlay (front side only)
+   Follows the existing app design (d1 Executive Navy+Gold, 55x85mm,
+   idCardHTML) — design/data/signature unchanged, only text enlarged
+   so header + middle + footer are readable when printed.
+   Load AFTER the main app CSS. No back side is generated anywhere:
+   idCardHTML already renders a single front card. */
+.idc .idc-school{font-size:16px!important;line-height:1.08}
+.idc .idc-tag{font-size:8.5px!important;white-space:normal}
+.idc .idc-coach{font-size:8.5px!important}
+.idc .idc-addr,.idc .idc-hinst{font-size:8.5px!important;line-height:1.25}
+.idc .idc-hmeta{font-size:8.5px!important}
+.idc .idc-hphone{font-size:10.5px!important}
+.idc .idc-logo{width:8mm;height:8mm}
+.idc .idc-name{font-size:17px!important;padding:.7mm 2.4mm}
+.idc .idc-row{font-size:11px!important;line-height:1.35}
+.idc .idc-row span:first-child{font-size:1em}
+.idc .idc-f{font-size:10px;padding:1.8mm 2mm 1.4mm}
+.idc .idc-ftext{font-size:9px!important}
+.idc .idc-dirname{font-size:11px!important}
+.idc .idc-dirrole{font-size:8px!important}
+.idc .idc-sign{height:8mm}
+.idc .idc-signline{width:17mm;height:8mm}
+.idc .idc-signcap{font-size:8.5px}
+@media print{
+  .idc .idc-school{font-size:16px!important}
+  .idc .idc-row{font-size:11px!important}
+  .idc .idc-name{font-size:17px!important}
+}
