@@ -1,4 +1,4 @@
-/* AL AMEEN EDU HELP v174 — IX Bengali ch1,5-8 videos + Father's Help
+/* AL AMEEN EDU HELP v176 — IX Bengali ch1,5-8 videos + Father's Help
    pausefix ID (2026-12-18). Load after app-v172.js (v173 was ID-card
    CSS only). Own-channel uploads only. Titles match strict note
    regexes (v151/v157) so each note stays on its own chapter.
@@ -44,14 +44,14 @@
         }
       });
     }
-    window.AEH_V174={chapters:CHAPTERS.map(function(c){return{t:c.t,videoId:c.videoId};}),
+    window.AEH_V176={chapters:CHAPTERS.map(function(c){return{t:c.t,videoId:c.videoId};}),
       added:added,totalIxBengali:list.length,fatherPatched:father,fatherVideoId:FATHER_NEW};
     return true;
   }
   if(!apply()){
     var tries=0,t=setInterval(function(){
       if(apply()||++tries>80){clearInterval(t);
-        if(!window.AEH_V174&&window.console)console.warn('v174: AEH chapter data not found.');}
+        if(!window.AEH_V176&&window.console)console.warn('v176: AEH chapter data not found.');}
     },100);
   }
 })();
