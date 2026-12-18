@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v173 (ID Card Fit)</title>
+<title>AL AMEEN EDU HELP — v174 (ID Card Name Box + Director Sign Fit)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1186,7 +1186,52 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
 .sidebar .brand-name{font-weight:900}
 #modalLogin .brand-name{font-size:20px;text-align:center;margin:2px 0 0}
 </style>
-<link rel="stylesheet" href="app-v119.css"><link rel="stylesheet" href="app-v130.css"><link rel="stylesheet" href="app-v133.css"><link rel="stylesheet" href="app-v134.css"><link rel="stylesheet" href="app-v136.css"><link rel="stylesheet" href="app-v137.css"><link rel="stylesheet" href="app-v138.css"><link rel="stylesheet" href="app-v139.css"><link rel="stylesheet" href="app-v140.css"><link rel="stylesheet" href="app-v141.css"><link rel="stylesheet" href="app-v142.css"><link rel="stylesheet" href="app-v143.css"><link rel="stylesheet" href="app-v145.css"><link rel="stylesheet" href="app-v146.css"><link rel="stylesheet" href="app-v147.css"><link rel="stylesheet" href="app-v148.css"><link rel="stylesheet" href="app-v149.css"><link rel="stylesheet" href="app-v150.css"><link rel="stylesheet" href="app-v151.css"><link rel="stylesheet" href="app-v152.css"><link rel="stylesheet" href="app-v153.css"><link rel="stylesheet" href="app-v154.css"><link rel="stylesheet" href="app-v155.css"><link rel="stylesheet" href="app-v156.css"><link rel="stylesheet" href="app-v157.css"><link rel="stylesheet" href="app-v158.css"><link rel="stylesheet" href="app-v159.css"><link rel="stylesheet" href="app-v160.css"><link rel="stylesheet" href="app-v161.css"><link rel="stylesheet" href="app-v162.css"><link rel="stylesheet" href="app-v163.css"><link rel="stylesheet" href="app-v164.css"><link rel="stylesheet" href="app-v165.css"><link rel="stylesheet" href="app-v166.css"><link rel="stylesheet" href="app-v170.css"><link rel="stylesheet" href="app-v172.css"><link rel="stylesheet" href="id-card-bigtext.css"></head>
+<link rel="stylesheet" href="app-v119.css"><link rel="stylesheet" href="app-v130.css"><link rel="stylesheet" href="app-v133.css"><link rel="stylesheet" href="app-v134.css"><link rel="stylesheet" href="app-v136.css"><link rel="stylesheet" href="app-v137.css"><link rel="stylesheet" href="app-v138.css"><link rel="stylesheet" href="app-v139.css"><link rel="stylesheet" href="app-v140.css"><link rel="stylesheet" href="app-v141.css"><link rel="stylesheet" href="app-v142.css"><link rel="stylesheet" href="app-v143.css"><link rel="stylesheet" href="app-v145.css"><link rel="stylesheet" href="app-v146.css"><link rel="stylesheet" href="app-v147.css"><link rel="stylesheet" href="app-v148.css"><link rel="stylesheet" href="app-v149.css"><link rel="stylesheet" href="app-v150.css"><link rel="stylesheet" href="app-v151.css"><link rel="stylesheet" href="app-v152.css"><link rel="stylesheet" href="app-v153.css"><link rel="stylesheet" href="app-v154.css"><link rel="stylesheet" href="app-v155.css"><link rel="stylesheet" href="app-v156.css"><link rel="stylesheet" href="app-v157.css"><link rel="stylesheet" href="app-v158.css"><link rel="stylesheet" href="app-v159.css"><link rel="stylesheet" href="app-v160.css"><link rel="stylesheet" href="app-v161.css"><link rel="stylesheet" href="app-v162.css"><link rel="stylesheet" href="app-v163.css"><link rel="stylesheet" href="app-v164.css"><link rel="stylesheet" href="app-v165.css"><link rel="stylesheet" href="app-v166.css"><link rel="stylesheet" href="app-v170.css"><link rel="stylesheet" href="app-v172.css"><link rel="stylesheet" href="id-card-bigtext.css">
+<style id="v174-idc">
+/* v174: student name in a coloured box, details/address fully inside,
+   director sign inside the small accent area, director name smaller
+   so the full name fits. Overrides id-card-bigtext.css (loaded above). */
+.idc .idc-det{width:100%!important;min-width:0!important}
+.idc .idc-name{display:block!important;width:100%!important;max-width:100%!important;
+  box-sizing:border-box!important;text-align:center!important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 48%,var(--mc)),color-mix(in srgb,var(--ac) 24%,var(--mc)))!important;
+  border:1.4px solid var(--ac)!important;border-radius:1.6mm!important;
+  padding:.7mm 1.5mm!important;margin:0!important;line-height:1.12!important;
+  font-size:12px!important;overflow-wrap:break-word!important;word-break:normal!important}
+.idc.idc-many .idc-name{font-size:11.5px!important;padding:.55mm 1.4mm!important}
+.idc .idc-detblk{width:100%!important;max-width:100%!important;box-sizing:border-box!important;min-width:0!important}
+.idc .idc-row{white-space:normal!important;overflow-wrap:break-word!important;line-height:1.16!important}
+.idc .idc-row span{white-space:normal!important;overflow-wrap:break-word!important}
+.idc .idc-row .idc-lbl{white-space:nowrap!important}
+.idc.idc-many .idc-m.idc-free{row-gap:.8mm!important;padding:1.2mm 2.4mm .8mm!important}
+.idc.idc-many .idc-photo{width:13mm!important;height:15.5mm!important}
+.idc.idc-many .idc-qr{width:13mm!important;height:13mm!important}
+.idc.idc-many .idc-row{font-size:8.4px!important;line-height:1.22!important}
+.idc.d-d20 .idc-signcap{color:#263238!important}
+/* footer: name left (smaller, full), sign right in the small colour area */
+.idc .idc-f{padding:1mm 1.8mm .9mm!important;gap:.4mm!important;box-sizing:border-box!important}
+.idc .idc-ftext{font-size:7px!important;max-width:100%!important}
+.idc .idc-dir{display:grid!important;grid-template-columns:minmax(0,1fr) 14.5mm!important;
+  align-items:end!important;gap:1mm!important;width:100%!important;max-width:100%!important}
+.idc .idc-dirmeta{min-width:0!important;text-align:left!important;line-height:1.12!important}
+.idc .idc-dirname{font-size:7.4px!important;line-height:1.12!important;white-space:nowrap!important;
+  overflow:visible!important;letter-spacing:0!important}
+.idc .idc-dirrole{font-size:5.8px!important;line-height:1.12!important;white-space:nowrap!important;text-align:left!important}
+.idc .idc-signwrap{display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-end!important;gap:.15mm!important;width:14mm!important;max-width:14mm!important;
+  margin:0 0 0 auto!important;text-align:center!important}
+.idc .idc-sign{height:4mm!important;max-width:14mm!important;object-fit:contain!important}
+.idc .idc-signline{display:block!important;width:13mm!important;height:3.4mm!important}
+.idc .idc-signcap{font-size:5.2px!important;line-height:1.1!important;white-space:nowrap!important;
+  width:100%!important;text-align:center!important;letter-spacing:.04em!important}
+@media print{
+  .idc .idc-name{font-size:12px!important}
+  .idc.idc-many .idc-name{font-size:11.5px!important}
+  .idc.idc-many .idc-row{font-size:8.4px!important}
+  .idc .idc-dirname{font-size:7.4px!important}
+}
+</style>
+</head>
 <body>
 <div class="toast-wrap" id="toastWrap"></div>
 <nav id="appBottomNav" aria-label="App navigation">
@@ -6848,6 +6893,29 @@ const AEH = {
   },  fitIdc(){
     try{
       if(document.body.classList.contains('printing')) return;
+      // v174: per-card fit — coloured name box, address inside, director fit
+      document.querySelectorAll('.idc').forEach(function(card){
+        var mid = card.querySelector('.idc-m'), det = card.querySelector('.idc-detblk');
+        if(mid && det){
+          var rows = det.querySelectorAll('.idc-row');
+          rows.forEach(function(r){ if(!r.dataset.v174fs) r.dataset.v174fs = parseFloat(getComputedStyle(r).fontSize)||8; });
+          var mr = mid.getBoundingClientRect(), dr = det.getBoundingClientRect();
+          var avail = mr.bottom - dr.top - 2;
+          if(dr.height > avail && avail > 20){
+            var sc = Math.max(.68, avail/dr.height);
+            rows.forEach(function(r){ r.style.setProperty('font-size', Math.max(5.4,(parseFloat(r.dataset.v174fs)*sc)).toFixed(2)+'px','important'); r.style.setProperty('line-height','1.12','important'); });
+          }
+        }
+        var dn = card.querySelector('.idc-dirname');
+        if(dn){
+          if(!dn.dataset.v174fs) dn.dataset.v174fs = parseFloat(getComputedStyle(dn).fontSize)||7.4;
+          var base = parseFloat(dn.dataset.v174fs);
+          dn.style.setProperty('font-size', base+'px','important');
+          if(dn.scrollWidth > dn.clientWidth && dn.clientWidth > 0){
+            dn.style.setProperty('font-size', Math.max(5.8, base*dn.clientWidth/dn.scrollWidth).toFixed(2)+'px','important');
+          }
+        }
+      });
       document.querySelectorAll('.idc-pair,.idc-sheet').forEach(function(w){
         w.style.transform=''; w.style.height=''; w.style.width='';
         var parent=w.parentElement; var cw=parent?parent.clientWidth:0; if(!cw) return;
@@ -6877,7 +6945,7 @@ const AEH = {
   downloadMyIdCard(){
     const s=this.currentStudent(); if(!s){ this.toast('Student not found','err'); return; }
     this.showDoc('<div class="id-sheet">'+this.idCardHTML(s,'qrMyId')+'</div>', {paper:'A4', title:'ID-Card-'+String(s.name||'Student').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-')});
-    setTimeout(()=>{ try{ this.safeRenderQR('qrMyId', s.admissionNo+'|'+s.id); }catch(e){} },80);
+    setTimeout(()=>{ try{ this.safeRenderQR('qrMyId', s.admissionNo+'|'+s.id); }catch(e){} this.fitIdc(); },80);
   },
   showIdCard(id){
     const s = this.db.students.find(x=>x.id===id); if(!s) return;
@@ -7130,7 +7198,7 @@ const AEH = {
     const sample = this.db.students.find(s=>s.id===this._idStu && s.status!=='archived') || this.activeStudents()[0] || {id:'X', name:'STUDENT NAME', admissionNo:'ADM-0001', cls:'IX', section:'A', roll:'12', batch:'Morning', father:'Father Name', mother:'Mother Name', guardian:'Guardian Name', dob:'2012-01-01', blood:'B+', gender:'Male', religion:'Religion', mobile:'9000000000', parentMobile:'9800000002', email:'student@example.com', monthlyFee:'500', village:'Village', district:'District'};
     box.innerHTML = '<div style="transform:scale('+z+');transform-origin:top left;width:max-content">'+this.idCardHTML(sample,'qrPrev')+'</div>';
     const card = box.querySelector('.idc'); if(card){ box.style.height = (card.offsetHeight*z+8)+'px'; box.style.width = (card.offsetWidth*z+8)+'px'; }
-    setTimeout(()=>{ this.safeRenderQR('qrPrev', sample.admissionNo+'|'+sample.id); const m = box.querySelector('.idc-m'); const fit = document.getElementById('idFit'); if(m && fit){ const over = m.scrollHeight>m.clientHeight+2 || m.scrollWidth>m.clientWidth+2; fit.innerHTML = over ? '<b style="color:var(--danger)">⚠ Content does not fit this card — try another design or move a part with the position buttons.</b>' : '<span style="color:var(--success)">✓ Everything fits.</span>'; } },80);
+    setTimeout(()=>{ this.safeRenderQR('qrPrev', sample.admissionNo+'|'+sample.id); this.fitIdc(); const m = box.querySelector('.idc-m'); const fit = document.getElementById('idFit'); if(m && fit){ const over = m.scrollHeight>m.clientHeight+2 || m.scrollWidth>m.clientWidth+2; fit.innerHTML = over ? '<b style="color:var(--danger)">⚠ Content does not fit this card — try another design or move a part with the position buttons.</b>' : '<span style="color:var(--success)">✓ Everything fits.</span>'; } },80);
   },
   // v52: field picker — click a chip to show/hide that student detail.
   // Total enabled detail lines (fields + custom) are capped so the card fits.
