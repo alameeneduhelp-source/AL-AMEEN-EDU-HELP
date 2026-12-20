@@ -1,0 +1,6 @@
+/* AL AMEEN EDU HELP v180 — Deep Q&A upgraded notes.
+   No new visual design: notes reuse the v119 button styles
+   (.v119-notes). This file only guarantees 44px touch targets if
+   the v119 css is ever dropped in a merge (same guard as v162). */
+.v119-notes{display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.v119-notes .btn{min-height:44px;white-space:normal;text-align:left}
