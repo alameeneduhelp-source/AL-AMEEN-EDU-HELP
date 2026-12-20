@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v181 (Deep Notes + Exam Fix)</title>
+<title>AL AMEEN EDU HELP — v182 (Class Cards + Search + Auto Reminder)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1231,6 +1231,22 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
   .idc .idc-dirname{font-size:7.4px!important}
 }
 </style>
+<style id="v182-style">
+.chart-card-head{flex-wrap:wrap;gap:4px 8px}
+.v182-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--border,#e5e7eb)}
+.v182-info{min-width:0;flex:1 1 200px;overflow-wrap:break-word}
+.v182-btns{display:flex;gap:8px;flex-wrap:wrap}
+.v182-btns .btn{min-height:42px}
+.v182-clsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-bottom:20px}
+.v182-clscard{text-align:left;background:var(--card,#fff);border:1.5px solid var(--border,#e5e7eb);border-top:4px solid var(--navy);border-radius:14px;padding:14px;cursor:pointer;font:inherit;color:inherit;width:100%;box-sizing:border-box}
+.v182-clscard:active{transform:scale(.98)}
+.v182-clsname{font-weight:800;font-size:16px}
+.v182-clstotal{font-size:26px;font-weight:800;line-height:1.2}
+.v182-clstotal span{font-size:13px;font-weight:600;color:var(--muted)}
+.v182-clsdue{color:var(--danger,#c0392b);font-weight:700;font-size:13px;margin:4px 0}
+.v182-clspaid{color:#1e7d32;font-weight:700;font-size:13px;margin:4px 0}
+#dashSearch182 .card,#autoRem182 .card{margin-bottom:16px}
+</style>
 </head>
 <body>
 <div class="toast-wrap" id="toastWrap"></div>
@@ -1631,9 +1647,13 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
             </div>
           </div>
           <div id="pendBanner" style="margin-bottom:16px"></div>
+          <div id="dashSearch182"></div>
+          <div id="autoRem182"></div>
           <div id="dataRestoreBanner" class="card" style="display:none;border:2px solid var(--gold);background:#FFF8E1;margin-bottom:16px"><b>📥 No student data in this version?</b><div class="muted-s" style="margin:4px 0 8px">If you opened a new version and your old students/fees are missing, restore them from your backup file — one click, nothing is lost. (Tip: download a backup regularly with the button below.)</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="file" id="dashRestoreFile" accept="application/json,.json" style="max-width:260px"><button class="btn gold" onclick="AEH.restoreDataFrom('dashRestoreFile')">Restore old data</button><button class="btn outline" onclick="AEH.backupData()">Download backup</button></div></div>
           <div class="dash-cards" id="dashCards"></div>
           <div id="feeSummaryCard" style="margin-bottom:20px"></div>
+          <div id="classCards182"></div>
+          <div id="classDetail182" style="margin-bottom:20px"></div>
           <div class="grid c2">
             <div class="card">
               <div class="chart-card-head"><h4 style="margin:0">Class-wise Students</h4><a href="#" onclick="AEH.showAdminView('students');return false;">View all →</a></div>
@@ -8338,11 +8358,196 @@ const AEH = {
     const w = this.saveDB(); if(msg) this.toast(msg, w.ok?'ok':'err'); if(view) this.rerender(view); this.renderDashboardLight(); return w.ok;
   },
   renderDashboardLight(){ const v = document.getElementById('adm-dashboard'); if(v && v.classList.contains('active')) this.renderDashboard(); },
+  /* ===== v182: dashboard search + class-wise cards + auto reminder queue ===== */
+  canFees182(){ const s=this.db&&this.db.session; if(!s) return false; if(s.role==='admin') return true; if(s.role==='staff') return this.staffViews().includes('fees'); return false; },
+  dueMap182(){ const m={}; this.outstandingRows('').forEach(x=>{ m[x.s.id]=x.f.due; }); return m; },
+  stuRow182(s, due){
+    const info = due>0 ? this.feeReminderInfo(s) : null;
+    const months = info && info.months.length ? ' · '+info.months.map(x=>this.monthLabel(x)).join(', ') : '';
+    const dueHtml = due>0
+      ? '<span class="badge red">Due '+this.money(due)+this.esc(months)+'</span>'
+      : '<span class="badge green">✅ Paid / no due</span>';
+    const g = s.gender==='Male' ? '👦 Boy' : (s.gender==='Female' ? '👧 Girl' : this.esc(s.gender||'—'));
+    return '<div class="v182-row"><div class="v182-info"><b>'+this.esc(s.name)+'</b>'
+      + '<div class="muted-s">Class '+this.esc(s.cls||'-')+' · '+g+' · '+this.esc(s.admissionNo||'')+'</div>'
+      + '<div class="muted-s">Monthly fee: <b>'+this.money(Number(s.monthlyFee)||0)+'</b> '+dueHtml+'</div></div>'
+      + '<div class="v182-btns"><button class="btn sm gold" onclick="AEH.openFeesFor('+this.jsq(s.id)+')">💰 Collect Fee</button>'
+      + '<button class="btn sm outline" onclick="AEH.sendReminder182('+this.jsq(s.id)+')">🔔 Fees Reminder</button></div></div>';
+  },
+  sendReminder182(id){
+    const s=this.db.students.find(x=>x.id===id); if(!s) return false;
+    const due=this.studentFee(s.id).due;
+    if(!(due>0)){ this.toast('✅ '+s.name+' — no fee due. Reminder not needed, nothing sent.','ok'); return false; }
+    const wa=this.waLink(s.parentMobile||s.mobile, this.feeReminderText(s,due));
+    if(!wa){ this.toast('No valid WhatsApp number for '+s.name,'err'); return false; }
+    window.open(wa,'_blank');
+    return true;
+  },
+  dashSearch182(q){
+    clearTimeout(this._srch182);
+    this._srch182=setTimeout(()=>this.dashSearchRun182(q),180);
+  },
+  dashSearchRun182(q){
+    const box=document.getElementById('dashSearchResults182'); if(!box) return;
+    q=String(q||'').trim().toLowerCase();
+    if(!q){ box.innerHTML='<div class="muted-s" style="padding:6px 2px">Type a student name, class (V–XII or 5–12), admission no or phone — collect fee / send reminder from the result.</div>'; return; }
+    const roman={'5':'v','6':'vi','7':'vii','8':'viii','9':'ix','10':'x','11':'xi','12':'xii'};
+    const qc=q.replace(/^class\s*/,'');
+    const due=this.dueMap182();
+    const list=this.activeStudents().filter(s=>{
+      if(String(s.name||'').toLowerCase().includes(q)) return true;
+      if(q.length>=3 && [s.admissionNo,s.mobile,s.parentMobile].join(' ').toLowerCase().includes(q)) return true;
+      const cls=String(s.cls||'').toLowerCase();
+      return cls===qc || cls===(roman[qc]||'__none__');
+    }).sort((a,b)=>String(a.cls).localeCompare(String(b.cls))||String(a.name).localeCompare(String(b.name))).slice(0,20);
+    box.innerHTML = list.length
+      ? list.map(s=>this.stuRow182(s, due[s.id]||0)).join('')
+      : '<div class="muted-s" style="padding:6px 2px">No student found for “'+this.esc(q)+'”.</div>';
+  },
+  openClass182(cls){ this._cls182=cls; this.renderClassDetail182();
+    const el=document.getElementById('classDetail182'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },
+  closeClass182(){ this._cls182=''; const el=document.getElementById('classDetail182'); if(el) el.innerHTML='';
+    const c=document.getElementById('classCards182'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); },
+  renderClassCards182(){
+    const host=document.getElementById('classCards182'); if(!host) return;
+    const active=this.activeStudents(); const due=this.dueMap182();
+    const extras=[...new Set(active.map(s=>s.cls).filter(c=>c && !CLASSES.includes(c)))].sort();
+    const classes=CLASSES.concat(extras);
+    const card=cls=>{
+      const list=active.filter(s=>s.cls===cls);
+      const boys=list.filter(s=>s.gender==='Male').length, girls=list.filter(s=>s.gender==='Female').length;
+      const dueList=list.filter(s=>(due[s.id]||0)>0);
+      const dueAmt=this.r2(dueList.reduce((t,s)=>t+due[s.id],0));
+      return '<button type="button" class="v182-clscard" onclick="AEH.openClass182('+this.jsq(cls)+')">'
+        + '<div class="v182-clsname">Class '+this.esc(cls)+'</div>'
+        + '<div class="v182-clstotal">'+list.length+' <span>students</span></div>'
+        + '<div class="muted-s">👦 '+boys+' boys · 👧 '+girls+' girls</div>'
+        + (dueList.length
+            ? '<div class="v182-clsdue">⚠️ Due '+this.money(dueAmt)+' · '+dueList.length+' student(s)</div>'
+            : '<div class="v182-clspaid">✅ No due</div>')
+        + '<div class="muted-s">Tap to see students →</div></button>';
+    };
+    host.innerHTML='<div class="section-title"><h3 style="margin:0">🎓 Class-wise Students</h3></div>'
+      + '<div class="v182-clsgrid">'+classes.map(card).join('')+'</div>';
+    this.renderClassDetail182();
+  },
+  renderClassDetail182(){
+    const host=document.getElementById('classDetail182'); if(!host) return;
+    const cls=this._cls182; if(!cls){ host.innerHTML=''; return; }
+    const list=this.activeStudents(cls).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+    const due=this.dueMap182();
+    const boys=list.filter(s=>s.gender==='Male').length, girls=list.filter(s=>s.gender==='Female').length;
+    const dueList=list.filter(s=>(due[s.id]||0)>0);
+    const dueAmt=this.r2(dueList.reduce((t,s)=>t+due[s.id],0));
+    host.innerHTML='<div class="card" style="border-top:4px solid var(--navy)">'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">'
+      + '<h3 style="margin:0">Class '+this.esc(cls)+' — '+list.length+' students</h3>'
+      + '<button class="btn sm outline" onclick="AEH.closeClass182()">← Back to classes</button></div>'
+      + '<div class="muted-s" style="margin:6px 0 10px">👦 '+boys+' boys · 👧 '+girls+' girls · '
+      + (dueList.length ? '⚠️ Total due <b>'+this.money(dueAmt)+'</b> ('+dueList.length+' student(s))' : '✅ No due in this class')+'</div>'
+      + (list.length ? list.map(s=>this.stuRow182(s, due[s.id]||0)).join('') : '<div class="muted-s">No students in Class '+this.esc(cls)+' yet.</div>')
+      + '</div>';
+  },
+  autoRemCfg182(){ const st=this.db.settings||{};
+    const d=v=>{ v=Number(v); return (v>=1&&v<=28)?v:0; };
+    return {on:st.autoRemOn!==false, day1:d(st.autoRemDay1==null?5:st.autoRemDay1), day2:d(st.autoRemDay2==null?10:st.autoRemDay2)}; },
+  autoRemQueue182(){
+    const cfg=this.autoRemCfg182(); if(!cfg.on) return [];
+    const today=this.today(), ym=today.slice(0,7), day=Number(today.slice(8,10));
+    const dates=[cfg.day1,cfg.day2].filter((v,i,a)=>v>0&&v<=day&&a.indexOf(v)===i);
+    if(!dates.length) return [];
+    const sent={}; this.arr(this.db.reminderLog).forEach(r=>{ if(r&&r.id) sent[r.id]=1; });
+    const due=this.dueMap182();
+    return this.activeStudents().filter(s=>(due[s.id]||0)>0)
+      .map(s=>({s, due:due[s.id], dates:dates.filter(d=>!sent[s.id+'_'+ym+'_'+String(d).padStart(2,'0')])}))
+      .filter(x=>x.dates.length)
+      .sort((a,b)=>b.due-a.due);
+  },
+  sendAutoRem182(id){
+    const q=this.autoRemQueue182().find(x=>x.s.id===id); if(!q) return;
+    if(!this.sendReminder182(id)) return;
+    const ym=this.today().slice(0,7);
+    if(!Array.isArray(this.db.reminderLog)) this.db.reminderLog=[];
+    q.dates.forEach(d=>{
+      const rid=id+'_'+ym+'_'+String(d).padStart(2,'0');
+      if(!this.db.reminderLog.some(r=>r&&r.id===rid))
+        this.db.reminderLog.push({id:rid, studentId:id, ym:ym, day:d, sentAt:Date.now()});
+    });
+    this.persist('Reminder opened in WhatsApp — marked sent for this month');
+    this.dashV182();
+  },
+  sendNextAutoRem182(){ const q=this.autoRemQueue182(); if(q.length) this.sendAutoRem182(q[0].s.id);
+    else this.toast('✅ Auto reminder queue is empty','ok'); },
+  autoRemSettingHtml182(sfx){
+    const cfg=this.autoRemCfg182();
+    return '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-top:10px">'
+      + '<label style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" id="autoRemOn'+sfx+'" '+(cfg.on?'checked':'')+' style="width:20px;height:20px"> Auto reminder ON</label>'
+      + '<div class="field" style="margin:0"><label>1st date</label><input type="number" min="0" max="28" id="autoRemDay1'+sfx+'" value="'+cfg.day1+'" style="width:76px;font-size:16px"></div>'
+      + '<div class="field" style="margin:0"><label>2nd date</label><input type="number" min="0" max="28" id="autoRemDay2'+sfx+'" value="'+cfg.day2+'" style="width:76px;font-size:16px"></div>'
+      + '<button class="btn sm gold" onclick="AEH.saveAutoRem182(\''+sfx+'\')">Save setting</button></div>'
+      + '<div class="muted-s" style="margin-top:6px">On these dates every month, students with due fees appear in a ready queue here. WhatsApp cannot send by itself from a web app — tap <b>Send</b> for each student (one tap each). Date 0 = that date off.</div>';
+  },
+  saveAutoRem182(sfx){
+    const on=document.getElementById('autoRemOn'+sfx), d1=document.getElementById('autoRemDay1'+sfx), d2=document.getElementById('autoRemDay2'+sfx);
+    if(!on||!d1||!d2) return;
+    const clamp=v=>{ v=Math.round(Number(v)||0); return v<0?0:(v>28?28:v); };
+    this.db.settings.autoRemOn=!!on.checked;
+    this.db.settings.autoRemDay1=clamp(d1.value);
+    this.db.settings.autoRemDay2=clamp(d2.value);
+    this.persist('✅ Auto reminder setting saved');
+    this.dashV182();
+  },
+  renderAutoRem182(){
+    const host=document.getElementById('autoRem182'); if(!host) return;
+    const cfg=this.autoRemCfg182(); const q=this.autoRemQueue182();
+    let h='<div class="card" style="border-top:4px solid var(--gold)">';
+    h+='<h3 style="margin:0">🔔 Auto Fees Reminder'+(cfg.on?'':' (OFF)')+'</h3>';
+    if(q.length){
+      h+='<div style="margin:8px 0"><b>'+q.length+' student(s)</b> have due fees and this month’s reminder ('+q[0].dates.join(' / ')+' date) is ready. '
+        +'Tap <b>Send</b> for each — WhatsApp opens with the message ready; it cannot send silently from a web app.</div>'
+        +'<button class="btn gold" onclick="AEH.sendNextAutoRem182()">▶ Send next ('+q.length+' left)</button>'
+        +'<div style="margin-top:10px">'+q.map(x=>'<div class="v182-row"><div class="v182-info"><b>'+this.esc(x.s.name)+'</b>'
+          +'<div class="muted-s">Class '+this.esc(x.s.cls||'-')+' · Due <b>'+this.money(x.due)+'</b></div></div>'
+          +'<div class="v182-btns"><button class="btn sm gold" onclick="AEH.sendAutoRem182('+this.jsq(x.s.id)+')">📲 Send WhatsApp</button>'
+          +'<button class="btn sm outline" onclick="AEH.openFeesFor('+this.jsq(x.s.id)+')">💰 Collect Fee</button></div></div>').join('')+'</div>';
+    } else {
+      h+='<div class="muted-s" style="margin:8px 0">✅ No reminder waiting now. Queue appears automatically on the set dates for students with due fees.</div>';
+    }
+    h+=this.autoRemSettingHtml182('');
+    h+='</div>';
+    host.innerHTML=h;
+    const set=document.getElementById('adm-settings');
+    if(set && !document.getElementById('autoRemSettings182')){
+      const div=document.createElement('div'); div.className='card'; div.id='autoRemSettings182';
+      div.innerHTML='<h4>🔔 Auto Fees Reminder Setting</h4>'+this.autoRemSettingHtml182('S');
+      set.appendChild(div);
+    }
+  },
+  dashV182(){
+    const ids=['dashSearch182','autoRem182','classCards182','classDetail182'];
+    if(!this.canFees182()){ ids.forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=''; }); return; }
+    const host=document.getElementById('dashSearch182');
+    if(host && !document.getElementById('dashSearchInput182')){
+      host.innerHTML='<div class="card" style="border-top:4px solid var(--navy)">'
+        +'<h3 style="margin:0 0 8px">🔎 Search student — collect fee / reminder</h3>'
+        +'<input id="dashSearchInput182" type="search" autocomplete="off" placeholder="Student name / class / admission no / phone…" '
+        +'style="width:100%;font-size:16px;padding:12px;border:1.5px solid var(--border,#ccc);border-radius:12px;box-sizing:border-box" '
+        +'oninput="AEH.dashSearch182(this.value)">'
+        +'<div id="dashSearchResults182"></div></div>';
+      this.dashSearchRun182('');
+    } else if(host){
+      const inp=document.getElementById('dashSearchInput182');
+      if(inp && inp.value) this.dashSearchRun182(inp.value);
+    }
+    this.renderAutoRem182();
+    this.renderClassCards182();
+  },
+
 
   /* ---- extend the schema ---- */
   migrateSchool(db){
     const st = db.settings;
-    ['routine','homework','homeworkDone','charges','payments','feeHeads','finance','staffAttendance','payroll','messages','bioImports','demandSlips','attendance','enquiries','registrations','notices','staff','teacherRequests'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
+    ['routine','homework','homeworkDone','charges','payments','feeHeads','finance','staffAttendance','payroll','messages','bioImports','demandSlips','attendance','enquiries','registrations','notices','staff','teacherRequests','reminderLog'].forEach(k=>{ if(!Array.isArray(db[k])) db[k]=[]; });
     if(!db.classMeta || typeof db.classMeta!=='object') db.classMeta = {};
     if(!db.inventory || typeof db.inventory!=='object') db.inventory = {};
     if(!Array.isArray(db.inventory.items)) db.inventory.items=[]; if(!Array.isArray(db.inventory.moves)) db.inventory.moves=[];
@@ -8352,6 +8557,9 @@ const AEH = {
       {id:'FH-MON', name:'Monthly Fee', amount:0, kind:'monthly', system:true},
       {id:'FH-OTH', name:'Other Fee', amount:0, kind:'one-time', system:true}];
     st.feeDueDay = Number(st.feeDueDay)>=1 && Number(st.feeDueDay)<=28 ? Number(st.feeDueDay) : 10;
+    if(typeof st.autoRemOn!=='boolean') st.autoRemOn = true; // v182 auto reminder queue (5th & 10th default)
+    if(!(Number(st.autoRemDay1)>=0 && Number(st.autoRemDay1)<=28)) st.autoRemDay1 = 5;
+    if(!(Number(st.autoRemDay2)>=0 && Number(st.autoRemDay2)<=28)) st.autoRemDay2 = 10;
     if(!/^\d{4}-\d{2}$/.test(String(st.feeScheduleStart||''))) st.feeScheduleStart = this.monthKey(); // v56: auto-issued monthly fees start from this month; older months stay exactly as already charged/paid
     st.receiptSeq = Number(st.receiptSeq)>0 ? Number(st.receiptSeq) : 1;
     st.weeklyOff = Array.isArray(st.weeklyOff) ? st.weeklyOff : [0];
@@ -9586,6 +9794,7 @@ const AEH = {
     const _rb = document.getElementById('dataRestoreBanner'); if(_rb) _rb.style.display = active.length ? 'none' : '';
     if(this._dataRecovered && !this._recoveredToastShown){ this._recoveredToastShown = true; this.toast('Old data recovered — '+(this.db.students||[]).length+' students','ok'); }
     const _fs = document.getElementById('feeSummaryCard'); if(_fs) _fs.innerHTML = this.feeSummaryHtml();
+    this.safe('dashV182', ()=>this.dashV182());
     const hr = Number(new Date().toLocaleString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false})); const greet = hr<12?'Good morning':(hr<17?'Good afternoon':'Good evening');
     const g = document.getElementById('dashGreeting'); if(g) g.textContent = greet+', Admin 👋';
     const cS=document.getElementById('cntStudents'); if(cS) cS.textContent = active.length; const cE=document.getElementById('cntEnquiries'); if(cE) cE.textContent = this.arr(d.enquiries).length;     const cR=document.getElementById('cntRegistrations'); if(cR) cR.textContent = (d.registrations||[]).filter(r=>r.status==='pending').length;
