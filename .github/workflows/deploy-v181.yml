@@ -1,0 +1,55 @@
+name: Deploy v181
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wire overlays title and cache
+        run: |
+          set -e
+          ls -l app-v180.js app-v180.css app-v181.js notes-manifest-v180.json
+          test ! -e v180-notes.zip
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          for x in ('app-v180.js','app-v180.css','app-v181.js'):
+              assert x not in s, x + ' already wired'
+          s, n = re.subn(r'<title>.*?</title>', '<title>AL AMEEN EDU HELP \u2014 v181 (Deep Notes + Exam Fix)</title>', s, count=1, flags=re.S)
+          assert n == 1, 'title not replaced'
+          css = list(re.finditer(r'<link rel="stylesheet" href="app-v\d+\.css(?:\?v=\d+)?">', s))
+          assert css, 'no css chain found'
+          last = css[-1]
+          print('last css:', last.group(0))
+          s = s[:last.end()] + '<link rel="stylesheet" href="app-v180.css?v=180">' + s[last.end():]
+          anchor = '<script src="app-v179.js?v=179" defer></script>'
+          assert s.count(anchor) == 1, 'v179 script anchor count ' + str(s.count(anchor))
+          s = s.replace(anchor, anchor + '<script src="app-v180.js?v=180" defer></script><script src="app-v181.js?v=181" defer></script>')
+          p.write_text(s, encoding='utf-8')
+          sw = pathlib.Path('sw.js')
+          t = sw.read_text(encoding='utf-8')
+          assert 'aeh-v181' not in t
+          assert t.count('aeh-v179') >= 1, 'aeh-v179 not found in sw.js'
+          t = t.replace('aeh-v179', 'aeh-v181')
+          sw.write_text(t, encoding='utf-8')
+          print('index and sw updated')
+          PY
+          grep -o '<title>[^<]*</title>' index.html | head -1
+          grep -o 'app-v180.css?v=180' index.html
+          grep -o 'app-v180.js?v=180' index.html
+          grep -o 'app-v181.js?v=181' index.html
+          grep -o 'aeh-v181' sw.js | head -1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v181 Deep Notes + Exam Fix over v180"
+          git add sw.js
+          git commit -m "Bump service worker cache to aeh-v181"
+          git pull --rebase origin main
+          git push origin HEAD:main
