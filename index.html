@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v183 (Class Cards + Search + Auto Reminder)</title>
+<title>AL AMEEN EDU HELP — v184 (Director Sign on Student Form)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -13877,6 +13877,90 @@ img{-webkit-user-drag:none;user-drag:none}
   /* refresh rules list in admission modal if present */
   var rl=document.getElementById('admissionRulesList');
   if(rl) rl.innerHTML=RULES.map(function(r,i){return '<li>'+bn(i+1)+'. '+A.esc(r)+'</li>';}).join('');
+ });
+})();
+</script>
+
+<style id="v184-style">
+/* v184: Director signature clearly visible on every student form */
+.adm119-signspace{height:46px!important}
+.adm119-signspace img{max-height:46px!important;max-width:95%!important;object-fit:contain}
+@media print{.adm119-signspace{height:34px!important}.adm119-signspace img{max-height:34px!important}}
+</style>
+<script id="v184-js">
+/* v184: AL reported Director sign missing on the student form.
+   Root cause: the admission form (studentFormHTML) already prints
+   settings.signature, but the registration/pending student form
+   (regFormHTML) only had a blank "Institution's Signature" line with
+   no signature image. Also, merge could let an empty local signature
+   overwrite the cloud one. Fix both, on every form path. */
+(function(){
+ function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
+ ready(function(){
+  var A=null; try{ A=eval('AEH'); }catch(e){}
+  if(!A || A.__v184) return; A.__v184=true;
+  function sigImg(h){
+    var st=(A.db&&A.db.settings)||{};
+    var src=A.safeSrc? A.safeSrc(st.signature) : '';
+    if(!src) return '';
+    return '<img src="'+src+'" alt="Director Signature" style="height:'+(h||44)+'px;max-width:95%;object-fit:contain;display:block;margin:0 auto">';
+  }
+  function dirName(){
+    var st=(A.db&&A.db.settings)||{};
+    return String(st.dirName||'Mahamudul Hasan Shaik').replace(/Mahamudul Hasan Asif/g,'Mahamudul Hasan Shaik');
+  }
+  /* 1) Registration / pending student form: add Director sign image + name */
+  if(typeof A.regFormHTML==='function'){
+    var origReg=A.regFormHTML.bind(A);
+    A.regFormHTML=function(r){
+      var html=origReg(r);
+      var img=sigImg(44);
+      if(img && html.indexOf('Director Signature')===-1){
+        var block='<div style="width:30%"><div style="height:46px;display:flex;align-items:flex-end;justify-content:center">'+img+'</div>'
+          +'<div style="border-top:1px solid #000;padding-top:4px">Director Signature<br><span style="font-size:11px">'+A.esc(dirName())+'</span></div></div>';
+        html=html.replace(/<div style="border-top:1px solid #000;padding-top:4px;width:30%">Institution's Signature \(with seal\)<\/div>/, block);
+      }
+      return html;
+    };
+  }
+  /* 2) Admission form (with/without fee): guarantee sign image present */
+  if(typeof A.studentFormHTML==='function'){
+    var origForm=A.studentFormHTML.bind(A);
+    A.studentFormHTML=function(s,opts){
+      var html=origForm(s,opts);
+      var st=(A.db&&A.db.settings)||{};
+      var src=A.safeSrc? A.safeSrc(st.signature) : '';
+      if(src && html.indexOf(src.slice(0,60))===-1){
+        var img=sigImg(44);
+        if(html.indexOf('adm119-signspace')!==-1){
+          html=html.replace(/(<div class="adm119-signspace">)(<\/div><div class="adm119-signline">Director Signature)/,'$1'+img+'$2');
+        }else{
+          html=html.replace(/Institution's Signature \(with seal\)[^<]*(<br><span[^>]*>[^<]*<\/span>)?/,
+            img+'Director Signature<br><span style="font-size:11px">'+A.esc(dirName())+'</span>');
+        }
+      }
+      return html;
+    };
+  }
+  /* 3) Merge guard: an empty signature/logo/photo never overwrites a
+        saved one, whichever device the empty copy came from. */
+  try{
+    var C=eval('CloudSync');
+    if(C && typeof C.mergeObj==='function' && !C.__v184){
+      var origMerge=C.mergeObj.bind(C);
+      C.mergeObj=function(key,local,remote,base){
+        var out=origMerge(key,local,remote,base);
+        ['signature','logo','dirPhoto','paymentQR'].forEach(function(f){
+          if(out && !out[f]){
+            if(local && local[f]) out[f]=local[f];
+            else if(remote && remote[f]) out[f]=remote[f];
+          }
+        });
+        return out;
+      };
+      C.__v184=true;
+    }
+  }catch(e){}
  });
 })();
 </script>
