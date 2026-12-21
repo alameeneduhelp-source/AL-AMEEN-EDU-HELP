@@ -1,0 +1,40 @@
+name: deploy-v183
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wire v183 over v182
+        run: |
+          node --check app-v183.js
+          python3 - <<'PY'
+          import re
+          h=open('index.html',encoding='utf-8').read()
+          assert 'app-v183.js' not in h, 'already wired'
+          assert 'v182' in h.split('</title>')[0], 'title not v182 - live moved, stop to preserve parallel work'
+          for marker in ['dashSearch182','classCards182','app-v181.js','app-v180.js']:
+              assert marker in h, 'missing '+marker
+          anchor='<script src="app-v181.js" defer></script>'
+          assert anchor in h, 'anchor missing'
+          h=h.replace(anchor, anchor+'\n<script src="app-v183.js" defer></script>',1)
+          h,n=re.subn(r'(<title>[^<]*?)v182', r'\g<1>v183', h, count=1)
+          assert n==1, 'title replace failed'
+          open('index.html','w',encoding='utf-8').write(h)
+          s=open('sw.js',encoding='utf-8').read()
+          assert 'aeh-v182' in s, 'sw not aeh-v182 - live moved, stop'
+          s=s.replace('aeh-v182','aeh-v183')
+          open('sw.js','w',encoding='utf-8').write(s)
+          print('wired app-v183.js after app-v181.js; title v183; cache aeh-v183')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "v183 over v182"
+          git add sw.js
+          git commit -m "v183: bump SW cache to aeh-v183"
+          git push
