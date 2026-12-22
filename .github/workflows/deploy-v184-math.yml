@@ -1,0 +1,82 @@
+name: deploy-v184-math
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v184-math.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Embed v184 overlay and extract math notes
+        run: |
+          python3 - <<'PY'
+          import os, re, zipfile, pathlib
+          idx = pathlib.Path('index.html')
+          html = idx.read_text(encoding='utf-8')
+          assert 'AEH_V184_DIRECTOR_SIGN_V1' in html, 'parallel Director Sign block missing'
+          assert re.search(r'<title>[^<]*v184', html), 'title is not v184'
+          app = pathlib.Path('app-v184.js').read_text(encoding='utf-8')
+          assert 'AEH_V184_BENGALI_IX_CH5_10_VIDEOS' in app
+          assert '</script>' not in app.lower()
+          if 'AEH_V184_BENGALI_IX_CH5_10_VIDEOS' not in html:
+              block = '\n<!-- v184 Bengali IX ch5-10 videos (app-v184.js) -->\n<script>\n' + app.rstrip() + '\n</script>\n'
+              pos = html.rfind('</body>')
+              assert pos != -1, 'no closing body tag'
+              html = html[:pos] + block + html[pos:]
+              idx.write_text(html, encoding='utf-8')
+              print('embedded app-v184.js')
+          else:
+              print('app-v184.js already embedded')
+          sw = pathlib.Path('sw.js')
+          s = sw.read_text(encoding='utf-8')
+          s2 = s.replace('aeh-v183', 'aeh-v184')
+          assert 'aeh-v184' in s2, 'cache is not aeh-v184'
+          if s2 != s:
+              sw.write_text(s2, encoding='utf-8')
+          zpath = pathlib.Path('math3-8.zip')
+          if zpath.exists():
+              with zipfile.ZipFile(zpath) as z:
+                  names = [n for n in z.namelist() if not n.endswith('/') and '__MACOSX' not in n and not n.endswith('.DS_Store')]
+                  print('zip entries:', names)
+                  assert names, 'zip is empty'
+                  tops = {n.split('/')[0] for n in names}
+                  strip = ''
+                  if tops == {'notes'}:
+                      strip = 'notes/'
+                  elif len(tops) == 1 and all('/' in n for n in names):
+                      strip = next(iter(tops)) + '/'
+                  count = 0
+                  for n in names:
+                      rel = n[len(strip):] if strip and n.startswith(strip) else n
+                      if not rel or rel.startswith('/') or '..' in pathlib.PurePosixPath(rel).parts:
+                          continue
+                      dest = pathlib.Path('notes') / rel
+                      dest.parent.mkdir(parents=True, exist_ok=True)
+                      dest.write_bytes(z.read(n))
+                      count += 1
+                      print('notes/' + rel)
+                  assert count > 0
+              zpath.unlink()
+              print('extracted', count, 'files to notes/ and removed zip')
+          else:
+              print('math3-8.zip already extracted')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js notes app-v184.js
+          git add -A -- math3-8.zip
+          if git diff --cached --quiet; then
+            echo 'nothing to commit'
+            exit 0
+          fi
+          git commit -m 'v184: embed Bengali IX ch5-10 videos + extract math3-8 notes (preserve Director Sign)'
+          git pull --rebase origin main
+          git push origin main
