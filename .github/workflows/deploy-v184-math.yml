@@ -16,16 +16,16 @@ jobs:
       - name: Embed v184 overlay and extract math notes
         run: |
           python3 - <<'PY'
-          import os, re, zipfile, pathlib
+          import re, zipfile, pathlib
           idx = pathlib.Path('index.html')
           html = idx.read_text(encoding='utf-8')
           assert 'Director Sign' in html, 'parallel Director Sign block missing'
           assert re.search(r'<title>[^<]*v184', html), 'title is not v184'
           app = pathlib.Path('app-v184.js').read_text(encoding='utf-8')
-          assert 'AEH_V184_BENGALI_IX_CH5_10_VIDEOS' in app
+          assert 'b3p0a0lKYAo' in app
           assert '</script>' not in app.lower()
-          if 'AEH_V184_BENGALI_IX_CH5_10_VIDEOS' not in html:
-              block = '\n<!-- v184 Bengali IX ch5-10 videos (app-v184.js) -->\n<script>\n' + app.rstrip() + '\n</script>\n'
+          if 'b3p0a0lKYAo' not in html:
+              block = '\n<!-- v184 Bengali IX ch22-29 videos (app-v184.js) -->\n<script>\n' + app.rstrip() + '\n</script>\n'
               pos = html.rfind('</body>')
               assert pos != -1, 'no closing body tag'
               html = html[:pos] + block + html[pos:]
@@ -77,6 +77,6 @@ jobs:
             echo 'nothing to commit'
             exit 0
           fi
-          git commit -m 'v184: embed Bengali IX ch5-10 videos + extract math3-8 notes (preserve Director Sign)'
+          git commit -m 'v184: embed Bengali IX ch22-29 videos + extract math3-8 notes (preserve Director Sign)'
           git pull --rebase origin main
           git push origin main
