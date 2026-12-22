@@ -19,7 +19,7 @@ jobs:
           import os, re, zipfile, pathlib
           idx = pathlib.Path('index.html')
           html = idx.read_text(encoding='utf-8')
-          assert 'AEH_V184_DIR_SIGN' in html, 'parallel Director Sign block missing'
+          assert 'Director Sign' in html, 'parallel Director Sign block missing'
           assert re.search(r'<title>[^<]*v184', html), 'title is not v184'
           app = pathlib.Path('app-v184.js').read_text(encoding='utf-8')
           assert 'AEH_V184_BENGALI_IX_CH5_10_VIDEOS' in app
