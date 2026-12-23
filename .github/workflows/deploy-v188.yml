@@ -30,13 +30,13 @@ jobs:
           s = s.replace(old_script, old_script + '\n<script src="app-v188.js?v=188"></script>')
           scripts = re.findall(r'<script src="app-v(\d+)\.js\?v=\d+"></script>', s)
           assert scripts[-1] == '188'
-          idx.write_text(s, encoding='utf-8')
           sw = pathlib.Path('sw.js'); t = sw.read_text(encoding='utf-8')
           assert t.count("'aeh-v187'") == 1, 'cache v187 not found exactly once'
           assert 'app-v188.js' not in t
-          assert t.count("'./app-v187.js'") == 1
+          assert t.count("'app-v187.js'") == 1, 'precache v187 entry not found exactly once'
           t = t.replace("'aeh-v187'", "'aeh-v188'")
-          t = t.replace("'./app-v187.js'", "'./app-v187.js','./app-v188.js'")
+          t = t.replace("'app-v187.js'", "'app-v187.js', 'app-v188.js'")
+          idx.write_text(s, encoding='utf-8')
           sw.write_text(t, encoding='utf-8')
           print('index/sw updated OK')
           PY
@@ -46,7 +46,7 @@ jobs:
           grep -o '<title>[^<]*</title>' index.html
           grep -o '<script src="app-v18[78].js?v=18[78]"></script>' index.html
           grep -o 'aeh-v188' sw.js
-          grep -o "'./app-v188.js'" sw.js
+          grep -o "'app-v188.js'" sw.js
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
