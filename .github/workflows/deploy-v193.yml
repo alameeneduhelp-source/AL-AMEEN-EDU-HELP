@@ -1,0 +1,46 @@
+name: Deploy v193
+on:
+  push:
+    paths: ['.github/workflows/deploy-v193.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy v193 IX MCQ batch2
+        run: |
+          set -e
+          python3 - <<'PY'
+          import pathlib, shutil, re
+          idx=pathlib.Path('index.html'); sw=pathlib.Path('sw.js')
+          h=idx.read_text(); s=sw.read_text()
+          assert re.search(r'v192 \([^)]*\)',h), 'title not v192'
+          assert 'aeh-v192' in s and 'app-v192.js' in h and '</body>' in h
+          assert 'app-v193.js' not in h and not pathlib.Path('app-v193.js').exists()
+          assert pathlib.Path('app-vNEXT-ix-mcq-batch2.js').exists()
+          shutil.move('app-vNEXT-ix-mcq-batch2.js','app-v193.js')
+          h=re.sub(r'v192 \([^)]*\)','v193 (IX MCQ batch2)',h,count=1)
+          h=h.replace('</body>','<script src="app-v193.js"></script>\n</body>',1)
+          idx.write_text(h)
+          s=s.replace('aeh-v192','aeh-v193',1)
+          anchor="'app-v192.js']"
+          assert anchor in s, 'precache anchor'
+          s=s.replace(anchor, "'app-v192.js','app-v193.js']",1)
+          sw.write_text(s)
+          pathlib.Path('.github/workflows/deploy-v193.yml').unlink()
+          PY
+          node --check app-v193.js
+          grep -q 'v193 (IX MCQ batch2)' index.html
+          grep -q 'app-v193.js' index.html
+          grep -q 'aeh-v193' sw.js
+          grep -q "'app-v193.js'" sw.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Deploy v193 IX MCQ batch2 (overlay last)'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
