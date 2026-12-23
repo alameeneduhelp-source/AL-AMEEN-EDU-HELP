@@ -17,7 +17,7 @@ jobs:
           idx=pathlib.Path('index.html'); sw=pathlib.Path('sw.js')
           h=idx.read_text(); s=sw.read_text()
           assert re.search(r'v191 \([^)]*\)',h), 'title not v191'
-          assert 'aeh-v191' in s, 'cache not v191'
+          assert 'aeh-v191' in s and 'app-v191.js' in h and '</body>' in h
           assert 'app-v192.js' not in h and not pathlib.Path('app-v192.js').exists()
           assert pathlib.Path('notes.zip').exists() and pathlib.Path('app-vNEXT-x-deep-notes.js').exists()
           extracted=[]
@@ -40,16 +40,14 @@ jobs:
           assert extracted and all(p.startswith('notes/') for p in extracted)
           shutil.move('app-vNEXT-x-deep-notes.js','app-v192.js')
           h=re.sub(r'v191 \([^)]*\)','v192 (X deep notes)',h,count=1)
-          old='<script src="app-v191.js"></script>'
-          assert old in h
-          h=h.replace(old, old+'\n<script src="app-v192.js"></script>',1)
+          h=h.replace('</body>','<script src="app-v192.js"></script>\n</body>',1)
           idx.write_text(h)
           s=s.replace('aeh-v191','aeh-v192',1)
-          anchor="  './app-v191.js',"
-          assert anchor in s
-          add=[f"  './{p}'," for p in sorted(extracted) if f"'./{p}'" not in s]
-          add.append("  './app-v192.js',")
-          s=s.replace(anchor, anchor+'\n'+'\n'.join(add),1)
+          anchor="'app-v191.js']"
+          assert anchor in s, 'precache anchor'
+          add=[f"'{p}'" for p in sorted(extracted) if f"'{p}'" not in s]
+          add.append("'app-v192.js'")
+          s=s.replace(anchor, "'app-v191.js',"+','.join(add)+"]",1)
           sw.write_text(s)
           pathlib.Path('notes.zip').unlink()
           pathlib.Path('.github/workflows/deploy-v192.yml').unlink()
@@ -58,7 +56,7 @@ jobs:
           grep -q 'v192 (X deep notes)' index.html
           grep -q 'app-v192.js' index.html
           grep -q 'aeh-v192' sw.js
-          grep -q "'./app-v192.js'" sw.js
+          grep -q "'app-v192.js'" sw.js
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
