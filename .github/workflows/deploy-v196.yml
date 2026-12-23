@@ -1,0 +1,49 @@
+name: Deploy v196 IX MCQ batch3 overlay
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v196.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v196 overlay preserving v195 Login Fix
+        run: |
+          set -euo pipefail
+          test -f app-vNEXT-ix-mcq-batch3.js
+          test ! -f app-v196.js
+          node --check app-vNEXT-ix-mcq-batch3.js
+          grep -q 'AL AMEEN EDU HELP v195 - Login Fix' index.html
+          grep -q "aeh-v195" sw.js
+          grep -q '<script src="app-v194.js"></script>' index.html
+          ! grep -q 'app-v196.js' index.html
+          ! grep -q 'app-v196.js' sw.js
+          mv app-vNEXT-ix-mcq-batch3.js app-v196.js
+          node --check app-v196.js
+          python3 - <<'PY'
+          import pathlib, re
+          idx = pathlib.Path('index.html')
+          s = idx.read_text()
+          s = s.replace('AL AMEEN EDU HELP v195 - Login Fix', 'AL AMEEN EDU HELP v196 - IX MCQ Batch3 + Login Fix', 1)
+          s = s.replace('<script src="app-v194.js"></script>', '<script src="app-v194.js"></script>\n<script src="app-v196.js"></script>', 1)
+          idx.write_text(s)
+          sw = pathlib.Path('sw.js')
+          t = sw.read_text()
+          t = t.replace('aeh-v195', 'aeh-v196', 1)
+          t = t.replace("'./app-v194.js'", "'./app-v194.js','./app-v196.js'", 1)
+          sw.write_text(t)
+          scripts = re.findall(r'<script src="([^"]+)"', idx.read_text())
+          assert scripts[-1] == 'app-v196.js', scripts[-5:]
+          assert 'AL AMEEN EDU HELP v196' in idx.read_text()
+          assert 'aeh-v196' in sw.read_text() and './app-v196.js' in sw.read_text()
+          print('v196 overlay last:', scripts[-3:])
+          PY
+          rm .github/workflows/deploy-v196.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Deploy v196 IX MCQ batch3 overlay'
+          git push
