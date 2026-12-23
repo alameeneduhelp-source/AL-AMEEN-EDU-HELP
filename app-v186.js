@@ -1,6 +1,6 @@
 /* AL AMEEN EDU HELP — 3D Interactive + Chapter Mind Map overlay (2026-12-23)
    Load LAST (after v179 + 3D registry + Three.js batch1/2 overlays), rename
-   app-vNEXT -> next free app-vNNN on merge. NO upload done by this file.
+   app-v186 -> next free app-vNNN on merge. NO upload done by this file.
 
    Rules enforced:
    1. EXACT class|subject|chapter registry only. A chapter NEVER borrows
