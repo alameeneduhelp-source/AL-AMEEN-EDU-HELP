@@ -88,7 +88,7 @@ jobs:
           grep -o "aeh-v[0-9]*" sw.js | head -1
           grep -F "app-v${NXT}.js?v=${NXT}" index.html
           tail -c 600 index.html; echo
-          ls -l notes/math*.html | tail -20
+          ls -l notes/class-x-mathematics-ch*.html | tail -20
           git add -A
           git status --short
           git commit -m "v${NXT}: 3D mindmap overlay last + extract math9-14 notes (preserve v185 Director Sign / parallel)" || { echo "nothing to commit"; exit 0; }
