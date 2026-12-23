@@ -1,0 +1,50 @@
+name: deploy-v197
+on:
+  push:
+    paths: ['.github/workflows/deploy-v197.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Deploy v197 VIII MCQ batch2 overlay
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls app-vNEXT-viii-mcq-batch2.js
+          node --check app-vNEXT-viii-mcq-batch2.js
+          test ! -f app-v197.js
+          mv app-vNEXT-viii-mcq-batch2.js app-v197.js
+          python3 - <<'PY'
+          import re
+          h=open('index.html',encoding='utf-8').read()
+          assert 'v196 (' in h, 'expected v196 title'
+          assert 'app-v197.js' not in h
+          assert '</body>' in h
+          h2,n=re.subn(r'v196 \([^)]*\)','v197 (VIII MCQ batch2)',h,count=1)
+          assert n==1
+          h2=h2.replace('</body>','<script src="app-v197.js"></script>\n</body>',1)
+          print('pos v197',h2.index('app-v197.js'),'pos v196',h2.find('app-v196.js'))
+          open('index.html','w',encoding='utf-8').write(h2)
+          s=open('sw.js',encoding='utf-8').read()
+          assert 'aeh-v196' in s, 'expected aeh-v196 cache'
+          assert 'app-v197.js' not in s
+          anchor="'app-v196.js']"
+          assert anchor in s, 'CORE anchor missing'
+          s=s.replace('aeh-v196','aeh-v197',1)
+          s=s.replace(anchor,"'app-v196.js','app-v197.js']",1)
+          open('sw.js','w',encoding='utf-8').write(s)
+          print('v197 wired OK')
+          PY
+          rm -f .github/workflows/deploy-v197.yml
+          git add -A
+          git commit -m "Deploy v197 VIII MCQ batch2 (overlay last)"
+          git fetch origin main
+          git rebase origin/main || true
+          git push origin HEAD:main
