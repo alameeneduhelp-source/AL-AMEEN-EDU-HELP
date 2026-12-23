@@ -24,7 +24,7 @@ jobs:
           p=pathlib.Path('index.html'); h=p.read_text()
           assert 'app-v189.js?v=189' in h
           assert 'app-v190.js' not in h
-          h2=re.sub(r'<title>Al-Ameen Edu Help v\d+ \([^)]*\)</title>', '<title>Al-Ameen Edu Help v190 (VIII Bengali MCQ)</title>', h, count=1)
+          h2=re.sub(r'<title>AL AMEEN EDU HELP — v\d+ \([^)]*\)</title>', '<title>AL AMEEN EDU HELP — v190 (VIII Bengali MCQ)</title>', h, count=1)
           assert h2!=h; h=h2
           h=h.replace('<script src="app-v189.js?v=189"></script>', '<script src="app-v189.js?v=189"></script>\n<script src="app-v190.js?v=190"></script>', 1)
           assert h.count('app-v190.js?v=190')==1
@@ -34,9 +34,9 @@ jobs:
           p=pathlib.Path('sw.js'); s=p.read_text()
           assert "'aeh-v189'" in s
           s=s.replace("'aeh-v189'", "'aeh-v190'", 1)
-          assert "'./app-v189.js?v=189'" in s
-          s=s.replace("'./app-v189.js?v=189'", "'./app-v189.js?v=189','./app-v190.js?v=190'", 1)
-          assert s.count('app-v190.js?v=190')==1
+          assert "'app-v189.js']" in s
+          s=s.replace("'app-v189.js']", "'app-v189.js','app-v190.js']", 1)
+          assert s.count("'app-v190.js'")==1
           p.write_text(s)
           print('index title/last/cache/precache v190 OK')
           PY
