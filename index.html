@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v204 (VIII/IX Deep Notes)</title>
+<title>AL AMEEN EDU HELP — v205 (Silent Update + Stay in Place)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -20,24 +20,29 @@ window.addEventListener('appinstalled',function(){ window.__aehInstalled=true; w
    so Chrome's installability check passes as soon as possible. */
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){ try{reg.update();}catch(_){} }).catch(function(){}); }catch(_){} }
 </script>
-<!-- AEH force-update guard: paste this ONE script into <head>, right after
-     the existing early service-worker registration script. It is fully
-     independent of the main app JS, so it still runs even if a future
-     version's main script breaks (like v194) and forces the installed
-     app onto the fixed version. -->
+<!-- AEH silent-update guard (v205): updates apply AUTOMATICALLY and
+     SILENTLY — no banner, no popup, no toast, ever. If the user is
+     mid-work (typing, modal open, exam, video, recently active) the
+     reload is deferred until the page is hidden or safely idle, and
+     session + draft + exact place are restored after it, so work
+     never goes back and nobody is kicked out. Independent of the main
+     app JS, so a broken main script is still rescued the same way. -->
 <script>
 (function(){
   'use strict';
   if(!/^https?:$/.test(location.protocol)) return;
-  var touched=false, lastCheck=0, checking=false;
-  ['pointerdown','keydown','touchstart'].forEach(function(ev){
-    window.addEventListener(ev,function(){ touched=true; },{passive:true,once:true});
+  var touched=false, lastAct=Date.now(), lastCheck=0, checking=false, pendingVer=0;
+  try{ pendingVer=parseInt(localStorage.getItem('aeh_pending_update')||'0',10)||0; }catch(_){}
+  ['pointerdown','keydown','touchstart','input'].forEach(function(ev){
+    window.addEventListener(ev,function(){ touched=true; lastAct=Date.now(); },{passive:true});
   });
   function titleVersion(){
     var m=/\bv(\d+)\b/.exec(document.title||'');
     return m?parseInt(m[1],10):0;
   }
-  /* Strip a leftover ?v=NNN cache-bust once we are on that version. */
+  if(pendingVer && pendingVer<=titleVersion()){
+    pendingVer=0; try{ localStorage.removeItem('aeh_pending_update'); }catch(_){}
+  }
   try{
     var q=new URLSearchParams(location.search), qv=parseInt(q.get('v')||'0',10);
     if(qv && qv<=titleVersion()){
@@ -50,19 +55,31 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ na
     try{ if(window.AEH && AEH.db && AEH.db.session) return true; }catch(_){}
     try{ return !!(localStorage.getItem('aeh_session')||localStorage.getItem('aeh_session_bak')); }catch(_){ return false; }
   }
-  function showUpdateBanner(newVer){
-    if(document.getElementById('aeh-update-banner')) return;
-    var b=document.createElement('div');
-    b.id='aeh-update-banner';
-    b.setAttribute('style','position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#0B2545;color:#fff;border:2px solid #C9A227;border-radius:12px;padding:12px 14px;font:600 15px system-ui,sans-serif;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.35)');
-    var t=document.createElement('span');
-    t.textContent='নতুন version (v'+newVer+') এসেছে — update করুন';
-    var btn=document.createElement('button');
-    btn.textContent='Update';
-    btn.setAttribute('style','background:#C9A227;color:#0B2545;border:none;border-radius:8px;padding:10px 16px;font:700 15px system-ui,sans-serif;cursor:pointer');
-    btn.onclick=function(){ goUpdate(newVer); };
-    b.appendChild(t); b.appendChild(btn);
-    (document.body||document.documentElement).appendChild(b);
+  function isBusy(hiddenMode){
+    try{ if(window.AEH && AEH._takingActive) return true; }catch(_){}
+    try{
+      var vids=document.querySelectorAll('video');
+      for(var i=0;i<vids.length;i++){ if(!vids[i].paused && !vids[i].ended) return true; }
+    }catch(_){}
+    try{
+      var ms=document.querySelectorAll('.modal-bg');
+      for(var j=0;j<ms.length;j++){
+        var cs=window.getComputedStyle(ms[j]);
+        if(cs && cs.display!=='none' && cs.visibility!=='hidden') return true;
+      }
+    }catch(_){}
+    if(!hiddenMode){
+      try{
+        var a=document.activeElement;
+        if(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName||''))) return true;
+      }catch(_){}
+    }
+    return false;
+  }
+  function flushWork(){
+    try{ if(window.AEH && AEH._flushDrafts) AEH._flushDrafts(); }catch(_){}
+    try{ if(window.AEH && AEH._vaultWrite) AEH._vaultWrite(); }catch(_){}
+    try{ if(window.AEH && AEH._savePlace) AEH._savePlace(); }catch(_){}
   }
   function goUpdate(newVer){
     try{
@@ -70,23 +87,34 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ na
       if(sessionStorage.getItem(key)) return; /* never loop */
       sessionStorage.setItem(key,'1');
     }catch(_){}
+    flushWork();
+    try{ localStorage.removeItem('aeh_pending_update'); }catch(_){}
     location.replace(location.pathname+'?v='+newVer);
+  }
+  function tryApply(){
+    if(!pendingVer || pendingVer<=titleVersion()) return false;
+    var hidden=(document.visibilityState==='hidden');
+    if(isBusy(hidden)) return false;               /* mid-work: wait, silently */
+    if(!touched) { goUpdate(pendingVer); return true; }  /* fresh open: silent */
+    if(hidden) { goUpdate(pendingVer); return true; }    /* away: silent */
+    if(Date.now()-lastAct>=120000) { goUpdate(pendingVer); return true; } /* idle 2m */
+    return false;
+  }
+  function noteUpdate(newVer){
+    if(!newVer || newVer<=titleVersion()) return;
+    pendingVer=newVer;
+    try{ localStorage.setItem('aeh_pending_update',String(newVer)); }catch(_){}
+    tryApply();
   }
   function checkVersion(){
     var now=Date.now();
     if(checking || now-lastCheck<60000) return;
     checking=true; lastCheck=now;
-    /* sw.js is ~3KB; never download the 4.5MB index just to compare. */
     fetch('sw.js?__vc='+now,{cache:'no-store'})
       .then(function(r){ return r.ok?r.text():''; })
       .then(function(txt){
         var m=/CACHE\s*=\s*'aeh-v(\d+)'/.exec(txt||'');
-        if(!m) return;
-        var liveVer=parseInt(m[1],10), myVer=titleVersion();
-        if(liveVer>myVer){
-          if(touched || hasSession()) showUpdateBanner(liveVer);
-          else goUpdate(liveVer);
-        }
+        if(m) noteUpdate(parseInt(m[1],10));
       })
       .catch(function(){})
       .then(function(){ checking=false; });
@@ -97,28 +125,27 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ na
       if(reg){ try{ reg.update(); }catch(_){} }
     }).catch(function(){});
   }
-  /* New SW took over: reload once, but never mid-session/interaction. */
   if('serviceWorker' in navigator){
-    var ccDone=false;
     navigator.serviceWorker.addEventListener('controllerchange',function(){
-      if(ccDone || touched || hasSession()) return;
-      ccDone=true;
       setTimeout(checkVersion,300);
     });
-  }
-  if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('message',function(ev){
       var d=ev.data||{}; if(d.type!=='aeh-update') return;
-      var nv=parseInt(d.ver||'0',10); if(!nv||nv<=titleVersion()) return;
-      if(touched || hasSession()) showUpdateBanner(nv); else goUpdate(nv);
+      noteUpdate(parseInt(d.ver||'0',10));
     });
   }
-  window.addEventListener('load',function(){ pokeSW(); setTimeout(checkVersion,1500); });
+  window.addEventListener('load',function(){ pokeSW(); setTimeout(checkVersion,1500); setTimeout(tryApply,2000); });
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible'){ pokeSW(); checkVersion(); }
+    else { flushWork(); tryApply(); }
   });
+  window.addEventListener('pagehide',function(){ flushWork(); });
   window.addEventListener('online',function(){ pokeSW(); checkVersion(); });
-  setInterval(function(){ pokeSW(); checkVersion(); },5*60*1000);
+  setInterval(function(){ pokeSW(); checkVersion(); tryApply(); },60000);
+  setInterval(tryApply,15000);
+  window.__aehSilentUpdate={ pending:function(){ return pendingVer; },
+    tryApply:tryApply, isBusy:function(){ return isBusy(false); },
+    noteUpdate:noteUpdate };
 })();
 </script>
 <meta name="theme-color" content="#0B2545"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AL AMEEN">
@@ -12183,25 +12210,51 @@ const AEH = {
   draftKey(form){ if(!form) return ''; if(form.id) return form.id;
     const os=(form.getAttribute&&form.getAttribute('onsubmit'))||''; return os?('os:'+os.replace(/\s+/g,' ').slice(0,80)):''; },
   _drafts(){ try{ return JSON.parse(localStorage.getItem('aeh_drafts_v1')||'{}')||{}; }catch(_){ return {}; } },
+  _draftable(el){ if(!el) return false; const t=(el.type||'').toLowerCase();
+    if(['password','file','hidden','submit','button','search','reset','image'].includes(t)) return false;
+    const n=(el.name||el.id||''); if(/pass|pwd|otp/i.test(n)) return false;
+    if(el.closest && el.closest('#loginForm')) return false; return true; },
+  _formFields(form){ return [...form.querySelectorAll('input,textarea,select,[contenteditable="true"],[contenteditable=""]')]; },
+  _fieldKey(el,i){ return el.name||el.id||('f'+i); },
   _draftSave(form){ const key=this.draftKey(form); if(!key||key==='loginForm') return;
     const fields={}; let any=false;
-    form.querySelectorAll('input,textarea,select').forEach(el=>{ const n=el.name||el.id; if(!n) return;
-      const t=(el.type||'').toLowerCase(); if(['password','file','hidden','submit','button'].includes(t)) return;
-      if(/pass|pwd|otp/i.test(n)) return;
-      const v=(t==='checkbox'||t==='radio')?(el.checked?el.value:''):el.value;
+    this._formFields(form).forEach((el,i)=>{ if(!this._draftable(el)) return;
+      const n=this._fieldKey(el,i); const t=(el.type||'').toLowerCase();
+      const v=el.isContentEditable?(el.innerText||'').trim()
+        :((t==='checkbox'||t==='radio')?(el.checked?el.value:''):el.value);
       if(v!==''&&v!=null){ fields[n]=v; any=true; } });
     const all=this._drafts(); if(any) all[key]={ts:Date.now(),fields}; else delete all[key];
     try{ localStorage.setItem('aeh_drafts_v1',JSON.stringify(all)); }catch(_){} },
-  restoreDrafts(){ const all=this._drafts(); let restored=0;
+  _looseSave(el){ /* v205: fields outside any <form> (panel inputs) draft too */
+    if(!el||!el.id||(el.closest&&el.closest('form'))) return;
+    if(!this._draftable(el)) return;
+    if(/search|filter|query/i.test(el.id)) return;
+    const t=(el.type||'').toLowerCase();
+    const v=el.isContentEditable?(el.innerText||'').trim()
+      :((t==='checkbox'||t==='radio')?(el.checked?el.value:''):el.value);
+    const all=this._drafts(); const d=all.loose||{ts:Date.now(),fields:{}};
+    if(v!==''&&v!=null) d.fields[el.id]=v; else delete d.fields[el.id];
+    d.ts=Date.now(); if(Object.keys(d.fields).length) all.loose=d; else delete all.loose;
+    try{ localStorage.setItem('aeh_drafts_v1',JSON.stringify(all)); }catch(_){} },
+  restoreDrafts(){ const all=this._drafts(); let restored=0; const now=Date.now();
+    const put=(el,val,ts)=>{ if(!el||!this._draftable(el)) return;
+      if(document.activeElement===el) return; /* never fight the typist */
+      const t=(el.type||'').toLowerCase(); const fresh=(now-(ts||0))<24*3600*1000;
+      if(t==='checkbox'||t==='radio'){ if(!el.checked&&el.value===val){ el.checked=true; restored++; } return; }
+      if(el.isContentEditable){ const cur=(el.innerText||'').trim();
+        if(cur!==val&&(!cur||fresh)){ el.innerText=val; restored++; } return; }
+      if(el.value!==val&&(!el.value||fresh)){ el.value=val; restored++; } };
     document.querySelectorAll('form').forEach(form=>{ const key=this.draftKey(form); const d=key&&all[key];
       if(!d||!d.fields) return;
-      Object.keys(d.fields).forEach(n=>{ const el=form.elements&&form.elements.namedItem(n); if(!el) return;
-        const t=(el.type||'').toLowerCase(); if(t==='password') return;
-        if(t==='checkbox'||t==='radio'){ if(!el.checked&&el.value===d.fields[n]){ el.checked=true; restored++; } }
-        else if(!el.value){ el.value=d.fields[n]; restored++; } }); });
+      this._formFields(form).forEach((el,i)=>{ const n=this._fieldKey(el,i);
+        if(n in d.fields) put(el,d.fields[n],d.ts); }); });
+    const loose=all.loose;
+    if(loose&&loose.fields) Object.keys(loose.fields).forEach(id=>{
+      const el=document.getElementById(id);
+      if(el&&!(el.closest&&el.closest('form'))) put(el,loose.fields[id],loose.ts); });
     if(restored) this._draftChip(); return restored; },
   discardDraft(key){ const all=this._drafts(); if(key) delete all[key]; else Object.keys(all).forEach(k=>delete all[k]);
-    try{ localStorage.setItem('aeh_drafts_v1',JSON.stringify(all)); }catch(_){}
+    try{ localStorage.setItem('aeh_drafts_v1',JSON.stringify(all)); }catch(_){} 
     const c=document.getElementById('aehDraftChip'); if(c) c.remove(); },
   _draftChip(){ if(document.getElementById('aehDraftChip')||!document.body) return;
     const c=document.createElement('div'); c.id='aehDraftChip';
@@ -12213,21 +12266,66 @@ const AEH = {
     const x=document.createElement('button'); x.textContent='✕';
     x.setAttribute('style','background:transparent;color:#fff;border:none;font:700 16px system-ui,sans-serif;cursor:pointer');
     x.onclick=()=>c.remove();
-    c.appendChild(t); c.appendChild(b); c.appendChild(x); document.body.appendChild(c); },
-  initDrafts(){ if(this._draftsOn) return; this._draftsOn=true; this._draftDirty={};
-    document.addEventListener('input',ev=>{ const f=ev.target&&ev.target.closest&&ev.target.closest('form'); if(!f) return;
-      const key=this.draftKey(f); if(!key||key==='loginForm') return; this._draftDirty[key]=f;
-      clearTimeout(this._draftT); this._draftT=setTimeout(()=>this._draftSave(f),350); },true);
-    document.addEventListener('change',ev=>{ const f=ev.target&&ev.target.closest&&ev.target.closest('form');
-      if(f&&this.draftKey(f)!=='loginForm'){ this._draftDirty[this.draftKey(f)]=f; this._draftSave(f); } },true);
+    c.appendChild(t); c.appendChild(b); c.appendChild(x); document.body.appendChild(c);
+    setTimeout(()=>{ try{ c.remove(); }catch(_){} },7000); /* v205: never lingers */ },
+  _flushDrafts(){ Object.values(this._draftDirty||{}).forEach(f=>{ try{ this._draftSave(f); }catch(_){} });
+    (this._looseDirty||[]).forEach(el=>{ try{ this._looseSave(el); }catch(_){} }); },
+  /* v205 STAY IN PLACE: exact panel view + scroll survive update/reload. */
+  _readPlace(){ try{ const p=JSON.parse(localStorage.getItem('aeh_place_v1')||'null');
+    if(p&&p.panel&&p.view&&(Date.now()-(p.ts||0))<7*24*3600*1000) return p; }catch(_){} return null; },
+  _savePlace(panel,view){ try{
+    const cur=this._readPlace()||{};
+    const p={panel:panel||cur.panel||'', view:view||cur.view||'',
+      scrollY:Math.round(window.scrollY||0), ts:Date.now()};
+    if(p.panel&&p.view) localStorage.setItem('aeh_place_v1',JSON.stringify(p)); }catch(_){} },
+  _clearPlace(){ try{ localStorage.removeItem('aeh_place_v1'); }catch(_){} },
+  _placeSnapshot(panel){ const active=document.querySelector(
+      panel==='admin'?'#view-admin.active .subview.active':'#view-student.active .subview.active');
+    if(active&&active.id){ const v=active.id.replace(/^(adm|stu)-/,'');
+      if(v&&v!=='dashboard'&&v!=='dash') return {panel,view:v,scrollY:Math.round(window.scrollY||0),ts:Date.now()}; }
+    const p=this._readPlace(); return (p&&p.panel===panel)?p:null; },
+  _restorePlace(panel,snap){ const p=snap||this._placeSnapshot(panel); if(!p||p.panel!==panel) return;
+    const el=document.getElementById((panel==='admin'?'adm-':'stu-')+p.view); if(!el) return;
+    const cur=panel==='admin'?this._admView:this._stuView;
+    if(cur!==p.view){ this._navNoPush=true;
+      if(panel==='admin') this.safe('place',()=>this.showAdminView(p.view));
+      else this.safe('place',()=>this.showStudentView(p.view)); }
+    this._savePlace(panel,p.view);
+    if(p.scrollY) setTimeout(()=>{ try{ window.scrollTo(0,p.scrollY); }catch(_){} },400); },
+  initDrafts(){ if(this._draftsOn) return; this._draftsOn=true; this._draftDirty={}; this._looseDirty=[];
+    const queueForm=f=>{ const key=this.draftKey(f); if(!key||key==='loginForm') return;
+      this._draftDirty[key]=f; clearTimeout((this._draftTimers=this._draftTimers||{})[key]);
+      this._draftTimers[key]=setTimeout(()=>this._draftSave(f),300); };
+    document.addEventListener('input',ev=>{ const t=ev.target; if(!t||!t.closest) return;
+      const f=t.closest('form'); if(f) queueForm(f);
+      else if(t.id&&this._draftable(t)){ if(!this._looseDirty.includes(t)) this._looseDirty.push(t);
+        clearTimeout(this._looseT); this._looseT=setTimeout(()=>this._looseSave(t),300); } },true);
+    document.addEventListener('change',ev=>{ const t=ev.target; if(!t||!t.closest) return;
+      const f=t.closest('form');
+      if(f&&this.draftKey(f)!=='loginForm'){ this._draftDirty[this.draftKey(f)]=f; this._draftSave(f); }
+      else if(!f) this._looseSave(t); },true);
     document.addEventListener('submit',ev=>{ const f=ev.target; const key=this.draftKey(f); if(!key||key==='loginForm') return;
-      const before={}; f.querySelectorAll('input,textarea,select').forEach(el=>{ const n=el.name||el.id; if(n) before[n]=el.value; });
+      const before={}; this._formFields(f).forEach((el,i)=>{ before[this._fieldKey(el,i)]=el.isContentEditable?el.innerText:el.value; });
       setTimeout(()=>{ const visible=!!(f.offsetParent||f.getClientRects().length);
-        let emptied=false; f.querySelectorAll('input,textarea,select').forEach(el=>{ const n=el.name||el.id;
-          if(n&&before[n]&&!el.value) emptied=true; });
+        let emptied=false; this._formFields(f).forEach((el,i)=>{ const n=this._fieldKey(el,i);
+          const v=el.isContentEditable?el.innerText:el.value;
+          if(before[n]&&!v) emptied=true; });
         if(!visible||emptied){ delete this._draftDirty[key]; this.discardDraft(key); } },1100); },true);
-    window.addEventListener('pagehide',()=>{ this._vaultWrite();
-      Object.values(this._draftDirty||{}).forEach(f=>this._draftSave(f)); });
+    const flush=()=>{ this._vaultWrite(); this._flushDrafts(); this._savePlace(); };
+    window.addEventListener('pagehide',flush);
+    document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flush(); });
+    let scrollT=null;
+    window.addEventListener('scroll',()=>{ clearTimeout(scrollT);
+      scrollT=setTimeout(()=>this._savePlace(),500); },{passive:true});
+    /* Dynamically rendered forms/modals get their draft back too. */
+    try{ let moT=null;
+      new MutationObserver(muts=>{ let hit=false;
+        for(const mu of muts){ for(const n of mu.addedNodes){
+          if(n.nodeType===1&&(n.matches&&n.matches('form,input,textarea,select')||
+             (n.querySelector&&n.querySelector('form,input,textarea,select')))){ hit=true; break; } }
+          if(hit) break; }
+        if(hit){ clearTimeout(moT); moT=setTimeout(()=>{ try{ this.restoreDrafts(); }catch(_){} },600); }
+      }).observe(document.body,{childList:true,subtree:true}); }catch(_){}
   },
   checkSession(){ if(!this.db) return; this._restoreSession(); this.db=this.normalizeDB(this.db); const s=this.db.session; if(!s || this._takingActive) return; let bad=false;
     if(s.role==='admin'){ bad = false; }
@@ -12247,7 +12345,7 @@ const AEH = {
     this.toast('Password reset. Log in with your Date of Birth as DDMMYY.','ok');
   },
   logout(){
-    const finish = ()=>{ CloudSync.release(this.db.session); this._vaultClear(); this.db.session=null; this._activeAttemptId=null; this.saveDB(); this.applyStudyGate(); this.goSite(); };
+    const finish = ()=>{ try{ this._flushDrafts(); }catch(_){} this._clearPlace(); CloudSync.release(this.db.session); this._vaultClear(); this.db.session=null; this._activeAttemptId=null; this.saveDB(); this.applyStudyGate(); this.goSite(); };
     if(this._takingActive){
       this.ask('You are in the middle of an exam. If you log out now the timer keeps running and the exam will be auto-submitted when time ends. Log out anyway?', ()=>{
         clearInterval(this._examTimerInterval); clearInterval(this._hb); this.flushDBSave(); this._takingActive = false; const a = this.db.examAttempts.find(x=>x.id===this._activeAttemptId); if(a) this.releaseLock(a.id); finish(); }, 'Log out');
@@ -12256,6 +12354,7 @@ const AEH = {
     finish();
   },
   enterAdmin(staffMode){
+    const _pl=this._placeSnapshot('admin'); /* v205: cloud re-enter must not throw user to dashboard */
     this._pendPopupShown = false;
     this.db = this.normalizeDB(this.db||{});
     this.forcePanel('admin');
@@ -12265,15 +12364,15 @@ const AEH = {
       document.querySelectorAll('#adminSidebar .side-link[data-grp]').forEach(l=>{ const g = document.getElementById('group'+l.dataset.grp); const any = g && [...g.querySelectorAll('.side-sublink')].some(x=>x.style.display!=='none'); if(!any) l.style.display='none'; });
       document.querySelectorAll('#adminSidebar .menu-label').forEach(l=>{ if(l.dataset.sysonly) l.style.display='none'; });
     }
-    this.safe('menu', ()=>this.applyMenu()); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('dashboard', ()=>this.showAdminView('dashboard')); this.forcePanelKeep('admin'); try{ this.restoreDrafts(); }catch(_){} if(!staffMode) this.safe('pendingPopup', ()=>this.maybeShowPendingPopup());
+    this.safe('menu', ()=>this.applyMenu()); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('dashboard', ()=>this.showAdminView('dashboard')); this.forcePanelKeep('admin'); try{ this._restorePlace('admin',_pl); }catch(_){} try{ this.restoreDrafts(); }catch(_){} if(!staffMode) this.safe('pendingPopup', ()=>this.maybeShowPendingPopup());
   },
-  enterStudent(stu){ this.db=this.normalizeDB(this.db||{}); this.forcePanel('student'); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('studentPanel', ()=>this.renderStudentPanel(stu)); this.safe('studentDash', ()=>this.showStudentView('dash')); this.forcePanelKeep('student'); try{ this.restoreDrafts(); }catch(_){} },
+  enterStudent(stu){ const _pl=this._placeSnapshot('student'); this.db=this.normalizeDB(this.db||{}); this.forcePanel('student'); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('studentPanel', ()=>this.renderStudentPanel(stu)); this.safe('studentDash', ()=>this.showStudentView('dash')); this.forcePanelKeep('student'); try{ this._restorePlace('student',_pl); }catch(_){} try{ this.restoreDrafts(); }catch(_){} },
   showAdminView(v){
     if(!document.getElementById('adm-'+v)) return;
     if(this.db.session && this.db.session.role==='staff' && !this.staffViews().includes(v)){ this.toast('This section is available to the administrator only','err'); return; }
-    if(v==='dashboard'){ this._navHist = []; this._navNoPush = false; this._admView = v; }
+    if(v==='dashboard'){ this._navHist = []; this._navNoPush = false; this._admView = v; this._savePlace('admin',v); }
     else if(!this._navNoPush && this._admView && this._admView!==v){ this._navHist = this._navHist||[]; this._navHist.push({panel:'admin', view:this._admView}); if(this._navHist.length>20) this._navHist.shift(); }
-    this._navNoPush = false; this._admView = v;
+    this._navNoPush = false; this._admView = v; this._savePlace('admin',v);
     this.safe('qrStop', ()=>this.qrStop());
     document.querySelectorAll('#view-admin .side-link[data-v]').forEach(l=>l.classList.toggle('active', l.dataset.v===v));
     document.querySelectorAll('#view-admin .side-sublink[data-v]').forEach(l=>l.classList.toggle('active', l.dataset.v===v));
@@ -12308,9 +12407,9 @@ const AEH = {
     if(v==='map'){ this.openMapPointing(); return; }
     if(v==='videolib' || v==='materials'){ this._stuHubTab = v==='videolib' ? 'video' : 'material'; v='library'; }
     if(v==='askai'){ this.showAskAi(); return; }
-    if(v==='dash'){ this._navHist = []; this._navNoPush = false; this._stuView = v; }
+    if(v==='dash'){ this._navHist = []; this._navNoPush = false; this._stuView = v; this._savePlace('student',v); }
     else if(!this._navNoPush && this._stuView && this._stuView!==v){ this._navHist = this._navHist||[]; this._navHist.push({panel:'student', view:this._stuView}); if(this._navHist.length>20) this._navHist.shift(); }
-    this._navNoPush = false; this._stuView = v;
+    this._navNoPush = false; this._stuView = v; this._savePlace('student',v);
     document.querySelectorAll('#view-student .side-link[data-sv]').forEach(l=>l.classList.toggle('active', l.dataset.sv===v));
     document.querySelectorAll('#view-student .subview').forEach(s=>s.classList.remove('active'));
     const _stuView=document.getElementById('stu-'+v); if(!_stuView) return; _stuView.classList.add('active');
