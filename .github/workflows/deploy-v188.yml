@@ -22,13 +22,13 @@ jobs:
           new_title = '<title>AL AMEEN EDU HELP \u2014 v188 (X Bengali MCQ)</title>'
           assert s.count(old_title) == 1, 'v187 title not found exactly once - parallel change?'
           assert 'app-v188.js' not in s
-          scripts = re.findall(r'<script src="app-v(\d+)\.js"></script>', s)
+          scripts = re.findall(r'<script src="app-v(\d+)\.js\?v=\d+"></script>', s)
           assert scripts and scripts[-1] == '187', f'last app script is not v187: {scripts[-5:]}'
-          old_script = '<script src="app-v187.js"></script>'
+          old_script = '<script src="app-v187.js?v=187"></script>'
           assert s.count(old_script) == 1
           s = s.replace(old_title, new_title)
-          s = s.replace(old_script, old_script + '\n<script src="app-v188.js"></script>')
-          scripts = re.findall(r'<script src="app-v(\d+)\.js"></script>', s)
+          s = s.replace(old_script, old_script + '\n<script src="app-v188.js?v=188"></script>')
+          scripts = re.findall(r'<script src="app-v(\d+)\.js\?v=\d+"></script>', s)
           assert scripts[-1] == '188'
           idx.write_text(s, encoding='utf-8')
           sw = pathlib.Path('sw.js'); t = sw.read_text(encoding='utf-8')
@@ -44,7 +44,7 @@ jobs:
           node --check app-v188.js
           rm .github/workflows/deploy-v188.yml
           grep -o '<title>[^<]*</title>' index.html
-          grep -o '<script src="app-v18[78].js"></script>' index.html
+          grep -o '<script src="app-v18[78].js?v=18[78]"></script>' index.html
           grep -o 'aeh-v188' sw.js
           grep -o "'./app-v188.js'" sw.js
           git config user.name 'github-actions[bot]'
