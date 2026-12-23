@@ -17,13 +17,14 @@ jobs:
           git config user.email github-actions@github.com
           python3 - <<'PY'
           import os,re
-          src='app-vNEXT-vii-mcq.js'; dst='app-v200.js'; prev='199'; new='200'
+          src='app-vNEXT-vii-mcq.js'; dst='app-v200.js'; prev='199'; new='200'; label='VII MCQ Bank'
           assert os.path.exists(src), src
           assert not os.path.exists(dst), dst
           idx=open('index.html').read()
-          assert f'v{prev}</title>' in idx, 'title prev missing'
+          m=re.search(r'<title>(.*?)</title>', idx)
+          assert m and f'v{prev}' in m.group(1), m.group(1) if m else 'no title'
           assert dst not in idx, 'already in index'
-          idx=idx.replace(f'v{prev}</title>', f'v{new}</title>', 1)
+          idx=idx[:m.start()]+f'<title>AL AMEEN EDU HELP \u2014 v{new} ({label})</title>'+idx[m.end():]
           tag=f'<script src="{dst}?v={new}"></script>'
           pos=idx.rfind('</body>')
           assert pos>0
@@ -43,7 +44,7 @@ jobs:
               raise AssertionError('CORE line missing')
           sw='\n'.join(lines)
           open('sw.js','w').write(sw)
-          print('title v'+new, 'cache aeh-v'+new, 'script last', idx.rfind(dst)>idx.rfind('app-v197.js'))
+          print('title v'+new, 'cache aeh-v'+new, 'script after v197', idx.rfind(dst)>idx.rfind('app-v197.js'))
           PY
           git mv app-vNEXT-vii-mcq.js app-v200.js
           node --check app-v200.js
