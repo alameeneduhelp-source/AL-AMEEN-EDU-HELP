@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v198 (X Math15-26 notes)</title>
+<title>AL AMEEN EDU HELP — v199 (Force Update Guard)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -19,7 +19,101 @@ window.addEventListener('appinstalled',function(){ window.__aehInstalled=true; w
 /* Register the service worker early too (same sw.js, default scope = app folder),
    so Chrome's installability check passes as soon as possible. */
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){ try{reg.update();}catch(_){} }).catch(function(){}); }catch(_){} }
-</script><meta name="theme-color" content="#0B2545"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AL AMEEN">
+</script>
+<!-- AEH force-update guard: paste this ONE script into <head>, right after
+     the existing early service-worker registration script. It is fully
+     independent of the main app JS, so it still runs even if a future
+     version's main script breaks (like v194) and forces the installed
+     app onto the fixed version. -->
+<script>
+(function(){
+  'use strict';
+  if(!/^https?:$/.test(location.protocol)) return;
+  var touched=false, lastCheck=0, checking=false;
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){
+    window.addEventListener(ev,function(){ touched=true; },{passive:true,once:true});
+  });
+  function titleVersion(){
+    var m=/\bv(\d+)\b/.exec(document.title||'');
+    return m?parseInt(m[1],10):0;
+  }
+  /* Strip a leftover ?v=NNN cache-bust once we are on that version. */
+  try{
+    var q=new URLSearchParams(location.search), qv=parseInt(q.get('v')||'0',10);
+    if(qv && qv<=titleVersion()){
+      q.delete('v');
+      var qs=q.toString();
+      history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+    }
+  }catch(_){}
+  function hasSession(){
+    try{ return !!(window.AEH && AEH.db && AEH.db.session); }catch(_){ return false; }
+  }
+  function showUpdateBanner(newVer){
+    if(document.getElementById('aeh-update-banner')) return;
+    var b=document.createElement('div');
+    b.id='aeh-update-banner';
+    b.setAttribute('style','position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;background:#0B2545;color:#fff;border:2px solid #C9A227;border-radius:12px;padding:12px 14px;font:600 15px system-ui,sans-serif;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,.35)');
+    var t=document.createElement('span');
+    t.textContent='নতুন version (v'+newVer+') এসেছে — update করুন';
+    var btn=document.createElement('button');
+    btn.textContent='Update';
+    btn.setAttribute('style','background:#C9A227;color:#0B2545;border:none;border-radius:8px;padding:10px 16px;font:700 15px system-ui,sans-serif;cursor:pointer');
+    btn.onclick=function(){ goUpdate(newVer); };
+    b.appendChild(t); b.appendChild(btn);
+    (document.body||document.documentElement).appendChild(b);
+  }
+  function goUpdate(newVer){
+    try{
+      var key='aeh_upd_'+newVer;
+      if(sessionStorage.getItem(key)) return; /* never loop */
+      sessionStorage.setItem(key,'1');
+    }catch(_){}
+    location.replace(location.pathname+'?v='+newVer);
+  }
+  function checkVersion(){
+    var now=Date.now();
+    if(checking || now-lastCheck<60000) return;
+    checking=true; lastCheck=now;
+    /* sw.js is ~3KB; never download the 4.5MB index just to compare. */
+    fetch('sw.js?__vc='+now,{cache:'no-store'})
+      .then(function(r){ return r.ok?r.text():''; })
+      .then(function(txt){
+        var m=/CACHE\s*=\s*'aeh-v(\d+)'/.exec(txt||'');
+        if(!m) return;
+        var liveVer=parseInt(m[1],10), myVer=titleVersion();
+        if(liveVer>myVer){
+          if(touched || hasSession()) showUpdateBanner(liveVer);
+          else goUpdate(liveVer);
+        }
+      })
+      .catch(function(){})
+      .then(function(){ checking=false; });
+  }
+  function pokeSW(){
+    if(!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.getRegistration().then(function(reg){
+      if(reg){ try{ reg.update(); }catch(_){} }
+    }).catch(function(){});
+  }
+  /* New SW took over: reload once, but never mid-session/interaction. */
+  if('serviceWorker' in navigator){
+    var ccDone=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(ccDone || touched || hasSession()) return;
+      ccDone=true;
+      setTimeout(checkVersion,300);
+    });
+  }
+  window.addEventListener('load',function(){ pokeSW(); setTimeout(checkVersion,1500); });
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'){ pokeSW(); checkVersion(); }
+  });
+  window.addEventListener('online',function(){ pokeSW(); checkVersion(); });
+  setInterval(function(){ pokeSW(); checkVersion(); },5*60*1000);
+})();
+</script>
+<meta name="theme-color" content="#0B2545"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="AL AMEEN">
 <style>
 :root{
   --navy:#0B2545; --navy2:#123B6D; --gold:#C9A227; --gold-light:#E9C46A;
@@ -5657,9 +5751,7 @@ const AEH = {
       '<h2>Last-Minute Revision</h2><ul>'+revision+'</ul></section>' +
       '<div class="ad"><b>📣 ADMISSION OPEN</b><br>AL AMEEN EDU HELP, Baruipur — 3D Interactive Learning<br>Founder &amp; Director: Mahamudul Hasan Shaik</div>' +
       '<div class="foot">AL AMEEN EDU HELP · Class '+this.esc(st.cls)+' '+this.esc(st.subject)+' · Chapter '+(index+1)+': '+this.esc(c.t)+'</div>' +
-      '<script src="app-v196.js"></script>
-<script src="app-v197.js"></script>
-</body></html>';
+      '</body></html>';
   },
   stuViewChapterNote(index){
     if(!this.studyAccess()){ this.applyStudyGate(); return; }
@@ -14111,5 +14203,7 @@ img{-webkit-user-drag:none;user-drag:none}
 <script src="app-v192.js?v=192"></script>
 <script src="app-v193.js?v=193"></script>
 <script src="app-v194.js?v=194"></script>
+<script src="app-v196.js?v=196"></script>
+<script src="app-v197.js?v=197"></script>
 </body>
 </html>
