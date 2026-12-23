@@ -1,0 +1,72 @@
+name: deploy-v203
+on:
+  push:
+    paths: ['.github/workflows/deploy-v203.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Deploy v203 VIII/IX deep notes
+        run: |
+          set -e
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          unzip -l notes.zip
+          python3 - <<'PY'
+          import os,re,zipfile
+          prev='202'; new='203'; dst='app-v203.js'; label='VIII/IX Deep Notes'
+          assert os.path.exists('notes.zip') and not os.path.exists(dst)
+          z=zipfile.ZipFile('notes.zip')
+          names=[n for n in z.namelist() if not n.endswith('/') and '__MACOSX' not in n]
+          print('ZIP',names)
+          assert names
+          tops=set(n.split('/')[0] for n in names)
+          strip=''
+          if len(tops)==1 and all('/' in n for n in names) and list(tops)[0] not in ('notes',):
+              strip=list(tops)[0]+'/'
+          rel=[n[len(strip):] for n in names]
+          print('REL',rel)
+          assert all(not r.startswith('/') and '..' not in r.split('/') and not r.startswith('.github/') and r not in ('index.html','sw.js') for r in rel), rel
+          js=[r for r in rel if r.endswith('.js')]
+          assert len(js)==1, js
+          html=[r for r in rel if r.endswith('.html')]
+          assert html, rel
+          for n,r in zip(names,rel):
+              out=dst if r.endswith('.js') else r
+              d=os.path.dirname(out)
+              if d: os.makedirs(d,exist_ok=True)
+              open(out,'wb').write(z.read(n))
+              print('WROTE',out,os.path.getsize(out))
+          idx=open('index.html').read()
+          m=re.search(r'<title>(.*?)</title>',idx)
+          assert m and ('v'+prev) in m.group(1), m.group(1) if m else 'no title'
+          assert dst not in idx
+          idx=idx[:m.start()]+'<title>AL AMEEN EDU HELP \u2014 v'+new+' ('+label+')</title>'+idx[m.end():]
+          pos=idx.rfind('</body>')
+          assert pos>0 and idx.rfind('app-v202.js')<pos
+          idx=idx[:pos]+'<script src="'+dst+'?v='+new+'"></script>\n'+idx[pos:]
+          open('index.html','w').write(idx)
+          sw=open('sw.js').read()
+          sw=re.sub(r'aeh-v\d+','aeh-v'+new,sw)
+          assert re.search(r"const CACHE\s*=\s*'aeh-v"+new+"'",sw)
+          m2=re.search(r'const CORE\s*=\s*\[.*?\];',sw,re.S)
+          assert m2
+          core=m2.group(0)
+          add=[p for p in sorted(html)+[dst] if ("'"+p+"'") not in core]
+          print('PRECACHE ADD',add)
+          ins=''.join(",'"+p+"'" for p in add)
+          sw=sw[:m2.end()-2]+ins+sw[m2.end()-2:]
+          open('sw.js','w').write(sw)
+          print('OK v'+new, dst in idx, all(p in sw for p in html+[dst]), idx.rfind(dst)>idx.rfind('app-v202.js'))
+          PY
+          node --check app-v203.js
+          rm notes.zip .github/workflows/deploy-v203.yml
+          git add -A
+          git status --short
+          git commit -m "Deploy v203 VIII/IX deep notes zip+mapping overlay (title/cache/precache, overlay last)"
+          git pull --rebase origin main
+          git push origin main
