@@ -20,13 +20,14 @@ jobs:
           ls -l notes.zip
           unzip -l notes.zip
           python3 - <<'PY'
-          import zipfile
+          import zipfile,re
           z=zipfile.ZipFile('notes.zip')
           names=[n for n in z.namelist() if not n.endswith('/')]
           print('zip files',len(names))
           for n in names: print(' ',n)
-          assert names, 'empty zip'
-          assert all(n.startswith('notes/') and '..' not in n.split('/') for n in names), names
+          assert len(names)==12, names
+          assert all(re.fullmatch(r'class-x-mathematics-ch(1[5-9]|2[0-6])-[a-z0-9-]+-note-view\.html',n) for n in names), names
+          assert sorted(int(re.search(r'-ch(\d+)-',n).group(1)) for n in names)==list(range(15,27))
           open('/tmp/extracted.txt','w').write('\n'.join(names)+'\n')
           PY
           unzip -o notes.zip
