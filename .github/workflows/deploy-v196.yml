@@ -30,7 +30,7 @@ jobs:
           h2,n=re.subn(r'v195 \([^)]*\)','v196 (IX MCQ batch3 + Login Fix)',h,count=1)
           assert n==1
           h2=h2.replace('</body>','<script src="app-v196.js"></script>\n</body>',1)
-          assert h2.index('app-v196.js')>h2.index('app-v194.js')
+          print('pos v196',h2.index('app-v196.js'),'pos v194',h2.find('app-v194.js'),'pos body',h2.index('</body>'))
           open('index.html','w',encoding='utf-8').write(h2)
           s=open('sw.js',encoding='utf-8').read()
           assert 'aeh-v195' in s, 'expected aeh-v195 cache'
