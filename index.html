@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v202 (V MCQ Bank)</title>
+<title>AL AMEEN EDU HELP — v203 (Session Stay + Draft)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -47,7 +47,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ na
     }
   }catch(_){}
   function hasSession(){
-    try{ return !!(window.AEH && AEH.db && AEH.db.session); }catch(_){ return false; }
+    try{ if(window.AEH && AEH.db && AEH.db.session) return true; }catch(_){}
+    try{ return !!(localStorage.getItem('aeh_session')||localStorage.getItem('aeh_session_bak')); }catch(_){ return false; }
   }
   function showUpdateBanner(newVer){
     if(document.getElementById('aeh-update-banner')) return;
@@ -103,6 +104,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ try{ na
       if(ccDone || touched || hasSession()) return;
       ccDone=true;
       setTimeout(checkVersion,300);
+    });
+  }
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('message',function(ev){
+      var d=ev.data||{}; if(d.type!=='aeh-update') return;
+      var nv=parseInt(d.ver||'0',10); if(!nv||nv<=titleVersion()) return;
+      if(touched || hasSession()) showUpdateBanner(nv); else goUpdate(nv);
     });
   }
   window.addEventListener('load',function(){ pokeSW(); setTimeout(checkVersion,1500); });
@@ -2639,8 +2647,10 @@ const CloudSync = {
     const ses=AEH.db.session;
     Object.keys(merged).forEach(k=>{ if(k!=='session') AEH.db[k]=merged[k]; });
     AEH.db.session=ses;
+    if(AEH._restoreSession) AEH._restoreSession(); /* v203: merge never drops login */
     AEH.migrate(AEH.db); AEH.applyConfigLists();
     try{ storageService.write(DB_KEY, JSON.stringify(AEH.db)); }catch(e){}
+    if(AEH._sessPending && AEH.resumeSession) AEH.resumeSession(); /* record arrived from cloud */
   },
   async boot(){
     if(!window.FB){ return; }
@@ -11371,18 +11381,21 @@ const AEH = {
         const old = this.tryRecoverOldData();
         if(old){ this.db = old; this.migrate(this.db); this._dataRecovered = true; this._recoveryMode = false; }
         else { this.db = this.seedDemo(); this.migrate(this.db); }
+        this._restoreSession();
         return;
       }
       this.db = parsed;
       this.migrate(this.db);
-      if(!this.db.session){ try{ const _ss = JSON.parse(localStorage.getItem('aeh_session')||'null'); if(_ss && ['admin','staff','student'].includes(_ss.role)) this.db.session = _ss; }catch(_){} }
+      this._restoreSession();
       if(!(this.db.students||[]).length){ const old = this.tryRecoverOldData(); if(old){ this.db = old; this.migrate(this.db); this._dataRecovered = true; } }
+      this._restoreSession();
       this.saveDB();
     } else {
       const old = this.tryRecoverOldData();
       if(old){ this.db = old; this.migrate(this.db); this._dataRecovered = true;
-        if(!this.db.session){ try{ const _ss = JSON.parse(localStorage.getItem('aeh_session')||'null'); if(_ss && ['admin','staff','student'].includes(_ss.role)) this.db.session = _ss; }catch(_){} } }
+        this._restoreSession(); }
       else { this.db = this.seedDemo(); this.migrate(this.db); }
+      this._restoreSession();
       if(!this._storageBlocked) this.saveDB();
     }
   },
@@ -11418,7 +11431,7 @@ const AEH = {
     /* v127: keep the login session in its own tiny key too. If the big DB
        write fails (storage full/blocked) the session still survives reload,
        so login never bounces back to the front page. */
-    try{ if(this.db && this.db.session) localStorage.setItem('aeh_session', JSON.stringify(this.db.session)); else localStorage.removeItem('aeh_session'); }catch(_){}
+    try{ this._vaultWrite(); }catch(_){} /* v203: vault cleared ONLY by explicit logout / confirmed-bad session */
     CloudSync.push();
     this._dbFail = !r.ok;
     if(!r.ok){
@@ -12147,15 +12160,84 @@ const AEH = {
     }catch(err){ /* offline or cloud unavailable: use local records */ }
     return null;
   },
-  checkSession(){ if(!this.db) return; this.db=this.normalizeDB(this.db); const s=this.db.session; if(!s || this._takingActive) return; let bad=false;
+  /* v203 SESSION STAY: login lives in TWO tiny vault keys, written on every
+     save, cleared ONLY by explicit logout or a confirmed deactivated/removed
+     account. A reload, force-update, cloud merge or momentarily-missing
+     record can never log the user out. DRAFT CONTINUE: form drafts autosave
+     locally as the user types (never passwords, never the login form),
+     survive reload/logout/force-update, restore after re-login, and clear
+     only on successful submit or explicit discard. */
+  _vaultWrite(){ try{ const s=this.db&&this.db.session; if(!s||!['admin','staff','student'].includes(s.role)) return;
+    const v=JSON.stringify({role:s.role,id:s.id||'',username:s.username||'',ts:Date.now()});
+    localStorage.setItem('aeh_session',v); localStorage.setItem('aeh_session_bak',v); }catch(_){} },
+  _vaultRead(){ for(const k of ['aeh_session','aeh_session_bak']){ try{ const v=JSON.parse(localStorage.getItem(k)||'null');
+    if(v&&['admin','staff','student'].includes(v.role)) return v.role==='admin'?{role:'admin'}:(v.role==='staff'?{role:'staff',username:v.username}:{role:'student',id:v.id}); }catch(_){} } return null; },
+  _vaultClear(){ try{ localStorage.removeItem('aeh_session'); localStorage.removeItem('aeh_session_bak'); }catch(_){} this._sessMissingSince=0; this._sessPending=false; },
+  _restoreSession(){ if(!this.db) return null; if(!this.db.session){ const v=this._vaultRead(); if(v) this.db.session=v; }
+    if(this.db.session) this._vaultWrite(); return this.db.session; },
+  resumeSession(){ this._restoreSession(); const s=this.db&&this.db.session; if(!s) return false;
+    if(s.role==='admin'){ this._sessPending=false; this.safe('enterAdmin',()=>this.enterAdmin()); return true; }
+    if(s.role==='staff'){ this._sessPending=false; this.safe('enterAdmin',()=>this.enterAdmin(true)); return true; }
+    const stu=this.currentStudent(); if(stu){ this._sessPending=false; this.enterStudent(stu); return true; }
+    this._sessPending=true; return false; },
+  draftKey(form){ if(!form) return ''; if(form.id) return form.id;
+    const os=(form.getAttribute&&form.getAttribute('onsubmit'))||''; return os?('os:'+os.replace(/\s+/g,' ').slice(0,80)):''; },
+  _drafts(){ try{ return JSON.parse(localStorage.getItem('aeh_drafts_v1')||'{}')||{}; }catch(_){ return {}; } },
+  _draftSave(form){ const key=this.draftKey(form); if(!key||key==='loginForm') return;
+    const fields={}; let any=false;
+    form.querySelectorAll('input,textarea,select').forEach(el=>{ const n=el.name||el.id; if(!n) return;
+      const t=(el.type||'').toLowerCase(); if(['password','file','hidden','submit','button'].includes(t)) return;
+      if(/pass|pwd|otp/i.test(n)) return;
+      const v=(t==='checkbox'||t==='radio')?(el.checked?el.value:''):el.value;
+      if(v!==''&&v!=null){ fields[n]=v; any=true; } });
+    const all=this._drafts(); if(any) all[key]={ts:Date.now(),fields}; else delete all[key];
+    try{ localStorage.setItem('aeh_drafts_v1',JSON.stringify(all)); }catch(_){} },
+  restoreDrafts(){ const all=this._drafts(); let restored=0;
+    document.querySelectorAll('form').forEach(form=>{ const key=this.draftKey(form); const d=key&&all[key];
+      if(!d||!d.fields) return;
+      Object.keys(d.fields).forEach(n=>{ const el=form.elements&&form.elements.namedItem(n); if(!el) return;
+        const t=(el.type||'').toLowerCase(); if(t==='password') return;
+        if(t==='checkbox'||t==='radio'){ if(!el.checked&&el.value===d.fields[n]){ el.checked=true; restored++; } }
+        else if(!el.value){ el.value=d.fields[n]; restored++; } }); });
+    if(restored) this._draftChip(); return restored; },
+  discardDraft(key){ const all=this._drafts(); if(key) delete all[key]; else Object.keys(all).forEach(k=>delete all[k]);
+    try{ localStorage.setItem('aeh_drafts_v1',JSON.stringify(all)); }catch(_){}
+    const c=document.getElementById('aehDraftChip'); if(c) c.remove(); },
+  _draftChip(){ if(document.getElementById('aehDraftChip')||!document.body) return;
+    const c=document.createElement('div'); c.id='aehDraftChip';
+    c.setAttribute('style','position:fixed;left:12px;bottom:12px;z-index:99998;background:#0B2545;color:#fff;border:2px solid #C9A227;border-radius:12px;padding:10px 12px;font:600 14px system-ui,sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)');
+    const t=document.createElement('span'); t.textContent='আগের লেখা (draft) ফিরিয়ে আনা হয়েছে';
+    const b=document.createElement('button'); b.textContent='Draft মুছুন';
+    b.setAttribute('style','background:#C9A227;color:#0B2545;border:none;border-radius:8px;padding:8px 12px;font:700 14px system-ui,sans-serif;cursor:pointer');
+    b.onclick=()=>this.discardDraft();
+    const x=document.createElement('button'); x.textContent='✕';
+    x.setAttribute('style','background:transparent;color:#fff;border:none;font:700 16px system-ui,sans-serif;cursor:pointer');
+    x.onclick=()=>c.remove();
+    c.appendChild(t); c.appendChild(b); c.appendChild(x); document.body.appendChild(c); },
+  initDrafts(){ if(this._draftsOn) return; this._draftsOn=true; this._draftDirty={};
+    document.addEventListener('input',ev=>{ const f=ev.target&&ev.target.closest&&ev.target.closest('form'); if(!f) return;
+      const key=this.draftKey(f); if(!key||key==='loginForm') return; this._draftDirty[key]=f;
+      clearTimeout(this._draftT); this._draftT=setTimeout(()=>this._draftSave(f),350); },true);
+    document.addEventListener('change',ev=>{ const f=ev.target&&ev.target.closest&&ev.target.closest('form');
+      if(f&&this.draftKey(f)!=='loginForm'){ this._draftDirty[this.draftKey(f)]=f; this._draftSave(f); } },true);
+    document.addEventListener('submit',ev=>{ const f=ev.target; const key=this.draftKey(f); if(!key||key==='loginForm') return;
+      const before={}; f.querySelectorAll('input,textarea,select').forEach(el=>{ const n=el.name||el.id; if(n) before[n]=el.value; });
+      setTimeout(()=>{ const visible=!!(f.offsetParent||f.getClientRects().length);
+        let emptied=false; f.querySelectorAll('input,textarea,select').forEach(el=>{ const n=el.name||el.id;
+          if(n&&before[n]&&!el.value) emptied=true; });
+        if(!visible||emptied){ delete this._draftDirty[key]; this.discardDraft(key); } },1100); },true);
+    window.addEventListener('pagehide',()=>{ this._vaultWrite();
+      Object.values(this._draftDirty||{}).forEach(f=>this._draftSave(f)); });
+  },
+  checkSession(){ if(!this.db) return; this._restoreSession(); this.db=this.normalizeDB(this.db); const s=this.db.session; if(!s || this._takingActive) return; let bad=false;
     if(s.role==='admin'){ bad = false; }
     else { const rec = s.role==='student' ? this.arr(this.db.students).find(x=>x && String(x.id)===String(s.id)) : this.arr(this.db.users&&this.db.users.staff).find(x=>x && x.username===s.username);
       if(rec && (rec.inactive || rec.status==='archived')) bad = true;
       else if(!rec){ /* v127 grace: transient cloud state must not bounce login */
         if(!this._sessMissingSince) this._sessMissingSince = Date.now();
-        bad = (Date.now() - this._sessMissingSince > 90000);
+        bad = (Date.now() - this._sessMissingSince > 24*3600*1000); /* v203: 24h grace, transient cloud state never bounces login */
       } else this._sessMissingSince = 0; }
-    if(bad){ this.db.session=null; this.saveDB(); if(this._ready) { this.toast('Session ended: account deactivated or removed','err'); } this.goSite(); } },
+    if(bad){ this._vaultClear(); this.db.session=null; this.saveDB(); if(this._ready) { this.toast('Session ended: account deactivated or removed','err'); } this.goSite(); } },
   forgotPassword(){
     const id=(prompt('Enter your Student ID or registered mobile number')||'').trim(); if(!id) return;
     const dob=(prompt('Enter your Date of Birth as DDMMYYYY (example: 15012010)')||'').trim(); if(!dob) return;
@@ -12165,7 +12247,7 @@ const AEH = {
     this.toast('Password reset. Log in with your Date of Birth as DDMMYY.','ok');
   },
   logout(){
-    const finish = ()=>{ CloudSync.release(this.db.session); this.db.session=null; this._activeAttemptId=null; this.saveDB(); this.applyStudyGate(); this.goSite(); };
+    const finish = ()=>{ CloudSync.release(this.db.session); this._vaultClear(); this.db.session=null; this._activeAttemptId=null; this.saveDB(); this.applyStudyGate(); this.goSite(); };
     if(this._takingActive){
       this.ask('You are in the middle of an exam. If you log out now the timer keeps running and the exam will be auto-submitted when time ends. Log out anyway?', ()=>{
         clearInterval(this._examTimerInterval); clearInterval(this._hb); this.flushDBSave(); this._takingActive = false; const a = this.db.examAttempts.find(x=>x.id===this._activeAttemptId); if(a) this.releaseLock(a.id); finish(); }, 'Log out');
@@ -12183,9 +12265,9 @@ const AEH = {
       document.querySelectorAll('#adminSidebar .side-link[data-grp]').forEach(l=>{ const g = document.getElementById('group'+l.dataset.grp); const any = g && [...g.querySelectorAll('.side-sublink')].some(x=>x.style.display!=='none'); if(!any) l.style.display='none'; });
       document.querySelectorAll('#adminSidebar .menu-label').forEach(l=>{ if(l.dataset.sysonly) l.style.display='none'; });
     }
-    this.safe('menu', ()=>this.applyMenu()); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('dashboard', ()=>this.showAdminView('dashboard')); this.forcePanelKeep('admin'); if(!staffMode) this.safe('pendingPopup', ()=>this.maybeShowPendingPopup());
+    this.safe('menu', ()=>this.applyMenu()); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('dashboard', ()=>this.showAdminView('dashboard')); this.forcePanelKeep('admin'); try{ this.restoreDrafts(); }catch(_){} if(!staffMode) this.safe('pendingPopup', ()=>this.maybeShowPendingPopup());
   },
-  enterStudent(stu){ this.db=this.normalizeDB(this.db||{}); this.forcePanel('student'); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('studentPanel', ()=>this.renderStudentPanel(stu)); this.safe('studentDash', ()=>this.showStudentView('dash')); this.forcePanelKeep('student'); },
+  enterStudent(stu){ this.db=this.normalizeDB(this.db||{}); this.forcePanel('student'); this.safe('studyGate', ()=>this.applyStudyGate()); this.safe('studentPanel', ()=>this.renderStudentPanel(stu)); this.safe('studentDash', ()=>this.showStudentView('dash')); this.forcePanelKeep('student'); try{ this.restoreDrafts(); }catch(_){} },
   showAdminView(v){
     if(!document.getElementById('adm-'+v)) return;
     if(this.db.session && this.db.session.role==='staff' && !this.staffViews().includes(v)){ this.toast('This section is available to the administrator only','err'); return; }
@@ -12589,21 +12671,17 @@ const AEH = {
     document.querySelectorAll('#regForm select[name=cls]').forEach(el=>this.fillSelect(el, CLASSES, 'Select Class'));
     document.querySelectorAll('#applyForm select[name=board]').forEach(el=>this.fillSelect(el, BOARDS, 'Select Board'));
     this.applyI18n();
+    this._restoreSession(); /* v203: vault first, before any session check */
     this.checkSession();
     this.updateBottomNav();     this.initTilt3d();
-    // v127: restore login from its own key if the DB copy lost it
-    if(!this.db.session){ try{ const _ss = JSON.parse(localStorage.getItem('aeh_session')||'null'); if(_ss && ['admin','staff','student'].includes(_ss.role)) this.db.session = _ss; }catch(_){} }
-    // resume session
-    if(this.db.session){
-      if(this.db.session.role==='admin') this.safe('enterAdmin', ()=>this.enterAdmin());
-      else if(this.db.session.role==='staff') this.safe('enterAdmin', ()=>this.enterAdmin(true));
-      else if(this.db.session.role==='student'){ const s=this.currentStudent(); if(s) this.enterStudent(s); else { this.db.session=null; this.saveDB(); } }
-    }
+    this.initDrafts();
+    this.resumeSession(); /* student record not local yet: session kept, cloud merge resumes panel */
+    try{ this.restoreDrafts(); }catch(_){}
     // another tab changed the data: refresh this tab's copy so a later save here never overwrites it with stale data
     window.addEventListener('storage', ev=>{
       if(ev.key!==DB_KEY || !ev.newValue) return;
       if(this._takingActive) return;                       // the active exam tab keeps its own live copy
-      try{ const nd = JSON.parse(ev.newValue); if(nd && typeof nd==='object'){ nd.session = this.db.session; this.db = nd; this.migrate(this.db); this.applyConfigLists();
+      try{ const nd = JSON.parse(ev.newValue); if(nd && typeof nd==='object'){ nd.session = this.db.session || this._vaultRead(); this.db = nd; this._vaultWrite(); this.migrate(this.db); this.applyConfigLists();
         const sv = document.querySelector('#view-student.active .subview.active'); if(sv && sv.id==='stu-exams') this.renderStudentExamList(); } }catch(err){}
     });
     window.addEventListener('beforeunload', ev=>{ if(this._takingActive){ this.flushDBSave(); ev.preventDefault(); ev.returnValue=''; return ''; } });
