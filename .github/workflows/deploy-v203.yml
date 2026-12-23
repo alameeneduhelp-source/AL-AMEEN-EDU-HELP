@@ -1,4 +1,4 @@
-name: deploy-v203
+name: deploy-v204
 on:
   push:
     paths: ['.github/workflows/deploy-v203.yml']
@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: main, fetch-depth: 0}
-      - name: Deploy v203 VIII/IX deep notes
+      - name: Deploy v204 VIII/IX deep notes
         run: |
           set -e
           git config user.name github-actions
@@ -18,7 +18,7 @@ jobs:
           unzip -l notes.zip
           python3 - <<'PY'
           import os,re,zipfile,json
-          prev='202'; new='203'; dst='app-v203.js'; label='VIII/IX Deep Notes'
+          prev='203'; new='204'; dst='app-v204.js'; label='VIII/IX Deep Notes'
           assert os.path.exists('notes.zip') and not os.path.exists(dst)
           z=zipfile.ZipFile('notes.zip')
           names=[n for n in z.namelist() if not n.endswith('/') and '__MACOSX' not in n]
@@ -39,9 +39,9 @@ jobs:
               entries.append({'cls':cls,'subject':subj,'book':book,'chapter':ch,'title':title,'url':n})
           print('ENTRIES',json.dumps(entries))
           assert len(entries)==30
-          js='/* AEH v203 VIII/IX deep notes mapping overlay: VIII Bengali 1-16, VIII English Blossoms 1-13, IX English Bliss 1 (30 notes, loaded last) */\n'
-          js+='window.AEH_DEEP_NOTES_V203='+json.dumps(entries)+';\n'
-          js+="(function(){var m=window.AEH_DEEP_NOTES=window.AEH_DEEP_NOTES||{};window.AEH_DEEP_NOTES_V203.forEach(function(e){var ks=[e.cls+'|'+e.subject+'|'+e.chapter,e.cls+'|'+e.subject+'|'+e.title,'Class '+e.cls+' '+e.subject+' Chapter '+e.chapter+' \\u2014 '+e.title,'Class '+e.cls+' '+e.subject+' Lesson '+e.chapter+' \\u2014 '+e.title,e.cls+' '+e.subject+' \\u2014 '+e.title,e.title];if(e.book){ks.push(e.cls+'|'+e.subject+'|'+e.book+'|'+e.chapter);ks.push('Class '+e.cls+' '+e.subject+' '+e.book+' Lesson '+e.chapter);}ks.forEach(function(k){m[k]=e.url;});});})();\n"
+          js='/* AEH v204 VIII/IX deep notes mapping overlay: VIII Bengali 1-16, VIII English Blossoms 1-13, IX English Bliss 1 (30 notes, loaded last) */\n'
+          js+='window.AEH_DEEP_NOTES_V204='+json.dumps(entries)+';\n'
+          js+="(function(){var m=window.AEH_DEEP_NOTES=window.AEH_DEEP_NOTES||{};window.AEH_DEEP_NOTES_V204.forEach(function(e){var ks=[e.cls+'|'+e.subject+'|'+e.chapter,e.cls+'|'+e.subject+'|'+e.title,'Class '+e.cls+' '+e.subject+' Chapter '+e.chapter+' \\u2014 '+e.title,'Class '+e.cls+' '+e.subject+' Lesson '+e.chapter+' \\u2014 '+e.title,e.cls+' '+e.subject+' \\u2014 '+e.title,e.title];if(e.book){ks.push(e.cls+'|'+e.subject+'|'+e.book+'|'+e.chapter);ks.push('Class '+e.cls+' '+e.subject+' '+e.book+' Lesson '+e.chapter);}ks.forEach(function(k){m[k]=e.url;});});})();\n"
           open(dst,'w').write(js)
           idx=open('index.html').read()
           m=re.search(r'<title>(.*?)</title>',idx)
@@ -49,7 +49,7 @@ jobs:
           assert dst not in idx
           idx=idx[:m.start()]+'<title>AL AMEEN EDU HELP \u2014 v'+new+' ('+label+')</title>'+idx[m.end():]
           pos=idx.rfind('</body>')
-          assert pos>0 and idx.rfind('app-v202.js')<pos
+          assert pos>0 and idx.rfind('app-v203.js')<pos
           idx=idx[:pos]+'<script src="'+dst+'?v='+new+'"></script>\n'+idx[pos:]
           open('index.html','w').write(idx)
           sw=open('sw.js').read()
@@ -63,12 +63,12 @@ jobs:
           ins=''.join(",'"+p+"'" for p in add)
           sw=sw[:m2.end()-2]+ins+sw[m2.end()-2:]
           open('sw.js','w').write(sw)
-          print('OK v'+new, dst in idx, all(p in sw for p in html+[dst]), idx.rfind(dst)>idx.rfind('app-v202.js'))
+          print('OK v'+new, dst in idx, all(p in sw for p in html+[dst]), idx.rfind(dst)>idx.rfind('app-v203.js'))
           PY
-          node --check app-v203.js
+          node --check app-v204.js
           rm notes.zip .github/workflows/deploy-v203.yml
           git add -A
           git status --short
-          git commit -m "Deploy v203 VIII/IX deep notes zip+mapping overlay (title/cache/precache, overlay last)"
+          git commit -m "Deploy v204 VIII/IX deep notes zip+mapping overlay (title/cache/precache, overlay last)"
           git pull --rebase origin main
           git push origin main
