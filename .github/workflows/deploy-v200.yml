@@ -1,0 +1,54 @@
+name: deploy-v200
+on:
+  push:
+    paths: ['.github/workflows/deploy-v200.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Deploy v200 VII MCQ overlay
+        run: |
+          set -e
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          python3 - <<'PY'
+          import os,re
+          src='app-vNEXT-vii-mcq.js'; dst='app-v200.js'; prev='199'; new='200'
+          assert os.path.exists(src), src
+          assert not os.path.exists(dst), dst
+          idx=open('index.html').read()
+          assert f'v{prev}</title>' in idx, 'title prev missing'
+          assert dst not in idx, 'already in index'
+          idx=idx.replace(f'v{prev}</title>', f'v{new}</title>', 1)
+          tag=f'<script src="{dst}?v={new}"></script>'
+          pos=idx.rfind('</body>')
+          assert pos>0
+          idx=idx[:pos]+tag+'\n'+idx[pos:]
+          open('index.html','w').write(idx)
+          sw=open('sw.js').read()
+          assert f'aeh-v{prev}' in sw, 'cache prev missing'
+          assert dst not in sw, 'already precached'
+          sw=sw.replace(f'aeh-v{prev}', f'aeh-v{new}', 1)
+          lines=sw.split('\n')
+          for i,l in enumerate(lines):
+              if l.startswith('const CORE='):
+                  assert l.rstrip().endswith('];'), l[-80:]
+                  lines[i]=l.rstrip()[:-2]+f",'{dst}'];"
+                  break
+          else:
+              raise AssertionError('CORE line missing')
+          sw='\n'.join(lines)
+          open('sw.js','w').write(sw)
+          print('title v'+new, 'cache aeh-v'+new, 'script last', idx.rfind(dst)>idx.rfind('app-v197.js'))
+          PY
+          git mv app-vNEXT-vii-mcq.js app-v200.js
+          node --check app-v200.js
+          rm .github/workflows/deploy-v200.yml
+          git add -A
+          git commit -m "Deploy v200 VII MCQ overlay (title/cache/precache, overlay last)"
+          git pull --rebase origin main
+          git push origin main
