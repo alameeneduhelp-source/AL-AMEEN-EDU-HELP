@@ -1,0 +1,47 @@
+name: deploy-v202
+on:
+  push:
+    paths: ['.github/workflows/deploy-v202.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - name: Deploy v202 V MCQ overlay
+        run: |
+          set -e
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          python3 - <<'PY'
+          import os,re
+          src='app-vNEXT-v-mcq.js'; dst='app-v202.js'; prev='201'; new='202'; label='V MCQ Bank'
+          assert os.path.exists(src) and not os.path.exists(dst)
+          idx=open('index.html').read()
+          m=re.search(r'<title>(.*?)</title>',idx)
+          assert m and ('v'+prev) in m.group(1), m.group(1) if m else 'no title'
+          assert dst not in idx
+          idx=idx[:m.start()]+'<title>AL AMEEN EDU HELP \u2014 v'+new+' ('+label+')</title>'+idx[m.end():]
+          pos=idx.rfind('</body>')
+          assert pos>0 and idx.rfind('app-v201.js')<pos
+          idx=idx[:pos]+'<script src="'+dst+'?v='+new+'"></script>\n'+idx[pos:]
+          open('index.html','w').write(idx)
+          sw=open('sw.js').read()
+          assert dst not in sw
+          sw=re.sub(r'aeh-v\d+','aeh-v'+new,sw)
+          assert re.search(r"const CACHE\s*=\s*'aeh-v"+new+"'",sw), sw[:200]
+          m2=re.search(r'const CORE\s*=\s*\[.*?\];',sw,re.S)
+          assert m2, sw[:300]
+          sw=sw[:m2.end()-2]+",'"+dst+"'"+sw[m2.end()-2:]
+          open('sw.js','w').write(sw)
+          print('OK v'+new, dst in idx, dst in sw, idx.rfind(dst)>idx.rfind('app-v201.js'))
+          PY
+          git mv app-vNEXT-v-mcq.js app-v202.js
+          node --check app-v202.js
+          rm .github/workflows/deploy-v202.yml
+          git add -A
+          git commit -m "Deploy v202 V MCQ overlay (title/cache/precache, overlay last)"
+          git pull --rebase origin main
+          git push origin main
