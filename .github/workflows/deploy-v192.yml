@@ -16,7 +16,7 @@ jobs:
           import pathlib, zipfile, shutil, re
           idx=pathlib.Path('index.html'); sw=pathlib.Path('sw.js')
           h=idx.read_text(); s=sw.read_text()
-          assert 'v191 (IX MCQ batch1)' in h, 'title not v191'
+          assert re.search(r'v191 \([^)]*\)',h), 'title not v191'
           assert 'aeh-v191' in s, 'cache not v191'
           assert 'app-v192.js' not in h and not pathlib.Path('app-v192.js').exists()
           assert pathlib.Path('notes.zip').exists() and pathlib.Path('app-vNEXT-x-deep-notes.js').exists()
@@ -29,7 +29,7 @@ jobs:
                   if n.startswith('notes/'):
                       dest=pathlib.Path(n)
                   elif len(tops)==1 and '/' in n:
-                      dest=pathlib.Path('notes')/pathlib.Path(n).relative_to(tops.pop() if False else list(tops)[0])
+                      dest=pathlib.Path('notes')/pathlib.Path(n).relative_to(list(tops)[0])
                   else:
                       dest=pathlib.Path('notes')/n
                   assert '..' not in dest.parts, dest
@@ -39,7 +39,7 @@ jobs:
           print('extracted', extracted)
           assert extracted and all(p.startswith('notes/') for p in extracted)
           shutil.move('app-vNEXT-x-deep-notes.js','app-v192.js')
-          h=h.replace('v191 (IX MCQ batch1)','v192 (X deep notes)',1)
+          h=re.sub(r'v191 \([^)]*\)','v192 (X deep notes)',h,count=1)
           old='<script src="app-v191.js"></script>'
           assert old in h
           h=h.replace(old, old+'\n<script src="app-v192.js"></script>',1)
