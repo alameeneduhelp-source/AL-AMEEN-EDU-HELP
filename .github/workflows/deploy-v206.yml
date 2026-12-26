@@ -23,7 +23,7 @@ jobs:
           assert 'app-v206.js' not in s
           anchor = '<script src="app-v204.js?v=204"></script>'
           assert s.count(anchor) == 1, s.count(anchor)
-          for keep in ['app-v202.js?v=202','app-v203.js?v=203','app-v204.js?v=204']:
+          for keep in ['app-v202.js?v=202b','app-v203.js?v=203b','app-v204.js?v=204']:
               assert keep in s, keep
           s = s.replace(anchor, anchor + '\n<script src="app-v206.js?v=206"></script>')
           n = s.count('My Courses')
