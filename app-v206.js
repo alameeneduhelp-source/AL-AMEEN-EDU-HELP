@@ -1,9 +1,9 @@
-/* AL AMEEN EDU HELP vNEXT — Class VIII Bengali সাহিত্যমেলা ch9-21 video embed
+/* AL AMEEN EDU HELP v206 — Class VIII Bengali সাহিত্যমেলা ch9-21 video embed
    Prepared 2026-12-23, NOT deployed. Load AFTER app-v185.js (VIII
    Bengali ch1-8 embed) and after whatever overlay is live last
    (live was v198 on 2026-12-23 evening per parent; re-check live before deploy,
    renumber this file/cache/marker above it, never overwrite
-   parallel work — replace every "vNEXT"/"VNEXT" token).
+   parallel work — replace every "v206"/"V206" token).
    Own-channel (@alameeneduhelp) public uploads only, playlist
    PLSfdV0hKugF0 positions 9-21.
    ⚠ BLOCKER — ch11/ch12 ORDER UNRESOLVED (checked 2026-12-23):
@@ -136,7 +136,7 @@
         if (e !== entry && e && e.videoId === ch.videoId) { delete e.videoId; cleared++; }
       });
     });
-    window.AEH_VNEXT = { chapters: CHAPTERS.map(function(c){ return {no:c.no, t:title(c), videoId:c.videoId}; }),
+    window.AEH_V206 = { chapters: CHAPTERS.map(function(c){ return {no:c.no, t:title(c), videoId:c.videoId}; }),
       patched: patched, added: added, clearedDuplicates: cleared,
       orderUncertain: [11, 12], totalViiiBengali: list.length };
     return true;
@@ -144,7 +144,7 @@
   if (!apply()) {
     var tries = 0, t = setInterval(function(){
       if (apply() || ++tries > 80) { clearInterval(t);
-        if (!window.AEH_VNEXT && window.console) console.warn('vNEXT: AEH chapter data not found.'); }
+        if (!window.AEH_V206 && window.console) console.warn('v206: AEH chapter data not found.'); }
     }, 100);
   }
 })();
