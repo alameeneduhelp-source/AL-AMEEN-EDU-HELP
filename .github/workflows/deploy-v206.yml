@@ -1,0 +1,46 @@
+name: Deploy v206
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-v206.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Edit index.html for v206
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          old_title = 'AL AMEEN EDU HELP — v205 (Silent Update + Stay in Place)'
+          new_title = 'AL AMEEN EDU HELP — v206 (VIII Bengali Embed)'
+          assert s.count(old_title) == 1, s.count(old_title)
+          s = s.replace(old_title, new_title)
+          assert 'app-v206.js' not in s
+          anchor = '<script src="app-v204.js?v=204"></script>'
+          assert s.count(anchor) == 1, s.count(anchor)
+          for keep in ['app-v202.js?v=202','app-v203.js?v=203','app-v204.js?v=204']:
+              assert keep in s, keep
+          s = s.replace(anchor, anchor + '\n<script src="app-v206.js?v=206"></script>')
+          n = s.count('My Courses')
+          assert n >= 1, n
+          s = s.replace('My Courses', 'Study Center')
+          assert 'My Courses' not in s
+          assert s.count(new_title) == 1
+          assert s.count('app-v206.js?v=206') == 1
+          assert s.index('app-v204.js') < s.index('app-v206.js') < s.index('</body>')
+          p.write_text(s, encoding='utf-8')
+          print('My Courses replaced:', n)
+          PY
+      - name: Commit and self-delete
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html
+          git rm .github/workflows/deploy-v206.yml
+          git commit -m 'Deploy v206 (VIII Bengali Embed)'
+          git push
