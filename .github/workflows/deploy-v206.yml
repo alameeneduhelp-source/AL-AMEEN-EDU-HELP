@@ -10,31 +10,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Edit index.html for v206
+      - name: Ensure index.html is v206 (idempotent)
         run: |
           python3 - <<'PY'
-          import pathlib
+          import pathlib, re
           p = pathlib.Path('index.html')
           s = p.read_text(encoding='utf-8')
-          old_title = __import__('re').search(r'AL AMEEN EDU HELP\s*.\s*v205 \(Silent Update \+ Stay in Place\)', s).group(0)
           new_title = 'AL AMEEN EDU HELP — v206 (VIII Bengali Embed)'
-          assert s.count(old_title) == 1, s.count(old_title)
-          s = s.replace(old_title, new_title)
-          assert 'app-v206.js' not in s
-          anchor = '<script src="app-v204.js?v=204"></script>'
-          assert s.count(anchor) == 1, s.count(anchor)
-          for keep in ['app-v200.js?v=200','app-v201.js?v=201','app-v202.js?v=202','app-v204.js?v=204']:
-              assert keep in s, keep
-          s = s.replace(anchor, anchor + '\n<script src="app-v206.js?v=206"></script>')
-          n = s.count('My Courses')
-          assert n >= 1, n
-          s = s.replace('My Courses', 'Study Center')
-          assert 'My Courses' not in s
-          assert s.count(new_title) == 1
-          assert s.count('app-v206.js?v=206') == 1
-          assert s.index('app-v204.js') < s.index('app-v206.js') < s.index('</body>')
-          p.write_text(s, encoding='utf-8')
-          print('My Courses replaced:', n)
+          if new_title in s and 'app-v206.js?v=206' in s:
+              print('already v206, nothing to edit')
+          else:
+              s2, n = re.subn(r'AL AMEEN EDU HELP — v\d+ \([^)]*\)', new_title, s, count=1)
+              assert n == 1, n
+              s = s2
+              if 'app-v206.js' not in s:
+                  scripts = re.findall(r'<script src="app-v\d+\.js\?v=\d+"></script>', s)
+                  assert scripts, 'no versioned app script anchor'
+                  anchor = scripts[-1]
+                  assert s.count(anchor) == 1
+                  s = s.replace(anchor, anchor + '\n<script src="app-v206.js?v=206"></script>')
+              s = s.replace('My Courses', 'Study Center')
+              assert s.count(new_title) == 1
+              assert s.count('app-v206.js?v=206') == 1
+              assert s.index('app-v206.js') < s.rindex('</body>')
+              p.write_text(s, encoding='utf-8')
+              print('index updated to v206')
           PY
       - name: Commit and self-delete
         run: |
