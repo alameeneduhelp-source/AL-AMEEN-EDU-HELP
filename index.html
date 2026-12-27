@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v205 (Silent Update + Stay in Place)</title>
+<title>AL AMEEN EDU HELP — v206 (VIII Bengali Embed)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1862,7 +1862,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
         <div class="subview" id="adm-courses">
           <div class="section-title"><h2>Courses</h2><button class="btn gold" onclick="AEH.openCourseForm()">+ Create Course</button></div>
           <div class="card"><input placeholder="Search by title, subject or class..." oninput="AEH.renderCourseListAdmin(this.value)"></div>
-          <div class="card" style="margin-top:10px"><b>🎥 Quick YouTube class — add a class video in one line</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="ytTitle" placeholder="Class name (e.g. Class IX English — Lesson 1)" style="flex:2;min-width:200px"><input id="ytUrl" placeholder="Paste the YouTube link" style="flex:2;min-width:220px"><select id="ytCls" style="max-width:120px"></select><button class="btn gold" onclick="AEH.quickYouTube()">+ Add video</button></div><div class="muted-s" style="margin-top:6px">The video is added at once as a lesson in the course of that class; students can watch it in My Courses.</div></div>
+          <div class="card" style="margin-top:10px"><b>🎥 Quick YouTube class — add a class video in one line</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input id="ytTitle" placeholder="Class name (e.g. Class IX English — Lesson 1)" style="flex:2;min-width:200px"><input id="ytUrl" placeholder="Paste the YouTube link" style="flex:2;min-width:220px"><select id="ytCls" style="max-width:120px"></select><button class="btn gold" onclick="AEH.quickYouTube()">+ Add video</button></div><div class="muted-s" style="margin-top:6px">The video is added at once as a lesson in the course of that class; students can watch it in Study Center.</div></div>
           <div class="grid c3" id="courseListAdmin"></div>
         </div>
         <div class="subview" id="adm-exams">
@@ -2026,7 +2026,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
       <a class="side-link" data-sv="profile" onclick="AEH.showStudentView('profile')"><span class="ic g2">👤</span><span class="lbl">My Profile</span></a>
       <a class="side-link" data-sv="idcard" onclick="AEH.showStudentView('idcard')"><span class="ic g9">🪪</span><span class="lbl">My ID Card</span></a>
       <a class="side-link" data-sv="feescard" onclick="AEH.showStudentView('feescard')"><span class="ic g8">💳</span><span class="lbl">My Fees Card</span></a>
-      <a class="side-link" data-sv="courses" onclick="AEH.showStudentView('courses')"><span class="ic g9">🎥</span><span class="lbl">My Courses</span></a>
+      <a class="side-link" data-sv="courses" onclick="AEH.showStudentView('courses')"><span class="ic g9">🎥</span><span class="lbl">Study Center</span></a>
       <a class="side-link" data-sv="liveclass" onclick="AEH.showStudentView('liveclass')"><span class="ic g9">📺</span><span class="lbl">Live Class</span></a>
       <a class="side-link" data-sv="studynotes" onclick="AEH.showStudentView('studynotes')"><span class="ic g5">📄</span><span class="lbl">Study Notes</span></a>
       <a class="side-link" data-sv="answercheck" onclick="AEH.showStudentView('answercheck')"><span class="ic g7">✍️</span><span class="lbl">Answer Checker</span></a>
@@ -2121,12 +2121,12 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
         </div>
         <div class="subview" id="stu-courses">
           <div id="stuCourseListView">
-            <h2>My Courses</h2>
+            <h2>Study Center</h2>
             <div class="field" style="max-width:320px"><input placeholder="Search course, subject or lesson..." oninput="AEH.renderStudentCourseList(this.value)"></div>
             <div class="grid c3" id="studentCourseList"></div>
           </div>
           <div id="stuCourseDetailView" style="display:none">
-            <button class="btn sm outline" onclick="AEH.backToCourseList()">← Back to My Courses</button>
+            <button class="btn sm outline" onclick="AEH.backToCourseList()">← Back to Study Center</button>
             <h2 id="stuCourseTitle" style="margin-top:12px"></h2>
             <div class="role-tabs-like" style="display:flex;gap:6px;margin:10px 0 16px;background:#EEF2F7;border-radius:8px;padding:4px;max-width:480px">
               <button type="button" class="btn sm" id="cdTabOverview" onclick="AEH.showCourseDetailTab('overview')" style="flex:1">Overview</button>
@@ -8324,7 +8324,7 @@ const AEH = {
     const hw = this.arr(this.safe('homework', ()=>this.hwFor(s))).filter(h=>h && String(h.dueDate||'')>=this.today() && !this.arr(this.db.homeworkDone).some(d=>d && d.homeworkId===h.id && String(d.studentId)===String(s.id))).length;
     const fb = document.getElementById('studFeeBanner'); if(fb){ const info = this.feeReminderInfo(s); fb.innerHTML = info ? '<div class="card" style="border-left:4px solid var(--danger);background:#FDECEA;margin-bottom:12px"><b>🔔 Fee reminder:</b> '+this.money(info.amount)+' is due'+(info.months.length?' for '+this.esc(info.months.map(m=>this.monthLabel(m)).join(', ')):'')+'. Please pay by <b>'+this.esc(this.fmtDate(info.dueDate))+'</b>'+(info.overdueDays?' — <b>'+info.overdueDays+' day(s) overdue</b>':'')+'. <button class="btn sm gold" onclick="AEH.showStudentView(\'fees\')">My Fees</button></div>' : ''; }
     { const _dc=document.getElementById('studDashCards'); if(_dc) _dc.innerHTML = [['Class',s.cls],['Admission No',s.admissionNo],['Fees due',this.money(f.due)],['Attendance (this month)',rows.length?Math.round(present/rows.length*100)+'%':'-'],['Homework pending',hw],['Results published',this.db.examinations.filter(e=>e.cls===s.cls&&e.published).length]].map(c=>'<div class="dash-card"><div class="num" style="font-size:18px">'+this.esc(c[1])+'</div><div class="lbl">'+this.esc(c[0])+'</div></div>').join(''); }
-    const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['🎓','Study Center','library'],['🗺️','Map Pointing','map'],['💰','My Fees','fees'],['✅','My Attendance','attendance'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','My Courses','courses'],['📺','Live Class','liveclass'],['🪪','My ID Card','idcard'],['💳','My Fees Card','feescard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:18px 8px;font-size:16px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
+    const qt = document.getElementById('studQuickTiles'); if(qt) qt.innerHTML = [['🎓','Study Center','library'],['🗺️','Map Pointing','map'],['💰','My Fees','fees'],['✅','My Attendance','attendance'],['✍️','Answer Checker','answercheck'],['🤖','Ask AI Teacher','askai'],['🎥','Study Center','courses'],['📺','Live Class','liveclass'],['🪪','My ID Card','idcard'],['💳','My Fees Card','feescard'],['📝','Homework','homework'],['🗓️','Class Routine','routine']].map(x=>'<button class="btn outline" style="padding:18px 8px;font-size:16px" onclick="AEH.showStudentView(\''+x[2]+'\')">'+x[0]+'<br>'+x[1]+'</button>').join('');
     this.safe('dashAsk', ()=>this.renderDashAsk(s));
     const photoBlock = '<div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><div style="width:84px;height:100px;border-radius:8px;overflow:hidden;background:#E3ECFA;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:800;font-size:30px">'+(this.safeSrc(s.photo)?'<img src="'+this.safeSrc(s.photo)+'" alt="" style="width:100%;height:100%;object-fit:cover">':this.esc((s.name||'?')[0]))+'</div><div><h3 style="margin:0">'+this.esc(s.name)+'</h3><div class="muted-s">'+this.esc(this.db.settings.instName)+'</div></div></div>';
     { const _sp=document.getElementById('studProfile'); if(_sp) _sp.innerHTML = photoBlock + ['Name: '+s.name,'Admission No: '+s.admissionNo,'Class: '+s.cls,'Board: '+(s.board||'-'),"Father's Name: "+(s.father||'-'),"Mother's Name: "+(s.mother||'-'),"Guardian's Name: "+(s.guardian||s.father||'-'),'Guardian Mobile: '+(s.parentMobile||s.mobile||'-'),'Student Mobile: '+(s.mobile||'-'),'Email: '+(s.email||'-'),'Blood Group: '+(s.blood||'-'),'Religion: '+(s.religion||'-'),'Address: '+([s.village,s.district,s.state].filter(Boolean).join(', ')||'-'),'Date of Birth: '+s.dob].map(l=>'<div class="id-row" style="margin-bottom:8px">'+this.esc(l)+'</div>').join(''); }
@@ -14386,5 +14386,6 @@ img{-webkit-user-drag:none;user-drag:none}
 <script src="app-v201.js?v=201"></script>
 <script src="app-v202.js?v=202"></script>
 <script src="app-v204.js?v=204"></script>
+<script src="app-v206.js?v=206"></script>
 </body>
 </html>
