@@ -16,7 +16,7 @@ jobs:
           import pathlib
           p = pathlib.Path('index.html')
           s = p.read_text(encoding='utf-8')
-          old_title = 'AL AMEEN EDU HELP - v205 (Silent Update + Stay in Place)'
+          old_title = 'AL AMEEN EDU HELP – v205 (Silent Update + Stay in Place)'
           new_title = 'AL AMEEN EDU HELP — v206 (VIII Bengali Embed)'
           assert s.count(old_title) == 1, s.count(old_title)
           s = s.replace(old_title, new_title)
