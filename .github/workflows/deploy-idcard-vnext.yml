@@ -1,0 +1,65 @@
+name: Deploy ID card overlay
+on:
+  push:
+    paths: ['.github/workflows/deploy-idcard-vnext.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Renumber next free, wire last, bump title/cache/precache
+        run: |
+          git pull --ff-only origin main
+          python3 - <<'PY'
+          import os, re, glob
+          idx=open('index.html',encoding='utf-8').read()
+          sw=open('sw.js',encoding='utf-8').read()
+          files=[int(m.group(1)) for f in glob.glob('app-v*.js') for m in [re.fullmatch(r'app-v(\d+)\.js',f)] if m]
+          tm=re.search(r'<title>[^<]*?v(\d+)',idx); cm=re.search(r'aeh-v(\d+)',sw)
+          assert files and tm and cm, 'version anchors missing'
+          new=max(max(files),int(tm.group(1)),int(cm.group(1)))+1
+          target=f'app-v{new}.js'
+          assert os.path.exists('app-vNEXT.js'), 'app-vNEXT.js missing'
+          assert not os.path.exists(target), target+' already exists'
+          assert target not in idx and target not in sw
+          overlay=open('app-vNEXT.js',encoding='utf-8').read().replace('vNEXT',f'v{new}')
+          open(target,'w',encoding='utf-8').write(overlay)
+          os.remove('app-vNEXT.js')
+          scripts=list(re.finditer(r'<script[^>]*src="app-v\d+\.js"[^>]*></script>',idx))
+          assert scripts, 'no overlay script anchor'
+          last=scripts[-1]
+          idx=idx[:last.end()]+f'\n<script src="{target}"></script>'+idx[last.end():]
+          idx,n=re.subn(r'(<title>[^<]*?)v\d+',rf'\g<1>v{new}',idx,count=1)
+          assert n==1
+          sw,n=re.subn(r'aeh-v\d+',f'aeh-v{new}',sw)
+          assert n>=1
+          sw,n=re.subn(r"(const CORE=\[.*?)(?=\];)",rf"\g<1>,'{target}'",sw,count=1,flags=re.S)
+          assert n==1 and target in sw
+          positions=[m.start() for m in re.finditer(r'<script[^>]*src="app-v\d+\.js"',idx)]
+          assert target in idx[positions[-1]:positions[-1]+80], 'overlay is not last'
+          open('index.html','w',encoding='utf-8').write(idx)
+          open('sw.js','w',encoding='utf-8').write(sw)
+          open(os.environ['GITHUB_ENV'],'a').write(f'NEWV={new}\nTARGET={target}\n')
+          print('Deploying',target,'title/cache v'+str(new))
+          PY
+          node --check "$TARGET"
+          node --check sw.js
+          grep -o '<title>[^<]*</title>' index.html | head -1
+          grep -o "aeh-v$NEWV" sw.js | head -1
+          grep -c "$TARGET" index.html sw.js
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/deploy-idcard-vnext.yml
+          git add -A index.html sw.js "$TARGET" app-vNEXT.js
+          git commit -m "Deploy v$NEWV ID card overlay (renumbered next free, script last, title/cache/precache)"
+          git push origin HEAD:main
