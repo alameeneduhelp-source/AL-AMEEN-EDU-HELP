@@ -50,6 +50,8 @@ jobs:
           open(os.environ['GITHUB_ENV'],'a').write(f'NEW={new}\nTARGET={target}\n')
           print('Deploying',target,'title/cache v'+str(new))
           PY
+          NEW=$(grep '^NEW=' "$GITHUB_ENV" | tail -1 | cut -d= -f2)
+          TARGET=$(grep '^TARGET=' "$GITHUB_ENV" | tail -1 | cut -d= -f2)
           node --check "$TARGET"
           node --check sw.js
           grep -o '<title>[^<]*</title>' index.html | head -1
