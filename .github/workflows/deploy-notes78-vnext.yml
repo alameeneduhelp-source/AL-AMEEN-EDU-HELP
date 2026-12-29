@@ -1,0 +1,64 @@
+name: Deploy notes78 vnext
+on: {push: {paths: ['.github/workflows/deploy-notes78-vnext.yml']}}
+permissions: {contents: write}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Deploy notes78 overlay
+        run: |
+          set -e
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git checkout -B main
+          git pull --rebase origin main
+          python3 - << 'PY'
+          import zipfile,re,os,collections
+          z=zipfile.ZipFile('notes-paragraph-fix-78.zip')
+          entries=[n for n in z.namelist() if n.endswith('.html') and '/notes/' in '/'+n]
+          print('ENTRIES',len(entries),collections.Counter(n.rsplit('/',1)[0] for n in entries))
+          assert len(entries)==78, len(entries)
+          bases=[os.path.basename(n) for n in entries]
+          assert len(set(bases))==78, 'duplicate basenames'
+          os.makedirs('notes',exist_ok=True)
+          for n,b in zip(entries,bases):
+              open(os.path.join('notes',b),'wb').write(z.read(n))
+          print('WROTE_NOTES',len(bases),'FIRST',sorted(bases)[0])
+          s=open('index.html',encoding='utf-8').read()
+          a="const model=(tp,n)=>{ const pts="
+          print('MODEL_PATTERN',s.count(a))
+          if s.count(a)==1:
+              s=s.replace(a,"const model=(tp,n)=>{ return ''; const pts=")
+              print('MODEL_DISABLED 1')
+          s2,n=re.subn(r' \(With Model Points\)','',s)
+          print('MODEL_HEADING_REMOVED',n)
+          if n==1: s=s2
+          s2,n=re.subn(r'<p class="tip">Remember:[^<]*</p>','',s)
+          print('REMEMBER_TIP_REMOVED',n)
+          if n==1: s=s2
+          assert 'Remember: MCQ' not in s
+          assert "const model=(tp,n)=>{ return '';" in s
+          vals=[int(x) for x in re.findall(r'aeh-v(\d+)',s)]+[int(x) for x in re.findall(r'WBSE v(\d+)',s)]
+          cur=max(vals); nxt=cur+1
+          print('VERSION',cur,'->',nxt)
+          s=s.replace(f'aeh-v{cur}',f'aeh-v{nxt}')
+          s=re.sub(r' v'+str(cur)+r'(?=[^0-9])',' v'+str(nxt),s)
+          assert f'aeh-v{nxt}' in s
+          open('index.html','w',encoding='utf-8').write(s)
+          open('/tmp/nxt','w').write(str(nxt))
+          PY
+          NXT=$(cat /tmp/nxt)
+          echo "Deploying v$NXT"
+          grep -m1 '<title>' index.html
+          rm -f notes-paragraph-fix-78.zip .github/workflows/diag-notes78.yml .github/workflows/deploy-notes78-vnext.yml
+          git add -A
+          git status --short | head -100
+          git commit -m "Deploy v$NXT notes paragraph-fix 78 overlay, disable Remember tip and model points"
+          for i in 1 2 3; do
+            if git push origin main; then echo PUSH_OK; exit 0; fi
+            echo "push rejected, rebasing $i"
+            git pull --rebase origin main
+          done
+          git push origin main
