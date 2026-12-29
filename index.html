@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v213 (VIII Bengali Embed)</title>
+<title>AL AMEEN EDU HELP — v214 (VIII Bengali Embed)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -5746,12 +5746,12 @@ const AEH = {
     let qs=[]; try{ qs=this.chapterQuestions(st.cls, st.subject, index, c).qs||[]; }catch(e){}
     const mcq=qs.filter(q=>q.type==='mcq'), fill=qs.filter(q=>q.type==='fill'), tf=qs.filter(q=>q.type==='tf');
     const qHtml=(arr,showOpts)=>arr.map((q,i)=>'<div class="q"><b>'+(i+1)+'. '+this.esc(q.q)+'</b>'+(showOpts?'<div class="opts">'+q.options.map((o,j)=>'<span><b>'+'ABCD'[j]+'.</b> '+this.esc(o)+'</span>').join('')+'</div>':'')+'<p class="ans">Answer: <b>'+'ABCD'[q.ans]+'. '+this.esc(q.options[q.ans])+'</b>'+(q.expl?' — '+this.esc(q.expl):'')+'</p></div>').join('');
-    const model=(tp,n)=>{ const pts=notes.filter(x=>String(x).toLowerCase().includes(String(tp).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3)[0]||'~~~')).concat(notes).filter((v,i,a)=>a.indexOf(v)===i).slice(0,n);
+    const model=(tp,n)=>{ return ''; const pts=notes.filter(x=>String(x).toLowerCase().includes(String(tp).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3)[0]||'~~~')).concat(notes).filter((v,i,a)=>a.indexOf(v)===i).slice(0,n);
       return '<p class="ans"><b>Model points:</b></p><ul>'+pts.map(x=>'<li>'+this.esc(x)+'</li>').join('')+'</ul>'; };
     const broad=(marks,count,per)=>topics.slice(0,count).map((tp,i)=>'<div class="q"><b>'+(i+1)+'. '+this.esc(tp)+' — '+(marks>=5?'Discuss in detail.':'Explain.')+' ('+marks+' marks)</b>'+model(tp,per)+'<p class="tip">Writing structure: Introduction → main points (with example/diagram) → conclusion. Underline keywords.</p></div>').join('');
     const saq=topics.map((tp,i)=>'<div class="q"><b>'+(i+1)+'. '+this.esc(tp)+' — What do you mean by this? Write briefly. (SAQ)</b>'+model(tp,2)+'</div>').join('');
     const oneMark=tf.concat(fill.slice(0,6));
-    const detailNotes=notes.map((n,i)=>'<div class="note"><h3>'+(i+1)+'. '+this.esc(topics[i%topics.length])+'</h3><p>'+this.esc(n)+'</p><p class="tip">Remember: MCQ, fill in the blank and SAQ can come from this point. Underline keywords and write it once in your own words.</p></div>').join('');
+    const detailNotes=notes.map((n,i)=>'<div class="note"><h3>'+(i+1)+'. '+this.esc(topics[i%topics.length])+'</h3><p>'+this.esc(n)+'</p></div>').join('');
     const revision=notes.map((n,i)=>'<li><b>'+(i+1)+'.</b> '+this.esc(n)+'</li>').join('');
     return '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">' +
       '<title>Class '+this.esc(st.cls)+' '+this.esc(st.subject)+' — '+this.esc(c.t)+' | AL AMEEN EDU HELP</title>' +
@@ -5778,7 +5778,7 @@ const AEH = {
       '<section class="page"><h2>MCQ — Most Important (With Answers)</h2>'+qHtml(mcq,true)+'</section>' +
       '<section class="page"><h2>Fill in the Blank (With Answers)</h2>'+qHtml(fill,true)+'</section>' +
       '<section class="page"><h2>1-Mark Questions (With Answers)</h2>'+qHtml(oneMark,true)+'</section>' +
-      '<section class="page"><h2>SAQ — Short Questions (With Model Points)</h2>'+saq+'</section>' +
+      '<section class="page"><h2>SAQ — Short Questions</h2>'+saq+'</section>' +
       '<section class="page"><h2>2-Mark Questions</h2>'+broad(2,Math.min(6,topics.length),2)+'</section>' +
       '<section class="page"><h2>3-Mark Questions</h2>'+broad(3,Math.min(6,topics.length),3)+'</section>' +
       '<section class="page"><h2>4-Mark Questions</h2>'+broad(4,Math.min(5,topics.length),4)+'</section>' +
