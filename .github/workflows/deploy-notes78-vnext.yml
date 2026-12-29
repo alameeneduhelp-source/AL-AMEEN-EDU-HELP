@@ -40,13 +40,25 @@ jobs:
           if n==1: s=s2
           assert 'Remember: MCQ' not in s
           assert "const model=(tp,n)=>{ return '';" in s
-          vals=[int(x) for x in re.findall(r'aeh-v(\d+)',s)]+[int(x) for x in re.findall(r'WBSE v(\d+)',s)]
+          title=re.search(r'<title>[^<]*v([0-9]+)[^<]*</title>',s)
+          print('TITLE_VERSION',title.group(1) if title else None)
+          vals=[int(x) for x in re.findall(r'aeh-v([0-9]+)',s)]
+          if title: vals.append(int(title.group(1)))
           cur=max(vals); nxt=cur+1
           print('VERSION',cur,'->',nxt)
           s=s.replace(f'aeh-v{cur}',f'aeh-v{nxt}')
+          s2,n=re.subn(r'(<title>[^<]*?)v'+str(cur)+r'([^<]*</title>)',r'\g<1>v'+str(nxt)+r'\g<2>',s,count=1)
+          print('TITLE_BUMPED',n); s=s2
           s=re.sub(r' v'+str(cur)+r'(?=[^0-9])',' v'+str(nxt),s)
-          assert f'aeh-v{nxt}' in s
+          assert f'v{nxt}' in s.split('</title>')[0]
           open('index.html','w',encoding='utf-8').write(s)
+          for fn in sorted(os.listdir('.')):
+              if fn=='index.html' or not fn.endswith(('.js','.json')): continue
+              if os.path.getsize(fn)>3000000: continue
+              c=open(fn,encoding='utf-8',errors='ignore').read()
+              if f'aeh-v{cur}' in c:
+                  open(fn,'w',encoding='utf-8').write(c.replace(f'aeh-v{cur}',f'aeh-v{nxt}'))
+                  print('CACHE_BUMPED',fn)
           open('/tmp/nxt','w').write(str(nxt))
           PY
           NXT=$(cat /tmp/nxt)
