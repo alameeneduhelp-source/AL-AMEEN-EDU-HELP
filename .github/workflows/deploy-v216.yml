@@ -41,8 +41,8 @@ jobs:
               print('replaced', dst, pathlib.Path(dst).stat().st_size)
           p = pathlib.Path('index.html')
           s = p.read_text()
-          assert 'AL AMEEN EDU HELP v215' in s
-          s = s.replace('AL AMEEN EDU HELP v215', 'AL AMEEN EDU HELP v216', 1)
+          s, n = re.subn(r'(<title>[^<]*?)v215', r'\g<1>v216', s, count=1)
+          assert n == 1, 'title v215 not found'
           for f in ['app-v208.js', 'app-v210.js', 'app-v211.js', 'app-v213.js']:
               s, n = re.subn(re.escape(f) + r'(\?v=\d+)?', f + '?v=216', s, count=1)
               assert n == 1, f
