@@ -1,0 +1,59 @@
+name: Deploy v208-v210
+on:
+  push:
+    paths: ['.github/workflows/deploy-v210.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wire v208 v209 v210 last in order, title and precache
+        run: |
+          git pull --ff-only origin main
+          python3 - <<'PY'
+          import re, pathlib
+          for v in (208,209,210):
+              assert pathlib.Path(f'app-v{v}.js').exists(), v
+          p=pathlib.Path('index.html'); s=p.read_text()
+          assert 'app-v207.js' in s
+          m=re.search(r'<title>[^<]*?\bv(\d+)\b', s)
+          assert m, 'title version not found'
+          if int(m.group(1))<210:
+              s=s[:m.start(1)]+'210'+s[m.end(1):]
+          for v in (208,209,210):
+              s=s.replace(f'<script src="app-v{v}.js"></script>\n','')
+              s=s.replace(f'<script src="app-v{v}.js"></script>','')
+          tags=''.join(f'<script src="app-v{v}.js"></script>\n' for v in (208,209,210))
+          i=s.rfind('</body>')
+          assert i>0
+          s=s[:i]+tags+s[i:]
+          pos=[s.rfind(f'app-v{v}.js') for v in (207,208,209,210)]
+          assert pos==sorted(pos) and len(set(pos))==4, pos
+          p.write_text(s)
+          p=pathlib.Path('sw.js'); s=p.read_text()
+          m=re.search(r"'aeh-v(\d+)'", s)
+          assert m, 'cache version not found'
+          if int(m.group(1))<210:
+              s=s[:m.start(1)]+'210'+s[m.end(1):]
+          for v in (208,209,210):
+              s=s.replace(f",'app-v{v}.js'",'')
+              s=s.replace(f"'app-v{v}.js',",'')
+          add=','.join(f"'app-v{v}.js'" for v in (208,209,210))
+          s2,n=re.subn(r'(const CORE=\[[^\]]*?)(\])', lambda m: m.group(1)+','+add+m.group(2), s, count=1)
+          assert n==1, 'CORE precache not found'
+          s=s2
+          assert "'aeh-v210'" in s or int(re.search(r"'aeh-v(\d+)'",s).group(1))>210
+          for v in (208,209,210):
+              assert f"'app-v{v}.js'" in s
+          p.write_text(s)
+          PY
+          rm .github/workflows/deploy-v210.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js .github/workflows/deploy-v210.yml
+          git commit -m 'Deploy v208 MCQ30 fix, v209 mindmap fix, v210 answer-check (no endpoint, queued honest) scripts last in order, title/cache v210'
+          git push origin main
