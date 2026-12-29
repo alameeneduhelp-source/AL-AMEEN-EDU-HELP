@@ -15,8 +15,10 @@ jobs:
           import zipfile, pathlib, re, shutil
           def extract(z, expected):
               with zipfile.ZipFile(z) as zf:
-                  names = [n for n in zf.namelist() if not n.endswith('/') and not pathlib.PurePosixPath(n).name.startswith('.') and '__MACOSX' not in n]
-                  print(z, len(names), names)
+                  allnames = zf.namelist()
+                  print(z, 'all entries:', allnames)
+                  names = [n for n in allnames if len(pathlib.PurePosixPath(n).parts) == 2 and pathlib.PurePosixPath(n).parts[0] == 'notes' and not n.endswith('/')]
+                  print(z, 'notes/ files:', len(names), names)
                   assert len(names) == expected, (z, len(names), expected)
                   bases = [pathlib.PurePosixPath(n).name for n in names]
                   assert len(set(bases)) == len(bases), bases
