@@ -1,0 +1,61 @@
+name: deploy-v216
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy v216 over live v215
+        run: |
+          set -e
+          if [ ! -f notes-paragraph-fix3.zip ]; then echo "deploy inputs gone - already deployed, skipping"; exit 0; fi
+          python3 - <<'PY'
+          import zipfile, pathlib, re, shutil
+          def extract(z, expected):
+              with zipfile.ZipFile(z) as zf:
+                  names = [n for n in zf.namelist() if not n.endswith('/') and not pathlib.PurePosixPath(n).name.startswith('.') and '__MACOSX' not in n]
+                  print(z, len(names), names)
+                  assert len(names) == expected, (z, len(names), expected)
+                  bases = [pathlib.PurePosixPath(n).name for n in names]
+                  assert len(set(bases)) == len(bases), bases
+                  for n in names:
+                      pathlib.Path('notes', pathlib.PurePosixPath(n).name).write_bytes(zf.read(n))
+                  return bases
+          a = extract('notes-paragraph-fix3.zip', 54)
+          b = extract('notes.zip', 11)
+          print('overlap between zips:', sorted(set(a) & set(b)))
+          print('notes dir file count now:', len([p for p in pathlib.Path('notes').iterdir() if p.is_file()]))
+          moves = {
+              'app-v208-mcq30-patched.js': 'app-v208.js',
+              'app-v210-answer-check-patched.js': 'app-v210.js',
+              'app-v211-id-card-patched.js': 'app-v211.js',
+              'app-v213-mindmap-fix2-patched.js': 'app-v213.js',
+          }
+          for src, dst in moves.items():
+              assert pathlib.Path(src).is_file() and pathlib.Path(dst).is_file(), (src, dst)
+              shutil.move(src, dst)
+              print('replaced', dst, pathlib.Path(dst).stat().st_size)
+          p = pathlib.Path('index.html')
+          s = p.read_text()
+          assert 'AL AMEEN EDU HELP v215' in s
+          s = s.replace('AL AMEEN EDU HELP v215', 'AL AMEEN EDU HELP v216', 1)
+          for f in ['app-v208.js', 'app-v210.js', 'app-v211.js', 'app-v213.js']:
+              s, n = re.subn(re.escape(f) + r'(\?v=\d+)?', f + '?v=216', s, count=1)
+              assert n == 1, f
+          p.write_text(s)
+          p = pathlib.Path('sw.js')
+          s = p.read_text()
+          assert "aeh-v215" in s
+          p.write_text(s.replace('aeh-v215', 'aeh-v216', 1))
+          for f in ['notes-paragraph-fix3.zip', 'notes.zip', '.github/workflows/deploy-v216.yml']:
+              pathlib.Path(f).unlink()
+          print('patched index title/tags and sw cache to v216')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy v216: notes fix3 (54) + deep-notes-next (11) into notes/, patched app-v208/210/211/213 (?v=216), title/cache v216"
+          git push
