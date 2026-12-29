@@ -94,8 +94,10 @@ function wire(wrap){
 function tick(){
   var wrap=document.getElementById('aehMindmap');if(!wrap)return;
   wire(wrap);addBar(wrap);
-  var cards=wrap.querySelectorAll('.aeh-mm-card').length;
-  var sig=(wrap.dataset.key||'')+'|'+cards;
+  var cardEls=wrap.querySelectorAll('.aeh-mm-card');
+  var cards=cardEls.length;
+  var sig=(wrap.dataset.key||'')+'|'+cards+'|'+
+    [].map.call(cardEls,function(c){return (c.textContent||'').slice(0,24);}).join('~');
   if(cards&&wrap.dataset.mm2Sig!==sig){
     if(grid(wrap))wrap.dataset.mm2Sig=sig; /* only mark done when laid out */
   }

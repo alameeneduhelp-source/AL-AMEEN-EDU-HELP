@@ -10,7 +10,7 @@ var CSS = [
 '.idc-det{box-sizing:border-box!important;max-width:100%!important}',
 '.idc-detblk{box-sizing:border-box!important;max-width:100%!important;overflow:hidden!important}',
 '.idc-row{box-sizing:border-box!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important;line-height:1.25!important}',
-'.idc-row.aeh-addr-row{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important;text-overflow:ellipsis}',
+'.idc-row.aeh-addr-row{overflow-wrap:anywhere!important;word-break:break-word!important}',
 '.idc-photo{border:2px solid #C9A227!important;border-radius:2.5mm!important;box-shadow:0 2px 8px rgba(11,37,69,.25)}',
 '.idc-qr{border:1.5px solid #C9A227!important;border-radius:1.5mm!important;background:#fff!important}',
 '@media print{.idc{box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.idc-name{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'

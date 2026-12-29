@@ -52,8 +52,7 @@ var ALIAS={
  'কী করে বুঝবো':'কী করে বুঝব',
  'চড়ুই পাখি':'একটি চড়ুই পাখি',
  'আয় আরো বেঁধে বেঁধে থাকি':'আয় আরও বেঁধে বেঁধে থাকি',
- 'Hunting Snake':'The Hunting Snake',
- 'Tom Finds a Mother':'Tom Loses a Tooth'
+ 'Hunting Snake':'The Hunting Snake'
 };
 
 function clean(t){

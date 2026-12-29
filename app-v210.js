@@ -77,7 +77,8 @@
                deduction: String(p.deduction || '') };
     }) : [];
     var total = Number(r.totalGot);
-    if (!isFinite(total)) total = parts.reduce(function (a, p) { return a + p.got; }, 0);
+    if (parts.length) total = parts.reduce(function (a, p) { return a + p.got; }, 0);
+    if (!isFinite(total)) total = 0;
     total = Math.min(fm, Math.max(0, Math.round(total * 2) / 2));
     function list(x) { return Array.isArray(x) ? x.map(String).filter(Boolean) : (x ? [String(x)] : []); }
     return {
@@ -186,7 +187,8 @@
       })
     }).then(function (res) {
       if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error('Checking service returned ' + res.status);
+      if (!res.ok) return res.json().catch(function () { return {}; }).then(function (j) {
+        throw new Error(j.error || ('Checking service returned ' + res.status)); });
       return res.json();
     }).then(function (json) {
       var result = normaliseResult(json && (json.result || json), rec.fullMarks);
@@ -198,7 +200,7 @@
       if (timer) clearTimeout(timer);
       /* Keep the submission safe: back to queue so teacher can retry. */
       rec.status = 'queued';
-      rec.error = 'Checking could not finish (' + String(e && e.message || e) + '). Saved in queue — tap Retry when online.';
+      rec.error = String(e && e.message || e) + ' তোমার উত্তর জমা আছে — পরে Retry করো।';
       rec.updatedAt = new Date().toISOString(); upsert(rec); return rec;
     });
   }
@@ -394,6 +396,8 @@
 
   function detailHTML() {
     var rec = loadAll().find(function (r) { return r.id === state.detailId; });
+    if (rec && !isTeacher()) { var _s = currentStudent();
+      if (!_s || String(rec.studentId) !== String(_s.id)) rec = null; }
     if (!rec) return '<div class="ac-card">Submission not found.</div>';
     var h = '<div class="ac-card"><button class="ac-btn ghost small" data-ac-view="history">← Back</button>' +
       '<h3 style="margin:12px 0 4px">' + esc(rec.subject) + ' — ' + esc(rec.chapter) + '</h3>' +
@@ -402,7 +406,7 @@
       ' ' + statusBadge(rec) + '</p>' +
       '<p><b>Question:</b> ' + esc(rec.question) + '</p>' +
       '<div class="ac-photos">' + (rec.pages || []).map(function (pg, i) {
-        return '<div class="ac-note">Page ' + (i + 1) + '</div><img alt="Answer page ' + (i + 1) + '" src="' + pg + '">';
+        return '<div class="ac-note">Page ' + (i + 1) + '</div><img alt="Answer page ' + (i + 1) + '" src="' + esc(pg) + '">';
       }).join('') + '</div>' + renderResultHTML(rec);
     if (rec.status !== 'checked' && config().endpoint)
       h += '<button class="ac-btn" id="acRetry" style="width:100%;margin-top:12px">Retry Checking</button>';
@@ -422,7 +426,7 @@
   function renderPages(p) {
     var box = p.querySelector('#acPages'); if (!box) return;
     box.innerHTML = state.pages.map(function (pg, i) {
-      return '<div class="ac-page"><img alt="Page ' + (i + 1) + '" src="' + pg + '">' +
+      return '<div class="ac-page"><img alt="Page ' + (i + 1) + '" src="' + esc(pg) + '">' +
         '<div class="ac-note">Page ' + (i + 1) + '</div><div class="row">' +
         '<button data-ac-move="' + i + ':-1" aria-label="Move earlier">←</button>' +
         '<button data-ac-move="' + i + ':1" aria-label="Move later">→</button>' +
