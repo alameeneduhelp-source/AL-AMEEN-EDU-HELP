@@ -23,7 +23,7 @@ jobs:
           idx=open('index.html',encoding='utf-8').read()
           sw=open('sw.js',encoding='utf-8').read()
           files=[int(m.group(1)) for f in glob.glob('app-v*.js') for m in [re.fullmatch(r'app-v(\d+)\.js',f)] if m]
-          tm=re.search(r'<title>[^<]*?v(\d+)',idx); cm=re.search(r'aeh-v(\d+)',sw)
+          tm=re.search(r'<title>[^<]*?v(\d+)',idx); cm=re.search(r"CACHE\s*=\s*'aeh-v(\d+)'",sw)
           assert files and tm and cm, 'version anchors missing'
           new=max(max(files),int(tm.group(1)),int(cm.group(1)))+1
           target=f'app-v{new}.js'
@@ -39,9 +39,9 @@ jobs:
           idx=idx[:last.end()]+f'\n<script src="{target}"></script>'+idx[last.end():]
           idx,n=re.subn(r'(<title>[^<]*?)v\d+',rf'\g<1>v{new}',idx,count=1)
           assert n==1
-          sw,n=re.subn(r'aeh-v\d+',f'aeh-v{new}',sw)
+          sw,n=re.subn(r"(CACHE\s*=\s*'aeh-)v\d+",rf'\g<1>v{new}',sw,count=1)
           assert n>=1
-          sw,n=re.subn(r"(const CORE=\[.*?)(?=\];)",rf"\g<1>,'{target}'",sw,count=1,flags=re.S)
+          sw,n=re.subn(r"(const CORE\s*=\s*\[.*?)(?=\];)",rf"\g<1>,'{target}'",sw,count=1,flags=re.S)
           assert n==1 and target in sw
           positions=[m.start() for m in re.finditer(r'<script[^>]*src="app-v\d+\.js"',idx)]
           assert target in idx[positions[-1]:positions[-1]+80], 'overlay is not last'
