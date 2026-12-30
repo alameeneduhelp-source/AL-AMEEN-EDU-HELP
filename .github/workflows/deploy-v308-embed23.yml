@@ -1,0 +1,62 @@
+name: deploy-v308-embed23
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-v308-embed23.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy v308 safely before final body tag
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          src=pathlib.Path('app-vNEXT.js'); dst=pathlib.Path('app-v308.js')
+          assert src.exists(), 'app-vNEXT.js missing'
+          assert not dst.exists(), 'app-v308.js already exists'
+          code=src.read_text(encoding='utf-8', errors='strict')
+          assert 'AEH_VIDEO_EMBED_BATCH23_20261230' in code, 'marker missing'
+          html=pathlib.Path('index.html').read_text(encoding='utf-8', errors='strict')
+          assert 'app-v308.js' not in html, 'already inserted'
+          scripts=re.findall(r'<script[^>]+src=["\'][^"\']+["\']', html)
+          print('LAST SCRIPTS:', scripts[-15:])
+          assert any('app-v294' in s or 'app-v297' in s or 'app-v298' in s or 'app-v299' in s for s in scripts), 'login overlays not found'
+          pos=html.rfind('</body>')
+          assert pos>0, 'no closing body'
+          tail=html[pos:]
+          print('TAIL AFTER FINAL BODY:', repr(tail[:300]))
+          assert re.fullmatch(r'</body>\s*(</html>)?\s*', tail), 'unexpected content after final body'
+          before=html[:pos]
+          print('BEFORE FINAL BODY:', repr(before[-1200:]))
+          assert before.rstrip().endswith('</script>'), 'content before final body is not a closed script - aborting'
+          html2=re.sub(r'(<title>[^<]*?)v\d+', r'\g<1>v308', before, count=1)
+          new=html2+'<script src="./app-v308.js?v=308"></script>\n'+tail
+          assert new.rfind('app-v308.js') < new.rfind('</body>')
+          assert new.count('app-v308.js')==1
+          sw=pathlib.Path('sw.js').read_text(encoding='utf-8')
+          sw2=re.sub(r'aeh-v\d+', 'aeh-v308', sw, count=1)
+          assert 'aeh-v308' in sw2
+          if 'app-v308.js' not in sw2:
+              anchor="'./app-v299.js?v=299',"
+              assert anchor in sw2, 'sw precache anchor missing'
+              sw2=sw2.replace(anchor, anchor+"\n  './app-v308.js?v=308',", 1)
+          pathlib.Path('index.html').write_text(new, encoding='utf-8')
+          pathlib.Path('sw.js').write_text(sw2, encoding='utf-8')
+          src.rename(dst)
+          for p in ['.github/workflows/fix-embedb2.yml', '.github/workflows/deploy-v308-embed23.yml']:
+              f=pathlib.Path(p)
+              if f.exists(): f.unlink(); print('removed', p)
+          print('DEPLOY v308 OK')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "v308: video embed batch2+3 (46) overlay before final body, cache aeh-v308, remove fix-embedb2"
+          git push
