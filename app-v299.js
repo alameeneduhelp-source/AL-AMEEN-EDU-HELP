@@ -64,3 +64,26 @@ setInterval(function(){
   }
 },400);
 })();
+
+/* v301: unify out-flags (parallel edits diverged), pointerdown
+   handling (v224 stops click propagation), force-show login modal
+   (stale role guard swallowed openLoginModal). */
+(function(){
+var F1='aeh_logged_out_v299',F2='aeh_out_v299';
+function setOut(){try{localStorage.setItem(F1,'1');localStorage.setItem(F2,'1');}catch(e){}}
+function clearOut(){try{localStorage.removeItem(F1);localStorage.removeItem(F2);sessionStorage.removeItem('aeh_force_logout');}catch(e){}}
+function adopt(){try{var f=sessionStorage.getItem('aeh_force_logout');if(f&&Date.now()-(+f||0)<180000)setOut();}catch(e){}}
+adopt();setInterval(adopt,500);
+function show(){var m=document.getElementById('modalLogin');if(!m)return;m.classList.remove('hidden');m.removeAttribute('hidden');m.style.display='flex';m.style.visibility='visible';m.style.opacity='1';m.style.zIndex='99999';}
+document.addEventListener('pointerdown',function(ev){
+ var el=ev.target&&ev.target.closest?ev.target.closest('button,a,[role="button"],input[type="submit"]'):null;if(!el)return;
+ var t=((el.innerText||el.textContent||el.value)||'').trim().toLowerCase();
+ if(/logout|log out|sign out/.test(t)){setOut();setTimeout(setOut,700);return;}
+ if(t==='login'||t==='sign in'){
+  if(el.closest&&el.closest('#modalLogin')){clearOut();}
+  else{setOut();setTimeout(show,60);setTimeout(show,400);}
+  return;
+ }
+ if(/login|sign in/.test(t)&&el.closest&&el.closest('#modalLogin'))clearOut();
+},true);
+})();
