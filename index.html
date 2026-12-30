@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v299 (Login/Logout Session Fix)</title>
+<title>AL AMEEN EDU HELP — v300 (Admin Login Fix — Event Guard)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -5788,8 +5788,7 @@ const AEH = {
       '<h2>Last-Minute Revision</h2><ul>'+revision+'</ul></section>' +
       '<div class="ad"><b>📣 ADMISSION OPEN</b><br>AL AMEEN EDU HELP, Baruipur — 3D Interactive Learning<br>Founder &amp; Director: Mahamudul Hasan Shaik</div>' +
       '<div class="foot">AL AMEEN EDU HELP · Class '+this.esc(st.cls)+' '+this.esc(st.subject)+' · Chapter '+(index+1)+': '+this.esc(c.t)+'</div>' +
-      '<script src="app-v299.js?v=299"></script>
-</body></html>';
+      '</body></html>';
   },
   stuViewChapterNote(index){
     if(!this.studyAccess()){ this.applyStudyGate(); return; }
@@ -12094,7 +12093,11 @@ const AEH = {
     this.setLoginRole(role||'admin');
   },
   async doLogin(e){
-    e.preventDefault(); const f = e.target;
+    /* v300: app-v224 overlay intercepts submit/click and calls AEH.doLogin()
+       with NO event — guard it or login dies silently (no error, no feedback) */
+    if(e && e.preventDefault) e.preventDefault();
+    const f = (e && e.target && e.target.elements) ? e.target : document.getElementById('loginForm');
+    if(!f) return false;
     /* v298: instant visible feedback — button must never look dead */
     const _btn=document.getElementById('loginSubmitBtn'), _errBox=document.getElementById('loginError');
     const _btnTxt=_btn?_btn.textContent:'Login';
@@ -14442,6 +14445,6 @@ img{-webkit-user-drag:none;user-drag:none}
 <script src="app-v222.js?v=222"></script>
 <script src="app-v223.js?v=223"></script>
 <script src="app-v224.js?v=224"></script>
-<script src="app-v225.js"></script><script src="app-v298.js?v=297"></script><script src="app-v294.js"></script>
+<script src="app-v225.js"></script><script src="app-v298.js?v=297"></script><script src="app-v294.js"></script><script src="app-v299.js?v=299"></script>
 </body>
 </html>
