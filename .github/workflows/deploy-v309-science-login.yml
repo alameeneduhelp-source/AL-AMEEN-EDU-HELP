@@ -1,0 +1,78 @@
+name: Deploy v309 science login modal fix
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-v309-science-login.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-overlay-main
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge latest main and deploy overlay safely
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --ff-only origin main
+          python3 - <<'PY'
+          import glob, os, re, subprocess, sys
+          staged='app-vNEXT.js'
+          assert os.path.isfile(staged), 'staged overlay missing'
+          nums=sorted(int(m.group(1)) for f in glob.glob('app-v*.js') for m in [re.fullmatch(r'app-v(\d+)\.js', f)] if m)
+          assert nums, 'no existing overlay found'
+          cur, nxt = nums[-1], nums[-1]+1
+          target=f'app-v{nxt}.js'
+          assert not os.path.exists(target), target+' already exists'
+          subprocess.run(['node','--check',staged], check=True)
+          html=open('index.html',encoding='utf-8').read()
+          assert target not in html, 'target already referenced in index.html'
+          assert f'app-v{cur}.js' in html, 'latest existing overlay not referenced; aborting to preserve login/embed'
+          assert '</body>' in html, 'no closing body tag'
+          before_scripts=html.count('<script')
+          # Bump version only inside <title> if present
+          def bump_title(m):
+              return re.sub(r'v\d+', f'v{nxt}', m.group(0), count=1)
+          html2=re.sub(r'<title>.*?</title>', bump_title, html, count=1, flags=re.S)
+          # Insert ONLY before FINAL </body> (last script position)
+          pos=html2.rfind('</body>')
+          assert pos!=-1
+          tag=f'<script src="{target}?v={nxt}"></script>\n'
+          html2=html2[:pos]+tag+html2[pos:]
+          assert html2.count('<script')==before_scripts+1
+          assert html2.count(target)==1
+          assert f'app-v{cur}.js' in html2
+          open('index.html','w',encoding='utf-8').write(html2)
+          sw=open('sw.js',encoding='utf-8').read()
+          sw2,n=re.subn(r"aeh-v\d+", f'aeh-v{nxt}', sw, count=1)
+          assert n==1, 'sw cache name not found'
+          entry=f"'{target}?v={nxt}',"
+          if entry not in sw2:
+              anchor=f"'app-v{cur}.js?v={cur}',"
+              if anchor in sw2:
+                  sw2=sw2.replace(anchor, anchor+entry, 1)
+              elif "'index.html'," in sw2:
+                  sw2=sw2.replace("'index.html',", "'index.html',"+entry, 1)
+              else:
+                  raise SystemExit('sw CORE anchor not found')
+          open('sw.js','w',encoding='utf-8').write(sw2)
+          os.rename(staged, target)
+          os.remove('.github/workflows/deploy-v309-science-login.yml')
+          open('/tmp/next_version','w').write(str(nxt))
+          print(f'Deploying {target}; previous v{cur} preserved; sw cache aeh-v{nxt}')
+          PY
+          node --check "app-v$(cat /tmp/next_version).js"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "Deploy v$(cat /tmp/next_version) science+login modal fix overlay (preserve login/embed, sw cache bump)"
+          git pull --rebase origin main
+          git push origin main
