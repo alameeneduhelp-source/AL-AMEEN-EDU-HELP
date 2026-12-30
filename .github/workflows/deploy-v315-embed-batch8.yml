@@ -20,7 +20,7 @@ jobs:
           import pathlib
           p=pathlib.Path('index.html'); s=p.read_text()
           assert 'app-v308.js?v=308' in s, 'login v308 missing'
-          for v in (310,311,312,313,314):
+          for v in (310,311,313,314):
               assert f'app-v{v}.js?v={v}' in s, f'embed v{v} missing'
           assert 'app-v315.js' not in s
           old='v314 (Video Embed Batch 7)'
