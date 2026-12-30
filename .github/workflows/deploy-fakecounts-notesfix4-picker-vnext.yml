@@ -31,29 +31,33 @@ jobs:
                   if mm: reserved.add(int(mm.group(1)))
           reserved.update(int(x) for x in re.findall(r'app-v(\d+)\.js',idx))
           first=max(reserved)+1; final=first+1
-          pending=[]
-          for p in sorted(glob.glob('notes/app-v*.js')+glob.glob('app-v*.js')):
+          pending_src={}
+          for p in sorted(glob.glob('notes/app-v*.js')):
               mm=re.fullmatch(r'app-v(\d+)\.js',os.path.basename(p))
               if mm:
                   v=int(mm.group(1))
-                  if v>cur and f'app-v{v}.js' not in idx and v not in pending: pending.append(v)
-          pending.sort()
-          print('cur',cur,'reserved',sorted(reserved),'pending',pending,'first',first,'final',final)
+                  if v>cur and f'app-v{v}.js' not in idx: pending_src[v]=p
+          # Parallel v219: staged as notes/app-v218.js, deploy-v219.yml present, not yet in index
+          if os.path.exists('.github/workflows/deploy-v219.yml') and os.path.exists('notes/app-v218.js') and 'app-v219.js' not in idx:
+              pending_src[219]='notes/app-v218.js'
+          pending=sorted(pending_src)
+          print('cur',cur,'reserved',sorted(reserved),'pending',pending_src,'first',first,'final',final)
           assert os.path.exists('app-vNEXT.js') and os.path.exists('app-vNEXT2.js')
           z=zipfile.ZipFile('notes-paragraph-fix4.zip')
-          names=[n for n in z.namelist() if not n.endswith('/') and '__MACOSX' not in n]
-          print('zip entries',len(names),names[:5])
-          assert len(names)==58, len(names)
+          allnames=[n for n in z.namelist() if not n.endswith('/')]
+          names=[n for n in allnames if '__MACOSX' not in n and not os.path.basename(n).startswith('.')]
+          print('zip all',len(allnames),allnames)
+          print('zip used',len(names),'html',sum(n.lower().endswith('.html') for n in names))
+          assert len(names)>=58, len(names)
           bases=[os.path.basename(n) for n in names]
-          assert len(set(bases))==58 and all(bases)
+          assert len(set(bases))==len(bases) and all(bases), bases
           os.makedirs('notes',exist_ok=True)
           for n,b in zip(names,bases):
               open(os.path.join('notes',b),'wb').write(z.read(n))
           for v in pending:
-              src=f'notes/app-v{v}.js'; dst=f'app-v{v}.js'
-              if os.path.exists(src):
-                  if os.path.exists(dst): os.remove(src)
-                  else: shutil.move(src,dst)
+              src=pending_src[v]; dst=f'app-v{v}.js'
+              if os.path.exists(dst): os.remove(src)
+              else: shutil.move(src,dst)
               assert os.path.exists(dst)
           shutil.move('app-vNEXT.js',f'app-v{first}.js')
           shutil.move('app-vNEXT2.js',f'app-v{final}.js')
@@ -84,7 +88,7 @@ jobs:
           for v in pending:
               wf=f'.github/workflows/deploy-v{v}.yml'
               if os.path.exists(wf): os.remove(wf)
-          open('/tmp/msg.txt','w').write(f'Deploy v{final} login class picker last + v{first} exclude fake student counts + notes-paragraph-fix4 (58 into notes/): app-v{first}.js?v={first}, app-v{final}.js?v={final} last, title/cache aeh-v{final}, preserving parallel'+(f' incl pending {pending}' if pending else ''))
+          open('/tmp/msg.txt','w').write(f'Deploy v{final} login class picker last + v{first} exclude fake student counts + notes-paragraph-fix4 ({len(names)} files into notes/): app-v{first}.js?v={first}, app-v{final}.js?v={final} last, title/cache aeh-v{final}, preserving parallel'+(f' incl pending {pending}' if pending else ''))
           print(open('/tmp/msg.txt').read())
           PY
           git config user.name github-actions
