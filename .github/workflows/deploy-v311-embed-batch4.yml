@@ -33,15 +33,14 @@ jobs:
           assert scripts[-1]=='app-v311.js?v=311', scripts[-3:]
           assert scripts[-2]=='app-v310.js?v=310'
           assert h.count('app-v308.js?v=308')==1 and h.count('app-v310.js?v=310')==1 and h.count('app-v311.js?v=311')==1
-          p.write_text(h)
           s=pathlib.Path('sw.js'); t=s.read_text()
-          assert "const CACHE='aeh-v310';" in t
+          assert "const CACHE = 'aeh-v310';" in t
           t=t.replace('aeh-v310','aeh-v311')
-          old="'app-v308.js?v=308','app-v310.js?v=310'"
-          assert t.count(old)==1
-          t=t.replace(old, old+",'app-v311.js?v=311'")
-          assert "const CACHE='aeh-v311';" in t and 'aeh-v310' not in t
-          s.write_text(t)
+          old="'app-v308.js?v=308', 'app-v310.js?v=310'"
+          assert t.count(old)==1, t.count(old)
+          t=t.replace(old, old+", 'app-v311.js?v=311'")
+          assert "const CACHE = 'aeh-v311';" in t and 'aeh-v310' not in t
+          p.write_text(h); s.write_text(t)
           print('v311 ok')
           PY
           mv app-vNEXT.js app-v311.js
