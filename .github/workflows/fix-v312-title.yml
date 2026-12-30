@@ -1,0 +1,37 @@
+name: Fix v312 title
+on:
+  push:
+    paths:
+      - '.github/workflows/fix-v312-title.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import os
+          html=open('index.html').read()
+          assert 'app-v312.js' in html
+          scripts=[p for p in html.split('<script src="') if p.startswith('app-v')]
+          assert scripts[-1].split('"')[0]=='app-v312.js'
+          html=html.replace('v311 (Video Embed Batch 4)','v312 (Video Embed Batch 5)',1)
+          assert 'v312 (Video Embed Batch 5)' in html
+          open('index.html','w').write(html)
+          sw=open('sw.js').read()
+          assert 'aeh-v312' in sw, 'sw cache not bumped'
+          if 'app-v312.js' not in sw:
+              sw=sw.replace("'./app-v311.js'","'./app-v311.js','./app-v312.js'",1)
+          assert 'app-v312.js' in sw, 'sw asset missing'
+          open('sw.js','w').write(sw)
+          os.remove('.github/workflows/fix-v312-title.yml')
+          print('title v312, sw aeh-v312 with app-v312 asset')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m 'v312 title to Video Embed Batch 5, confirm sw aeh-v312 asset'
+          git push
