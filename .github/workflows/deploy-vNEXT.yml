@@ -21,28 +21,43 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
+            git clean -fdq
             test -f app-vNEXT.js
-            NEXT=$(python3 -c "import re; s=open('index.html').read(); m=re.search(r'v(\d+)-',s); print(int(m.group(1))+1)")
-            echo "Deploying as v$NEXT (attempt $attempt)"
-            test ! -e "app-v$NEXT.js"
-            cp app-vNEXT.js "app-v$NEXT.js"
-            python3 - "$NEXT" <<'PY'
-          import re,sys
-          nxt=sys.argv[1]
+            python3 <<'PY'
+          import re,glob,shutil,os
           s=open('index.html').read()
-          s2,n=re.subn(r'v\d+-[A-Za-z0-9]+', f'v{nxt}-embeds16', s, count=1)
-          assert n==1, 'title pattern not found'
-          tag=f'<script src="app-v{nxt}.js"></script>'
+          sw=open('sw.js').read()
+          vers=[int(x) for x in re.findall(r'app-v(\d+)\.js',s)]
+          vers+=[int(x) for x in re.findall(r'aeh-v(\d+)',sw)]
+          for f in glob.glob('app-v*.js'):
+              m=re.fullmatch(r'app-v(\d+)\.js',f)
+              if m: vers.append(int(m.group(1)))
+          tm=re.search(r'<title>(.*?)</title>',s,re.S|re.I)
+          assert tm, 'title tag not found'
+          vers+=[int(x) for x in re.findall(r'v(\d+)',tm.group(1))]
+          assert vers, 'no live version found'
+          nxt=max(vers)+1
+          print('Deploying as v%d over live v%d'%(nxt,max(vers)))
+          assert not os.path.exists('app-v%d.js'%nxt)
+          shutil.copyfile('app-vNEXT.js','app-v%d.js'%nxt)
+          title=tm.group(1)
+          if re.search(r'v\d+',title):
+              title2=re.sub(r'v\d+(?:-[A-Za-z0-9]+)?','v%d-embeds16'%nxt,title,count=1)
+          else:
+              title2=title.rstrip()+' v%d-embeds16'%nxt
+          s2=s[:tm.start(1)]+title2+s[tm.end(1):]
+          tag='<script src="app-v%d.js"></script>'%nxt
           assert tag not in s2
           idx=s2.rfind('</body>')
-          assert idx!=-1
+          assert idx!=-1, 'body close not found'
           s2=s2[:idx]+tag+'\n'+s2[idx:]
           open('index.html','w').write(s2)
-          sw=open('sw.js').read()
-          sw2,n=re.subn(r"const CACHE='aeh-v\d+-[^']*'", f"const CACHE='aeh-v{nxt}-embeds16'", sw, count=1)
+          sw2,n=re.subn(r"(const CACHE\s*=\s*['\"])aeh-v\d+(?:-[^'\"]*)?(['\"])",r'\g<1>aeh-v%d-embeds16\g<2>'%nxt,sw,count=1)
           assert n==1, 'cache pattern not found'
           open('sw.js','w').write(sw2)
+          open('.next-version','w').write(str(nxt))
           PY
+            NEXT=$(cat .next-version); rm .next-version
             git rm -q app-vNEXT.js .github/workflows/deploy-vNEXT.yml
             git add index.html sw.js "app-v$NEXT.js"
             git commit -m "Deploy embed overlay (16 videos) into app-v$NEXT.js, preserving parallel work; title/cache v$NEXT-embeds16"
