@@ -1,7 +1,7 @@
 /* AL AMEEN EDU HELP — service worker (PWA) + force-update guard.
    BEFORE PUBLISHING: set CACHE to the new version (live title version + 1)
    and add any new app-vNNN.js / notes files to CORE. Built on live v204
-   on 2026-12-23 night, so this file says aeh-v311.
+   on 2026-12-23 night, so this file says aeh-v312.
    Guard changes vs the old SW:
    1. Install no longer fails if one CORE file 404s (allSettled, not addAll)
       — one missing file used to block every future update forever.
