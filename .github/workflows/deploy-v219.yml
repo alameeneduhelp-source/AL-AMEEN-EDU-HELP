@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Deploy v219 over v218
         run: |
-          set -e
+          set -ex
           grep -q '2zElhSLh6PE' notes/app-v218.js
           grep -q 'app-v218.js?v=218' index.html
           grep -q 'AL AMEEN EDU HELP v218' index.html
