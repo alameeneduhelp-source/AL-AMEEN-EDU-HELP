@@ -13,24 +13,24 @@ jobs:
       - name: Deploy v219 over v218
         run: |
           set -ex
-          grep -q '2zElhSLh6PE' notes/app-v218.js
-          grep -q 'app-v218.js?v=218' index.html
-          grep -q 'AL AMEEN EDU HELP v218' index.html
-          grep -q 'aeh-v218' sw.js
+          grep -Fq '2zElhSLh6PE' notes/app-v218.js
+          grep -Fq 'app-v218.js?v=218' index.html
+          grep -Fq 'AL AMEEN EDU HELP v218' index.html
+          grep -Fq 'aeh-v218' sw.js
           git mv notes/app-v218.js app-v219.js
           perl -0pi -e 's/AL AMEEN EDU HELP v218/AL AMEEN EDU HELP v219/' index.html
           perl -0pi -e 's{(<script src="app-v218\.js\?v=218" defer></script>)}{$1\n<script src="app-v219.js?v=219" defer></script>}' index.html
           perl -0pi -e 's/aeh-v218/aeh-v219/g' sw.js
           perl -0pi -e "s#'\./app-v218\.js\?v=218'#'./app-v218.js?v=218','./app-v219.js?v=219'#" sw.js
-          grep -q '<title>AL AMEEN EDU HELP v219</title>' index.html
-          grep -q 'app-v218.js?v=218' index.html
-          grep -q 'app-v219.js?v=219' index.html
-          grep -q 'aeh-v219' sw.js
-          grep -q "'./app-v219.js?v=219'" sw.js
-          grep -q '2zElhSLh6PE' app-v219.js
+          grep -Fq '<title>AL AMEEN EDU HELP v219</title>' index.html
+          grep -Fq 'app-v218.js?v=218' index.html
+          grep -Fq 'app-v219.js?v=219' index.html
+          grep -Fq 'aeh-v219' sw.js
+          grep -Fq "'./app-v219.js?v=219'" sw.js
+          grep -Fq '2zElhSLh6PE' app-v219.js
           tail -n 8 index.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git commit -m 'Deploy v219 (ch22 embed): app-v219.js last, title v219, sw aeh-v219 precache, preserving v218'
-          git push
+          git push origin HEAD:main
