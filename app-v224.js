@@ -27,7 +27,7 @@ function ensureStudent(){
     if(!s)return;
     var role=String(s.role||s.type||'').toLowerCase();
     var sid=s.studentId||s.id||s.uid||null;
-    if(role&&role!=='student'&&!sid)return;
+    if(role&&role!=='student')return;
     if(!Array.isArray(d.students))d.students=[];
     var phone=String(s.phone||s.mobile||'').replace(/\D/g,'').slice(-10);
     var cls=s.className||s.cls||s.class||'';
