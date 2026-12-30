@@ -1,0 +1,47 @@
+name: Rollback v309 admin login unresponsive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rollback-v309.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Revert v309 overlay and SW bump
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --ff-only origin main
+          python3 - <<'PY'
+          import os, re
+          html=open('index.html',encoding='utf-8').read()
+          tag='<script src="app-v309.js?v=309"></script>\n'
+          assert html.count(tag)==1, 'v309 tag not found exactly once'
+          html=html.replace(tag,'',1)
+          assert 'app-v309.js' not in html
+          assert 'app-v308.js' in html, 'v308 login/embed overlay missing'
+          html=re.sub(r'<title>.*?</title>', lambda m: m.group(0).replace('v309','v308',1), html, count=1, flags=re.S)
+          open('index.html','w',encoding='utf-8').write(html)
+          sw=open('sw.js',encoding='utf-8').read()
+          sw=sw.replace("'app-v309.js?v=309',",'',1)
+          sw=re.sub(r"const CACHE = 'aeh-v309';?", "const CACHE = 'aeh-v308';", sw, count=1)
+          sw=sw.replace('aeh-v309','aeh-v308')
+          assert 'v309' not in sw, 'v309 remains in sw.js'
+          open('sw.js','w',encoding='utf-8').write(sw)
+          if os.path.exists('app-v309.js'): os.remove('app-v309.js')
+          os.remove('.github/workflows/rollback-v309.yml')
+          print('Rolled back to v308')
+          PY
+          git add -A
+          git status --short
+          git commit -m "Rollback v309 science+login overlay: admin login unresponsive, restore v308"
+          git pull --rebase origin main
+          git push origin main
