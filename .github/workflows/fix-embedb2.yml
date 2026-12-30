@@ -1,0 +1,41 @@
+name: Fix embed batch2 script placement
+on:
+  push:
+    paths:
+      - .github/workflows/fix-embedb2.yml
+permissions:
+  contents: write
+concurrency:
+  group: deploy-vnext
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Move embed script to last position preserving parallel work
+        run: |
+          set -eu
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            SRC=$(grep -l AEH_VIDEO_EMBED_BATCH2_20261230 app-v*.js | head -1)
+            test -n "$SRC"
+            LAST=$( { grep -oE 'app-v[0-9]+\.js' index.html || true; grep -E "const CACHE" sw.js | grep -oE 'v[0-9]+' || true; ls app-v*.js; grep -oE 'v[0-9]+' index.html | head -1; } | grep -oE '[0-9]+' | sort -n | tail -1 )
+            NEXT=$((LAST + 1))
+            echo "Fixing embed batch2: $SRC -> app-v$NEXT.js attempt=$attempt"
+            mv "$SRC" "app-v$NEXT.js"
+            NEXT="$NEXT" SRC="$SRC" python3 -c "import os,re; nxt=os.environ['NEXT']; src=os.environ['SRC']; s=open('index.html').read(); s=re.sub(r\"'<script defer src=\\\"app-v\\d+\\.js\\\"></script>\\n</body></html>';\", \"'</body></html>';\", s); s=s.replace(f'<script defer src=\"{src}\"></script>',''); assert \"'</body></html>';\" in s; i=s.rfind('</body>'); assert i>0; tag=f'<script defer src=\"app-v{nxt}.js\"></script>'; s=s[:i]+tag+chr(10)+s[i:]; s=re.sub(r'v\\d+[^<]*?(?=</title>)', f'v{nxt}-embedsb2', s, count=1); open('index.html','w').write(s); w=open('sw.js').read(); lines=['   on 2026-12-23 night, so this file says aeh-v224.','   Guard changes vs the old SW:','   1. Install no longer fails if one CORE file 404s (allSettled, not addAll)','      \u2014 one missing file used to block every future update forever.','   2. On activate after an UPDATE (old cache existed), every open/installed','      window is navigated to a fresh copy, so a resumed broken page','      (v194 login bug) cannot stay stuck. First install does not navigate.',\"   3. Page fetch uses cache:'no-store', so GitHub Pages' 10-minute HTTP\"]; w=re.sub(r'on 2026-12-23 night[^\\n]*\\n', lambda m: chr(10).join(lines)+chr(10), w, count=1); w=re.sub(r\"const CACHE = 'aeh-v\\d+[^']*';\", f\"const CACHE = 'aeh-v{nxt}-embedsb2';\", w, count=1); assert f'aeh-v{nxt}-embedsb2' in w; w=w.replace('const CORE = [', f\"const CORE = ['app-v{nxt}.js', \", 1) if f'app-v{nxt}.js' not in w else w; open('sw.js','w').write(w)"
+            grep -q "app-v$NEXT.js" index.html
+            rm -f .github/workflows/fix-embedb2.yml
+            git add -A
+            git commit -m "Fix embed batch2 placement as app-v$NEXT.js last script (restore login), preserving parallel work"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push rejected (parallel work) - retrying"
+            sleep 5
+          done
+          exit 1
