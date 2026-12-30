@@ -41,9 +41,9 @@ jobs:
           sw2=re.sub(r'aeh-v\d+', 'aeh-v308', sw, count=1)
           assert 'aeh-v308' in sw2
           if 'app-v308.js' not in sw2:
-              anchor="'./app-v299.js',"
+              anchor="'app-v299.js',"
               assert anchor in sw2, 'sw precache anchor missing'
-              sw2=sw2.replace(anchor, anchor+"\n  './app-v308.js?v=308',", 1)
+              sw2=sw2.replace(anchor, anchor+"\n  'app-v308.js?v=308',", 1)
           pathlib.Path('index.html').write_text(new, encoding='utf-8')
           pathlib.Path('sw.js').write_text(sw2, encoding='utf-8')
           src.rename(dst)
