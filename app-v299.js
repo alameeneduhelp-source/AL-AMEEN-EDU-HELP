@@ -54,3 +54,20 @@ setInterval(function(){
  }
 },400);
 })();
+
+/* v299b: v224 stops click propagation, so also act on pointerdown;
+   and adopt v224's force-logout marker into the persistent flag. */
+(function(){
+var FLAG='aeh_out_v299';
+function adopt(){try{var f=sessionStorage.getItem('aeh_force_logout');if(f&&Date.now()-(+f||0)<180000)localStorage.setItem(FLAG,'1');}catch(e){}}
+adopt();setInterval(adopt,500);
+document.addEventListener('pointerdown',function(ev){
+ var el=ev.target&&ev.target.closest?ev.target.closest('button,a,[role="button"],input[type="submit"]'):null;if(!el)return;
+ var t=((el.innerText||el.textContent||el.value)||'').trim().toLowerCase();
+ if(/logout|log out|sign out/.test(t)){try{localStorage.setItem(FLAG,'1');}catch(e){}return;}
+ if(/login|sign in/.test(t)){
+  var scope=el.closest('form')||el.closest('[class*="modal"],[class*="card"],[id*="login" i]')||document;
+  if(scope.querySelector&&scope.querySelector('input[type="password"],input[type="tel"],input[id*="mobile" i],input[id*="dob" i],input[id*="pass" i]')){try{localStorage.removeItem(FLAG);sessionStorage.removeItem('aeh_force_logout');}catch(e){}}
+ }
+},true);
+})();
