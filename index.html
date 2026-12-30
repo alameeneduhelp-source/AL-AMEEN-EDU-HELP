@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v294-embeds16 (Student Login Fix — Class Picker, Fast Cloud Check)</title>
+<title>AL AMEEN EDU HELP — v296 (Admin Login Fix — Cloud Settings Check)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -12112,14 +12112,20 @@ const AEH = {
       }
       const em = fv('adminU').trim().toLowerCase();
       const pw = this.normDigits(fv('adminP')).replace(/\D/g,'');
+      /* v296: admin credentials live in cloud settings; a phone with stale
+         local settings (old password) must not block login. Refresh from
+         cloud first (7s timeout, like student login), cloud wins for
+         adminEmail/adminPassword when reachable. */
+      try{ const cs = await this.refreshSettingsFromCloud(); if(cs){ this.db.settings.adminEmail = cs.adminEmail || this.db.settings.adminEmail; this.db.settings.adminPassword = cs.adminPassword || ''; try{ this.saveDB(); }catch(_){} } }catch(_){}
       const st = this.db.settings;
       if(!st.adminPassword){
         // Demo admin login stays active until AL sets a password in Institution Settings.
         this.db.session={role:'admin'}; try{ f.adminP.value=''; }catch(_){} try{ this.saveDB(); }catch(_){} try{ this.closeModal('modalLogin'); }catch(_){} this.enterAdmin(); return false;
       }
-      if(!em || em !== String(st.adminEmail||'').trim().toLowerCase() || !/^\d{8}$/.test(pw) || pw !== String(st.adminPassword||'')){
-        return err('Email or password (DDMMYYYY) does not match our records.');
-      }
+      if(!em) return err('Admin email দিন।');
+      if(em !== String(st.adminEmail||'').trim().toLowerCase()) return err('এই email admin email নয় — Institution Settings-এর admin email দিন।');
+      if(!/^\d{8}$/.test(pw)) return err('Password হবে জন্মতারিখ DDMMYYYY (৮ সংখ্যা)।');
+      if(pw !== String(st.adminPassword||'')) return err('Password মিলছে না — Institution Settings-এ set করা DDMMYYYY password দিন।');
       // v30: "Remember on this device" — saved ONLY in this browser's localStorage, never in the synced db.
       try{ const rmEl = f.elements ? f.elements.namedItem('adminRemember') : null; if(rmEl && rmEl.checked){ localStorage.setItem('aeh_admin_remember', JSON.stringify({email: em, password: pw})); } else { localStorage.removeItem('aeh_admin_remember'); } }catch(_){}
       this.db.session={role:'admin'}; try{ f.adminP.value=''; }catch(_){} try{ f.adminU.value=''; }catch(_){} try{ this.saveDB(); }catch(_){} try{ this.closeModal('modalLogin'); }catch(_){} this.enterAdmin(); return false;
@@ -12184,6 +12190,19 @@ const AEH = {
     return f ? f.slice(0,4)+f.slice(6,8) : '';
   },
   /* v28: fetch fresh student records from Firestore at login when online; null = offline/unavailable */
+  async refreshSettingsFromCloud(){
+    if(typeof CloudSync === 'undefined') return null;
+    try{
+      const fb = window.FB;
+      if(!fb || !fb.S || !fb.db) return null;
+      if(fb.auth && !fb.auth.currentUser && fb.A && fb.A.signInAnonymously) await fb.A.signInAnonymously(fb.auth);
+      const snap = await Promise.race([fb.S.getDocs(fb.S.collection(fb.db,'appdata')), new Promise((_,rej)=>setTimeout(()=>rej(new Error('cloud timeout')),7000))]);
+      if(!snap || !snap.size) return null;
+      const data = CloudSync.assemble(snap);
+      if(data && data.settings) return data.settings;
+    }catch(err){}
+    return null;
+  },
   async refreshStudentsFromCloud(){
     if(typeof CloudSync === 'undefined') return null;
     try{
@@ -14410,7 +14429,6 @@ img{-webkit-user-drag:none;user-drag:none}
 <script src="app-v222.js?v=222"></script>
 <script src="app-v223.js?v=223"></script>
 <script src="app-v224.js?v=224"></script>
-<script src="app-v225.js"></script><script src="app-v293.js?v=292"></script>
-<script src="app-v294.js"></script>
+<script src="app-v225.js"></script><script src="app-v296.js?v=296"></script>
 </body>
 </html>
