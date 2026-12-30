@@ -150,3 +150,32 @@ document.addEventListener('pointerdown',function(ev){
 },true);
 setInterval(sync,800);
 })();
+
+/* v306: admin email input has no data-key/name the save handler
+   reads. Tag it and write value into db settings objects on save. */
+(function(){
+if(window.__aehV306)return;window.__aehV306=1;
+function findAdminEmail(){
+ var inputs=[].slice.call(document.querySelectorAll('input'));
+ return inputs.filter(function(i){return i.offsetParent&&/@/.test(i.placeholder||'');})[0]
+  ||inputs.filter(function(i){return i.offsetParent&&/@gmail\./.test(i.value||'');})[0];
+}
+function sync(){
+ try{
+  var src=findAdminEmail();if(!src||!/@/.test(src.value||''))return;
+  var v=src.value.trim();
+  src.dataset.key='adminEmail';if(!src.name)src.name='adminEmail';
+  document.querySelectorAll('input').forEach(function(i){
+   var k=((i.id||'')+' '+(i.name||'')+' '+(i.dataset&&i.dataset.key||'')).toLowerCase();
+   if(k.indexOf('admin')>-1&&(k.indexOf('mail')>-1||k.indexOf('email')>-1)&&i.value!==v)i.value=v;
+  });
+  if(window.AEH&&AEH.db){['settings','institution','profile','config'].forEach(function(k){
+   if(AEH.db[k]&&typeof AEH.db[k]==='object'){AEH.db[k].adminEmail=v;AEH.db[k].adminLoginEmail=v;}});}
+ }catch(e){}
+}
+document.addEventListener('pointerdown',function(ev){
+ var el=ev.target&&ev.target.closest?ev.target.closest('button,a'):null;if(!el)return;
+ if(/save institution|change admin password/i.test(el.innerText||el.textContent||''))sync();
+},true);
+setInterval(sync,800);
+})();
