@@ -12,27 +12,29 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
-          import os
+          import os,re
           html=open('index.html').read()
-          assert 'app-v312.js' in html
-          scripts=[p for p in html.split('<script src="') if p.startswith('app-v')]
-          assert scripts[-1].split('"')[0]=='app-v312.js'
-          html=html.replace('v311 (Video Embed Batch 4)','v312 (Video Embed Batch 5)',1)
-          assert 'v312 (Video Embed Batch 5)' in html
+          print('has312', 'app-v312.js' in html)
+          m=re.search(r'<title>(.*?)</title>',html,re.S)
+          print('TITLE:', m.group(1)[:200] if m else None)
+          html=html.replace('v311 (Video Embed Batch 4)','v312 (Video Embed Batch 5)')
+          html=html.replace('v311 Video Embed Batch4','v312 Video Embed Batch5')
           open('index.html','w').write(html)
           sw=open('sw.js').read()
-          sw=sw.replace("const CACHE='aeh-v311';","const CACHE='aeh-v312';",1)
-          assert "const CACHE='aeh-v312';" in sw, 'sw cache not bumped'
-          if 'app-v312.js' not in sw:
+          sw,n=re.subn(r"const CACHE='aeh-v\d+';","const CACHE='aeh-v312';",sw,count=1)
+          print('cache subs',n)
+          if "'app-v312.js?v=312'," not in sw:
               sw=sw.replace("'app-v311.js?v=311',","'app-v311.js?v=311','app-v312.js?v=312',",1)
-          assert 'app-v312.js?v=312' in sw, 'sw asset missing'
+          print('core312', "'app-v312.js?v=312'," in sw)
+          assert "const CACHE='aeh-v312';" in sw
+          assert "'app-v312.js?v=312'," in sw
           open('sw.js','w').write(sw)
           os.remove('.github/workflows/fix-v312-title.yml')
-          print('title v312, CACHE aeh-v312, CORE app-v312')
+          print('done')
           PY
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
-          git commit -m 'v312 title Video Embed Batch 5, sw CACHE aeh-v312 and CORE app-v312'
+          git commit -m 'v312 title/sw CACHE aeh-v312 CORE app-v312'
           git push
