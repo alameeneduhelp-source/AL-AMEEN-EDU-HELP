@@ -103,3 +103,26 @@ document.addEventListener('pointerdown',function(ev){
  }
 },true);
 })();
+
+/* v303: v224 purge deletes keys matching /logged/, killing the
+   out-flag, and ensureStudent re-saves AEH.db.session. Protect flags
+   while force-logout is fresh; independently null in-memory session
+   whenever either out-flag is set. */
+(function(){
+if(window.__aehV303)return;window.__aehV303=1;
+var FLAGS=['aeh_logged_out_v299','aeh_out_v299'];
+var rawRemove=localStorage.removeItem.bind(localStorage);
+localStorage.removeItem=function(k){
+ try{var f=sessionStorage.getItem('aeh_force_logout');
+  if(FLAGS.indexOf(k)>-1&&f&&Date.now()-(+f||0)<180000)return;}catch(e){}
+ return rawRemove(k);
+};
+setInterval(function(){
+ try{
+  var out=localStorage.getItem(FLAGS[0])==='1'||localStorage.getItem(FLAGS[1])==='1';
+  var f=sessionStorage.getItem('aeh_force_logout');
+  if(f&&Date.now()-(+f||0)<180000){out=true;localStorage.setItem(FLAGS[0],'1');localStorage.setItem(FLAGS[1],'1');}
+  if(out&&window.AEH&&AEH.db&&AEH.db.session)AEH.db.session=null;
+ }catch(e){}
+},300);
+})();
