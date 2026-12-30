@@ -14,19 +14,15 @@ jobs:
           python3 - <<'PY'
           import os,re
           html=open('index.html').read()
-          print('has312', 'app-v312.js' in html)
-          m=re.search(r'<title>(.*?)</title>',html,re.S)
-          print('TITLE:', m.group(1)[:200] if m else None)
           html=html.replace('v311 (Video Embed Batch 4)','v312 (Video Embed Batch 5)')
           html=html.replace('v311 Video Embed Batch4','v312 Video Embed Batch5')
           open('index.html','w').write(html)
           sw=open('sw.js').read()
-          sw,n=re.subn(r"const CACHE='aeh-v\d+';","const CACHE='aeh-v312';",sw,count=1)
+          sw,n=re.subn(r"const CACHE\s*=\s*'aeh-v\d+';","const CACHE = 'aeh-v312';",sw,count=1)
           print('cache subs',n)
           if "'app-v312.js?v=312'," not in sw:
               sw=sw.replace("'app-v311.js?v=311',","'app-v311.js?v=311','app-v312.js?v=312',",1)
-          print('core312', "'app-v312.js?v=312'," in sw)
-          assert "const CACHE='aeh-v312';" in sw
+          assert "const CACHE = 'aeh-v312';" in sw
           assert "'app-v312.js?v=312'," in sw
           open('sw.js','w').write(sw)
           os.remove('.github/workflows/fix-v312-title.yml')
@@ -36,5 +32,5 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
-          git commit -m 'v312 title/sw CACHE aeh-v312 CORE app-v312'
+          git commit -m 'v312 title, sw CACHE aeh-v312 CORE app-v312'
           git push
