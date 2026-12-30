@@ -100,3 +100,6 @@ function boot(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 setInterval(function(){guardForms();ensureStudent();},1500);
 })();
+
+/* v299 loader: persistent logout guard (see app-v299.js) */
+(function(){if(window.__aehV299)return;var s=document.createElement('script');s.src='app-v299.js?v=299';document.body.appendChild(s);})();
