@@ -87,3 +87,19 @@ document.addEventListener('pointerdown',function(ev){
  if(/login|sign in/.test(t)&&el.closest&&el.closest('#modalLogin'))clearOut();
 },true);
 })();
+
+/* v302: nav label is an emoji + Login, and the main click handler
+   cleared the out-flag (credential fields exist in hidden DOM), so
+   clicking Login resurrected the synced session instead of opening
+   the modal. Re-assert out + show modal after the click settles. */
+(function(){
+function setOut(){try{localStorage.setItem('aeh_logged_out_v299','1');localStorage.setItem('aeh_out_v299','1');}catch(e){}}
+function show(){var m=document.getElementById('modalLogin');if(!m)return;m.classList.remove('hidden');m.removeAttribute('hidden');m.style.display='flex';m.style.visibility='visible';m.style.opacity='1';m.style.zIndex='99999';}
+document.addEventListener('pointerdown',function(ev){
+ var el=ev.target&&ev.target.closest?ev.target.closest('button,a'):null;if(!el)return;
+ var t=((el.innerText||el.textContent)||'').toLowerCase().replace(/[^a-z ]/g,'').trim();
+ if((t==='login'||t==='sign in')&&!(el.closest&&el.closest('#modalLogin'))){
+  setOut();[80,350,900].forEach(function(ms){setTimeout(function(){setOut();show();},ms);});
+ }
+},true);
+})();
