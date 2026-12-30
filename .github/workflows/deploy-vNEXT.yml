@@ -1,0 +1,53 @@
+name: Deploy embed overlay next version
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-vNEXT.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Deploy over latest main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            test -f app-vNEXT.js
+            NEXT=$(python3 -c "import re; s=open('index.html').read(); m=re.search(r'v(\d+)-',s); print(int(m.group(1))+1)")
+            echo "Deploying as v$NEXT (attempt $attempt)"
+            test ! -e "app-v$NEXT.js"
+            cp app-vNEXT.js "app-v$NEXT.js"
+            python3 - "$NEXT" <<'PY'
+          import re,sys
+          nxt=sys.argv[1]
+          s=open('index.html').read()
+          s2,n=re.subn(r'v\d+-[A-Za-z0-9]+', f'v{nxt}-embeds16', s, count=1)
+          assert n==1, 'title pattern not found'
+          tag=f'<script src="app-v{nxt}.js"></script>'
+          assert tag not in s2
+          idx=s2.rfind('</body>')
+          assert idx!=-1
+          s2=s2[:idx]+tag+'\n'+s2[idx:]
+          open('index.html','w').write(s2)
+          sw=open('sw.js').read()
+          sw2,n=re.subn(r"const CACHE='aeh-v\d+-[^']*'", f"const CACHE='aeh-v{nxt}-embeds16'", sw, count=1)
+          assert n==1, 'cache pattern not found'
+          open('sw.js','w').write(sw2)
+          PY
+            git rm -q app-vNEXT.js .github/workflows/deploy-vNEXT.yml
+            git add index.html sw.js "app-v$NEXT.js"
+            git commit -m "Deploy embed overlay (16 videos) into app-v$NEXT.js, preserving parallel work; title/cache v$NEXT-embeds16"
+            if git push origin HEAD:main; then echo "Pushed v$NEXT"; exit 0; fi
+            echo "Push raced; retrying over new main"
+            sleep 5
+          done
+          echo "Failed after retries"; exit 1
