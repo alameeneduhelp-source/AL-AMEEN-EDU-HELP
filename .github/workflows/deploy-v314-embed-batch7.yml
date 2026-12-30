@@ -31,10 +31,11 @@ jobs:
           assert s.rfind('app-v314.js')>s.rfind('app-v313.js')
           p.write_text(s)
           q=pathlib.Path('sw.js'); w=q.read_text()
-          assert "CACHE='aeh-v313'" in w
-          assert "'./app-v313.js'" in w
-          w=w.replace("CACHE='aeh-v313'","CACHE='aeh-v314'",1)
-          w=w.replace("'./app-v313.js'","'./app-v313.js','./app-v314.js'",1)
+          assert "CACHE = 'aeh-v313'" in w
+          assert "'app-v313.js?v=313'" in w
+          w=w.replace("CACHE = 'aeh-v313'","CACHE = 'aeh-v314'",1)
+          w=w.replace('says aeh-v313','says aeh-v314',1)
+          w=w.replace("'app-v313.js?v=313'","'app-v313.js?v=313','app-v314.js?v=314'",1)
           q.write_text(w)
           print('v314 inserted before final </body>, title and sw bumped')
           PY
