@@ -1,0 +1,49 @@
+name: Deploy v299 login session fix
+on:
+  push:
+    paths: ['.github/workflows/deploy-v299.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wire app-v299 as last script, bump title and SW cache
+        run: |
+          python3 - <<'PY'
+          import re,sys
+          idx=open('index.html',encoding='utf-8').read()
+          m=re.search(r'<title>([^<]*v(\d+)[^<]*)</title>',idx)
+          if not m: sys.exit('title version not found')
+          cur=int(m.group(2))
+          if cur>=299 and 'app-v299.js' in idx:
+              print('already deployed at v',cur); sys.exit(0)
+          if cur!=298:
+              sys.exit(f'parallel deploy moved main to v{cur}; aborting to avoid clobber')
+          idx=idx.replace(m.group(1),'AL AMEEN EDU HELP \u2014 v299 (Login/Logout Session Fix)')
+          if 'app-v299.js' not in idx:
+              tag='<script src="app-v299.js?v=299"></script>'
+              if '</body>' not in idx: sys.exit('no </body>')
+              idx=idx.replace('</body>',tag+'\n</body>',1)
+          open('index.html','w',encoding='utf-8').write(idx)
+          sw=open('sw.js',encoding='utf-8').read()
+          sw=re.sub(r"aeh-v\d+",'aeh-v299',sw,count=1)
+          if 'app-v299.js' not in sw:
+              sw=sw.replace("'app-v298.js'","'app-v298.js', 'app-v299.js'")
+          open('sw.js','w',encoding='utf-8').write(sw)
+          print('wired v299; title+sw updated')
+          PY
+          node --check app-v299.js
+      - name: Commit deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js
+          git diff --cached --quiet && echo "nothing to deploy" && exit 0
+          git commit -m "Deploy v299 (Login/Logout Session Fix) [skip ci]"
+          git pull --rebase origin main
+          git push origin main
