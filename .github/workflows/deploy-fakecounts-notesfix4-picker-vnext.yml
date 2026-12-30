@@ -37,20 +37,18 @@ jobs:
               if mm:
                   v=int(mm.group(1))
                   if v>cur and f'app-v{v}.js' not in idx: pending_src[v]=p
-          # Parallel v219: staged as notes/app-v218.js, deploy-v219.yml present, not yet in index
           if os.path.exists('.github/workflows/deploy-v219.yml') and os.path.exists('notes/app-v218.js') and 'app-v219.js' not in idx:
               pending_src[219]='notes/app-v218.js'
           pending=sorted(pending_src)
-          print('cur',cur,'reserved',sorted(reserved),'pending',pending_src,'first',first,'final',final)
+          print('cur',cur,'pending',pending_src,'first',first,'final',final)
           assert os.path.exists('app-vNEXT.js') and os.path.exists('app-vNEXT2.js')
           z=zipfile.ZipFile('notes-paragraph-fix4.zip')
           allnames=[n for n in z.namelist() if not n.endswith('/')]
-          names=[n for n in allnames if '__MACOSX' not in n and not os.path.basename(n).startswith('.')]
-          print('zip all',len(allnames),allnames)
-          print('zip used',len(names),'html',sum(n.lower().endswith('.html') for n in names))
-          assert len(names)>=58, len(names)
+          names=[n for n in allnames if n.startswith('notes/') and n.lower().endswith('.html')]
+          print('zip all',len(allnames),'notes html',len(names),'excluded',[n for n in allnames if n not in names])
+          assert len(names)==58, len(names)
           bases=[os.path.basename(n) for n in names]
-          assert len(set(bases))==len(bases) and all(bases), bases
+          assert len(set(bases))==58 and all(bases)
           os.makedirs('notes',exist_ok=True)
           for n,b in zip(names,bases):
               open(os.path.join('notes',b),'wb').write(z.read(n))
@@ -67,12 +65,12 @@ jobs:
           pos=scripts[-1].end(); idx=idx[:pos]+tags+idx[pos:]
           idx2=re.sub(r'<title>.*?</title>',f'<title>AL AMEEN EDU HELP \u2014 v{final}</title>',idx,count=1,flags=re.S)
           assert idx2!=idx; idx=idx2
-          sw2=re.sub(r"const CACHE='aeh-v\d+'",f"const CACHE='aeh-v{final}'",sw,count=1)
-          assert sw2!=sw; sw=sw2
-          add=''.join(f"'./app-v{v}.js?v={v}'," for v in pending+[first,final] if f"./app-v{v}.js" not in sw)
+          sw2=re.sub(r"const CACHE\s*=\s*'aeh-v\d+'",f"const CACHE = 'aeh-v{final}'",sw,count=1)
+          assert sw2!=sw,'cache pattern'; sw=sw2
+          add=''.join(f",'app-v{v}.js'" for v in pending+[first,final] if f"'app-v{v}.js'" not in sw)
           if add:
-              core=list(re.finditer(r"'\./app-v\d+\.js\?v=\d+',",sw)); assert core
-              p=core[-1].end(); sw=sw[:p]+add+sw[p:]
+              sw2=re.sub(r'(const CORE=\[.*?)(\];)',lambda mm:mm.group(1)+add+mm.group(2),sw,count=1,flags=re.S)
+              assert sw2!=sw,'core pattern'; sw=sw2
           open('index.html','w',encoding='utf-8').write(idx)
           open('sw.js','w',encoding='utf-8').write(sw)
           positions=[idx.index(f'app-v{v}.js?v={v}') for v in pending+[first,final]]
@@ -81,14 +79,14 @@ jobs:
           assert positions[-1]==max(allpos),'picker not last app script'
           assert f'<title>AL AMEEN EDU HELP \u2014 v{final}</title>' in idx
           assert f"aeh-v{final}" in sw
-          for v in pending+[first,final]: assert os.path.exists(f'app-v{v}.js') and f"./app-v{v}.js?v={v}" in sw
+          for v in pending+[first,final]: assert os.path.exists(f'app-v{v}.js') and f"'app-v{v}.js'" in sw
           for b in bases: assert os.path.exists(os.path.join('notes',b))
           os.remove('notes-paragraph-fix4.zip')
           os.remove('.github/workflows/deploy-fakecounts-notesfix4-picker-vnext.yml')
           for v in pending:
               wf=f'.github/workflows/deploy-v{v}.yml'
               if os.path.exists(wf): os.remove(wf)
-          open('/tmp/msg.txt','w').write(f'Deploy v{final} login class picker last + v{first} exclude fake student counts + notes-paragraph-fix4 ({len(names)} files into notes/): app-v{first}.js?v={first}, app-v{final}.js?v={final} last, title/cache aeh-v{final}, preserving parallel'+(f' incl pending {pending}' if pending else ''))
+          open('/tmp/msg.txt','w').write(f'Deploy v{final} login class picker last + v{first} exclude fake student counts + notes-paragraph-fix4 (58 into notes/): app-v{first}.js?v={first}, app-v{final}.js?v={final} last, title/cache aeh-v{final}, preserving parallel'+(f' incl pending {pending}' if pending else ''))
           print(open('/tmp/msg.txt').read())
           PY
           git config user.name github-actions
