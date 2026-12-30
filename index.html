@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v300 (Admin Login Fix — Event Guard)</title>
+<title>AL AMEEN EDU HELP — v304 (Admin Login Slow-Net Fix)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -12135,7 +12135,9 @@ const AEH = {
       if(!_localOk){
         /* v296/v298: cloud credentials win when local is stale; total
            timeout inside refresh (auth included) so button never hangs */
-        try{ const cs = await this.refreshSettingsFromCloud(); if(cs){ this.db.settings.adminEmail = cs.adminEmail || this.db.settings.adminEmail; if(cs.adminPassword) this.db.settings.adminPassword = cs.adminPassword; try{ this.saveDB(); }catch(_){} } }catch(_){}
+        let _csTimeout=false;
+        try{ const cs = await this.refreshSettingsFromCloud(); if(cs && cs.__timeout) _csTimeout=true; else if(cs){ this.db.settings.adminEmail = cs.adminEmail || this.db.settings.adminEmail; if(cs.adminPassword) this.db.settings.adminPassword = cs.adminPassword; try{ this.saveDB(); }catch(_){} } }catch(_){}
+        if(_csTimeout && this.db.settings.adminPassword && pw !== String(this.db.settings.adminPassword||'')) return err('Net slow — cloud থেকে password যাচাই শেষ হয়নি। একটু অপেক্ষা করে আবার Login চাপুন।');
       }
       const st = this.db.settings;
       if(!st.adminPassword){
@@ -12213,11 +12215,11 @@ const AEH = {
     try{
       const fb = window.FB;
       if(!fb || !fb.S || !fb.db) return null;
-      const snap = await Promise.race([(async()=>{ if(fb.auth && !fb.auth.currentUser && fb.A && fb.A.signInAnonymously) await fb.A.signInAnonymously(fb.auth); return fb.S.getDocs(fb.S.collection(fb.db,'appdata')); })(), new Promise((_,rej)=>setTimeout(()=>rej(new Error('cloud timeout')),5000))]);
+      const snap = await Promise.race([(async()=>{ if(fb.auth && !fb.auth.currentUser && fb.A && fb.A.signInAnonymously) await fb.A.signInAnonymously(fb.auth); return fb.S.getDocs(fb.S.collection(fb.db,'appdata')); })(), new Promise((_,rej)=>setTimeout(()=>rej(new Error('cloud timeout')),25000))]);
       if(!snap || !snap.size) return null;
       const data = CloudSync.assemble(snap);
       if(data && data.settings) return data.settings;
-    }catch(err){}
+    }catch(err){ if(err && err.message==='cloud timeout') return {__timeout:true}; }
     return null;
   },
   async refreshStudentsFromCloud(){
