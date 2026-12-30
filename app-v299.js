@@ -179,3 +179,21 @@ document.addEventListener('pointerdown',function(ev){
 },true);
 setInterval(sync,800);
 })();
+
+/* v307: v305 fallback synced institution EMAIL into admin field,
+   corrupting it. Repair admin field from its placeholder and keep
+   institution email untouched. */
+(function(){
+if(window.__aehV307)return;window.__aehV307=1;
+function fix(){
+ try{
+  var inputs=[].slice.call(document.querySelectorAll('input'));
+  var admin=inputs.filter(function(i){return i.offsetParent&&/@/.test(i.placeholder||'');})[0];
+  if(!admin)return;
+  var want=(admin.placeholder||'').trim();
+  if(/@/.test(want)&&admin.value!==want&&(admin.value.indexOf('info@')===0||(admin.value.match(/@/g)||[]).length!==1))admin.value=want;
+  admin.dataset.key='adminEmail';admin.name='adminEmail';
+ }catch(e){}
+}
+setInterval(fix,400);
+})();
