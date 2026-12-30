@@ -76,7 +76,7 @@ jobs:
           positions=[idx.index(f'app-v{v}.js?v={v}') for v in pending+[first,final]]
           assert positions==sorted(positions),positions
           allpos=[mm.start() for mm in re.finditer(r'<script[^>]+src="app-v\d+\.js',idx)]
-          assert positions[-1]==max(allpos),'picker not last app script'
+          assert idx.rindex('<script',0,positions[-1])==max(allpos),'picker not last app script'
           assert f'<title>AL AMEEN EDU HELP \u2014 v{final}</title>' in idx
           assert f"aeh-v{final}" in sw
           for v in pending+[first,final]: assert os.path.exists(f'app-v{v}.js') and f"'app-v{v}.js'" in sw
