@@ -60,6 +60,6 @@ jobs:
           rm .github/workflows/deploy-v310-science-modal.yml
           git config user.name github-actions
           git config user.email actions@github.com
-          git add index.html sw.js app-v310.js app-vNEXT.js .github/workflows/deploy-v310-science-modal.yml
+          git add index.html sw.js app-v310.js .github/workflows/deploy-v310-science-modal.yml
           git commit -m 'Deploy v310 fixed science+modal overlay as last script before final body (preserve login/embed, sw aeh-v310)'
           git push origin main
