@@ -126,3 +126,27 @@ setInterval(function(){
  }catch(e){}
 },300);
 })();
+
+/* v305: Save Institution Profile said admin email missing while the
+   visible field was filled: duplicate admin-email inputs exist and
+   the handler reads a hidden one. Sync visible value to all
+   admin-email-like inputs before save. */
+(function(){
+if(window.__aehV305)return;window.__aehV305=1;
+function sync(){
+ try{
+  var inputs=[].slice.call(document.querySelectorAll('input'));
+  var vis=inputs.filter(function(i){return i.offsetParent&&/@/.test(i.value||'')&&/admin/i.test((i.id||'')+' '+(i.name||'')+' '+(i.placeholder||''));});
+  if(!vis.length)vis=inputs.filter(function(i){return i.offsetParent&&/@/.test(i.value||'');});
+  if(!vis.length)return;
+  var v=vis[0].value.trim();
+  inputs.forEach(function(i){var k=((i.id||'')+' '+(i.name||'')).toLowerCase();
+   if(k.indexOf('admin')>-1&&k.indexOf('mail')>-1&&i.value!==v){i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));}});
+ }catch(e){}
+}
+document.addEventListener('pointerdown',function(ev){
+ var el=ev.target&&ev.target.closest?ev.target.closest('button,a'):null;if(!el)return;
+ if(/save institution|change admin password/i.test(el.innerText||el.textContent||''))sync();
+},true);
+setInterval(sync,800);
+})();
