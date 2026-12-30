@@ -18,14 +18,16 @@ jobs:
       - name: Move embed script to last position preserving parallel work
         run: |
           set -eu
+          set +o pipefail || true
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            SRC=$(grep -l AEH_VIDEO_EMBED_BATCH2_20261230 app-v*.js | head -1)
+            SRC=""
+            for f in app-v*.js; do if grep -q AEH_VIDEO_EMBED_BATCH2_20261230 "$f"; then SRC="$f"; break; fi; done
             test -n "$SRC"
-            LAST=$( { grep -oE 'app-v[0-9]+\.js' index.html || true; grep -E "const CACHE" sw.js | grep -oE 'v[0-9]+' || true; ls app-v*.js; grep -oE 'v[0-9]+' index.html | head -1; } | grep -oE '[0-9]+' | sort -n | tail -1 )
+            LAST=$(python3 -c "import re,glob; s=open('index.html').read(); w=open('sw.js').read(); nums=[int(x) for x in re.findall(r'app-v(\\d+)\\.js',s)]+[int(re.search(r'v(\\d+)',s).group(1))]+[int(re.search(r'app-v(\\d+)',f).group(1)) for f in glob.glob('app-v*.js')]; m=re.search(r\"const CACHE = 'aeh-v(\\d+)\",w); nums.append(int(m.group(1)) if m else 0); print(max(nums))")
             NEXT=$((LAST + 1))
             echo "Fixing embed batch2: $SRC -> app-v$NEXT.js attempt=$attempt"
             mv "$SRC" "app-v$NEXT.js"
