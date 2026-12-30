@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AL AMEEN EDU HELP — v297 (Admin Login Fix + 16 Video Embeds Restored)</title>
+<title>AL AMEEN EDU HELP — v298 (Login Button Fix — Instant Feedback, No Hang)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1661,7 +1661,7 @@ body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:
           <div class="field"><label>Date of Birth (DDMMYYYY)</label><input name="studentP" inputmode="numeric" maxlength="8" placeholder="12022013" autocomplete="current-password"></div>
           <div class="demo-note" id="studentDemoNote">Mobile number or name + Date of Birth (DDMMYYYY)</div>
         </div>
-        <button class="btn gold" style="width:100%;margin-top:14px" type="submit">Login</button>
+        <div id="loginError" style="display:none;margin-top:12px;background:#fdecea;color:#b3261e;border:1px solid #f5c6c0;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;text-align:center"></div><button class="btn gold" id="loginSubmitBtn" style="width:100%;margin-top:14px" type="submit">Login</button>
       </form>
       <a class="backlink" onclick="AEH.backToRoles()">← Choose a different portal</a>
     </div>
@@ -12094,9 +12094,21 @@ const AEH = {
   },
   async doLogin(e){
     e.preventDefault(); const f = e.target;
+    /* v298: instant visible feedback — button must never look dead */
+    const _btn=document.getElementById('loginSubmitBtn'), _errBox=document.getElementById('loginError');
+    const _btnTxt=_btn?_btn.textContent:'Login';
+    const _busy=on=>{ try{ if(_btn){ _btn.disabled=!!on; _btn.textContent=on?'Login হচ্ছে… অপেক্ষা করুন':'Login'; _btn.style.opacity=on?'.65':''; } }catch(_){} };
+    const _showErr=msg=>{ try{ if(_errBox){ _errBox.textContent=msg; _errBox.style.display='block'; } }catch(_){} this.toast(msg,'err'); };
+    try{ if(_errBox){ _errBox.style.display='none'; _errBox.textContent=''; } }catch(_){}
+    _busy(true);
+    try{ return await this._doLoginInner(e,f,_showErr); }
+    catch(ex){ _showErr('Login-এ সমস্যা হয়েছে — আবার চেষ্টা করুন।'); return false; }
+    finally{ _busy(false); }
+  },
+  async _doLoginInner(e,f,_showErr){
     if(!this.db){ try{ this.initDatabase(); }catch(_){} }
     const fv = n=>{ try{ const el = f.elements ? f.elements.namedItem(n) : null; if(el) return el.value||''; }catch(_){} return (f[n] && f[n].value!=null) ? f[n].value : ''; };
-    const err = msg=>{ this.toast(msg,'err'); return false; };
+    const err = msg=>{ _showErr(msg); return false; };
     // ---- ADMIN: email + DDMMYYYY password (set in Institution Settings) ----
     if(this.loginRole==='admin'){
       const needSetup = CloudSync.enabled && !CloudSync.adminExists;
@@ -12112,19 +12124,21 @@ const AEH = {
       }
       const em = fv('adminU').trim().toLowerCase();
       const pw = this.normDigits(fv('adminP')).replace(/\D/g,'');
-      /* v296: admin credentials live in cloud settings; a phone with stale
-         local settings (old password) must not block login. Refresh from
-         cloud first (7s timeout, like student login), cloud wins for
-         adminEmail/adminPassword when reachable. */
-      try{ const cs = await this.refreshSettingsFromCloud(); if(cs){ this.db.settings.adminEmail = cs.adminEmail || this.db.settings.adminEmail; this.db.settings.adminPassword = cs.adminPassword || ''; try{ this.saveDB(); }catch(_){} } }catch(_){}
+      /* v298: format errors instantly, before any network wait */
+      if(!em) return err('Admin email দিন।');
+      if(!/^\d{8}$/.test(pw)) return err('Password হবে জন্মতারিখ DDMMYYYY (৮ সংখ্যা)।');
+      const _localOk = this.db.settings.adminPassword && em===String(this.db.settings.adminEmail||'').trim().toLowerCase() && pw===String(this.db.settings.adminPassword||'');
+      if(!_localOk){
+        /* v296/v298: cloud credentials win when local is stale; total
+           timeout inside refresh (auth included) so button never hangs */
+        try{ const cs = await this.refreshSettingsFromCloud(); if(cs){ this.db.settings.adminEmail = cs.adminEmail || this.db.settings.adminEmail; if(cs.adminPassword) this.db.settings.adminPassword = cs.adminPassword; try{ this.saveDB(); }catch(_){} } }catch(_){}
+      }
       const st = this.db.settings;
       if(!st.adminPassword){
         // Demo admin login stays active until AL sets a password in Institution Settings.
         this.db.session={role:'admin'}; try{ f.adminP.value=''; }catch(_){} try{ this.saveDB(); }catch(_){} try{ this.closeModal('modalLogin'); }catch(_){} this.enterAdmin(); return false;
       }
-      if(!em) return err('Admin email দিন।');
       if(em !== String(st.adminEmail||'').trim().toLowerCase()) return err('এই email admin email নয় — Institution Settings-এর admin email দিন।');
-      if(!/^\d{8}$/.test(pw)) return err('Password হবে জন্মতারিখ DDMMYYYY (৮ সংখ্যা)।');
       if(pw !== String(st.adminPassword||'')) return err('Password মিলছে না — Institution Settings-এ set করা DDMMYYYY password দিন।');
       // v30: "Remember on this device" — saved ONLY in this browser's localStorage, never in the synced db.
       try{ const rmEl = f.elements ? f.elements.namedItem('adminRemember') : null; if(rmEl && rmEl.checked){ localStorage.setItem('aeh_admin_remember', JSON.stringify({email: em, password: pw})); } else { localStorage.removeItem('aeh_admin_remember'); } }catch(_){}
@@ -12195,8 +12209,7 @@ const AEH = {
     try{
       const fb = window.FB;
       if(!fb || !fb.S || !fb.db) return null;
-      if(fb.auth && !fb.auth.currentUser && fb.A && fb.A.signInAnonymously) await fb.A.signInAnonymously(fb.auth);
-      const snap = await Promise.race([fb.S.getDocs(fb.S.collection(fb.db,'appdata')), new Promise((_,rej)=>setTimeout(()=>rej(new Error('cloud timeout')),7000))]);
+      const snap = await Promise.race([(async()=>{ if(fb.auth && !fb.auth.currentUser && fb.A && fb.A.signInAnonymously) await fb.A.signInAnonymously(fb.auth); return fb.S.getDocs(fb.S.collection(fb.db,'appdata')); })(), new Promise((_,rej)=>setTimeout(()=>rej(new Error('cloud timeout')),5000))]);
       if(!snap || !snap.size) return null;
       const data = CloudSync.assemble(snap);
       if(data && data.settings) return data.settings;
@@ -12208,8 +12221,7 @@ const AEH = {
     try{
       const fb = window.FB;
       if(!fb || !fb.S || !fb.db) return null;
-      if(fb.auth && !fb.auth.currentUser && fb.A && fb.A.signInAnonymously) await fb.A.signInAnonymously(fb.auth);
-      const snap = await Promise.race([fb.S.getDocs(fb.S.collection(fb.db,'appdata')), new Promise((_,rej)=>setTimeout(()=>rej(new Error('cloud timeout')),7000))]);
+      const snap = await Promise.race([(async()=>{ if(fb.auth && !fb.auth.currentUser && fb.A && fb.A.signInAnonymously) await fb.A.signInAnonymously(fb.auth); return fb.S.getDocs(fb.S.collection(fb.db,'appdata')); })(), new Promise((_,rej)=>setTimeout(()=>rej(new Error('cloud timeout')),5000))]);
       if(!snap || !snap.size) return null;
       const data = CloudSync.assemble(snap);
       if(data && Array.isArray(data.students)) return data.students;
@@ -14429,6 +14441,6 @@ img{-webkit-user-drag:none;user-drag:none}
 <script src="app-v222.js?v=222"></script>
 <script src="app-v223.js?v=223"></script>
 <script src="app-v224.js?v=224"></script>
-<script src="app-v225.js"></script><script src="app-v297.js?v=297"></script><script src="app-v294.js"></script>
+<script src="app-v225.js"></script><script src="app-v298.js?v=297"></script><script src="app-v294.js"></script>
 </body>
 </html>
