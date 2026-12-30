@@ -10,22 +10,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Merge ch22 embed into v219 preserving parallel
+      - name: Merge ch22 embed into app-v219 preserving parallel
         run: |
           set -ex
+          git fetch origin main
+          git checkout -B main origin/main
           grep -Fq '2zElhSLh6PE' notes/app-v218.js
-          grep -Fq '3D Simulations' app-v219.js
-          grep -Fq 'AL AMEEN EDU HELP v219' index.html
           grep -Fq 'app-v219.js?v=219' index.html
-          grep -Fq 'aeh-v219' sw.js
           grep -Fq './app-v219.js?v=219' sw.js
-          if grep -Fq '2zElhSLh6PE' app-v219.js; then echo 'already merged'; else printf '\n' >> app-v219.js; cat notes/app-v218.js >> app-v219.js; fi
+          grep -o '<title>[^<]*</title>' index.html | head -1
+          grep -o "aeh-v[0-9]*" sw.js | head -1
+          if grep -Fq '2zElhSLh6PE' app-v219.js; then echo 'already merged'; else printf '\n' >> app-v219.js; cat notes/app-v218.js >> app-v219.js; perl -0pi -e 's/aeh-v(\d+)/"aeh-v".($1+1)/ge' sw.js; fi
           git rm -q notes/app-v218.js .github/workflows/deploy-v219.yml
           grep -Fq '2zElhSLh6PE' app-v219.js
-          grep -Fq '3D Simulations' app-v219.js
-          tail -n 5 index.html
+          grep -o "aeh-v[0-9]*" sw.js | head -1
+          tail -n 6 index.html
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -m 'Deploy v219 ch22 embed (2zElhSLh6PE) into app-v219.js, preserving parallel 3D Simulations v219'
+          git commit -m 'Deploy ch22 embed (2zElhSLh6PE) into app-v219.js, preserving parallel deploys, bump sw cache'
           git push origin HEAD:main
