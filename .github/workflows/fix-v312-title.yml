@@ -21,17 +21,18 @@ jobs:
           assert 'v312 (Video Embed Batch 5)' in html
           open('index.html','w').write(html)
           sw=open('sw.js').read()
-          assert 'aeh-v312' in sw, 'sw cache not bumped'
+          sw=sw.replace("const CACHE='aeh-v311';","const CACHE='aeh-v312';",1)
+          assert "const CACHE='aeh-v312';" in sw, 'sw cache not bumped'
           if 'app-v312.js' not in sw:
-              sw=sw.replace("'./app-v311.js'","'./app-v311.js','./app-v312.js'",1)
-          assert 'app-v312.js' in sw, 'sw asset missing'
+              sw=sw.replace("'app-v311.js?v=311',","'app-v311.js?v=311','app-v312.js?v=312',",1)
+          assert 'app-v312.js?v=312' in sw, 'sw asset missing'
           open('sw.js','w').write(sw)
           os.remove('.github/workflows/fix-v312-title.yml')
-          print('title v312, sw aeh-v312 with app-v312 asset')
+          print('title v312, CACHE aeh-v312, CORE app-v312')
           PY
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add -A
-          git commit -m 'v312 title to Video Embed Batch 5, confirm sw aeh-v312 asset'
+          git commit -m 'v312 title Video Embed Batch 5, sw CACHE aeh-v312 and CORE app-v312'
           git push
