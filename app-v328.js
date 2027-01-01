@@ -32,8 +32,8 @@ b.setAttribute('aria-expanded',OPEN?'true':'false');
 b.style.cssText='text-align:left;cursor:pointer;padding:16px;border:3px solid #f5b301;border-radius:14px;background:linear-gradient(135deg,#0b2a5b,#123f7d);color:#fff;font:inherit;min-height:104px;width:100%';
 b.innerHTML='<div style="font-size:24px">📄</div><div style="font-size:17px;font-weight:900;line-height:1.3;margin-top:6px">Test Paper Solution 2026-2027</div>'
 +'<div style="font-size:12px;opacity:.95;margin-top:5px;line-height:1.5">'+SUMMARY_LINE+'</div>'
-+'<div style="font-size:12px;opacity:.92;margin-top:4px">Class X · Tap to '+(OPEN?'close':'open')+' subject PDFs</div>';
-b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();OPEN=!OPEN;
++'<div style="font-size:12px;opacity:.92;margin-top:4px">Class X · Tap to open/close subject PDFs</div>';
+b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();OPEN=!OPEN;ensure();
 document.querySelectorAll('.aeh-tps327-panel').forEach(function(p){p.style.display=OPEN?'block':'none';});
 b.setAttribute('aria-expanded',OPEN?'true':'false');
 var p=document.querySelector('.aeh-tps327-panel');if(OPEN&&p)p.scrollIntoView({behavior:'smooth',block:'nearest'});});
@@ -46,8 +46,10 @@ return (parent&&btns.every(function(b){return b.parentElement===parent;}))?paren
 function ensure(){try{
 if(!allowed()){document.querySelectorAll('.aeh-tps327-option,.aeh-tps327-panel').forEach(function(e){e.remove();});return;}
 document.querySelectorAll('.aeh-tps327-option:not([data-v328]),.aeh-tps327-panel:not([data-v328])').forEach(function(e){e.remove();});
+document.querySelectorAll('.aeh-tps327-option').forEach(function(e){if(!e.offsetParent){e.remove();document.querySelectorAll('.aeh-tps327-panel').forEach(function(p){p.remove();});}});
 var grid=subjectGrid();
 if(grid){if(!grid.querySelector('.aeh-tps327-option'))grid.appendChild(optionBtn());
+var ep=document.querySelector('.aeh-tps327-panel');if(ep&&ep.parentNode!==grid.parentNode)ep.remove();
 if(!document.querySelector('.aeh-tps327-panel'))grid.parentNode.insertBefore(panel(),grid.nextSibling);return;}
 if(document.querySelector('.aeh-tps327-option'))return;
 var heads=document.querySelectorAll('h1,h2,h3');
