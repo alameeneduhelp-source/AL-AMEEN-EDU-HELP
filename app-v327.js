@@ -38,8 +38,13 @@ if(!allowed()){document.querySelectorAll('.aeh-tps327-option,.aeh-tps327-panel')
 var grid=subjectGrid();
 if(grid){if(!grid.querySelector('.aeh-tps327-option'))grid.appendChild(optionBtn());
 if(!document.querySelector('.aeh-tps327-panel'))grid.parentNode.insertBefore(panel(),grid.nextSibling);return;}
+if(document.querySelector('.aeh-tps327-option'))return;
+var heads=document.querySelectorAll('h1,h2,h3');
+for(var i=0;i<heads.length;i++){var t=(heads[i].textContent||'').trim();
+if(/^(video library|study center|chapter library)/i.test(t)&&heads[i].offsetParent){
+heads[i].parentNode.insertBefore(panel(),heads[i]);heads[i].parentNode.insertBefore(optionBtn(),heads[i].previousSibling);return;}}
 var host=document.getElementById('adm-studycenter')||document.getElementById('stu-library');
-if(host&&host.offsetParent&&!host.querySelector('.aeh-tps327-option')){host.insertBefore(panel(),host.firstChild);host.insertBefore(optionBtn(),host.firstChild);}
+if(host&&host.offsetParent){host.insertBefore(panel(),host.firstChild);host.insertBefore(optionBtn(),host.firstChild);}
 }catch(e){}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensure);else ensure();
 document.addEventListener('click',function(){setTimeout(ensure,350);},true);
