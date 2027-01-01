@@ -1,0 +1,70 @@
+name: Deploy v317 embed batch10-11
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-v317-embed-batch10-11.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extend to 13, embed as final script, bump title and sw
+        run: |
+          set -e
+          test -f app-vNEXT.js
+          test ! -f app-v317.js
+          python3 - <<'PY'
+          import pathlib
+          a=pathlib.Path('app-vNEXT.js'); t=a.read_text()
+          for vid in ('0d_pbWSd9Bw','QFikLf-tgFc','xiwOM0ePoZE','m4Cfx5RFYcM','C28yxP4pono','GLFOKy3Xinc'):
+              assert vid in t, vid
+          assert t.count('videoId:')==6, t.count('videoId:')
+          extra=""",
+          {cls:'X',sub:'Mathematics',no:22,name:'পিথাগোরাসের উপপাদ্য',aliases:['Pythagoras'],videoId:'q2Rb3_3NCAM'},
+          {cls:'X',sub:'Mathematics',no:23,name:'ত্রিকোণমিতিক অনুপাত ও অভেদাবলি',aliases:['ত্রিকোণমিতিক অনুপাত'],videoId:'V4LHmQVabHU'},
+          {cls:'X',sub:'Mathematics',no:24,name:'পূরক কোণের ত্রিকোণমিতিক অনুপাত',aliases:['পূরক কোণ'],videoId:'oU3Dw-UuK0Q'},
+          {cls:'X',sub:'Mathematics',no:25,name:'উচ্চতা ও দূরত্ব',aliases:['Heights and Distances'],videoId:'TdN-KJBbPTQ'},
+          {cls:'X',sub:'Mathematics',no:26,name:'রাশিবিজ্ঞান',aliases:['গড় মধ্যমা','Statistics'],videoId:'GGnVSQak0Ho'},
+          {cls:'X',sub:'Physical Science',no:0,name:'ধাতুবিদ্যা',aliases:['Metallurgy'],videoId:'59RL38ADE58'},
+          {cls:'X',sub:'Physical Science',no:0,name:'জৈব রসায়ন',aliases:['Organic Chemistry'],videoId:'GnE5r4aZE4I'}"""
+          anchor="videoId:'GLFOKy3Xinc'}\n];"
+          assert anchor in t
+          t=t.replace(anchor,"videoId:'GLFOKy3Xinc'}"+extra+"\n];",1)
+          t=t.replace('embed batch10: 6 new public videos','embed batch10+11: 13 new public videos',1)
+          assert t.count('videoId:')==13, t.count('videoId:')
+          a.write_text(t)
+          p=pathlib.Path('index.html'); s=p.read_text()
+          assert 'app-v308.js?v=308' in s, 'login v308 missing'
+          for v in (310,311,313,314,315,316):
+              assert f'app-v{v}.js?v={v}' in s, f'embed v{v} missing'
+          assert 'app-v317.js' not in s
+          old='v316 (Video Embed Batch 9)'
+          new='v317 (Video Embed Batch 10+11)'
+          assert old in s, 'title not found'
+          s=s.replace(old,new,1)
+          tag='<script defer src="app-v317.js?v=317"></script>\n'
+          idx=s.rfind('</body>')
+          assert idx!=-1
+          s=s[:idx]+tag+s[idx:]
+          assert s.rfind('app-v317.js')>s.rfind('app-v316.js')
+          assert s.rfind('app-v317.js')<s.rfind('</body>')
+          p.write_text(s)
+          q=pathlib.Path('sw.js'); w=q.read_text()
+          assert "CACHE = 'aeh-v316'" in w
+          assert "'app-v316.js?v=316'" in w
+          w=w.replace("CACHE = 'aeh-v316'","CACHE = 'aeh-v317'",1)
+          w=w.replace('says aeh-v316','says aeh-v317',1)
+          w=w.replace("'app-v316.js?v=316'","'app-v316.js?v=316','app-v317.js?v=317'",1)
+          q.write_text(w)
+          print('v317 13 items inserted before final body close, title and sw bumped')
+          PY
+          mv app-vNEXT.js app-v317.js
+          rm .github/workflows/deploy-v317-embed-batch10-11.yml
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git commit -m "v317 embed batch10+11 (13) last script, title, sw CACHE aeh-v317 CORE app-v317"
+          git push
