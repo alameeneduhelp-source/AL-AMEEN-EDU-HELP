@@ -6,9 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency:
-  group: deploy-overlay
-  cancel-in-progress: false
 jobs:
   deploy:
     if: github.actor != 'github-actions[bot]'
@@ -30,12 +27,12 @@ jobs:
           assert 'v327' in s2 and 'app-v327.js' in s2
           p.write_text(s2, encoding='utf-8')
           p = pathlib.Path('sw.js'); s = p.read_text(encoding='utf-8')
+          print(s[:600])
           s = re.sub(r'aeh-v\d+', 'aeh-v327', s, count=1)
           if 'app-v327.js' not in s:
-              if "'./app-v326.js'," in s:
-                  s = s.replace("'./app-v326.js',", "'./app-v326.js','./app-v327.js',", 1)
-              else:
-                  s = s.replace('const CORE=[', "const CORE=['./app-v327.js',", 1)
+              s2, n = re.subn(r"(CORE\s*=\s*\[)", r"\1'./app-v327.js',", s, count=1)
+              assert n == 1, 'CORE array not found'
+              s = s2
           assert 'aeh-v327' in s and 'app-v327.js' in s
           p.write_text(s, encoding='utf-8')
           print('v327 wired')
