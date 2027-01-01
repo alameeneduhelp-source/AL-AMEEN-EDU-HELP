@@ -1,0 +1,46 @@
+name: Deploy v328 Test Paper Summary
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deploy-v328.yml', 'app-v328.js']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Wire app-v328.js last, title and cache bump
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path('index.html'); s = p.read_text(encoding='utf-8')
+          if 'app-v328.js' not in s:
+              pos = s.rfind('</body>')
+              assert pos > 0, 'no closing body'
+              s = s[:pos] + '<script src="app-v328.js?v=328"></script>\n' + s[pos:]
+          s2 = re.sub(r'<title>.*?</title>', '<title>AL AMEEN EDU HELP \u2014 v328 (Test Paper Solution 2026-2027 Summary)</title>', s, count=1, flags=re.S)
+          assert 'v328' in s2 and 'app-v328.js' in s2
+          p.write_text(s2, encoding='utf-8')
+          p = pathlib.Path('sw.js'); s = p.read_text(encoding='utf-8')
+          s = re.sub(r'aeh-v\d+', 'aeh-v328', s, count=1)
+          if 'app-v328.js' not in s:
+              s2, n = re.subn(r"(CORE\s*=\s*\[)", r"\1'./app-v328.js',", s, count=1)
+              assert n == 1, 'CORE array not found'
+              s = s2
+          assert 'aeh-v328' in s and 'app-v328.js' in s
+          p.write_text(s, encoding='utf-8')
+          print('v328 wired')
+          PY
+      - name: Commit deploy
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html sw.js
+          if git diff --cached --quiet; then echo 'already deployed'; exit 0; fi
+          git commit -m 'v328 Test Paper Solution Summary: app-v328.js last script, title, sw CACHE aeh-v328'
+          git push origin main
