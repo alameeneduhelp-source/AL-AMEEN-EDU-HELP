@@ -1,4 +1,4 @@
-/* AL AMEEN EDU HELP — embed batch10: 6 new public videos (2027-01-01)
+/* AL AMEEN EDU HELP — embed batch10+11: 13 new public videos (2027-01-01)
    Load LAST after batch1-9 embeds, science/modal fix, ALL login fixes.
    Renumber above live (was v316 -> v317); never overwrite parallel work.
    DEPLOY SAFETY: script tag ONLY immediately before FINAL </body>
@@ -13,7 +13,14 @@ var ITEMS=[
  {cls:'X',sub:'Physical Science',no:0,name:'তড়িৎপ্রবাহ ও তড়িৎবিশ্লেষণ',aliases:['তড়িৎপ্রবাহ','তড়িৎবিশ্লেষণ','Electrolysis'],videoId:'xiwOM0ePoZE'},
  {cls:'X',sub:'Physical Science',no:0,name:'অজৈব রসায়ন',aliases:['Inorganic Chemistry'],videoId:'m4Cfx5RFYcM'},
  {cls:'X',sub:'Life Science',no:4,name:'অভিব্যক্তি ও অভিযোজন',aliases:['অভিব্যক্তি','Evolution and Adaptation'],videoId:'C28yxP4pono'},
- {cls:'X',sub:'Life Science',no:5,name:'পরিবেশ, সম্পদ ও তাদের সংরক্ষণ',aliases:['পরিবেশ সম্পদ সংরক্ষণ','পরিবেশ, সম্পদ ও তার সংরক্ষণ','Environment and Conservation'],videoId:'GLFOKy3Xinc'}
+ {cls:'X',sub:'Life Science',no:5,name:'পরিবেশ, সম্পদ ও তাদের সংরক্ষণ',aliases:['পরিবেশ সম্পদ সংরক্ষণ','পরিবেশ, সম্পদ ও তার সংরক্ষণ','Environment and Conservation'],videoId:'GLFOKy3Xinc'},
+{cls:'X',sub:'Mathematics',no:22,name:'পিথাগোরাসের উপপাদ্য',aliases:['Pythagoras'],videoId:'q2Rb3_3NCAM'},
+{cls:'X',sub:'Mathematics',no:23,name:'ত্রিকোণমিতিক অনুপাত ও অভেদাবলি',aliases:['ত্রিকোণমিতিক অনুপাত'],videoId:'V4LHmQVabHU'},
+{cls:'X',sub:'Mathematics',no:24,name:'পূরক কোণের ত্রিকোণমিতিক অনুপাত',aliases:['পূরক কোণ'],videoId:'oU3Dw-UuK0Q'},
+{cls:'X',sub:'Mathematics',no:25,name:'উচ্চতা ও দূরত্ব',aliases:['Heights and Distances'],videoId:'TdN-KJBbPTQ'},
+{cls:'X',sub:'Mathematics',no:26,name:'রাশিবিজ্ঞান',aliases:['গড় মধ্যমা','Statistics'],videoId:'GGnVSQak0Ho'},
+{cls:'X',sub:'Physical Science',no:0,name:'ধাতুবিদ্যা',aliases:['Metallurgy'],videoId:'59RL38ADE58'},
+{cls:'X',sub:'Physical Science',no:0,name:'জৈব রসায়ন',aliases:['Organic Chemistry'],videoId:'GnE5r4aZE4I'}
 ];
 function starts(t,n){return t===n||t.indexOf(n+' ')===0||t.indexOf(n+' (')===0||t.indexOf(n+' —')===0||t.indexOf(n+' -')===0||t.indexOf(n+':')===0||t.indexOf(n+',')===0;}
 function apply(){var a=window.AEH;if(!a||typeof a.chapterLibraryData!=='function')return false;
