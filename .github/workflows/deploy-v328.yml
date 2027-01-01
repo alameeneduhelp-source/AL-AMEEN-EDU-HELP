@@ -23,6 +23,7 @@ jobs:
               pos = s.rfind('</body>')
               assert pos > 0, 'no closing body'
               s = s[:pos] + '<script src="app-v328.js?v=328"></script>\n' + s[pos:]
+          s = s.replace('app-v328.js?v=328', 'app-v328.js?v=3281')
           s2 = re.sub(r'<title>.*?</title>', '<title>AL AMEEN EDU HELP \u2014 v328 (Test Paper Solution 2026-2027 Summary)</title>', s, count=1, flags=re.S)
           assert 'v328' in s2 and 'app-v328.js' in s2
           p.write_text(s2, encoding='utf-8')
