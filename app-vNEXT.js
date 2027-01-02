@@ -1,0 +1,11 @@
+/* AEH_VIDEO_EMBED_BATCH38 v343 VIII Geography5-8 */
+(function(){'use strict';var ITEMS=[
+{cls:'VIII',sub:'Geography',name:'অধ্যায় ৫: মেঘ ও বৃষ্টি (Geography)',exact:['মেঘ ও বৃষ্টি'],aliases:['অধ্যায় ৫: মেঘ ও বৃষ্টি'],videoId:'gdMnavLWnVs'},
+{cls:'VIII',sub:'Geography',name:'অধ্যায় ৬: জলবায়ু অঞ্চল (Geography)',exact:['জলবায়ু অঞ্চল'],aliases:['অধ্যায় ৬: জলবায়ু অঞ্চল'],videoId:'3aMVlYuc8to'},
+{cls:'VIII',sub:'Geography',name:'অধ্যায় ৭: মানুষের কার্যাবলি ও পরিবেশের অবনমন (Geography)',exact:['মানুষের কার্যাবলি ও পরিবেশের অবনমন'],aliases:['অধ্যায় ৭: মানুষের কার্যাবলি ও পরিবেশের অবনমন'],videoId:'Mn-2LlArqh4'},
+{cls:'VIII',sub:'Geography',name:'অধ্যায় ৮: ভারতের প্রতিবেশী দেশসমূহ ও সম্পর্ক (Geography)',exact:['ভারতের প্রতিবেশী দেশসমূহ ও সম্পর্ক'],aliases:['অধ্যায় ৮: ভারতের প্রতিবেশী দেশসমূহ ও সম্পর্ক'],videoId:'wpRjfUpxkzI'}];
+function starts(t,n){return t===n||t.indexOf(n+' ')===0||t.indexOf(n+' (')===0||t.indexOf(n+' —')===0||t.indexOf(n+':')===0;}
+function matches(e,it){if(!e||typeof e.t!=='string')return false;var t=e.t.trim();if(t===it.name)return true;for(var i=0;i<it.exact.length;i++)if(t===it.exact[i])return true;for(var j=0;j<it.aliases.length;j++)if(starts(t,it.aliases[j]))return true;return false;}
+function patch(d){if(!d||typeof d!=='object')return d;var p=0,a=0,m=[];ITEMS.forEach(function(it){var list=(d[it.cls]&&Array.isArray(d[it.cls][it.sub]))?d[it.cls][it.sub]:null;if(!list){m.push(it.name);return;}var en=null;for(var i=0;i<list.length;i++){if(matches(list[i],it)||(list[i]&&list[i].videoId===it.videoId)){en=list[i];break;}}if(!en){en={t:it.name};list.push(en);a++;}en.videoId=it.videoId;p++;Object.keys(d).forEach(function(c){Object.keys(d[c]||{}).forEach(function(s){(d[c][s]||[]).forEach(function(e){if(e!==en&&e&&e.videoId===it.videoId)delete e.videoId;});});});});window.AEH_EMBED_B38={total:4,patched:p,added:a,missing:m};return d;}
+function wrap(){var x=window.AEH;if(!x||typeof x.chapterLibraryData!=='function')return false;if(x.chapterLibraryData.__b38)return true;var o=x.chapterLibraryData;var w=function(){return patch(o.apply(this,arguments));};w.__b38=true;x.chapterLibraryData=w;try{x.chapterLibraryData();}catch(e){}return true;}
+if(!wrap()){var t=0,iv=setInterval(function(){if(wrap()||++t>80)clearInterval(iv);},100);}})();
