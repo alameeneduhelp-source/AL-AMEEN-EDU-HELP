@@ -1,0 +1,60 @@
+name: Deploy v342 embed batch37
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v342-embed-batch37.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply v342 over v341 (preserve merge)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, os
+          idx_p=pathlib.Path('index.html'); sw_p=pathlib.Path('sw.js')
+          idx=idx_p.read_text(encoding='utf-8'); sw=sw_p.read_text(encoding='utf-8')
+          nxt=pathlib.Path('app-vNEXT.js')
+          assert nxt.exists(), 'app-vNEXT.js missing'
+          assert not pathlib.Path('app-v342.js').exists(), 'app-v342.js already exists (parallel deploy?)'
+          code=nxt.read_text(encoding='utf-8')
+          assert 'AEH_VIDEO_EMBED_BATCH37' in code and 'AEH_EMBED_B37' in code
+          for vid in ['6lAq9RuY1HA','1Acy_JFFfss','3rJ7RqHXcv0','hxLRU8VoDd8','1DStKeY2qXg','eqcpcCpl6m4','48wCVCeinDg']:
+              assert code.count(vid)==1, vid
+          assert 'app-v341.js' in idx, 'v341 script not in index (parallel/merge changed)'
+          assert 'app-v342.js' not in idx, 'v342 already in index'
+          old=re.search(r'<title>[^<]*</title>', idx)
+          assert old and 'v341' in old.group(0) and 'Batch36' in old.group(0), 'title v341 Batch36 not found: '+(old.group(0) if old else 'none')
+          idx,n=re.subn(r'<title>[^<]*</title>', '<title>AL AMEEN EDU HELP — v342 (Video Embed Batch37)</title>', idx, count=1)
+          assert n==1, 'title replace failed'
+          pos=idx.rfind('</body>')
+          assert pos!=-1 and idx.rfind('app-v341.js')<pos
+          tag='<script src="./app-v342.js?v=342"></script>\n'
+          idx=idx[:pos]+tag+idx[pos:]
+          assert idx.rfind('app-v342.js')>idx.rfind('app-v341.js')
+          tail=idx[idx.rfind('app-v342.js'):idx.rfind('</body>')]
+          assert '<script' not in tail, 'script after app-v342'
+          assert sw.count("const CACHE = 'aeh-v341';")==1, 'SW const CACHE aeh-v341 not found exactly once'
+          assert 'aeh-v342' not in sw and 'app-v342.js' not in sw
+          sw=sw.replace("const CACHE = 'aeh-v341';", "const CACHE = 'aeh-v342';")
+          assert sw.count("'./app-v341.js',")==1, 'CORE app-v341 entry not found exactly once'
+          sw=sw.replace("'./app-v341.js',", "'./app-v342.js','./app-v341.js',", 1)
+          assert "const CACHE = 'aeh-v342';" in sw and "'./app-v342.js','./app-v341.js'," in sw
+          os.rename('app-vNEXT.js','app-v342.js')
+          idx_p.write_text(idx,encoding='utf-8'); sw_p.write_text(sw,encoding='utf-8')
+          os.remove('.github/workflows/deploy-v342-embed-batch37.yml')
+          print('v342 applied: title Batch37, last script, SW const CACHE aeh-v342 CORE app-v342 above v341')
+          PY
+      - name: Commit and push (rebase to preserve parallel)
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- index.html sw.js app-v342.js app-vNEXT.js .github/workflows/deploy-v342-embed-batch37.yml
+          git commit -m 'Deploy v342 (Video Embed Batch37)'
+          git pull --rebase origin main
+          git push origin HEAD:main
