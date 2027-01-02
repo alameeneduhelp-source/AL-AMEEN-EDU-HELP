@@ -1,0 +1,81 @@
+name: Deploy v331 embed batch26 fix
+on:
+  push:
+    paths: ['.github/workflows/deploy-v331-embed-batch26-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build v331 fix overlay and patch index/sw
+        run: |
+          python3 - <<'PY'
+          import os, re, textwrap
+          assert not os.path.exists('app-v331.js'), 'app-v331 exists - renumber'
+          js = textwrap.dedent('''\
+            /* v331 batch26 fix: chapterLibraryData() returns a fresh object per call, so wrap it and patch every returned copy. */
+            (function(){'use strict';var ITEMS=[
+            {cls:'X',sub:'Physical Science',no:2,name:'গ্যাসের আচরণ',aliases:['Behaviour of Gases'],videoId:'SL8S49_9itw'},
+            {cls:'X',sub:'Physical Science',no:3,name:'রাসায়নিক গণনা',aliases:['Chemical Calculations'],videoId:'-lyY9nBObBw'},
+            {cls:'X',sub:'Physical Science',no:4,name:'তাপের ঘটনাসমূহ',aliases:['Thermal Phenomena','তাপের ঘটনা'],videoId:'xs68tjk9LZk'},
+            {cls:'X',sub:'Physical Science',no:5,name:'আলো',aliases:['Light'],videoId:'uzNksm-98ks'},
+            {cls:'X',sub:'Life Science',no:1,name:'জীবজগতে নিয়ন্ত্রণ ও সমন্বয়',aliases:['নিয়ন্ত্রণ ও সমন্বয়','Control and Coordination','Control and Co-ordination'],videoId:'GaoLE88PRGw'},
+            {cls:'X',sub:'Bengali',no:0,revision:true,name:'মাধ্যমিক রিভিশন — বাংলা (Madhyamik Revision)',aliases:['মাধ্যমিক রিভিশন','Madhyamik Revision — Bengali','Madhyamik Bengali Revision'],videoId:'KvaS4RguqpQ'},
+            {cls:'X',sub:'English',no:0,revision:true,name:'Madhyamik Revision — English (মাধ্যমিক রিভিশন)',aliases:['Madhyamik English Revision','Madhyamik Revision'],videoId:'ZJz4r25D24g'}];
+            function starts(t,n){return t===n||t.indexOf(n+' ')===0||t.indexOf(n+' (')===0||t.indexOf(n+' —')===0||t.indexOf(n+' -')===0||t.indexOf(n+':')===0||t.indexOf(n+',')===0;}
+            function patch(d){var patched=0,added=0,cleared=0,missing=[];
+            ITEMS.forEach(function(it){var list=(d[it.cls]&&Array.isArray(d[it.cls][it.sub]))?d[it.cls][it.sub]:null;if(!list){missing.push(it.cls+'|'+it.sub+'|'+it.name);return;}
+            var names=[it.name].concat(it.aliases),entry=null;for(var i=0;i<list.length;i++){var e=list[i];if(e&&typeof e.t==='string'&&names.some(function(n){return starts(e.t,n);})){entry=e;break;}}
+            if(!entry&&it.revision){entry={t:it.name};list.push(entry);added++;}
+            if(!entry){missing.push(it.cls+'|'+it.sub+'|'+it.name);return;}
+            entry.videoId=it.videoId;patched++;
+            Object.keys(d).forEach(function(c){Object.keys(d[c]||{}).forEach(function(s){(d[c][s]||[]).forEach(function(e){if(e!==entry&&e&&e.videoId===it.videoId){delete e.videoId;cleared++;}});});});});
+            return {total:ITEMS.length,patched:patched,added:added,clearedDuplicates:cleared,missing:missing,ids:ITEMS.map(function(i){return i.cls+'|'+i.sub+'|'+i.no+'|'+i.name+'|'+i.videoId;})};}
+            function apply(){var a=window.AEH;if(!a||typeof a.chapterLibraryData!=='function')return false;if(a.__aehBatch26FixV331)return true;var orig=a.chapterLibraryData;var d0=orig.call(a);if(!d0)return false;var stats=patch(d0);
+            a.chapterLibraryData=function(){var d=orig.call(a);if(d)patch(d);return d;};
+            a.__aehBatch26FixV331=true;window.AEH_VIDEO_EMBED_BATCH26_20270102=stats;window.AEH_VIDEO_EMBED_BATCH26_FIX_V331=stats;return true;}
+            if(!apply()){var t=0,iv=setInterval(function(){if(apply()||++t>80)clearInterval(iv);},100);}})();
+            ''')
+          assert js.count('videoId:')==7
+          assert 'AEH_VIDEO_EMBED_BATCH26_FIX_V331' in js and '__aehBatch26FixV331' in js
+          for vid in ['SL8S49_9itw','-lyY9nBObBw','xs68tjk9LZk','uzNksm-98ks','GaoLE88PRGw','KvaS4RguqpQ','ZJz4r25D24g']:
+              assert vid in js, vid
+          open('app-v331.js','w',encoding='utf-8').write(js)
+          s=open('index.html',encoding='utf-8').read()
+          assert 'v330 (Video Embed Batch26)' in s, 'index title not v330 - renumber/check parallel'
+          assert 'app-v331.js' not in s
+          for keep in ['app-v328.js','app-v329.js','app-v330.js']:
+              assert keep in s, keep
+          s=s.replace('v330 (Video Embed Batch26)','v331 (Video Embed Batch26 Fix)',1)
+          tag='<script defer src="app-v331.js?v=331"></script>'
+          i=s.rfind('</body>')
+          assert i>0
+          s=s[:i]+tag+'\n'+s[i:]
+          assert s.rfind('app-v331.js?v=331')>s.rfind('app-v330.js')
+          after=s[s.rfind(tag)+len(tag):]
+          assert after.strip().startswith('</body>') and '<script' not in after
+          open('index.html','w',encoding='utf-8').write(s)
+          w=open('sw.js',encoding='utf-8').read()
+          assert 'aeh-v330' in w and 'app-v331' not in w and 'app-v330.js' in w
+          w=w.replace('aeh-v330','aeh-v331')
+          w2,n=re.subn(r"(const CORE\s*=\s*\[)", r"\1'./app-v331.js',", w, count=1)
+          assert n==1
+          w=w2
+          assert 'aeh-v331' in w and './app-v331.js' in w
+          open('sw.js','w',encoding='utf-8').write(w)
+          print('v331 fix built')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm .github/workflows/deploy-v331-embed-batch26-fix.yml
+          git add app-v331.js index.html sw.js .github/workflows/deploy-v331-embed-batch26-fix.yml
+          git commit -m 'v331 embed batch26 fix wrap chapterLibraryData, last script, title, sw aeh-v331 CORE app-v331'
+          git pull --rebase origin main
+          git push
