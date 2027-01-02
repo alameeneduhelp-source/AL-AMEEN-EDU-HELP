@@ -12,40 +12,34 @@ jobs:
       - name: Deploy v347 above live
         run: |
           python3 - <<'PY'
-          import os, re, sys
-          # preserve parallel: abort if already beyond v346 or v347 wired
+          import os, re
           html=open('index.html',encoding='utf-8').read()
           sw=open('sw.js',encoding='utf-8').read()
           assert os.path.exists('app-vNEXT.js'), 'app-vNEXT.js missing'
-          assert not os.path.exists('app-v347.js'), 'app-v347.js already exists - renumber'
+          assert not os.path.exists('app-v347.js'), 'app-v347.js already exists'
           src=open('app-vNEXT.js',encoding='utf-8').read()
           assert 'AEH_NOTE_EXAM_REKEY2' in src, 'marker missing'
           assert 'app-v347.js' not in html, 'v347 already wired'
-          m=re.search(r'<title>AL AMEEN EDU HELP v(\d+)',html)
-          assert m, 'title version not found'
-          live=int(m.group(1))
-          print('live title v',live)
-          assert live==346, f'live is v{live}, not v346 - renumber/recheck'
-          assert 'app-v346.js' in html, 'v346 script missing - parallel change?'
+          title=html.split('<title>')[1].split('</title>')[0]
+          print('title:',title)
+          assert 'v346' in title, 'live title not v346: '+title
+          assert 'app-v346.js' in html
           os.rename('app-vNEXT.js','app-v347.js')
-          html2=re.sub(r'(<title>AL AMEEN EDU HELP v)346',r'\g<1>347',html,count=1)
-          html2=re.sub(r'(Note Exam Rekey)(</title>)',r'\g<1>2\g<2>',html2,count=1)
-          assert 'v347' in html2.split('</title>')[0]
-          # script only before final </body>, last
+          newtitle=title.replace('v346','v347',1).replace('(Note Exam Rekey)','(Note Exam Rekey2)',1)
+          html2=html.replace('<title>'+title+'</title>','<title>'+newtitle+'</title>',1)
           idx=html2.rfind('</body>')
           assert idx!=-1
-          tag='<script src="app-v347.js"></script>\n'
-          html2=html2[:idx]+tag+html2[idx:]
-          # verify last app script is v347
-          scripts=re.findall(r'app-v(\d+)\.js',html2)
+          html2=html2[:idx]+'<script src="app-v347.js"></script>\n'+html2[idx:]
+          scripts=re.findall(r'<script src="app-v(\d+)\.js"',html2)
+          print('last scripts',scripts[-3:])
           assert scripts and scripts[-1]=='347', scripts[-5:]
           open('index.html','w',encoding='utf-8').write(html2)
-          sw2=re.sub(r"const CACHE='aeh-v346'", "const CACHE='aeh-v347'", sw, count=1)
+          sw2=sw.replace("const CACHE='aeh-v346'","const CACHE='aeh-v347'",1)
           assert "aeh-v347" in sw2
-          sw2=sw2.replace("const CORE=['./app-v346.js'", "const CORE=['./app-v347.js','./app-v346.js'",1)
+          sw2=sw2.replace("const CORE=['./app-v346.js'","const CORE=['./app-v347.js','./app-v346.js'",1)
           assert "'./app-v347.js','./app-v346.js'" in sw2
           open('sw.js','w',encoding='utf-8').write(sw2)
-          print('deployed v347, last scripts',scripts[-3:])
+          print('deployed v347')
           PY
       - name: Commit
         run: |
