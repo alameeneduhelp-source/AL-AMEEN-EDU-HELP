@@ -1,0 +1,14 @@
+/* AEH_VIDEO_EMBED_BATCH32 v337 IX Life3-5 History1-4 */
+(function(){'use strict';var ITEMS=[
+{cls:'IX',sub:'Life Science',name:'অধ্যায় ৩: জীবের শারীরবৃত্তীয় প্রক্রিয়া (Life Science)',exact:['জীবের শারীরবৃত্তীয় প্রক্রিয়া'],aliases:['অধ্যায় ৩: জীবের শারীরবৃত্তীয় প্রক্রিয়া'],videoId:'sAWCplS1fgs'},
+{cls:'IX',sub:'Life Science',name:'অধ্যায় ৪: জীববিদ্যা ও মানবকল্যাণ (Life Science)',exact:['জীববিদ্যা ও মানবকল্যাণ'],aliases:['অধ্যায় ৪: জীববিদ্যা ও মানবকল্যাণ'],videoId:'OrvpoojP8Y0'},
+{cls:'IX',sub:'Life Science',name:'অধ্যায় ৫: পরিবেশ ও তার সম্পদ (Life Science)',exact:['পরিবেশ ও তার সম্পদ'],aliases:['অধ্যায় ৫: পরিবেশ ও তার সম্পদ'],videoId:'aI8l6-ve3uE'},
+{cls:'IX',sub:'History',name:'অধ্যায় ১: ফরাসি বিপ্লবের কয়েকটি দিক (History)',exact:['ফরাসি বিপ্লবের কয়েকটি দিক'],aliases:['অধ্যায় ১: ফরাসি বিপ্লবের কয়েকটি দিক'],videoId:'xbTS2FpGazg'},
+{cls:'IX',sub:'History',name:'অধ্যায় ২: নেপোলিয়নের সাম্রাজ্য ও জাতীয়তাবাদ (History)',exact:['নেপোলিয়নের সাম্রাজ্য ও জাতীয়তাবাদ'],aliases:['অধ্যায় ২: নেপোলিয়নের সাম্রাজ্য ও জাতীয়তাবাদ'],videoId:'AqRQDpr6jno'},
+{cls:'IX',sub:'History',name:'অধ্যায় ৩: ঊনবিংশ শতকে ইউরোপ (History)',exact:['ঊনবিংশ শতকে ইউরোপ'],aliases:['অধ্যায় ৩: ঊনবিংশ শতকে ইউরোপ'],videoId:'4Mu1_YVkqSc'},
+{cls:'IX',sub:'History',name:'অধ্যায় ৪: শিল্পবিপ্লব, উপনিবেশবাদ ও সাম্রাজ্যবাদ (History)',exact:['শিল্পবিপ্লব, উপনিবেশবাদ ও সাম্রাজ্যবাদ','শিল্পবিপ্লব উপনিবেশবাদ ও সাম্রাজ্যবাদ'],aliases:['অধ্যায় ৪: শিল্পবিপ্লব, উপনিবেশবাদ ও সাম্রাজ্যবাদ'],videoId:'ufEzxHqyyJE'}];
+function starts(t,n){return t===n||t.indexOf(n+' ')===0||t.indexOf(n+' (')===0||t.indexOf(n+' —')===0||t.indexOf(n+':')===0;}
+function matches(e,it){if(!e||typeof e.t!=='string')return false;var t=e.t.trim();if(t===it.name)return true;for(var i=0;i<it.exact.length;i++)if(t===it.exact[i])return true;for(var j=0;j<it.aliases.length;j++)if(starts(t,it.aliases[j]))return true;return false;}
+function patch(d){if(!d||typeof d!=='object')return d;var p=0,a=0,m=[];ITEMS.forEach(function(it){var list=(d[it.cls]&&Array.isArray(d[it.cls][it.sub]))?d[it.cls][it.sub]:null;if(!list){m.push(it.name);return;}var en=null;for(var i=0;i<list.length;i++){if(matches(list[i],it)||(list[i]&&list[i].videoId===it.videoId)){en=list[i];break;}}if(!en){en={t:it.name};list.push(en);a++;}en.videoId=it.videoId;p++;Object.keys(d).forEach(function(c){Object.keys(d[c]||{}).forEach(function(s){(d[c][s]||[]).forEach(function(e){if(e!==en&&e&&e.videoId===it.videoId)delete e.videoId;});});});});window.AEH_EMBED_B32={total:7,patched:p,added:a,missing:m};return d;}
+function wrap(){var x=window.AEH;if(!x||typeof x.chapterLibraryData!=='function')return false;if(x.chapterLibraryData.__b32)return true;var o=x.chapterLibraryData;var w=function(){return patch(o.apply(this,arguments));};w.__b32=true;x.chapterLibraryData=w;try{x.chapterLibraryData();}catch(e){}return true;}
+if(!wrap()){var t=0,iv=setInterval(function(){if(wrap()||++t>80)clearInterval(iv);},100);}})();
