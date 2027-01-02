@@ -1,0 +1,27 @@
+name: Fix v337 title batch32
+on:
+  push:
+    paths: ['.github/workflows/fix-v337-title.yml']
+permissions: {contents: write}
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, fetch-depth: 0}
+      - run: |
+          python3 - <<'PY'
+          import pathlib,os
+          p=pathlib.Path('index.html'); s=p.read_text(encoding='utf-8')
+          assert 'v337 (Video Embed Batch30-31)' in s
+          assert 'app-v337.js?v=337' in s
+          s=s.replace('v337 (Video Embed Batch30-31)','v337 (Video Embed Batch32)',1)
+          p.write_text(s,encoding='utf-8')
+          os.remove('.github/workflows/fix-v337-title.yml')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- index.html .github/workflows/fix-v337-title.yml
+          git commit -m 'Fix v337 title (Video Embed Batch32)'
+          git pull --rebase origin main
+          git push origin HEAD:main
