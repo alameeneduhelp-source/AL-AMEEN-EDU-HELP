@@ -1,0 +1,53 @@
+name: Deploy v334 testpaper labels
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v334-testpaper-labels.yml'
+permissions:
+  contents: write
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply v334 overlay
+        run: |
+          test -f app-vNEXT.js
+          test ! -e app-v334.js
+          mv app-vNEXT.js app-v334.js
+          node --check app-v334.js
+          python3 - <<'PY'
+          import pathlib,re
+          js=pathlib.Path('app-v334.js').read_text()
+          for x in ['AEH_TESTPAPER_LABELS_V2_20270102','TOTAL_NEW = 687','pages: 126','pages: 140','pages: 77','pages: 109','pages: 99','pages: 114','pages: 25']:
+              assert x in js, x
+          p=pathlib.Path('index.html');s=p.read_text()
+          assert 'app-v334.js' not in s and 'app-v333.js' in s
+          s2,n=re.subn(r'(<title>[^<]*?)v333[^<]*(</title>)',r'\g<1>v334 (Test Paper v2 Labels 687)\g<2>',s,count=1)
+          assert n==1, 'v333 title not found - head may have advanced'
+          s=s2
+          idx=s.rfind('</body>')
+          assert idx!=-1
+          s=s[:idx]+'<script src="./app-v334.js" defer></script>\n'+s[idx:]
+          p.write_text(s)
+          p=pathlib.Path('sw.js');s=p.read_text()
+          assert 'aeh-v333' in s and './app-v334.js' not in s
+          s=s.replace('aeh-v333','aeh-v334',1)
+          assert 'const CORE = [' in s
+          s=s.replace('const CORE = [',"const CORE = ['./app-v334.js',",1)
+          p.write_text(s)
+          print('v334 applied')
+          PY
+          rm .github/workflows/deploy-v334-testpaper-labels.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app-v334.js app-vNEXT.js index.html sw.js .github/workflows/deploy-v334-testpaper-labels.yml
+          git commit -m 'Deploy v334 (Test Paper v2 Labels 687)'
+          for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done
+          git push origin HEAD:main
