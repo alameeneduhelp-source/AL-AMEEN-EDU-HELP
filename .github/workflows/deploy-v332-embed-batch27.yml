@@ -1,0 +1,67 @@
+name: Deploy v332 embed batch27
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v332-embed-batch27.yml'
+permissions:
+  contents: write
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply v332 overlay
+        run: |
+          cat > app-v332.js <<'JS'
+          (function(){'use strict';var ITEMS=[
+          {cls:'X',sub:'Mathematics',name:'মাধ্যমিক রিভিশন — গণিত (Madhyamik Revision)',aliases:['মাধ্যমিক রিভিশন — গণিত','Madhyamik Revision — Mathematics','Madhyamik Mathematics Revision'],videoId:'L9KUGKOrMRs'},
+          {cls:'X',sub:'Physical Science',name:'মাধ্যমিক রিভিশন — ভৌতবিজ্ঞান (Madhyamik Revision)',aliases:['মাধ্যমিক রিভিশন — ভৌতবিজ্ঞান','Madhyamik Revision — Physical Science','Madhyamik Physical Science Revision'],videoId:'N0PC-Gow1dI'},
+          {cls:'X',sub:'Life Science',name:'মাধ্যমিক রিভিশন — জীবনবিজ্ঞান (Madhyamik Revision)',aliases:['মাধ্যমিক রিভিশন — জীবনবিজ্ঞান','Madhyamik Revision — Life Science','Madhyamik Life Science Revision'],videoId:'u7xxoT_UEnQ'},
+          {cls:'X',sub:'History',name:'মাধ্যমিক রিভিশন — ইতিহাস (Madhyamik Revision)',aliases:['মাধ্যমিক রিভিশন — ইতিহাস','Madhyamik Revision — History','Madhyamik History Revision'],videoId:'K1ZqJLyfg68'},
+          {cls:'X',sub:'Geography',name:'মাধ্যমিক রিভিশন — ভূগোল (Madhyamik Revision)',aliases:['মাধ্যমিক রিভিশন — ভূগোল','Madhyamik Revision — Geography','Madhyamik Geography Revision'],videoId:'L_vmUcmznW8'},
+          {cls:'X',sub:'Geography',name:'মাধ্যমিক মানচিত্র চিহ্নিতকরণ — Map Pointing Revision',aliases:['মাধ্যমিক মানচিত্র চিহ্নিতকরণ','Map Pointing Revision','Madhyamik Map Pointing'],videoId:'ijebC76f3fE'},
+          {cls:'X',sub:'Physical Science',name:'আলোর অঙ্ক — Light Numericals (Important Topic)',aliases:['আলোর অঙ্ক','Light Numericals','Madhyamik Important Topic — Light Numericals'],videoId:'oFMvIcfmNzM'}];
+          function starts(t,n){return t===n||t.indexOf(n+' ')===0||t.indexOf(n+' (')===0||t.indexOf(n+' —')===0||t.indexOf(n+' -')===0||t.indexOf(n+':')===0||t.indexOf(n+',')===0;}
+          function patch(d){if(!d||typeof d!=='object')return d;var patched=0,added=0,cleared=0,missing=[];
+          ITEMS.forEach(function(it){var list=(d[it.cls]&&Array.isArray(d[it.cls][it.sub]))?d[it.cls][it.sub]:null;if(!list){missing.push(it.cls+'|'+it.sub+'|'+it.name);return;}
+          var names=[it.name].concat(it.aliases),entry=null;for(var i=0;i<list.length;i++){var e=list[i];if(e&&((typeof e.t==='string'&&names.some(function(n){return starts(e.t,n);}))||e.videoId===it.videoId)){entry=e;break;}}
+          if(!entry){entry={t:it.name};list.push(entry);added++;}entry.videoId=it.videoId;patched++;
+          Object.keys(d).forEach(function(c){Object.keys(d[c]||{}).forEach(function(s){(d[c][s]||[]).forEach(function(e){if(e!==entry&&e&&e.videoId===it.videoId){delete e.videoId;cleared++;}});});});});
+          window.AEH_VIDEO_EMBED_BATCH27_20270102={total:ITEMS.length,patched:patched,added:added,clearedDuplicates:cleared,missing:missing,ids:ITEMS.map(function(i){return i.cls+'|'+i.sub+'|'+i.name+'|'+i.videoId;})};return d;}
+          function wrap(){var a=window.AEH;if(!a||typeof a.chapterLibraryData!=='function')return false;if(a.chapterLibraryData.__batch27Wrapped)return true;var orig=a.chapterLibraryData;var wrapped=function(){return patch(orig.apply(this,arguments));};wrapped.__batch27Wrapped=true;a.chapterLibraryData=wrapped;try{a.chapterLibraryData();}catch(e){}return true;}
+          if(!wrap()){var t=0,iv=setInterval(function(){if(wrap()||++t>80)clearInterval(iv);},100);}})();
+          JS
+          node --check app-v332.js
+          python3 - <<'PY'
+          import pathlib,re
+          ids=['L9KUGKOrMRs','N0PC-Gow1dI','u7xxoT_UEnQ','K1ZqJLyfg68','L_vmUcmznW8','ijebC76f3fE','oFMvIcfmNzM']
+          js=pathlib.Path('app-v332.js').read_text()
+          assert all(i in js for i in ids), 'missing video id'
+          p=pathlib.Path('index.html');s=p.read_text()
+          assert 'app-v332.js' not in s, 'v332 already present'
+          s2,n=re.subn(r'(<title>[^<]*?)v331[^<]*(</title>)',r'\g<1>v332 (Video Embed Batch27)\g<2>',s,count=1)
+          assert n==1, 'v331 title not found - head may have advanced'
+          s=s2
+          idx=s.rfind('</body>')
+          assert idx!=-1
+          s=s[:idx]+'<script src="./app-v332.js" defer></script>\n'+s[idx:]
+          p.write_text(s)
+          p=pathlib.Path('sw.js');s=p.read_text()
+          assert 'aeh-v331' in s and './app-v332.js' not in s
+          s=s.replace('aeh-v331','aeh-v332',1)
+          assert 'const CORE=[' in s
+          s=s.replace('const CORE=[',"const CORE=['./app-v332.js',",1)
+          p.write_text(s)
+          print('v332 applied')
+          PY
+          rm .github/workflows/deploy-v332-embed-batch27.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app-v332.js index.html sw.js .github/workflows/deploy-v332-embed-batch27.yml
+          git commit -m 'Deploy v332 (Video Embed Batch27)'
+          git push origin main
