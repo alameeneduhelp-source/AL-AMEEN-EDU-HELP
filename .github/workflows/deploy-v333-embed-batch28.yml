@@ -1,0 +1,54 @@
+name: Deploy v333 embed batch28
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v333-embed-batch28.yml'
+permissions:
+  contents: write
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply v333 overlay
+        run: |
+          test -f app-vNEXT.js
+          test ! -e app-v333.js
+          mv app-vNEXT.js app-v333.js
+          node --check app-v333.js
+          python3 - <<'PY'
+          import pathlib,re
+          ids=['is5p4qNSy-E','a71wCgN309Q','xjYRMmX2ss0','g1Woz4-VrvI','zxne3NEcRs4','GgRSMojrdIM','gkBoAM60Dk8']
+          js=pathlib.Path('app-v333.js').read_text()
+          assert all(i in js for i in ids), 'missing video id'
+          assert 'AEH_VIDEO_EMBED_BATCH28_20270102' in js
+          p=pathlib.Path('index.html');s=p.read_text()
+          assert 'app-v333.js' not in s, 'v333 already present'
+          s2,n=re.subn(r'(<title>[^<]*?)v332[^<]*(</title>)',r'\g<1>v333 (Video Embed Batch28)\g<2>',s,count=1)
+          assert n==1, 'v332 title not found - head may have advanced'
+          s=s2
+          idx=s.rfind('</body>')
+          assert idx!=-1
+          s=s[:idx]+'<script src="./app-v333.js" defer></script>\n'+s[idx:]
+          p.write_text(s)
+          p=pathlib.Path('sw.js');s=p.read_text()
+          assert 'aeh-v332' in s and './app-v333.js' not in s
+          s=s.replace('aeh-v332','aeh-v333',1)
+          assert 'const CORE = [' in s
+          s=s.replace('const CORE = [',"const CORE = ['./app-v333.js',",1)
+          p.write_text(s)
+          print('v333 applied')
+          PY
+          rm .github/workflows/deploy-v333-embed-batch28.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app-v333.js app-vNEXT.js index.html sw.js .github/workflows/deploy-v333-embed-batch28.yml
+          git commit -m 'Deploy v333 (Video Embed Batch28)'
+          for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done
+          git push origin HEAD:main
