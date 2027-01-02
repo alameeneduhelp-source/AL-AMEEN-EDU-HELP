@@ -1,0 +1,14 @@
+/* AEH_VIDEO_EMBED_BATCH36 v341 VIII Life10 History1-6 */
+(function(){'use strict';var ITEMS=[
+{cls:'VIII',sub:'Life Science',name:'অধ্যায় ১০: জীববৈচিত্র্য ও পরিবেশের সংকট (Life Science)',exact:['জীববৈচিত্র্য ও পরিবেশের সংকট'],aliases:['অধ্যায় ১০: জীববৈচিত্র্য ও পরিবেশের সংকট'],videoId:'9bbry0T28_Y'},
+{cls:'VIII',sub:'History',name:'অধ্যায় ১: ইতিহাসের ধারণা (History)',exact:['ইতিহাসের ধারণা'],aliases:['অধ্যায় ১: ইতিহাসের ধারণা'],videoId:'g26a7ktCoWE'},
+{cls:'VIII',sub:'History',name:'অধ্যায় ২: আঞ্চলিক শক্তির উত্থান (History)',exact:['আঞ্চলিক শক্তির উত্থান'],aliases:['অধ্যায় ২: আঞ্চলিক শক্তির উত্থান'],videoId:'ZRWmSX7b3as'},
+{cls:'VIII',sub:'History',name:'অধ্যায় ৩: ঔপনিবেশিক কর্তৃত্ব প্রতিষ্ঠা (History)',exact:['ঔপনিবেশিক কর্তৃত্ব প্রতিষ্ঠা'],aliases:['অধ্যায় ৩: ঔপনিবেশিক কর্তৃত্ব প্রতিষ্ঠা'],videoId:'kHiKsGjs77w'},
+{cls:'VIII',sub:'History',name:'অধ্যায় ৪: ঔপনিবেশিক অর্থনীতির চরিত্র (History)',exact:['ঔপনিবেশিক অর্থনীতির চরিত্র'],aliases:['অধ্যায় ৪: ঔপনিবেশিক অর্থনীতির চরিত্র'],videoId:'vKvTVpCliLI'},
+{cls:'VIII',sub:'History',name:'অধ্যায় ৫: সহযোগিতা ও বিদ্রোহ (History)',exact:['সহযোগিতা ও বিদ্রোহ'],aliases:['অধ্যায় ৫: সহযোগিতা ও বিদ্রোহ'],videoId:'9A9eJZBQx34'},
+{cls:'VIII',sub:'History',name:'অধ্যায় ৬: জাতীয়তাবাদের প্রাথমিক বিকাশ (History)',exact:['জাতীয়তাবাদের প্রাথমিক বিকাশ'],aliases:['অধ্যায় ৬: জাতীয়তাবাদের প্রাথমিক বিকাশ'],videoId:'ITnceKEDb2Q'}];
+function starts(t,n){return t===n||t.indexOf(n+' ')===0||t.indexOf(n+' (')===0||t.indexOf(n+' —')===0||t.indexOf(n+':')===0;}
+function matches(e,it){if(!e||typeof e.t!=='string')return false;var t=e.t.trim();if(t===it.name)return true;for(var i=0;i<it.exact.length;i++)if(t===it.exact[i])return true;for(var j=0;j<it.aliases.length;j++)if(starts(t,it.aliases[j]))return true;return false;}
+function patch(d){if(!d||typeof d!=='object')return d;var p=0,a=0,m=[];ITEMS.forEach(function(it){var list=(d[it.cls]&&Array.isArray(d[it.cls][it.sub]))?d[it.cls][it.sub]:null;if(!list){m.push(it.name);return;}var en=null;for(var i=0;i<list.length;i++){if(matches(list[i],it)||(list[i]&&list[i].videoId===it.videoId)){en=list[i];break;}}if(!en){en={t:it.name};list.push(en);a++;}en.videoId=it.videoId;p++;Object.keys(d).forEach(function(c){Object.keys(d[c]||{}).forEach(function(s){(d[c][s]||[]).forEach(function(e){if(e!==en&&e&&e.videoId===it.videoId)delete e.videoId;});});});});window.AEH_EMBED_B36={total:7,patched:p,added:a,missing:m};return d;}
+function wrap(){var x=window.AEH;if(!x||typeof x.chapterLibraryData!=='function')return false;if(x.chapterLibraryData.__b36)return true;var o=x.chapterLibraryData;var w=function(){return patch(o.apply(this,arguments));};w.__b36=true;x.chapterLibraryData=w;try{x.chapterLibraryData();}catch(e){}return true;}
+if(!wrap()){var t=0,iv=setInterval(function(){if(wrap()||++t>80)clearInterval(iv);},100);}})();
