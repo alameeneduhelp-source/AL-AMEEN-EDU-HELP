@@ -1,0 +1,14 @@
+/* AEH_VIDEO_EMBED_BATCH33 v338 IX History5-7 Geography1-4 */
+(function(){'use strict';var ITEMS=[
+{cls:'IX',sub:'History',name:'অধ্যায় ৫: বিংশ শতকে ইউরোপ (History)',exact:['বিংশ শতকে ইউরোপ'],aliases:['অধ্যায় ৫: বিংশ শতকে ইউরোপ'],videoId:'fZLmsjej09E'},
+{cls:'IX',sub:'History',name:'অধ্যায় ৬: দ্বিতীয় বিশ্বযুদ্ধ ও তার পরিণতি (History)',exact:['দ্বিতীয় বিশ্বযুদ্ধ ও তার পরিণতি'],aliases:['অধ্যায় ৬: দ্বিতীয় বিশ্বযুদ্ধ ও তার পরিণতি'],videoId:'cxL4L-YAOIw'},
+{cls:'IX',sub:'History',name:'অধ্যায় ৭: জাতিপুঞ্জ ও সম্মিলিত জাতিপুঞ্জ (History)',exact:['জাতিপুঞ্জ ও সম্মিলিত জাতিপুঞ্জ'],aliases:['অধ্যায় ৭: জাতিপুঞ্জ ও সম্মিলিত জাতিপুঞ্জ'],videoId:'qQGHrd8_jTs'},
+{cls:'IX',sub:'Geography',name:'অধ্যায় ১: গ্রহরূপে পৃথিবী (Geography)',exact:['গ্রহরূপে পৃথিবী'],aliases:['অধ্যায় ১: গ্রহরূপে পৃথিবী'],videoId:'ee_y37H9zPg'},
+{cls:'IX',sub:'Geography',name:'অধ্যায় ২: পৃথিবীর গতিসমূহ (Geography)',exact:['পৃথিবীর গতিসমূহ'],aliases:['অধ্যায় ২: পৃথিবীর গতিসমূহ'],videoId:'s2HLtyapOfo'},
+{cls:'IX',sub:'Geography',name:'অধ্যায় ৩: অক্ষাংশ ও দ্রাঘিমাংশ (Geography)',exact:['অক্ষাংশ ও দ্রাঘিমাংশ'],aliases:['অধ্যায় ৩: অক্ষাংশ ও দ্রাঘিমাংশ'],videoId:'szoGVE11iqM'},
+{cls:'IX',sub:'Geography',name:'অধ্যায় ৪: ভূমিরূপ গঠনকারী প্রক্রিয়া (Geography)',exact:['ভূমিরূপ গঠনকারী প্রক্রিয়া'],aliases:['অধ্যায় ৪: ভূমিরূপ গঠনকারী প্রক্রিয়া'],videoId:'jQtLYpTFHZ0'}];
+function starts(t,n){return t===n||t.indexOf(n+' ')===0||t.indexOf(n+' (')===0||t.indexOf(n+' —')===0||t.indexOf(n+':')===0;}
+function matches(e,it){if(!e||typeof e.t!=='string')return false;var t=e.t.trim();if(t===it.name)return true;for(var i=0;i<it.exact.length;i++)if(t===it.exact[i])return true;for(var j=0;j<it.aliases.length;j++)if(starts(t,it.aliases[j]))return true;return false;}
+function patch(d){if(!d||typeof d!=='object')return d;var p=0,a=0,m=[];ITEMS.forEach(function(it){var list=(d[it.cls]&&Array.isArray(d[it.cls][it.sub]))?d[it.cls][it.sub]:null;if(!list){m.push(it.name);return;}var en=null;for(var i=0;i<list.length;i++){if(matches(list[i],it)||(list[i]&&list[i].videoId===it.videoId)){en=list[i];break;}}if(!en){en={t:it.name};list.push(en);a++;}en.videoId=it.videoId;p++;Object.keys(d).forEach(function(c){Object.keys(d[c]||{}).forEach(function(s){(d[c][s]||[]).forEach(function(e){if(e!==en&&e&&e.videoId===it.videoId)delete e.videoId;});});});});window.AEH_EMBED_B33={total:7,patched:p,added:a,missing:m};return d;}
+function wrap(){var x=window.AEH;if(!x||typeof x.chapterLibraryData!=='function')return false;if(x.chapterLibraryData.__b33)return true;var o=x.chapterLibraryData;var w=function(){return patch(o.apply(this,arguments));};w.__b33=true;x.chapterLibraryData=w;try{x.chapterLibraryData();}catch(e){}return true;}
+if(!wrap()){var t=0,iv=setInterval(function(){if(wrap()||++t>80)clearInterval(iv);},100);}})();
