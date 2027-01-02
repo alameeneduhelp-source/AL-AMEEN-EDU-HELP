@@ -54,8 +54,8 @@ jobs:
           p=pathlib.Path('sw.js');s=p.read_text()
           assert 'aeh-v331' in s and './app-v332.js' not in s
           s=s.replace('aeh-v331','aeh-v332',1)
-          assert 'const CORE=[' in s
-          s=s.replace('const CORE=[',"const CORE=['./app-v332.js',",1)
+          assert 'const CORE = [' in s
+          s=s.replace('const CORE = [',"const CORE = ['./app-v332.js',",1)
           p.write_text(s)
           print('v332 applied')
           PY
