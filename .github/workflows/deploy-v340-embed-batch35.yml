@@ -1,0 +1,60 @@
+name: Deploy v340 embed batch35
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-v340-embed-batch35.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply v340 over v339 (preserve merge)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, os
+          idx_p=pathlib.Path('index.html'); sw_p=pathlib.Path('sw.js')
+          idx=idx_p.read_text(encoding='utf-8'); sw=sw_p.read_text(encoding='utf-8')
+          nxt=pathlib.Path('app-vNEXT.js')
+          assert nxt.exists(), 'app-vNEXT.js missing'
+          assert not pathlib.Path('app-v340.js').exists(), 'app-v340.js already exists (parallel deploy?)'
+          code=nxt.read_text(encoding='utf-8')
+          assert 'AEH_VIDEO_EMBED_BATCH35' in code and 'AEH_EMBED_B35' in code
+          for vid in ['rHsf4Oc2XK4','MCx6c522ucc','ghMViOUSk80','XJHpWz24odo','iL6vvQ6-EWw','ltbawNYW1_M','UWx8cGNV10g']:
+              assert code.count(vid)==1, vid
+          assert 'app-v339.js' in idx, 'v339 script not in index (parallel/merge changed)'
+          assert 'app-v340.js' not in idx, 'v340 already in index'
+          old=re.search(r'<title>[^<]*</title>', idx)
+          assert old and 'v339' in old.group(0) and 'Batch34' in old.group(0), 'title v339 Batch34 not found: '+(old.group(0) if old else 'none')
+          idx,n=re.subn(r'<title>[^<]*</title>', '<title>AL AMEEN EDU HELP — v340 (Video Embed Batch35)</title>', idx, count=1)
+          assert n==1, 'title replace failed'
+          pos=idx.rfind('</body>')
+          assert pos!=-1 and idx.rfind('app-v339.js')<pos
+          tag='<script src="./app-v340.js?v=340"></script>\n'
+          idx=idx[:pos]+tag+idx[pos:]
+          assert idx.rfind('app-v340.js')>idx.rfind('app-v339.js')
+          tail=idx[idx.rfind('app-v340.js'):idx.rfind('</body>')]
+          assert '<script' not in tail, 'script after app-v340'
+          assert sw.count("const CACHE = 'aeh-v339';")==1, 'SW const CACHE aeh-v339 not found exactly once'
+          assert 'aeh-v340' not in sw and 'app-v340.js' not in sw
+          sw=sw.replace("const CACHE = 'aeh-v339';", "const CACHE = 'aeh-v340';")
+          assert sw.count("'./app-v339.js',")==1, 'CORE app-v339 entry not found exactly once'
+          sw=sw.replace("'./app-v339.js',", "'./app-v340.js','./app-v339.js',", 1)
+          assert "const CACHE = 'aeh-v340';" in sw and "'./app-v340.js','./app-v339.js'," in sw
+          os.rename('app-vNEXT.js','app-v340.js')
+          idx_p.write_text(idx,encoding='utf-8'); sw_p.write_text(sw,encoding='utf-8')
+          os.remove('.github/workflows/deploy-v340-embed-batch35.yml')
+          print('v340 applied: title Batch35, last script, SW const CACHE aeh-v340 CORE app-v340 above v339')
+          PY
+      - name: Commit and push (rebase to preserve parallel)
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- index.html sw.js app-v340.js app-vNEXT.js .github/workflows/deploy-v340-embed-batch35.yml
+          git commit -m 'Deploy v340 (Video Embed Batch35)'
+          git pull --rebase origin main
+          git push origin HEAD:main
